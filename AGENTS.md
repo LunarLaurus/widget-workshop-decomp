@@ -22,6 +22,10 @@ The Python that runs kit tools needs `capstone`: use `.venv/bin/python -I`.
 
 - Never commit the exe, game data, compilers, libraries, objects, disassembly listings or raw decompiler output.
 - Never commit internal host names, addresses, home paths or credentials.
+- Never write the maintainer's name, email address or other personal details anywhere in this repository, its history, issues or
+  pull requests, in code, comments, documents, commit messages or comments on a pull request. Use the public handle `LunarLaurus`, or
+  "the maintainer". The commit-msg, pre-commit and pre-push hooks check a private list that is kept outside the repository, and the
+  pre-push hook checks every commit before it leaves. A contributor without that list is not blocked, so check your own text.
 - The pre-commit hook runs `tools/public_check.py`. Never skip it with `--no-verify`. If a finding is wrong, show it to the maintainer.
 - Pushing, opening pull requests and posting on other people's repositories need the maintainer's yes.
 - Do not copy files from the Starsiege repositories. Neither had a licence file on 2026-12-22. Read them, then write your own.
