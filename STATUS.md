@@ -4,7 +4,23 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 815, 70,504 bytes of at most 441,168 (15.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 539, 52,280 bytes of 298,042 (17.54 percent)
+
+That line counts the program's own code only (`tools/progress.py`; the CI compares it). In short:
+
+- **308 of the 815 functions in `src/ww_*.cpp` (24,439 bytes) are Microsoft's MFC.** So are 104 of the 365 functions in
+  `.reddington/open.toml`. Nobody has to write MFC: `docs/MFC.md`. The open list now has them at its end, and `tools/next.py` never gives them.
+- The other 507 are the program's own (46,065 bytes). `0x0043aef3` is 4 bytes short and does not count, so 506. 77 functions are in
+  `src/gadgets/`: twelve whole files of the original program and a part of `cGadget`. 44 of these stand in `src/ww_*.cpp` too and count once.
+- `tools/check.py --all`: 799 of the 892 header lines pass. 92 have the right code but a class with an invented name, where the exe holds the
+  true name (57 times `Tab` is `cFrameSet`). The tool prints the name for each. One is `0x0043aef3`.
+- The relink with all files that pass gives the original exe, 688,128 bytes.
+- One set of switches, `-3 -r- -O1 -Ov`, gives 502 of the 507 as they are written, and the other 5 after a small change of the text
+  (`docs/TOOLCHAIN.md`, "Switches"). So the build did not mix optimisation by module.
+
+What follows is the record of how the 815 were matched, with the count that was used then (all code below 0x47bb50, MFC included).
+
+815 functions, 70,504 bytes of at most 441,168 (15.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -227,11 +243,26 @@ code only.
 
 - 2026-12-22: 130 functions of 32 bytes or fewer matched with 4.5 and re-verified (see Count).
 
+- 2026-12-22: compiler, switches, map of the exe, MFC, whole-file relink, judge and work queue (`docs/START_HERE.md` leads to them).
+
 ## Now
+
+Stage 1 of `docs/WORKPLAN.md`: files that are copies of finished ones. 14 files, 31 functions, 8,055 bytes are left.
+
+Before that:
 
 Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 3 of them still open).
 
 ## Next
+
+1. `.venv/bin/python -I tools/next.py`: the first item is `cSticker10.cpp`.
+2. One owner settles `include/cGadget.h` (stage 2 waits for it).
+3. The decisions in `docs/WORKPLAN.md`, "What only Lauren or a strong model decides".
+4. Give the classes in the 92 files their true names. `tools/check.py --all` lists them.
+5. Run the tools once on native Windows. They were written for it and tested on Linux only.
+
+The list before that. Points 1, 2 and 4 are answered: the release is 4.5 by its import library (`docs/TOOLCHAIN.md`), `tools/relink.py` links with
+TLINK32 (`docs/RELINK.md`), and the original file borders and class names are in `tables/modules.csv` and `tables/classes.csv` (`docs/MAP.md`).
 
 1. Find the other 4.x releases (4.0, 4.51, 4.52) and run `kit/tools/find_in_exe.py` with each library. The 4.5 library already
    fits (147 of 673 modules, and the start-up code exactly), so a release that does better or equally well is what to look for.

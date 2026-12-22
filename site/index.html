@@ -11,7 +11,7 @@
 <header>
   <h1>Widget Workshop decompilation</h1>
   <p class="sub">Maxis, 1996, Win95 build. A work in progress: C++ that Borland C++ compiles to the original bytes.</p>
-  <p><a href="https://github.com/LunarLaurus/widget-workshop-decomp">Source and how to help</a></p>
+  <p><a id="repo" href="https://github.com/LunarLaurus/widget-workshop-decomp">Source and how to help</a></p>
 </header>
 
 <main>
@@ -20,18 +20,62 @@
 
   <section id="summary" aria-label="Overall progress"></section>
 
-  <section>
-    <h2>By function size</h2>
-    <p class="note">Small functions first. A bar shows the share of that size band already matched.</p>
-    <table id="bands">
-      <thead><tr><th scope="col">Bytes</th><th scope="col">Matched</th><th scope="col">Functions</th><th scope="col">Progress</th></tr></thead>
+  <section id="parts-section" hidden>
+    <h2>What the program consists of</h2>
+    <p id="counting" class="note"></p>
+    <table id="parts">
+      <thead><tr><th scope="col">Part</th><th scope="col" class="num">Functions</th><th scope="col" class="num">Bytes</th><th scope="col">Matched (by bytes)</th></tr></thead>
       <tbody></tbody>
     </table>
   </section>
 
   <section>
+    <h2>Where to help</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/LunarLaurus/widget-workshop-decomp#set-up">Set up</a>: your own copy of the game, Borland C++
+        and Python.</li>
+      <li>Read the <a href="https://github.com/LunarLaurus/widget-workshop-decomp/blob/main/AGENTS.md">working rules</a>, which show
+        how one function is matched, and the <a href="https://github.com/LunarLaurus/widget-workshop-decomp/blob/main/STATUS.md">status</a>.</li>
+      <li>Take one function, match it, and <a href="https://github.com/LunarLaurus/widget-workshop-decomp#helping">open a pull
+        request</a>.</li>
+    </ol>
+    <div id="help-section" hidden>
+      <p id="help-note" class="note"></p>
+      <ol id="help"></ol>
+    </div>
+    <p id="documents" class="note" hidden></p>
+  </section>
+
+  <section id="files-section" hidden>
+    <h2>The program by source file</h2>
+    <p class="note">One block for each source file, in the order of the exe. A wider block holds more code. "2 of 6" means that
+      2 of its 6 functions are matched, and the bar shows the share of its bytes. Open a block to see its functions. File names are proposals, made from the class names in the
+      program's own type information. A "?" marks a file whose limits are only
+      probable, and "unit_" a file with no name yet.</p>
+    <p><label for="find">Find a class, function or address</label>
+      <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="cAndGate or 0x00441"></p>
+    <p id="found" class="note" role="status"></p>
+    <div id="files"></div>
+  </section>
+
+  <section>
+    <h2>By function size</h2>
+    <p class="note">Small functions first. A bar shows the share of that size band already matched.</p>
+    <table id="bands">
+      <thead><tr><th scope="col">Bytes</th><th scope="col" class="num">Matched</th><th scope="col" class="num">Functions</th><th scope="col">Progress</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="history-section" hidden>
+    <h2>Matched bytes over time</h2>
+    <p id="history-note" class="note"></p>
+    <div id="history"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="history-line"></path></svg></div>
+  </section>
+
+  <section>
     <h2>Where the matches are</h2>
-    <p class="note">The program's own code, 4 KB per cell, from the first function to the start of the Borland run-time library.
+    <p class="note">The program's own code, 4 KB per cell, from its first function to its end.
       A darker cell holds more matched bytes.</p>
     <canvas id="map" width="960" height="200" role="img" aria-label="Map of matched bytes across the program's code"></canvas>
     <p id="map-caption" class="note"></p>
@@ -47,10 +91,22 @@
 </main>
 
 <footer>
-  <p>This page holds counts and address ranges only. No game code, data or disassembly is published. It is an unofficial
+  <p>This page holds counts, addresses, sizes and names only. No game code, data or disassembly is published. It is an unofficial
     reconstruction, not connected with Maxis or Electronic Arts.</p>
   <p id="meta" class="note"></p>
 </footer>
+
+<dialog id="file" aria-labelledby="file-name">
+  <div class="dialog-head">
+    <h2 id="file-name" tabindex="-1"></h2>
+    <button id="file-close" type="button">Close</button>
+  </div>
+  <p id="file-note" class="note"></p>
+  <table id="file-functions">
+    <thead><tr><th scope="col">Address</th><th scope="col" class="num">Bytes</th><th scope="col">State</th><th scope="col">Name and class</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</dialog>
 <script src="main.js"></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
 Goal: C++ that a Maxis programmer could have written and that the original Borland toolchain compiles to the bytes of the Win95
 `WIDGET.EXE`.
 
-Read `STATUS.md` first. It holds the only list of next steps. Read `docs/TOOLCHAIN.md` before you use a kit tool.
+Read `STATUS.md` first. It holds the only list of next steps. The items come from `tools/next.py`; the stages are in
+`docs/WORKPLAN.md`. Every tool and its messages: `docs/TOOLS.md`.
 
 ## Start of a session
 
@@ -11,12 +12,15 @@ Read `STATUS.md` first. It holds the only list of next steps. Read `docs/TOOLCHA
 git submodule update --init
 git config core.hooksPath .githooks
 python3 -I tools/verify_target.py orig/WIDGET.EXE
+.venv/bin/python -I tools/check.py --all
 ```
+
+The last command says `NOT PASS: 93` today; `docs/TOOLS.md`, "check.py", says why. More than that is a new fault.
 
 If the exe is missing or is not the target, say so. Do not do matching work against another file. Do not download the game or a
 compiler: Lauren supplies both.
 
-The Python that runs kit tools needs `capstone`: use `.venv/bin/python -I`.
+The Python that runs `check.py`, `next.py` and the kit tools needs `capstone`: use `.venv/bin/python -I`.
 
 ## This repository is public
 
@@ -29,37 +33,34 @@ The Python that runs kit tools needs `capstone`: use `.venv/bin/python -I`.
 
 ## Matching one function
 
-Needed: address, size, compiler command and switches.
-
-1. Read only that function, with any one of these tools. They give the same instructions:
-   `python3 -I tools/disasm.py ADDR SIZE` (picks GNU `objdump`, then `llvm-objdump`, then capstone, whichever is installed),
-   GNU: `objdump -d -M intel --start-address=ADDR --stop-address=END orig/WIDGET.EXE`,
-   LLVM: `llvm-objdump -d --x86-asm-syntax=intel --start-address=ADDR --stop-address=END orig/WIDGET.EXE`.
-   Never commit the output.
-2. Search `src/`, `include/` and `STATUS.md` for the addresses, offsets and strings it uses. Reuse known types.
+1. `.venv/bin/python -I tools/next.py` prints the card for one item: address, size, file, class, what to copy from, the instructions.
+   Claim it with `--claim 0xADDRESS --as NAME`. Never commit a card or a listing.
+2. Search `src/`, `include/` and `docs/COOKBOOK.md` for what it uses. Reuse known types. The class names in `tables/classes.csv` are facts.
 3. Write plain C++ of the time. No inline assembly, byte arrays, fixed addresses or casts that exist only to force bytes.
-4. Compare:
-   ```sh
-   .venv/bin/python -I kit/tools/try_func.py src/FILE.cpp 'SYMBOL' orig/WIDGET.EXE ADDR SIZE \
-       --bcc kit/tools/wine/bcc32 --flags "-3"
-   ```
-5. Only `SAME-SHAPE` counts. The tool hides addresses. Also check that each call and global is the right one.
-   `REGISTERS-ONLY` and `SLOTS-ONLY` are not matches.
-6. Work on the first difference only. Look it up in `kit/BORLAND_CODEGEN_QUIRKS.md`, "Find it by symptom".
-7. After two rounds that do not move the first difference, stop. Leave an `OPEN:` comment with that difference and what was tried.
+   Switches: `-3 -r- -O1 -Ov`. Do not try others for one function.
+4. Compare: `.venv/bin/python -I tools/check.py 0xADDRESS`.
+5. Only `PASS` counts. It compares the instructions and also each call and global. `SAME-SHAPE` of `kit/tools/try_func.py` hides addresses,
+   so alone it is no longer enough. `REGISTERS-ONLY` and `SLOTS-ONLY` are not matches.
+6. Work on the first difference only. Look it up in `docs/COOKBOOK.md`, then in `kit/BORLAND_CODEGEN_QUIRKS.md`, "Find it by symptom".
+7. After two rounds that do not move the first difference, stop. Keep the header line with `OPEN`, write that difference and what was tried on
+   the lines below it (form: `docs/PLAYBOOK.md`, "Parking"), and run `tools/next.py --stuck`.
+8. Prove the file: `.venv/bin/python -I tools/relink.py src/FILE.cpp` must print `IDENTICAL`.
 
-Above each function write its address and state, for example `// 0x00401234 MATCH`. Identify functions by address and not by
-their bytes: the same 5-byte body sits at 61 places in this exe.
+Above each function write its address and state: `// 0x00401234 MATCH flags=-3 -r- -O1 -Ov size=73`, or `OPEN` until it passes. Identify
+functions by address and not by their bytes: the same 5-byte body sits at 68 places in this exe.
+
+Nobody writes source for MFC (0x45d354 to 0x47bb50), Borland's library, or what the compiler makes itself. `next.py` never gives these.
 
 ## Reporting
 
 - Quote the tool's own line. Never report a match from memory.
 - Unknown stays unknown. Mark guessed names and types as guesses and say where the others came from.
 - A check that compared nothing has failed.
-- After changing a shared header, compare every matched function that uses it.
-- Count progress in matched bytes of the program's own code, without library code.
+- After changing a shared header, run `tools/check.py --all`.
+- Count progress in matched bytes of the program's own code, without library code: `tools/progress.py`.
 
-One job, one result, one commit. Then update `STATUS.md` in a few lines.
+One job, one result, one commit. `STATUS.md`, `.reddington/` and `tables/queue.csv` are written by the lead before the push
+(`docs/WORKPLAN.md`, "Pull request"); other agents leave them alone.
 
 ## A later Clang build
 
