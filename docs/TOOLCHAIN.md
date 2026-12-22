@@ -8,7 +8,7 @@ marked 2026-12-22 were measured in this repository.
 | Borland C++ family | `**BCCxh1` marker, `Borland32` module name, no Rich header | measured |
 | linked with TLINK32 | sections named `CODE` and `DATA`, writable `.idata`; `kit/tools/identify.py orig/WIDGET.EXE`: linker version 2.25, TLINK32 fits 2 of 3 signs, ILINK32 fits 0 of 3 | measured 2026-12-22 |
 | run-time library banner | `Borland C++ - Copyright 1994 Borland Intl.` at file offset 0x75800. The same string is in `C0W32.OBJ` of Borland C++ 4.5 (archive.org item `borland-c-v-4.5-dos-windows-and-win-32-cd-bcwin`, ISO SHA-1 `cb2557e96ea95502c666cfbba2a7993feffcf1d2`). The kit's table has no entry for 1994 | measured 2026-12-22 |
-| compiler release | Borland C++ 4.5 is the best fit so far. For `char f(S* p) { return p->flag; }` at 0x0043c8a4 (11 bytes) and `int f() { return 0; }` at 0x00483568 (3 bytes, no frame) `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for 4.5 with plain `-3`, with no other switch. The earlier work, using bcc32 5.5.1, needed `-O1` for the second shape. Two bodies cannot tell releases apart, and the other 4.x releases (4.0, 4.51, 4.52) were not tried | likely, **not proven** |
+| compiler release | Borland C++ 4.5 is the best fit so far. For `char f(S* p) { return p->flag; }` at 0x0043c8a4 (11 bytes) and `int f() { return 0; }` at 0x00483568 (3 bytes, no frame) `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for 4.5 with plain `-3`, with no other switch. The earlier work, using bcc32 5.5.1, needed `-O1` for the second shape. Two bodies cannot tell releases apart, and the other 4.x releases (4.0, 4.51) were not tried; the compiler tool used reports itself as 4.52 (next row) | likely, **not proven** |
 | compiler banner of the tool used | The `BCC32.EXE` unpacked from the archive.org item above prints `Borland C++ 4.52 for Win32 Copyright (c) 1993, 1994 Borland International` when run without arguments. Every match recorded here was measured with this exact binary, so the release the matches fit is 4.52 as this CD carries it; the item and the notes above call it 4.5. 4.0 and 4.51 were not tried | measured 2026-12-22 |
 | `bool` | Borland C++ 4.5 does not compile the keyword `bool`. If this is 4.5, the original source did not use it | measured 2026-12-22 |
 | source file names | no `.c`, `.cpp` or `.h` strings in the exe; `File:%s, Line:%li` at 0x7592c is the run-time library's own assert format. The Mac build is not in the archive | measured: none recoverable from strings |
@@ -38,8 +38,8 @@ The kit was made for an optimised program linked with ILINK32. This target is ne
 
 ## Next measurements
 
-1. Larger functions. Ten or more byte-equal functions with one switch set, of a size where 4.0, 4.5, 4.51 and 4.52 would differ.
-2. The same library scan with the other 4.x releases (4.0, 4.51, 4.52), if a copy can be found. Only a different release's
+1. Larger functions. Ten or more byte-equal functions with one switch set, of a size where 4.0, 4.5, 4.51 and 4.52 would differ (the tool used reports 4.52).
+2. The same library scan with the other 4.x releases (4.0, 4.51), if a copy can be found. Only a different release's
    library can show whether 4.5 is the one; the count of modules found is the figure to compare.
 3. TLINK32 from the 4.5 CD against the exe: a link, not only a compare.
 4. SHA-256 of every compiler, linker and library file used.
