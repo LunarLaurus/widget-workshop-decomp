@@ -415,6 +415,32 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
             raise ToolError(f"{name} is placed at two addresses inside one function")
 
     placed: Dict[str, int] = {}  # data segment -> where its offset 0 is in the original
+    followed: set = set()  # communals whose own bytes have been walked
+
+    def reached(name: str, address: int, via: int) -> None:
+        """Record a named symbol; when it is a communal the object carries bytes for (an inline type record), walk those
+        bytes too, because the gate compares them and needs what they point at."""
+        record(name, address)
+        if name not in obj.communals or name not in obj.data or name in followed:
+            return
+        followed.add(name)
+        blob = bytes(obj.data[name])
+        original_blob = image.read(address & MASK32, len(blob))
+        if original_blob is None:
+            return
+        masked_blob = obj.mask.get(name, set())
+        if any(b != original_blob[i] for i, b in enumerate(blob) if i not in masked_blob):
+            return  # not the original's record: its fixups would read the wrong places, and the gate reports it anyway
+        # What a record adds is kept only when it agrees with everything else: a vtable of a class modelled wrongly names
+        # a slot's function where the original has another, and that must not cost the source the names its code gives.
+        found_before, placed_before = dict(found), dict(placed)
+        try:
+            walk(name, 0, address & MASK32, 1, via)
+        except ToolError:
+            found.clear()
+            found.update(found_before)
+            placed.clear()
+            placed.update(placed_before)
 
     def walk(data_seg: str, offset: int, address: int, depth: int, via: int) -> None:
         base = (address - offset) & MASK32
@@ -429,7 +455,7 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
             if value is None:
                 raise ToolError(f"the original has no bytes at 0x{at:08x}, in the data table the function loads")
             if fx.kind == "ext":
-                record(fx.target, value - fx.addend)
+                reached(fx.target, value - fx.addend, via)
             elif fx.kind == "seg" and fx.target == data_seg and depth < MAX_DATA_DEPTH and fx.addend < length:
                 walk(data_seg, fx.addend, (base + fx.addend) & MASK32, depth + 1, via)
 
@@ -440,7 +466,7 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
         value = original[fx.site - start : fx.site - start + 4]
         value32 = struct.unpack("<I", value)[0]
         if fx.kind == "ext":
-            record(fx.target, value32 - fx.addend + ((site_va + 4) if fx.relative else 0))
+            reached(fx.target, value32 - fx.addend + ((site_va + 4) if fx.relative else 0), site_va)
         elif fx.kind == "seg" and not fx.relative and obj.is_data(fx.target) and fx.addend < len(obj.data[fx.target]):
             walk(fx.target, fx.addend, value32, 1, site_va)
     return found
