@@ -25,8 +25,13 @@ The kit was made for an optimised program linked with ILINK32. This target is ne
 - **`try_func.py` fails when the source file and `--out` are on different drives** (Windows): it calls `os.path.relpath` across
   mounts and stops with `ValueError: path is on mount 'D:', start on mount 'G:'`. Keep both on one drive. Observed twice on
   2026-12-22; not reported upstream yet.
-- **A switch set differs by function.** In the first 130 matches, 102 functions build with `-3`, 20 need `-3 -r-` (no register
-  variables) and 8 need `-3 -O1` (no frame). Whether one project-wide set explains all of them is not yet known.
+- **No single switch set reproduces every function, but one comes close.** Each of the first 130 matches was compiled with six
+  sets (2026-12-22, Borland C++ 4.5, `try_func.py`). Passing: `-3` 102, `-3 -r-` 122, `-3 -O1` 109, `-3 -O1 -r-` 129,
+  `-3 -O2` 86, `-3 -O2 -r-` 91. 78 functions pass under all six (tiny leaves that make no register or frame choice); 52 are
+  informative. `-r-` (no register variables) matters for 20 functions. `-O1` (no frame) is needed by 8 tiny call stubs: 0x44081d,
+  0x440823, 0x440837, 0x4725fb, 0x4783dc, 0x479b2d, 0x47b25c and 0x47b4fc. One function, 0x464ad4 (26 bytes), needs a frame and
+  passes only without `-O1`. Together this suggests modules built with different optimisation, not one global set. Larger
+  functions are needed to separate the sets properly.
 - **`relink.py` drives ILINK32.** It cannot prove a whole-file match for a TLINK32 target. Until there is a TLINK32 link step the
   proof available is the strict compare of each function plus a check of every address it refers to.
 
