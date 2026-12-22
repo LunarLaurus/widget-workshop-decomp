@@ -6,6 +6,10 @@ name = "@$bnew$qui"
 address = "0x004828e0"
 
 [[symbol]]
+name = "@$bnwa$qui"
+address = "0x004829b0"
+
+[[symbol]]
 name = "@$xt$6Helper"
 address = "0x004781df"
 
@@ -18,6 +22,42 @@ name = "@$xt$p4Node"
 address = "0x0043ca7f"
 
 [[symbol]]
+name = "@$xt$p6Helper"
+address = "0x0046c7c1"
+
+[[symbol]]
+name = "@$xt$p7Failure"
+address = "0x0046101c"
+
+[[symbol]]
+name = "@$xt$p8Failure2"
+address = "0x0046b2d1"
+
+[[symbol]]
+name = "@$xt$p8Releaser"
+address = "0x0047b4e4"
+
+[[symbol]]
+name = "@Box@$bctr$qiiii"
+address = "0x0041195a"
+
+[[symbol]]
+name = "@ErrorBase@$bctr$qv"
+address = "0x004695bc"
+
+[[symbol]]
+name = "@Failure2@3"
+address = "0x0049e630"
+
+[[symbol]]
+name = "@Failure@3"
+address = "0x0049ccac"
+
+[[symbol]]
+name = "@Helper@$bctr$qrx6Helper"
+address = "0x0046bfec"
+
+[[symbol]]
 name = "@Helper@$bctr$qv"
 address = "0x0046bfd4"
 
@@ -26,12 +66,24 @@ name = "@Helper@$bdtr$qv"
 address = "0x0046c070"
 
 [[symbol]]
+name = "@Helper@make$qiiii"
+address = "0x0046c2b7"
+
+[[symbol]]
 name = "@Node@$bctr$qi"
 address = "0x00411888"
 
 [[symbol]]
 name = "@Tab@$bctr$qi"
 address = "0x00422940"
+
+[[symbol]]
+name = "@_ThrowException$qpvt1t1t1uiuiuipuc"
+address = "0x0047c89c"
+
+[[symbol]]
+name = "@__GetPolymorphicDTC$qpvui"
+address = "0x0047dbc4"
 
 [[symbol]]
 name = "@__InitExceptBlock"
