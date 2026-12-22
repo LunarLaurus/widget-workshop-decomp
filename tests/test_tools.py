@@ -791,10 +791,11 @@ def _omf_fixup(offset, kind, target, relative):
 
 
 def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), externs=(), lidata_before_fixups=False,
-                     extra_publics=(), communals=()):
+                     extra_publics=(), communals=(), communal_data=None):
     """A tiny Borland-style OMF object: _TEXT (SEGDEF 1) holding `code` and one public, optionally _DATA (SEGDEF 2).
 
     A fixup is (offset, "ext" | "seg", name or segment number, relative). The compiler's addend is in the bytes.
+    `communal_data` maps a communal's name to (its bytes, their fixups): the record bcc32 emits for an inline type record.
     """
     index = {name: i + 1 for i, name in enumerate((*externs, *communals))}  # the externals and the communals share the numbering
 
@@ -816,6 +817,11 @@ def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), exte
         out += _omf_record(0xA0, bytes([2]) + struct.pack("<H", 0) + data)
         if data_fixups:
             out += _omf_record(0x9C, fixups(data_fixups))
+    for name, (blob, blob_fixups) in (communal_data or {}).items():
+        seg = 0x4000 + index[name]  # a communal's bytes are filed under 0x4000 plus its index, like a fixup names it
+        out += _omf_record(0xA0, bytes([0x80 | (seg >> 8), seg & 0xFF]) + struct.pack("<H", 0) + blob)
+        if blob_fixups:
+            out += _omf_record(0x9C, fixups(blob_fixups))
     out += _omf_record(0xA0, bytes([1]) + struct.pack("<H", 0) + code)
     if lidata_before_fixups:
         out += _omf_record(0xA2, bytes([1]) + struct.pack("<H", 0) + struct.pack("<HHB", 1, 0, 1) + b"\x00")
@@ -1103,6 +1109,38 @@ class SymbolsList(unittest.TestCase):
         code, text = self.write()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.symbols()["@Inline$qv"], HELPER)
+
+    def test_what_a_communal_record_points_at_is_named_too(self):
+        # The table points at the type record of a pointer (@$xt$pT), a communal whose bytes the object carries. The gate
+        # compares those bytes too, so the record of the type itself (@$xt$T), which that record points at, must be mapped.
+        record_at, base_at = TABLE_BASE + 0x40, TABLE_BASE + 0x60
+        data = original_data(descriptor=record_at).ljust(0x48, b"\0") + le32(base_at)
+        self.exe.write_bytes(synthetic_exe(original_text(), data.ljust(0x70, b"\0")))
+        self.source()
+        table_fixups = [(0, "comm", "@$xt$pT", False), (44, "seg", 2, False)]
+        record = (bytes(16), [(8, "comm", "@$xt$T", False)])
+        self.object(externs=("@Helper$qv", "__Ptr"), communals=("@$xt$pT", "@$xt$T"), data_fixups=table_fixups,
+                    communal_data={"@$xt$pT": record})
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols()["@$xt$pT"], record_at)
+        self.assertEqual(self.symbols()["@$xt$T"], base_at)
+        # A record that is not the original's (a class named wrongly holds other name text) is not walked: its fixups would
+        # read the original at the wrong places. The source keeps its other names, and the gate reports it as it is.
+        record = (b"Wrong name text!", [(8, "comm", "@$xt$T", False)])
+        self.object(externs=("@Helper$qv", "__Ptr"), communals=("@$xt$pT", "@$xt$T"), data_fixups=table_fixups,
+                    communal_data={"@$xt$pT": record})
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols(), {"@Helper$qv": HELPER, "__Ptr": PTR, "@$xt$pT": record_at})
+        # A record whose names disagree with the function's own (a vtable slot of a class modelled wrongly) adds nothing,
+        # and the source keeps what its function and table give.
+        record = (bytes(16), [(8, "comm", "@$xt$T", False), (12, "ext", "@Helper$qv", False)])
+        self.object(externs=("@Helper$qv", "__Ptr"), communals=("@$xt$pT", "@$xt$T"), data_fixups=table_fixups,
+                    communal_data={"@$xt$pT": record})
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols(), {"@Helper$qv": HELPER, "__Ptr": PTR, "@$xt$pT": record_at})
 
     def test_a_member_function_is_the_function_when_it_is_the_objects_only_code_function(self):
         # A destructor cannot carry fn_XXXXXXXX in its name; the gate then takes the object's only code function, and so does the tool.
