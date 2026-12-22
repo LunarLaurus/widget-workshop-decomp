@@ -19,4 +19,5 @@ jobs:
       - run: python3 -I tools/public_check.py --history
       - run: python3 -I tools/progress.py --status STATUS.md
       - run: python3 -I tools/function_list.py --check
+      - run: python3 -I tools/symbols_list.py --verify-format
       - run: python3 -I tools/open_list.py --check
