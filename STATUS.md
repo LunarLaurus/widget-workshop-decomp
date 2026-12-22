@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 737, 56,329 bytes of at most 441,168 (12.77 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 746, 57,104 bytes of at most 441,168 (12.94 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -186,6 +186,11 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   slots are doubles filled with one constant. `0x00419a59` (a number parser storing a zero or an int converted to a double) fell to the same
   insight. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 20, and the gate over all 737 functions gives 2581 resolved references,
   0 masked. `0x0044ae04` is probably the same trick and is next.
+- 9 more small functions. `0x0041011b` needs the switch set `-3 -r- -d` (merge duplicate strings) and a helper that uses `"%ld"` first, because the
+  module string pool shares it with `0x004100a1`; `tools/symbols_list.py` skips it ("places the data at two addresses") so the pinned map covers
+  745 of 746 sources, and the gate still says SAME with 0 masked for it. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 9, and the
+  gate over all 746 functions gives 2610 resolved references, 0 masked. What is left under 125 bytes is x87 helpers, inline `rep movs`, switch and
+  exception shapes, and bodies whose callees are not written yet.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
