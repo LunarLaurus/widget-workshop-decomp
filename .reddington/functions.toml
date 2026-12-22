@@ -3218,6 +3218,14 @@ flags = "-3"
 symbol = "fn_004700af"
 
 [[function]]
+name = "ww_00470f10"
+source = "src/ww_00470f10.cpp"
+address = "0x00470f10"
+size = 516
+flags = "-3 -r-"
+symbol = "fn_00470f10"
+
+[[function]]
 name = "ww_0047207c"
 source = "src/ww_0047207c.cpp"
 address = "0x0047207c"

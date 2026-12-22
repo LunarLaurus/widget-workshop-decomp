@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 467, 33,438 bytes of at most 441,168 (7.58 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 468, 33,954 bytes of at most 441,168 (7.70 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -128,6 +128,9 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   1,634 resolved references, 0 masked. Two more real destructors followed (a window class with a list member and an atom and memory release loop, 384 bytes; a class with three embedded
   handles whose three-level inline destructor chain closes each through an out-of-line `close()`, 280 bytes), with the map at 60 names and the gate
   over all 467 functions giving 1,671 resolved references, 0 masked. Five member functions remain open.
+- `0x00470f10` (516 bytes), the largest function matched so far, is an exception-frame function with a 0x14-byte local device-context-like object
+  whose out-of-line constructor and destructor bracket an inner block. The map is 63 names; the gate over all 468 functions gives 1,679 resolved
+  references, 0 masked, with 36 data-table bytes checked for it. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%`.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
