@@ -1,0 +1,9 @@
+// 0x0044a788 MATCH flags=-3 -r- size=47
+struct S { char pad[0x1a5]; int f1a5; int f1a9; };  // GUESS
+void fn_0044a788(S* p)
+{
+    if (!(char)(p->f1a5 == 0)) {
+        p->f1a5 = 0;
+        p->f1a9 = 0;
+    }
+}
