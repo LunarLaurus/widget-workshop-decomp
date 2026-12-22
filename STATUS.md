@@ -4,7 +4,15 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 0. Nothing is in `src/` yet. Count a function only when `try_func.py` prints `SAME-SHAPE` for it.
+Matched functions: 130, 2,247 bytes of at most 441,168 (0.51 percent). Each one printed `SAME-SHAPE` from `try_func.py` with Borland
+C++ 4.5, and the lead re-ran all 130 independently with the same result. Count a function only on that line.
+
+- 130 are the smallest functions: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
+- Switches: 102 build with `-3`, 20 need `-3 -r-` and 8 need `-3 -O1`. Whether one project-wide set explains them is open.
+- 63 of the 130 call a function or use a global. `SAME-SHAPE` does not check those targets; they are named by address in
+  each file's `refs:` comment. The x86 gate in Reddington, run with a symbol map, will check them.
+- Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
+  members of a guessed struct, so the real class structure is still unknown.
 
 Denominator: `ghidra_functions.txt` lists 1,731 starts. 240 lie in the Borland run-time library (0x47bb50 to 0x484793, found with
 `find_in_exe.py`) and 301 after it are import thunks, so the program's own code is at most 1,190 functions, all below 0x47bb50.
@@ -20,9 +28,11 @@ code only.
 - 2026-12-22: earlier work imported as a fresh snapshot (`docs/IMPORT.md`): a corpus of short shapes in `tests/leaf-shapes/` and
   the 1,731 function starts in `ghidra_functions.txt`.
 
+- 2026-12-22: 130 functions of 32 bytes or fewer matched with 4.5 and re-verified (see Count).
+
 ## Now
 
-Settle the compiler release before matching real functions. 4.5 is the best fit, and it is not proven.
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes, 148 functions).
 
 ## Next
 
