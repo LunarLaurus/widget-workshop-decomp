@@ -78,3 +78,13 @@ the bytes.
   the names come out of the compiler. `tools/symbols_list.py` reads where the original calls them and writes `.reddington/symbols.toml`;
   the gate takes it with `--symbols` and compares the exception table by content. A class constructor must be declared with the same
   spelling in every source that calls it.
+
+## Parked functions and what was already tried
+
+Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
+memory but caches `eax` and `edx` across two adjacent stores. Under plain `-3` they compile 27 and 23 bytes too small, under `-3 -r-` 3
+bytes too large. Tried without result: the switches `-Z`, `-O1 -Z`, `-O2 -Z`, `-Oe`, `-Ob`, `-Oc`, `-Oi`, `-Ol`, `-Om`, `-Op`, `-Ov`, `-rd` and
+combinations (without `-r-` they drop the reloads altogether; with `-r-` they change nothing); and the source forms split stores, chained
+stores in either order and of two or three members, a chain with a neighbouring member, an inline `zero()` member, and an inline
+`set(int v)` called with 0. Closest: 119 and 121 bytes against 118. A different idea is needed, for example a different parameter
+type or an additional use of the pointer.
