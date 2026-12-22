@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-22T15:37:54Z",
-  "commit": "ac81b1a",
+  "generated": "2026-12-22T15:41:24Z",
+  "commit": "f796174",
   "overall": {
-    "matched": 737,
-    "matched_bytes": 56329,
+    "matched": 746,
+    "matched_bytes": 57104,
     "open": 0,
     "program_functions": 1190,
     "program_bytes": 441168,
-    "matched_pct_bytes": 12.768151815181518,
-    "matched_pct_functions": 61.9327731092437
+    "matched_pct_bytes": 12.943821854712944,
+    "matched_pct_functions": 62.6890756302521
   },
   "bands": [
     {
@@ -35,16 +35,16 @@
     {
       "label": "65-128",
       "total": 231,
-      "matched": 200,
+      "matched": 204,
       "bytes_total": 21302,
-      "bytes_matched": 16587
+      "bytes_matched": 16997
     },
     {
       "label": "129-256",
       "total": 247,
-      "matched": 131,
+      "matched": 132,
       "bytes_total": 45646,
-      "bytes_matched": 17069
+      "bytes_matched": 17135
     },
     {
       "label": "257-512",
@@ -56,22 +56,22 @@
     {
       "label": "513-1024",
       "total": 93,
-      "matched": 32,
+      "matched": 35,
       "bytes_total": 65334,
-      "bytes_matched": 4017
+      "bytes_matched": 4232
     },
     {
       "label": "1025+",
       "total": 95,
-      "matched": 37,
+      "matched": 38,
       "bytes_total": 205333,
-      "bytes_matched": 2937
+      "bytes_matched": 3021
     }
   ],
   "flags": [
     {
       "flags": "-3 -r-",
-      "count": 559
+      "count": 567
     },
     {
       "flags": "-3",
@@ -84,12 +84,24 @@
     {
       "flags": "-3 -O1",
       "count": 10
+    },
+    {
+      "flags": "-3 -r- -d",
+      "count": 1
     }
   ],
   "ranges": [
     [
       4260001,
       69
+    ],
+    [
+      4260123,
+      109
+    ],
+    [
+      4260232,
+      84
     ],
     [
       4261875,
@@ -564,6 +576,10 @@
       188
     ],
     [
+      4318762,
+      109
+    ],
+    [
       4318871,
       56
     ],
@@ -834,6 +850,10 @@
     [
       4405468,
       10
+    ],
+    [
+      4408990,
+      85
     ],
     [
       4409075,
@@ -2012,6 +2032,10 @@
       121
     ],
     [
+      4586043,
+      66
+    ],
+    [
       4586292,
       46
     ],
@@ -2110,6 +2134,10 @@
     [
       4608394,
       54
+    ],
+    [
+      4609567,
+      82
     ],
     [
       4610167,
@@ -2548,6 +2576,10 @@
       28
     ],
     [
+      4642600,
+      107
+    ],
+    [
       4643141,
       54
     ],
@@ -2586,6 +2618,10 @@
     [
       4658058,
       77
+    ],
+    [
+      4658135,
+      70
     ],
     [
       4659041,
@@ -2726,6 +2762,10 @@
     [
       4671084,
       92
+    ],
+    [
+      4671801,
+      63
     ],
     [
       4672679,
