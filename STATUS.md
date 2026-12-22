@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 471, 34,842 bytes of at most 441,168 (7.90 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 473, 36,110 bytes of at most 441,168 (8.19 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -136,6 +136,11 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   only-code-function rule as the destructors; and two large non-members, a stream writer (272 B) and a function with a local `Chooser :
   Picker` whose virtual call goes through the base slot only when `Chooser` does not override `run()` (268 B). The map is 76 names and the gate
   over all 471 functions gives 1726 resolved references, 0 masked. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 3.
+- 2 more (1,268 bytes): a real destructor, `Reader::~Reader()` (192 bytes: a `DeleteDC` import guarded by two null checks, a polymorphic delete,
+  a helper member destroyed, operator delete on the flag), and `0x0043c470`, at 1,076 bytes the largest function matched so far (an exception frame
+  with float constants after its `ret`, inline derived constructors and a `__ftol`). `try_func.py` stops at the `ret` and prints `SAME-SHAPE ...
+  similarity 100.0%` at 1,072 bytes; the gate also compares the three constants, so the header says 1,076. The map is 83 names and the gate
+  over all 473 functions gives 1763 resolved references, 0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
