@@ -4818,20 +4818,6 @@ gap = 103
 symbol = "fn_0047b265"
 
 [[function]]
-name = "ww_00425e44"
-source = "src/ww_00425e44.cpp"
-address = "0x00425e44"
-gap = 102
-symbol = "fn_00425e44"
-
-[[function]]
-name = "ww_00425eaa"
-source = "src/ww_00425eaa.cpp"
-address = "0x00425eaa"
-gap = 102
-symbol = "fn_00425eaa"
-
-[[function]]
 name = "ww_0043a9d2"
 source = "src/ww_0043a9d2.cpp"
 address = "0x0043a9d2"
@@ -4886,20 +4872,6 @@ source = "src/ww_00440787.cpp"
 address = "0x00440787"
 gap = 100
 symbol = "fn_00440787"
-
-[[function]]
-name = "ww_0047869b"
-source = "src/ww_0047869b.cpp"
-address = "0x0047869b"
-gap = 100
-symbol = "fn_0047869b"
-
-[[function]]
-name = "ww_004786ff"
-source = "src/ww_004786ff.cpp"
-address = "0x004786ff"
-gap = 100
-symbol = "fn_004786ff"
 
 [[function]]
 name = "ww_00466afe"
@@ -5159,20 +5131,6 @@ source = "src/ww_00469b21.cpp"
 address = "0x00469b21"
 gap = 87
 symbol = "fn_00469b21"
-
-[[function]]
-name = "ww_0047443b"
-source = "src/ww_0047443b.cpp"
-address = "0x0047443b"
-gap = 87
-symbol = "fn_0047443b"
-
-[[function]]
-name = "ww_00474532"
-source = "src/ww_00474532.cpp"
-address = "0x00474532"
-gap = 87
-symbol = "fn_00474532"
 
 [[function]]
 name = "ww_00478645"
@@ -6006,20 +5964,6 @@ source = "src/ww_0046c5ee.cpp"
 address = "0x0046c5ee"
 gap = 48
 symbol = "fn_0046c5ee"
-
-[[function]]
-name = "ww_0043cc6c"
-source = "src/ww_0043cc6c.cpp"
-address = "0x0043cc6c"
-gap = 47
-symbol = "fn_0043cc6c"
-
-[[function]]
-name = "ww_0043cdfd"
-source = "src/ww_0043cdfd.cpp"
-address = "0x0043cdfd"
-gap = 47
-symbol = "fn_0043cdfd"
 
 [[function]]
 name = "ww_0045fb62"
