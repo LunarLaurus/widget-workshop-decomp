@@ -1,0 +1,45 @@
+// 0x0045ec08 MATCH flags=-3 -r- size=351
+// refs: imports 0x004847c9 0x004847c3 0x004848d1, 0x0046a25a, 0x0047bd64 duplicates a string, 0x0047b7d2, strings 0x0049c943 0x0049c948, data 0x004a3624
+struct App { char pad_00[4]; int f4; int f8; int fc; };  // GUESS: the shared application record
+struct Obj { char pad_00[0x60]; int f60; char pad_64[0xc]; char* f70; char pad_74[8]; char* f7c; char* f80; char* f84; };  // GUESS
+extern App g_004a3624;
+extern int __stdcall fn_004847c9(int, char*, int);  // GUESS: an import (GetModuleFileName)
+extern int __stdcall fn_004847c3(char*);  // GUESS: an import (lstrlen)
+extern int __stdcall fn_004848d1(char*, char*);  // GUESS: an import (lstrcat)
+extern int __stdcall fn_0046a25a(char*, char*, int);  // GUESS
+extern int __stdcall fn_0047b7d2(int, char*);  // GUESS: loads a string resource
+extern char* fn_0047bd64(char*);  // GUESS: duplicates a string
+void fn_0045ec08(Obj* o)  // GUESS: fills in the program name, the help file and the profile file
+{
+    App* app;
+    int len;
+    char path[0x108];
+    char name[0x108];
+    char title[0x100];
+    app = &g_004a3624;
+    app->f4 = o->f60;
+    app->f8 = o->f60;
+    fn_004847c9(o->f60, path, 0x104);
+    len = fn_004847c3(path);
+    len -= 4;
+    path[len] = 0;
+    (void)(fn_0046a25a(path, name, 0x104) == 0);
+    if (o->f7c == 0)
+        o->f7c = fn_0047bd64(name);
+    if (o->f70 == 0) {
+        if (fn_0047b7d2(0xe000, title))
+            o->f70 = fn_0047bd64(title);
+        else
+            o->f70 = fn_0047bd64(o->f7c);
+    }
+    app->fc = (int)o->f70;
+    if (o->f80 == 0) {
+        fn_004848d1(path, ".HLP");
+        o->f80 = fn_0047bd64(path);
+        path[len] = 0;
+    }
+    if (o->f84 == 0) {
+        fn_004848d1(name, ".INI");
+        o->f84 = fn_0047bd64(name);
+    }
+}

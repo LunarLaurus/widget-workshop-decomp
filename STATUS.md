@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 803, 66,931 bytes of at most 441,168 (15.17 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 815, 70,504 bytes of at most 441,168 (15.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -204,6 +204,10 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   (exception frames needing a try/catch form).
 - 9 more functions staged after the 22. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 9, and the gate over all 803 functions gives
   3011 resolved references, 0 masked.
+- 12 more functions, the last batch before the matching agents were stopped. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 12, and
+  the gate over all 815 functions gives 3090 resolved references, 0 masked. `0x0041d2bd` carries one cast, `(Vt*)(long)g_00491e58`, that exists only to
+  force `mov eax,imm; mov edx,[p]; mov [edx],eax`; it breaks the rule against such casts and is to be replaced or marked open. `0x00471877`,
+  `0x0043c30a` and the parked ones are in the agents' notes.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
