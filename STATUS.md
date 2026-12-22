@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 399, 20,303 bytes of at most 441,168 (4.60 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 426, 25,046 bytes of at most 441,168 (5.68 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -87,8 +87,15 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   (`@__InitExceptBlock`, `@$bnew$qui`, a class constructor, a library global, a type descriptor), so they are checked with a pinned symbol
   map, `.reddington/symbols.toml`, written by `tools/symbols_list.py` from where the original calls those names, and the gate compares each
   exception table by content (48 data-table bytes each). `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 15 (it does not look at
-  the exception data, the gate does), and the gate over all 399 with the map gives 1,015 resolved references, 0 masked. 101 open functions
-  still begin with an exception-frame prologue.
+  the exception data, the gate does), and the gate over all 399 with the map gives 1,015 resolved references, 0 masked. more open functions
+  still begin with an exception-frame prologue (see the next item).
+- 27 more exception-frame functions (101 to 192 bytes, `-3 -r-`): `new Node(v)` added to a list, a stdcall function with a local helper
+  that has a constructor and destructor and a virtual call through slot 27, and groups that differ in which function fills the new object. The
+  symbol map grew to 10 names (class constructors and destructors, type descriptors), and the gate over all 426 functions with it gives
+  1,267 resolved references, 0 masked, 42 exception tables checked by content. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 27.
+  One byte store needed `p->b13e = p->b39 ? 1 : 0`, and one function needed an unused local whose inline constructor clears two shorts.
+  `0x44ae04` stays open (the original stores two zeros through one cached register and one `xor edx,edx`; every form reloads). 59
+  open functions still begin with an exception-frame prologue.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
