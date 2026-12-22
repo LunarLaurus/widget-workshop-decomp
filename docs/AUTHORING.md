@@ -71,8 +71,10 @@ the bytes.
 - A string class `Str { char* f0; int f4; int f8; }` (buffer, length, capacity), run-time class record accessors, per-thread table
   attach and detach, a hash table slot lookup, Mac-style Rect and Point emulation with `short` members.
 
-## Not matchable with plain source yet
+## Exception-frame functions
 
-- Exception-frame functions (`fs:[0]`, `__InitExceptBlockLDTC`, `new T(args)`): the class constructors and helper symbols are compiler
-  names, not address names, so the gate needs a pinned symbols file and a data-table check. See `docs/TOOLCHAIN.md` and the gate
-  documentation of the Reddington project.
+- A function that starts with the exception-frame prologue (`mov eax,table; call __InitExceptBlock`) calls names the compiler invents
+  (`@$bnew$qui` for `new`, `@Tab@$bctr$qi` for a class constructor, a type descriptor `@$xt$...`). Declare the class and write `new Tab(id)`;
+  the names come out of the compiler. `tools/symbols_list.py` reads where the original calls them and writes `.reddington/symbols.toml`;
+  the gate takes it with `--symbols` and compares the exception table by content. A class constructor must be declared with the same
+  spelling in every source that calls it.

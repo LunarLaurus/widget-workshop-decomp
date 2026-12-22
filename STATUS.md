@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 384, 17,538 bytes of at most 441,168 (3.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 399, 20,303 bytes of at most 441,168 (4.60 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -38,7 +38,7 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   constant, 7 returning 1) and twelve destructors of 102 bytes (`--g_cnt; if (g_cnt == 0)` as two statements: the one-expression form
   compiles differently). All 85 of the second agent's functions also went through the trusted verifier of the Reddington pipeline.
   `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for each of the 54, and the gate over all 273 gives 547 resolved references,
-  0 masked. Larger families (191 and 376 bytes) use C++ exception frames and are not done.
+  0 masked. Families that use C++ exception frames needed the symbol map described below.
 - 7 more (433 bytes: three constructors of 91 bytes, two comparison functions of 47 bytes and two of 33 bytes, `ww_00441962`,
   `ww_00443214`, `ww_00449db8`, `ww_0044a788`, `ww_0044d30f`, `ww_00479be9`, `ww_0047b5ae`) were found by the Reddington worker image
   under Wine on a fleet host: their sources carried only `flags=-3` and the host's `flags` generator found `-3 -r-` (and `-3 -O1 -r-`).
@@ -51,8 +51,8 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   a callee in the import-thunk region is `__stdcall` (otherwise the compiler adds a `pop ecx` the original lacks); `ret N` means
   `__stdcall` on the function itself; `-r-` is needed whenever a value sits in a local across a call. `try_func.py` prints
   `SAME-SHAPE ... similarity 100.0%` for all 19, and the gate over all 299 gives 625 resolved references, 0 masked. Families that use
-  C++ exception frames (about 25 functions that call `new` through `__InitExceptBlockLDTC`) need the real class constructors by name, which
-  the address-named gate cannot resolve; they are not done.
+  C++ exception frames (functions that call `new` through the exception helper) need the real class constructors by name, which
+  the address-named gate cannot resolve without the pinned symbol map described below.
 - 8 more (672 bytes: 102, 100, 87 and 47 bytes, four pairs) were near misses that compiled to the wrong size, and each missing block
   turned out to be one source construct: an inline copy constructor running for a by-value class argument (`W(const W& o)`, 47 B); an inline
   member function whose parameters are the two stack temporaries, with the test written as `if ((w = p->vt->f10(p, a)) != 0)` (87 B); a
@@ -82,6 +82,13 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   wrapper, an `f() ? (t = f(), t->vt->f13(t)) : 0` form). Three functions are parked open after two rounds each (`0x41cef4`, `0x4236ed`,
   `0x41e50a`): in each the original shares one register across stores or keeps a flag in `al` while other registers carry compares.
   `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 14, and the gate over all 384 gives 860 resolved references, 0 masked.
+- 15 more (2,739 bytes: ten of 191 bytes and five of 171 bytes) are exception-frame functions: a guarded `new Tab(id)` stored in a
+  global, then one or two table lookups copied into the struct. They call compiler-named symbols the address-named gate cannot place
+  (`@__InitExceptBlock`, `@$bnew$qui`, a class constructor, a library global, a type descriptor), so they are checked with a pinned symbol
+  map, `.reddington/symbols.toml`, written by `tools/symbols_list.py` from where the original calls those names, and the gate compares each
+  exception table by content (48 data-table bytes each). `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 15 (it does not look at
+  the exception data, the gate does), and the gate over all 399 with the map gives 1,015 resolved references, 0 masked. 101 open functions
+  still begin with an exception-frame prologue.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
