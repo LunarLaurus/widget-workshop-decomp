@@ -774,23 +774,25 @@ def _omf_name(text):
 
 
 def _omf_fixup(offset, kind, target, relative):
-    """One 32-bit fixup subrecord: an external by its 1-based index, or a segment by its SEGDEF number."""
+    """One 32-bit fixup subrecord: an external by its 1-based index, a segment by its SEGDEF number, or (kind "comm") a
+    communal (virtual) segment, which a fixup names as 0x4000 plus the index of its name among the externals."""
     loc = 0x8000 | (0 if relative else 0x4000) | (9 << 10) | offset
     fix_data = 0x50 | 0x04 | (0x02 if kind == "ext" else 0x00)
-    return bytes([loc >> 8, loc & 0xFF, fix_data, target])
+    datum = bytes([0x80 | ((0x4000 + target) >> 8), (0x4000 + target) & 0xFF]) if kind == "comm" else bytes([target])
+    return bytes([loc >> 8, loc & 0xFF, fix_data]) + datum
 
 
 def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), externs=(), lidata_before_fixups=False,
-                     extra_publics=()):
+                     extra_publics=(), communals=()):
     """A tiny Borland-style OMF object: _TEXT (SEGDEF 1) holding `code` and one public, optionally _DATA (SEGDEF 2).
 
     A fixup is (offset, "ext" | "seg", name or segment number, relative). The compiler's addend is in the bytes.
     """
-    index = {name: i + 1 for i, name in enumerate(externs)}
+    index = {name: i + 1 for i, name in enumerate((*externs, *communals))}  # the externals and the communals share the numbering
 
     def fixups(items):
         return b"".join(
-            _omf_fixup(off, kind, index[target] if kind == "ext" else target, rel) for off, kind, target, rel in items
+            _omf_fixup(off, kind, index[target] if kind in ("ext", "comm") else target, rel) for off, kind, target, rel in items
         )
 
     out = _omf_record(0x80, _omf_name("t.cpp"))
@@ -798,6 +800,8 @@ def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), exte
     out += _omf_record(0x98, bytes([0x48]) + struct.pack("<H", len(code)) + bytes([2, 3, 1]))
     out += _omf_record(0x98, bytes([0x48]) + struct.pack("<H", len(data)) + bytes([4, 5, 1]))
     out += _omf_record(0x8C, b"".join(_omf_name(n) + b"\x00" for n in externs))
+    if communals:  # Borland COMDEF: name, type index, data type, length
+        out += _omf_record(0xB0, b"".join(_omf_name(n) + b"\x00\x62\x10" for n in communals))
     for public in (function, *extra_publics):
         out += _omf_record(0x90, bytes([0, 1]) + _omf_name(public) + struct.pack("<H", 0) + b"\x00")
     if data:
@@ -1074,6 +1078,23 @@ class SymbolsList(unittest.TestCase):
         code, text = self.write()
         self.assertEqual(code, 0, text)
         self.assertNotIn("@$xt$T", self.symbols())
+
+    def test_a_communal_segment_a_fixup_points_at_is_a_named_symbol(self):
+        # bcc32 points a table at its type descriptor with a segment fixup to the descriptor's virtual segment, which has the
+        # descriptor's name. The gate sees that as a named symbol, so the map must hold it.
+        self.source()
+        externs = ("@Helper$qv", "__Ptr")
+        table_fixups = [(0, "comm", "@$xt$T", False), (44, "seg", 2, False)]
+        self.object(externs=externs, communals=("@$xt$T",), data_fixups=table_fixups)
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols(), {"@Helper$qv": HELPER, "__Ptr": PTR, "@$xt$T": DESCRIPTOR})
+        # A call to a communal (an inline function the object carries) is named the same way.
+        fixups = [(1, "comm", "@Inline$qv", True), (6, "seg", 2, False), (11, "ext", "__Ptr", False)]
+        self.object(externs=("__Ptr",), communals=("@$xt$T", "@Inline$qv"), code_fixups=fixups, data_fixups=table_fixups)
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols()["@Inline$qv"], HELPER)
 
     def test_the_compile_command_is_the_gates(self):
         self.assertEqual(
