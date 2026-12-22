@@ -39,6 +39,7 @@ class Item(NamedTuple):
     va: int
     size: int
     flags: str
+    symbol: str  # empty when it is not known: a class member has a mangled name that the header does not hold
 
 
 def _progress():
@@ -52,7 +53,11 @@ def collect(src_dir: Path) -> List[Item]:
     """Read every MATCH header under `src_dir`, in address order. A MATCH with no size or no flags is an error."""
     progress = _progress()
     items: List[Item] = []
-    for entry in progress.scan(src_dir):
+    entries = progress.scan(src_dir)
+    paths = [entry.path for entry in entries]
+    alone = {e.header.va for e in progress.drop_superseded(entries)[1]}  # in a file of its own and in a larger file:
+    entries = [e for e in entries if not (e.header and e.header.va in alone and not e.path.name.startswith("ww_"))]  # list the first
+    for entry in entries:
         header = entry.header
         if header is None or header.state != "MATCH":
             continue
@@ -61,7 +66,12 @@ def collect(src_dir: Path) -> List[Item]:
         if not header.flags:
             raise ListError(f"{entry.path.name}: MATCH with no flags")
         rel = entry.path.relative_to(src_dir).as_posix()
-        items.append(Item(entry.path.stem, f"src/{rel}", header.va, header.size, header.flags))
+        stem = entry.path.stem
+        name = stem if paths.count(entry.path) == 1 else f"{stem}_{header.va:08x}"  # a file with several functions
+        symbol = f"fn_{header.va:08x}"
+        if paths.count(entry.path) > 1 and symbol not in entry.path.read_text(encoding="utf-8", errors="replace"):
+            symbol = ""
+        items.append(Item(name, f"src/{rel}", header.va, header.size, header.flags, symbol))
     return sorted(items, key=lambda item: item.va)
 
 
@@ -69,7 +79,8 @@ def build(items: List[Item]) -> str:
     """Render the list as TOML text. The output is deterministic."""
     blocks = [
         f'[[function]]\nname = "{i.name}"\nsource = "{i.source}"\naddress = "0x{i.va:08x}"\nsize = {i.size}\n'
-        f'flags = "{i.flags}"\nsymbol = "fn_{i.va:08x}"\n'
+        f'flags = "{i.flags}"\n'
+        + (f'symbol = "{i.symbol}"\n' if i.symbol else "")
         for i in items
     ]
     return BANNER + "\n" + "\n".join(blocks)

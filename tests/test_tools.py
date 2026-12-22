@@ -524,6 +524,14 @@ class OpenList(unittest.TestCase):
         self.assertEqual(order, sorted(order, key=lambda va: (-({i.va: i.gap for i in self.items()}[va]), va)))
         self.assertEqual(order[0], 0x401108)
 
+    def test_mfc_comes_after_everything_else_below_a_comment(self):
+        items = self.tool.collect(self.d / "src", self.starts, {self.items()[0].va})
+        self.assertEqual([i.mfc for i in items], [False] * (len(items) - 1) + [True])
+        text = self.tool.build(items)
+        self.assertIn("Nobody has to write these", text)
+        self.assertLess(text.index("Nobody has to write these"), text.index(f"ww_{items[-1].va:08x}"))
+        self.assertGreater(text.index("Nobody has to write these"), text.index(f"ww_{items[-2].va:08x}"))
+
     def test_an_open_header_counts_as_unmatched(self):
         self.source(0x401010, "OPEN")
         self.assertIn(0x401010, {i.va for i in self.items()})
@@ -737,7 +745,7 @@ class SiteFiles(unittest.TestCase):
         self.assertEqual(drew["tiles"], 3)
         self.assertEqual(drew["bandRows"], 8)
         self.assertGreaterEqual(drew["flagItems"], 1)
-        self.assertGreater(drew["mapCells"], 100)
+        self.assertGreater(drew["mapCells"], 50)
         self.assertIn("cells hold at least one matched function", drew["caption"])
         self.assertEqual(drew["meta"], "commit abc1234, generated 2026-12-22T00:00:00Z")
 

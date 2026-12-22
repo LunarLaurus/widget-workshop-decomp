@@ -5,16 +5,18 @@ usage: python3 -I tools/open_list.py (--write | --check) [--src src] [--ghidra g
 A function is open when it is one of the program's own Ghidra starts (below the first run-time library module) and its
 source file is absent or its header says OPEN. `gap` is the distance to the next start, which is an upper bound on the
 function's size: padding and a missed split make it larger than the function. The true size is found when the function is
-matched, so the list holds no `size`. Addresses and gaps only: no bytes. The list is generated, never edited by hand.
+matched, so the list holds no `size`. The functions of Microsoft's MFC (tables/mfc_functions.csv) come after all others,
+below a comment that says so: they need no source. Addresses and gaps only: no bytes. The list is generated, never edited by hand.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import importlib.util
 import sys
 from pathlib import Path
-from typing import List, NamedTuple, Optional
+from typing import Collection, List, NamedTuple, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 BANNER = (
@@ -28,6 +30,7 @@ class Item(NamedTuple):
 
     va: int
     gap: int
+    mfc: bool = False
 
 
 def _progress():
@@ -37,8 +40,17 @@ def _progress():
     return module
 
 
-def collect(src_dir: Path, starts: List[int]) -> List[Item]:
-    """Own-code starts that are not matched, largest gap first (address breaks ties)."""
+def load_mfc(tables: Path) -> List[int]:
+    """The starts that are Microsoft's MFC, from tables/mfc_functions.csv; empty when there is no such table."""
+    path = tables / "mfc_functions.csv"
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as handle:
+        return [int(row["address"], 16) for row in csv.DictReader(handle)]
+
+
+def collect(src_dir: Path, starts: List[int], mfc: Collection[int] = ()) -> List[Item]:
+    """Own-code starts that are not matched, largest gap first (address breaks ties). Those in `mfc` come last."""
     progress = _progress()
     matched = {e.header.va for e in progress.scan(src_dir) if e.header is not None and e.header.state == "MATCH"}
     ordered = sorted(set(starts))
@@ -47,14 +59,21 @@ def collect(src_dir: Path, starts: List[int]) -> List[Item]:
         if va >= progress.LIBRARY_START or va in matched:
             continue
         following = ordered[index + 1] if index + 1 < len(ordered) else progress.LIBRARY_START
-        items.append(Item(va, following - va))
-    return sorted(items, key=lambda item: (-item.gap, item.va))
+        items.append(Item(va, following - va, va in mfc))
+    return sorted(items, key=lambda item: (item.mfc, -item.gap, item.va))
 
 
 def build(items: List[Item]) -> str:
     """Render the list as TOML text. The output is deterministic."""
+    first_mfc = next((i for i in items if i.mfc), None)
+    count = sum(i.mfc for i in items)
+    note = (
+        f"# From here on: {count} functions, {sum(i.gap for i in items if i.mfc)} bytes, that are Microsoft's MFC (docs/MFC.md).\n"
+        "# Nobody has to write these. They stand at the end so that the program's own functions are taken first.\n\n"
+    )
     blocks = [
-        f'[[function]]\nname = "ww_{i.va:08x}"\nsource = "src/ww_{i.va:08x}.cpp"\naddress = "0x{i.va:08x}"\n'
+        (note if i is first_mfc else "")
+        + f'[[function]]\nname = "ww_{i.va:08x}"\nsource = "src/ww_{i.va:08x}.cpp"\naddress = "0x{i.va:08x}"\n'
         f'gap = {i.gap}\nsymbol = "fn_{i.va:08x}"\n'
         for i in items
     ]
@@ -69,11 +88,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     mode.add_argument("--check", action="store_true")
     parser.add_argument("--src", type=Path, default=ROOT / "src")
     parser.add_argument("--ghidra", type=Path, default=ROOT / "ghidra_functions.txt")
+    parser.add_argument("--tables", type=Path, default=ROOT / "tables")
     parser.add_argument("--out", type=Path, default=ROOT / ".reddington" / "open.toml")
     args = parser.parse_args(argv)
 
     starts = _progress().load_ghidra(args.ghidra)
-    text = build(collect(args.src, starts))
+    text = build(collect(args.src, starts, set(load_mfc(args.tables))))
     count = text.count("[[function]]")
     if args.write:
         args.out.parent.mkdir(parents=True, exist_ok=True)
