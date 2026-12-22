@@ -6,8 +6,28 @@ name = "@$bnew$qui"
 address = "0x004828e0"
 
 [[symbol]]
+name = "@$xt$6Helper"
+address = "0x004781df"
+
+[[symbol]]
 name = "@$xt$p3Tab"
 address = "0x0045d20b"
+
+[[symbol]]
+name = "@$xt$p4Node"
+address = "0x0043ca7f"
+
+[[symbol]]
+name = "@Helper@$bctr$qv"
+address = "0x0046bfd4"
+
+[[symbol]]
+name = "@Helper@$bdtr$qv"
+address = "0x0046c070"
+
+[[symbol]]
+name = "@Node@$bctr$qi"
+address = "0x00411888"
 
 [[symbol]]
 name = "@Tab@$bctr$qi"
