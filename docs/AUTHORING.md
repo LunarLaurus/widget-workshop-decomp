@@ -117,6 +117,11 @@ the bytes.
   `__stdcall` callee needs the keyword or a spurious `add esp` appears. `out->a = out->b = 0` reproduces a shared `edx` store with an `eax`
   reload. A frameless `-3 -O1` function also needs `-r-`.
 
+- `if (c = call()) {` gives the `mov [c],eax; test` layout, where `c = call(); if (c)` gives `cmp [c],0`. A ternary assignment
+  `p = a ? f(a) : f(g(b))` shares the store. A cast `(int)field == 0xffff` makes the compare use `movzx eax` and `cmp eax`, where the plain
+  compare folds to `cmp word ptr`. `v %= m` against `v = v % m` changes how the divisor is loaded. A declared local `WinRect* rp = &r;`
+  reproduces a pointer spill before a call.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
