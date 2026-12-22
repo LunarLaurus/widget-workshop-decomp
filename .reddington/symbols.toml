@@ -18,12 +18,20 @@ name = "@$xt$2Dc"
 address = "0x0047a3c5"
 
 [[symbol]]
+name = "@$xt$3Gdi"
+address = "0x0043a382"
+
+[[symbol]]
 name = "@$xt$5Local"
 address = "0x004709aa"
 
 [[symbol]]
 name = "@$xt$6Helper"
 address = "0x004781df"
+
+[[symbol]]
+name = "@$xt$7Chooser"
+address = "0x0045e733"
 
 [[symbol]]
 name = "@$xt$p3Key"
@@ -110,6 +118,14 @@ name = "@Box@$bctr$qiiii"
 address = "0x0041195a"
 
 [[symbol]]
+name = "@BrushBase@3"
+address = "0x004a0504"
+
+[[symbol]]
+name = "@Chooser@3"
+address = "0x0049c8a4"
+
+[[symbol]]
 name = "@Copy@$bctr$qi"
 address = "0x004672ca"
 
@@ -138,8 +154,16 @@ name = "@Failure@3"
 address = "0x0049ccac"
 
 [[symbol]]
+name = "@Gdi@3"
+address = "0x004965e0"
+
+[[symbol]]
 name = "@Handle@$bctr$qi"
 address = "0x00469a42"
+
+[[symbol]]
+name = "@HandleBase@3"
+address = "0x004a08bc"
 
 [[symbol]]
 name = "@HandleBase@close$qv"
@@ -148,6 +172,14 @@ address = "0x00479be9"
 [[symbol]]
 name = "@HandleMid@3"
 address = "0x004a07fc"
+
+[[symbol]]
+name = "@HandleMid@attach$qi"
+address = "0x00479b64"
+
+[[symbol]]
+name = "@HandleMid@close$qv"
+address = "0x00479be9"
 
 [[symbol]]
 name = "@Helper@$bctr$qpxc"
@@ -190,6 +222,18 @@ name = "@Node@$bctr$qi"
 address = "0x00411888"
 
 [[symbol]]
+name = "@Pattern@3"
+address = "0x00496600"
+
+[[symbol]]
+name = "@Picker@$bctr$qii"
+address = "0x00466afe"
+
+[[symbol]]
+name = "@Picker@$bdtr$qv"
+address = "0x004668fb"
+
+[[symbol]]
 name = "@Slot@$bctr$qp5Event"
 address = "0x00411888"
 
@@ -216,6 +260,14 @@ address = "0x0047dbc4"
 [[symbol]]
 name = "@__InitExceptBlock"
 address = "0x0047dacc"
+
+[[symbol]]
+name = "CreateBitmap"
+address = "0x00484e35"
+
+[[symbol]]
+name = "CreatePatternBrush"
+address = "0x00484e05"
 
 [[symbol]]
 name = "DuplicateHandle"
