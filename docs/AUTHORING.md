@@ -142,6 +142,10 @@ the bytes.
   frameless body. `(unsigned short)((x >> 16) & 0xffff)` is `HIWORD`. Bit tests on a creation record go through the 32-bit style `dword`
   (`style & 0x800000`), not a separate byte member. `-3 -O1 -r-` frameless helpers keep their locals `esp`-relative.
 
+- A destructor of a reference-counted shared resource is `g_cnt--; if (g_cnt == 0) { ++*counter; release(g_res, 3); g_res = 0; }` plus the
+  members of the class. A struct returned through a hidden pointer, written as a local `Pair p; p.a = ..; p.b = ..; *out = p; return out;`,
+  reproduces the copy through the temporary. `void f(int a) {}` is the 5-byte frame-only function.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
