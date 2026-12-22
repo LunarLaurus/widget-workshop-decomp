@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 315, 12,613 bytes of at most 441,168 (2.86 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 338, 14,178 bytes of at most 441,168 (3.21 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -63,8 +63,14 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   points (112 B, 8 callers), a packed table entry (108 B), a release of three owned things (105 B, 14 callers), a function with a
   `flag ? 4 : 0` argument (134 B, 18 callers), a constructor that clears a sub-record (80 B), a growable string make-room (109 B) and a walk to
   the root of a chain (69 B). `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 8, and the gate over all 315 gives 669
-  resolved references, 0 masked. Two hubs (`0x42391d`, `0x41cef4`) stay open: the original copies a by-value argument through a temporary
-  in one, and shares one register for two adjacent zero stores in the other.
+  resolved references, 0 masked. One hub (`0x41cef4`) stays open: the original shares one register for two adjacent zero stores.
+- 23 more (1,565 bytes) from the second agent, including `0x00422940`, the most called function in the program (62 callers, a resource
+  constructor whose `sete/test` condition is an inline `char isEmpty()` member), Win32 wrappers over two window handles, a GetMouse through a
+  `__stdcall` import (`return r = *q` is what leaves eax untouched), and two families of constructors of 73 and 67 bytes. The 96-byte
+  `0x0042391d` was the idiom the other agent also found: a by-value 4-byte argument copied through a temporary is a class with an inline copy
+  constructor holding one int; a struct with a user constructor but no inline body calls the constructor by name, a plain struct pushes
+  directly. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 23, and the gate over all 338 gives 721 resolved references,
+  0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -86,7 +92,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 89 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 85 of them still open).
 
 ## Next
 
