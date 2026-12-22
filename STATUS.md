@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 465, 32,774 bytes of at most 441,168 (7.43 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 467, 33,438 bytes of at most 441,168 (7.58 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -125,7 +125,9 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   code function when the list symbol is `fn_XXXXXXXX` and absent, and `tools/symbols_list.py` follows the same rule. A free function that imitates a
   destructor compiles to the right code but fails the exception-table check, because a real destructor's table has a `this` entry. `try_func.py`
   prints `SAME-SHAPE ... similarity 100.0%` for both (given the mangled names); the gate over all 465 functions with the 51-name map gives
-  1,634 resolved references, 0 masked. Seven member functions remain open.
+  1,634 resolved references, 0 masked. Two more real destructors followed (a window class with a list member and an atom and memory release loop, 384 bytes; a class with three embedded
+  handles whose three-level inline destructor chain closes each through an out-of-line `close()`, 280 bytes), with the map at 60 names and the gate
+  over all 467 functions giving 1,671 resolved references, 0 masked. Five member functions remain open.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
