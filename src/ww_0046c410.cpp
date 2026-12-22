@@ -3,11 +3,11 @@
 // object, 0x004847c3 the length of a string; the function returns a helper by value
 
 struct Pair { int a; int b; };  // GUESS
-struct Helper {
+struct CString {  // name from the target's exception table (CString); layout GUESS
     int first, second, third;                 // GUESS
-    Helper();                                 // 0x0046bfd4
-    Helper(const Helper& other);              // 0x0046bfec
-    ~Helper();                                // 0x0046c070
+    CString();                                 // 0x0046bfd4
+    CString(const CString& other);              // 0x0046bfec
+    ~CString();                                // 0x0046c070
     void make(int w, int x, int y, int z);    // 0x0046c2b7 GUESS: name and meaning of the arguments
 };
 extern unsigned __stdcall fn_004847c3(const char* text);  // GUESS: callee cleans the stack
@@ -18,9 +18,9 @@ inline unsigned safeLength(const char* text)
     return fn_004847c3(text);
 }
 
-Helper __stdcall fn_0046c410(const char* s, Pair* b)
+CString __stdcall fn_0046c410(const char* s, Pair* b)
 {
-    Helper h;
+    CString h;
     h.make(safeLength(s), (int)s, b->b, b->a);
     return h;
 }

@@ -5,11 +5,11 @@
 // authored): its string literals come first in the module's data, and the gate compares the data table, which runs through
 // them. The reading state is a struct because a loop condition that reads a struct member is emitted with the test at the bottom.
 struct Name { char* text; int len; };  // GUESS
-struct Helper {
+struct CString {  // name from the target's exception table (CString); layout GUESS
     int first, second, third;                 // GUESS
-    Helper();                                 // 0x0046bfd4
-    Helper(const Helper& other);              // 0x0046bfec
-    ~Helper();                                // 0x0046c070
+    CString();                                 // 0x0046bfd4
+    CString(const CString& other);              // 0x0046bfec
+    ~CString();                                // 0x0046c070
     int text() { return first; }
 };
 struct WavHeader {  // GUESS: the 44-byte header of a wave file
@@ -33,7 +33,7 @@ extern unsigned fn_0047e4b4(void*, unsigned, unsigned, void*);  // GUESS: fread
 extern void fn_0047df04(void*);  // GUESS: fclose
 extern int fn_0047e720(void*);  // GUESS: fgetc
 extern void* fn_0047bbe0(void*, int, unsigned);  // GUESS: memset
-extern Helper __stdcall fn_0046c37f(Name*, const char*);  // GUESS: the name followed by a text
+extern CString __stdcall fn_0046c37f(Name*, const char*);  // GUESS: the name followed by a text
 extern void __stdcall fn_0045f99f(int, int, int);  // GUESS: shows a message
 extern void sink(const char*);
 void unusedLiterals()  // GUESS: stands for the code before this function in the original module that used these literals first
