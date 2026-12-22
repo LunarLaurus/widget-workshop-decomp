@@ -22,6 +22,11 @@ The kit was made for an optimised program linked with ILINK32. This target is ne
 - **Functions have no padding between them.** Starts are not at multiples of 4.
 - **`BORLAND_CODEGEN_QUIRKS.md`, `REGISTERS.md` and `WHAT_SHOWS.md` were measured with `-O2` on 5.02.** Treat an entry as an idea
   until it is confirmed on this target.
+- **`try_func.py` fails when the source file and `--out` are on different drives** (Windows): it calls `os.path.relpath` across
+  mounts and stops with `ValueError: path is on mount 'D:', start on mount 'G:'`. Keep both on one drive. Observed twice on
+  2026-12-22; not reported upstream yet.
+- **A switch set differs by function.** In the first 130 matches, 102 functions build with `-3`, 20 need `-3 -r-` (no register
+  variables) and 8 need `-3 -O1` (no frame). Whether one project-wide set explains all of them is not yet known.
 - **`relink.py` drives ILINK32.** It cannot prove a whole-file match for a TLINK32 target. Until there is a TLINK32 link step the
   proof available is the strict compare of each function plus a check of every address it refers to.
 
