@@ -2,10 +2,12 @@
 ## Written by tools/derive_link_order.py from the `// 0xVA STATE` headers in src/. Do not edit by hand.
 ww_004113dc.cpp                                          # 0x004113dc
 ww_004114da.cpp                                          # 0x004114da
+ww_00411587.cpp                                          # 0x00411587
 ww_004117ce.cpp                                          # 0x004117ce
 ww_004117d8.cpp                                          # 0x004117d8
 ww_004117e3.cpp                                          # 0x004117e3
 ww_004117ef.cpp                                          # 0x004117ef
+ww_004118af.cpp                                          # 0x004118af
 ww_004118d0.cpp                                          # 0x004118d0
 ww_004118da.cpp                                          # 0x004118da
 ww_004118e5.cpp                                          # 0x004118e5
@@ -62,6 +64,7 @@ ww_004338d2.cpp                                          # 0x004338d2
 ww_00435782.cpp                                          # 0x00435782
 ww_0043746e.cpp                                          # 0x0043746e
 ww_00437481.cpp                                          # 0x00437481
+ww_004390b4.cpp                                          # 0x004390b4
 ww_00439d35.cpp                                          # 0x00439d35
 ww_0043b4ec.cpp                                          # 0x0043b4ec
 ww_0043b4f6.cpp                                          # 0x0043b4f6

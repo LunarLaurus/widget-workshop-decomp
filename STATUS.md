@@ -4,8 +4,8 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 148, 2,487 bytes of at most 441,168 (0.56 percent). Each one printed `SAME-SHAPE` from `try_func.py` with Borland
-C++ 4.5, and the lead re-ran all 148 independently with the same result. Count a function only on that line.
+Matched functions: 151, 2,586 bytes of at most 441,168 (0.59 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
 - 18 more (240 bytes) come from the earlier work's shape corpus: for each address that earlier work claimed, a function whose
@@ -17,6 +17,9 @@ C++ 4.5, and the lead re-ran all 148 independently with the same result. Count a
 - 63 of the 148 call a function or use a global. `SAME-SHAPE` does not check those targets, but an x86 gate under development
   does: every extern is named after its address (`fn_0043f799`, `g_00494af4`), and the gate required each reference in all 148
   to resolve to that address in the original bytes, with no byte masked. All 148 passed (63 with resolved references).
+- 3 more (99 bytes, 33 bytes each) were written by an agent through the Reddington pipeline (`ww_00411587`, `ww_004118af`,
+  `ww_004390b4`): claimed from the open list, gate SAME with real references resolved, confirmed by the trusted verifier, then
+  checked here with `try_func.py` (`-3 -r-`): `SAME-SHAPE ... compiled 33 B ... similarity 100.0%` for each.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -38,7 +41,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes, 148 functions).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 143 of them still open).
 
 ## Next
 
