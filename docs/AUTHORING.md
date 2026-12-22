@@ -137,6 +137,11 @@ the bytes.
   `mov ax,1 ... dec eax` for a toggle. `p == 0 ? -1 : p - base` shares the join. Two `char x[260]` locals give `add esp,0xfffffdf8`. A
   `__stdcall` callee needs the keyword in every caller as well as in its own definition.
 
+- The order of `case` labels in the source decides the body layout of a `switch`: put the case with the call first when the original does.
+  `return !(a == 0 && p->f)` gives the `xor` and `mov 1` join. An unused `int` parameter gives a plain `push ebp` frame in an otherwise
+  frameless body. `(unsigned short)((x >> 16) & 0xffff)` is `HIWORD`. Bit tests on a creation record go through the 32-bit style `dword`
+  (`style & 0x800000`), not a separate byte member. `-3 -O1 -r-` frameless helpers keep their locals `esp`-relative.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
