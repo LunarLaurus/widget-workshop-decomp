@@ -107,6 +107,10 @@ the bytes.
   function and count in the gate's header size, which is why `try_func.py` (it stops at the `ret`) reports a smaller size.
 - Locals declared at their point of use take slots in textual order; reusing an existing local for `item = new ...` matters for the frame.
 
+- An inline `isEmpty` whose flag the original holds in `AL`: write the negated condition as one `if` with two returns,
+  `char isEmpty() { if (!(right - left > 0 && bottom - top > 0)) return 1; return 0; }`, and call it directly as `if (r.isEmpty())`.
+  The `||` form, a ternary, a named local, `1 - x`, `x ^ 1` and `register char` all give a stack slot or different code.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in

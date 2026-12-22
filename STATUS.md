@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 474, 36,751 bytes of at most 441,168 (8.33 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 476, 37,646 bytes of at most 441,168 (8.53 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -147,6 +147,12 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   original module (the function at `0x0043dd54`), whose string literals come first in the module's data, which the gate compares. Both
   forms should go when that earlier function is written. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%`, and the gate over all 474
   functions gives 1787 resolved references, 0 masked, 244 data-table bytes checked for it.
+- 2 more (895 bytes): `0x004236ed` (105 B) and `0x0043bb96` (790 B), both held up for a long time by one idiom. The original keeps the flag of an inline
+  `Rect::isEmpty` in `AL` (`mov al,1 ... jle ... dec eax ... test al,al`) while every other value stays in memory, and dozens of source forms gave a
+  stack slot. What produced it: `char isEmpty() { if (!(right - left > 0 && bottom - top > 0)) return 1; return 0; }`, the negated condition
+  written as one `if` with two returns, called directly as `if (r.isEmpty())`. The forms `return w <= 0 || h <= 0;`, the ternary, a named
+  local, `1 - x`, `x ^ 1` and a `register char` (ignored under `-r-`) all miss. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for both,
+  and the gate over all 476 functions gives 1823 resolved references, 0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
