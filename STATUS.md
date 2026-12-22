@@ -4,8 +4,9 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 370, 16,712 bytes of at most 441,168 (3.79 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 384, 17,538 bytes of at most 441,168 (3.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
+The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
 - 18 more (240 bytes) come from the earlier work's shape corpus: for each address that earlier work claimed, a function whose
@@ -77,6 +78,10 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   `test eax,eax`, and an empty `if (p->f) {}` still emits its `cmp`. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 32,
   and the gate over all 370 gives 823 resolved references, 0 masked. Two functions stay open (`0x41cef4`, `0x4236ed`): the original keeps
   an `empty` flag in one register and shares one register for two adjacent zero stores.
+- 14 more (826 bytes) from the second agent, mostly small hubs (a frameless `-3 -O1` function, a nine-argument `__stdcall` registry import
+  wrapper, an `f() ? (t = f(), t->vt->f13(t)) : 0` form). Three functions are parked open after two rounds each (`0x41cef4`, `0x4236ed`,
+  `0x41e50a`): in each the original shares one register across stores or keeps a flag in `al` while other registers carry compares.
+  `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 14, and the gate over all 384 gives 860 resolved references, 0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -98,7 +103,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 75 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 72 of them still open).
 
 ## Next
 

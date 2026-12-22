@@ -19,6 +19,7 @@ matches are.
 | linker | TLINK32 2.25 |
 
 [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) says what is known about the toolchain and what is still open.
+[docs/AUTHORING.md](docs/AUTHORING.md) collects the source forms that reproduced the bytes, for anyone writing the next function.
 
 ## Set up
 

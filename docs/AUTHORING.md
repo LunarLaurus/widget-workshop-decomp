@@ -1,0 +1,78 @@
+# Writing source that matches: lessons from the first 380 functions
+
+Compiler: the Borland C++ `BCC32.EXE` described in `docs/TOOLCHAIN.md` (it reports itself as 4.52). Method: read one function in
+your own copy of the executable, write plain C++, put the switch set and the size in the header
+(`// 0xADDR OPEN flags=... size=N`), and let the checkers decide. Names that spell an address (`fn_XXXXXXXX`, `g_XXXXXXXX`) resolve to
+that address in the gate. Mark guessed types `// GUESS`. Nothing here is a rule of the original programmers: it is what reproduced
+the bytes.
+
+## Switch sets
+
+- `-3` alone and `-3 -r-` differ whenever a value stays in a local across a call, or a register variable would be chosen. Try `-3 -r-`
+  first for anything with locals and calls: most constructors, destructors and hubs used it.
+- `-3 -O1` gives a frameless function (no `push ebp / mov ebp,esp`), needed by tiny Win32 stubs.
+- A size mismatch is often only an imm8 against imm32 width. Set the header size to the true size.
+- When one source matches under several sets, record the shortest.
+
+## Calling conventions
+
+- A `ret N` at the end means `__stdcall` on the function itself.
+- Callees in the import thunk region (0x484799 to 0x485090) are `__stdcall`: declare them so, or the compiler adds a `pop ecx` the
+  original lacks. Some local functions are `__stdcall` too: look for `ret N` in the callee.
+- `mov ax,[ebp+N]; push eax` means a `short` parameter to a callee prototyped `short`.
+- A wrapper `int r = B(A(p) + K, a); return r;` with `-3 -r-`: the local held in memory is what defers the stack cleanup of the first
+  call into the second call's `add esp,8`.
+
+## Frames and accessors
+
+- A 10-byte accessor that has `push ebp / mov ebp,esp` is a member function: `struct S { RTC* fn(); }; RTC* S::fn() { ... }`. A plain
+  function compiles shorter.
+- Locals declared later get lower stack addresses: the slot order is the declaration order.
+- `return r = *q;` leaves eax untouched and adds a temp slot. `a = b = 0;` stores right to left.
+- A chain `p->f4 = p->f8 = p->fc = 0;` can share one zero register. Two adjacent separate stores did not (two functions stay open
+  because of this).
+
+## By-value class arguments
+
+- `add esp,-4; mov eax,[arg]; mov [esp],eax` for a 4-byte by-value argument means a class with one `int` member and an inline copy
+  constructor: `struct Key { int i; Key(const Key& o) { i = o.i; } };`. A plain struct pushes directly; an out-of-line copy
+  constructor is called by name. The 8-byte version gives `add esp,-8` and two stores.
+- A by-value struct of two shorts is a struct parameter, not two `short` arguments.
+- Stack temporaries in one branch of an `if` are often the parameters of an inline member function called in that branch.
+
+## Conditions and inline helpers
+
+- `--cnt == 0` compiles to a load and test. The two-statement form `--cnt; if (cnt == 0)` gives `dec word; cmp word,0`.
+- `sete al; and eax,1; test al,al` is an inline `char isEmpty() { return b == 0; }` member called in an `if`.
+- `if (!(n = f()))` gives `test eax,eax` after the store; `n = f(); if (n == 0)` reloads and compares memory. Writing
+  `if ((w = p->vt->f10(p, a)) != 0)` gave the same `test`.
+- An empty `if (p->f) { }` still emits its `cmp`; a bare comparison statement does not.
+- A helper written `if (t == 0) return 0; return t->f4;` matches where the ternary form does not.
+- `seta` and `ja` mean an unsigned compare. A `while` loop with `break` matched the hoisted-test shape.
+- Comparing a pointer parameter against several static objects gives the `mov eax, imm; cmp eax,[p]` chain.
+
+## Fields
+
+- Offsets that are not naturally aligned need `#pragma pack(1)` around the struct.
+- Pad members (`char pad_04[0x24];`) are the way to reach a field at a given offset.
+
+## Constructors and destructors
+
+- Constructor: store the vtable (`p->vt = (Vt*)g_XXXXXXXX;`), `++*g_004a4330;` for each object constructed (the counter lives behind a
+  pointer), base constructors called in order.
+- Destructor with a delete flag: `--*g_004a4330; if (p) { p->vt = ...; if (flags & 1) { t = p; fn_00482850(t); } }`. The temp is
+  needed: it reproduces `mov [ebp-4],eax; push [ebp-4]`. `0x482850` is operator delete. An inline `release(void* t)` wrapper around the
+  delete reproduced one size where the direct call did not.
+- A virtual call is `p->vt->fN(p)` with the vtable declared as `void* s[N]; void (*fN)(Obj*);`.
+- Families of constructors and destructors share one source shape; one generator wrote the members and the gate judged each.
+
+## Hubs
+
+- A string class `Str { char* f0; int f4; int f8; }` (buffer, length, capacity), run-time class record accessors, per-thread table
+  attach and detach, a hash table slot lookup, Mac-style Rect and Point emulation with `short` members.
+
+## Not matchable with plain source yet
+
+- Exception-frame functions (`fs:[0]`, `__InitExceptBlockLDTC`, `new T(args)`): the class constructors and helper symbols are compiler
+  names, not address names, so the gate needs a pinned symbols file and a data-table check. See `docs/TOOLCHAIN.md` and the gate
+  documentation of the Reddington project.
