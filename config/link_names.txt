@@ -1,0 +1,33 @@
+# Addresses of the names that the source uses for functions and variables which are not written yet.
+# One line each:  0xADDRESS name-as-the-compiler-writes-it.  tools/check.py prints the line when one is missing.
+# Most names are guesses of this project. The line is their definition: this name means this address, everywhere.
+# So one address has one name, and a name never moves. A function that is written and marked MATCH in src/ needs no line.
+0x0041141f @cPointSet@Load$qs
+0x004114da @cPointSet@$bsubs$qi
+0x004114eb @cPointSet@Unload$qv
+0x0041195a @cRect@Set$qssss
+0x00411a0f @cRect@Set$qrx4Rect
+0x00411c6f @$band$qrx5cRectt1
+0x00411e03 @cRect@Contains$xqrx6cPoint
+0x0041cf8a @cGadget@Init$qv
+0x0041d166 @cGadget@$bctr$qp10GadgetFile
+0x0041d2bd @cGadget@$bdtr$qv
+0x0041d396 @cGadget@Unknown16$qpv
+0x0041d4b5 @cGadget@Unknown02$qv
+0x0041db6c @cGadget@LoadConnections$qs
+0x0041e359 @cGadget@Redraw$qv
+0x0041e56e @cGadget@Input$qi
+0x0041ea2e @cGadget@Unknown19$qpv
+0x0041ea4d @cGadget@Unknown18$qpv
+0x0041eb73 @cGadget@Unknown20$qv
+0x0041ed9d @cGadget@DrawError$qp5cRectp12cGraphicPort
+0x00422940 @cFrameSet@$bctr$qs
+0x00422a47 @cFrameSet@$bdtr$qv
+0x00422a68 @cFrameSet@Bounds$qus
+0x00422d32 @cFrameSet@Draw$qus6cPoint5cRectp12cGraphicPort
+0x00424a89 @Ticks$qp14cUnknown4a2848
+0x0043d0a9 @cConnection@Source$qv
+0x004402cc @PlaySound$qsi
+0x004407eb @LoadSound$qs
+0x00440804 @UnloadSound$qs
+0x004a2848 _gUnknown4a2848

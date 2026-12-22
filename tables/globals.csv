@@ -1,0 +1,2300 @@
+address,size_guess,widest_access,kind,value,file,users,used_by
+0x0049002c,44,,data,,C0W32,1,0x00410000
+0x00490058,1,1,library data,___isDLL,C0W32,1,0x0047dbe3
+0x00490059,4,4,library data,__TLS_index,C0W32,1,0x00410000
+0x0049005d,4,4,library data,__TLS_index4,C0W32,1,0x00410000
+0x00490061,4,4,data,,C0W32,1,0x00410000
+0x00490065,4,4,data,,C0W32,1,0x00410000
+0x00490069,1,1,library data,___isGUI,C0W32,1,0x00482d20
+0x0049006a,6,4,library data,__hInstance,C0W32,1,0x00410000
+0x00490070,16,,string,Widget Workshop,unit_00410074.cpp,4,0x00410074 0x004100a1 0x004100e6 0x0041011b
+0x00490080,4,,string,%ld,unit_00410074.cpp,2,0x004100a1 0x0041011b
+0x00490084,1,,data,,unit_00410074.cpp,1,0x0041011b
+0x00490085,2,,data,,unit_00410074.cpp,1,0x004101dc
+0x00490087,11,,string,WIDGET.INI,unit_00410074.cpp,1,0x004101dc
+0x00490094,18,,string,- Widget Workshop,CWHInstanceInit.cpp,1,0x00410230
+0x004900a6,16,,exception table,,CWHInstanceInit.cpp,0,
+0x004900b6,20,,exception table,,CWHInstanceInit.cpp,1,0x00410394
+0x004900ca,26,,data,,CWHInstanceInit.cpp,1,0x004102bb
+0x004900e4,5,,string,Load,,2,0x004102bb 0x00435b2b
+0x004900e9,5,,string,.wgt,unit_004104c4.cpp,1,0x004104c4
+0x004900ee,58,,data,,unit_004104c4.cpp,1,0x004104c4
+0x00490128,4,4,data,,unit_00410638.cpp,1,0x00410638
+0x0049012c,41,,string,"File:%s, Line:%li Leave assrets enabled?",unit_00410638.cpp,1,0x00410638
+0x00490158,16,,string,Widget Workshop,unit_00410638.cpp,1,0x004106b0
+0x00490168,4,4,data,,,2,0x0041028e 0x00410704
+0x0049016c,4,4,data,,,4,0x00410704 0x004107f3 0x0041082a 0x00438e64
+0x00490170,4,4,data,,,5,0x00410704 0x0041082a 0x00429ca5 0x004368a6 0x00439b88
+0x00490174,4,4,data,,unit_00410704.cpp,3,0x00410704 0x004107f3 0x0041082a
+0x00490178,32,,exception table,,unit_00410704.cpp,0,
+0x00490198,20,,exception table,,unit_00410704.cpp,1,0x00410704
+0x004901ac,13,,string,WWGADGET.DLL,unit_00410704.cpp,1,0x00410704
+0x004901b9,46,,string,Can't launch a second copy of Widget ...,unit_00410704.cpp,1,0x00410704
+0x004901e7,13,,string,WWGADGET.DLL,unit_00410704.cpp,1,0x00410704
+0x004901f4,14,,string,NoSoundPlease,unit_00410704.cpp,1,0x00410704
+0x00490202,12,,string,WWSOUND.DLL,unit_00410704.cpp,1,0x00410704
+0x0049020e,12,,string,WWSOUND.DLL,unit_00410704.cpp,1,0x00410704
+0x0049021a,36,,string,Failed to load library WWGADGET.DLL,unit_00410704.cpp,1,0x00410704
+0x0049026d,34,,string,"Can't get resource id=%i,type=%i ",unit_00410704.cpp,1,0x0041082a
+0x0049028f,37,,string,Can't lock resource. Program aborted,unit_00410704.cpp,1,0x004109a9
+0x004902b4,32,,exception table,,,0,
+0x004902d4,16,,exception table,,,0,
+0x004902e4,60,,exception table,,unit_004109d4.cpp,1,0x004109d4
+0x00490320,16,,exception table,,,0,
+0x00490330,20,,exception table,,cAlert.cpp,1,0x00410b5b
+0x00490344,16,,exception table,,cAlert.cpp,0,
+0x00490354,20,,exception table,,cAlert.cpp,1,0x00410bb8
+0x00490368,16,,exception table,,cAlert.cpp,0,
+0x00490378,16,,exception table,,cAlert.cpp,0,
+0x00490388,32,,exception table,,cAlert.cpp,1,0x00410c22
+0x004903a8,20,,string,Save changes to %s?,cAlert.cpp,1,0x00410b24
+0x004903bc,4,,data,,,3,0x0044690d 0x0044f137 0x0044fa0d
+0x004903c0,44,,data,,,2,0x0044690d 0x0044f137
+0x004903ec,40,,data,,,4,0x00446de0 0x0044f137 0x0044fa0d 0x0044faf1
+0x00490414,7,,string,%10.Xf,gDefaultSound.cpp,1,0x00410f93
+0x00490418,3,1,data,,gDefaultSound.cpp,1,0x00410f93
+0x0049041b,28,,exception table,,gDefaultSound.cpp,0,
+0x00490437,16,,exception table,,gDefaultSound.cpp,0,
+0x00490447,32,,exception table,,gDefaultSound.cpp,1,0x004111ed
+0x00490467,7,,string,%10.8f,gDefaultSound.cpp,1,0x00410f93
+0x0049046e,8,,string,%#10.4g,gDefaultSound.cpp,1,0x00410f93
+0x00490476,8,,string,%#10.3g,gDefaultSound.cpp,1,0x00410f93
+0x0049047e,4,,string,%lf,gDefaultSound.cpp,1,0x004110c3
+0x00490482,16,,string,Fatal Error: %s,gDefaultSound.cpp,1,0x004111b3
+0x00490494,1,,data,,CWResourceDir.cpp,1,0x00412098
+0x00490495,16,,exception table,,CWResourceDir.cpp,0,
+0x004904a5,32,,exception table,,CWResourceDir.cpp,1,0x004120ec
+0x004904c5,16,,exception table,,CWResourceDir.cpp,0,
+0x004904d5,32,,exception table,,CWResourceDir.cpp,1,0x004121b9
+0x004904f5,16,,exception table,,CWResourceDir.cpp,0,
+0x00490505,16,,exception table,,CWResourceDir.cpp,0,
+0x00490515,16,,exception table,,CWResourceDir.cpp,0,
+0x00490525,56,,exception table,,CWResourceDir.cpp,1,0x00412297
+0x0049055d,16,,exception table,,CWResourceDir.cpp,0,
+0x0049056d,16,,exception table,,CWResourceDir.cpp,0,
+0x0049057d,16,,exception table,,CWResourceDir.cpp,0,
+0x0049058d,16,,exception table,,CWResourceDir.cpp,0,
+0x0049059d,16,,exception table,,CWResourceDir.cpp,0,
+0x004905ad,128,,exception table,,CWResourceDir.cpp,1,0x00412838
+0x0049062d,16,,exception table,,CWResourceDir.cpp,0,
+0x0049063d,32,,exception table,,CWResourceDir.cpp,1,0x004130d0
+0x0049065d,16,,exception table,,CWResourceDir.cpp,0,
+0x0049066d,129,,exception table,,CWResourceDir.cpp,1,0x00413375
+0x004906ee,6,,string,.rsrc,CWResourceDir.cpp,1,0x00412838
+0x0049077c,8,,vtable,FTList<CWResourceDir>,CWResourceDir.cpp,1,0x00412838
+0x00490790,8,,vtable,FTElement<CWResourceElement>,CWResourceDir.cpp,2,0x00412297 0x00413375
+0x004907a4,8,,vtable,CWResourceElement,CWResourceDir.cpp,3,0x00412297 0x00413375 0x00413aa5
+0x004907b8,8,,vtable,FTList<CWResourceElement>,CWResourceDir.cpp,2,0x00412297 0x00413375
+0x004907cc,8,,vtable,FTElement<CWResourceLangDir>,CWResourceDir.cpp,2,0x00412297 0x00413375
+0x004907e0,8,,vtable,CWResourceLangDir,CWResourceDir.cpp,2,0x00412297 0x00413375
+0x004907f4,8,,vtable,FTList<CWResourceLangDir>,CWResourceDir.cpp,2,0x00412297 0x004130d0
+0x00490808,8,,vtable,FTElement<CWResourceDir>,CWResourceDir.cpp,2,0x00412297 0x004130d0
+0x0049081c,8,,vtable,CWResourceDir,CWResourceDir.cpp,2,0x00412297 0x004130d0
+0x00490824,4,4,data,,unit_00413e78.cpp,3,0x00413e78 0x00414102 0x00414492
+0x00490828,4,4,data,,unit_00413e78.cpp,5,0x00413e78 0x00414102 0x00414492 0x00414729 0x00414781
+0x0049082c,4,4,data,,unit_00413e78.cpp,3,0x00413e78 0x00414102 0x00414781
+0x00490830,4,4,data,,unit_00413e78.cpp,5,0x00413e78 0x004140d2 0x00414102 0x00414492 0x00414781
+0x00490834,4,4,data,,unit_00413e78.cpp,2,0x00413e78 0x00414492
+0x00490838,4,4,data,,unit_00413e78.cpp,6,0x00413e78 0x004140d2 0x00414102 0x00414492 0x00414729 0x00414781
+0x0049083c,4,,string,r+b,unit_00413e78.cpp,1,0x00413e78
+0x00490840,4,,data,,unit_00413e78.cpp,1,0x00413e78
+0x00490844,16,,exception table,,,0,
+0x00490854,16,,exception table,,,0,
+0x00490864,128,,exception table,,cMenuBar.cpp,1,0x00414e93
+0x004908e4,16,,exception table,,,0,
+0x004908f4,16,,exception table,,,0,
+0x00490904,32,,exception table,,cKeyboard.cpp,1,0x00415095
+0x00490924,1,1,data,,cKeyboard.cpp,4,0x00415208 0x00415284 0x00415300 0x004153ee
+0x00490925,15,,string,AltMousePlease,cKeyboard.cpp,1,0x004153ee
+0x00490934,32,,exception table,,,0,
+0x00490954,20,,exception table,,cUndo.cpp,1,0x00415546
+0x00490968,16,,exception table,,cUndo.cpp,0,
+0x00490978,16,,exception table,,cUndo.cpp,0,
+0x00490988,32,,exception table,,cUndo.cpp,1,0x00415678
+0x004909a8,1044,,data,,,2,0x004165a7 0x0042659d
+0x00490dbc,13,,string,untitled.wgt,cFile.cpp,1,0x004157e0
+0x00490dc9,16,,exception table,,cFile.cpp,0,
+0x00490dd9,20,,exception table,,cFile.cpp,1,0x00415936
+0x00490ded,81,,string,Your work was succesfully saved but t...,cFile.cpp,2,0x00415a3b 0x00415c1f
+0x00490e3e,32,,exception table,,cFile.cpp,0,
+0x00490e5e,20,,exception table,,cFile.cpp,1,0x00415a3b
+0x00490e72,32,,exception table,,cFile.cpp,0,
+0x00490e92,16,,exception table,,cFile.cpp,0,
+0x00490ea2,32,,exception table,,cFile.cpp,1,0x00415c1f
+0x00490ec2,16,,exception table,,cFile.cpp,0,
+0x00490ed2,20,,exception table,,cFile.cpp,1,0x00415ece
+0x00490ee6,32,,exception table,,cFile.cpp,0,
+0x00490f06,16,,exception table,,cFile.cpp,0,
+0x00490f16,32,,exception table,,cFile.cpp,1,0x00416185
+0x00490f36,32,,exception table,,cFile.cpp,0,
+0x00490f56,16,,exception table,,cFile.cpp,0,
+0x00490f66,32,,exception table,,cFile.cpp,1,0x00416269
+0x00490f86,32,,exception table,,cFile.cpp,0,
+0x00490fa6,28,,exception table,,cFile.cpp,0,
+0x00490fc2,16,,exception table,,cFile.cpp,0,
+0x00490fd2,44,,exception table,,cFile.cpp,1,0x004165a7
+0x00490ffe,32,,exception table,,cFile.cpp,0,
+0x0049101e,16,,exception table,,cFile.cpp,0,
+0x0049102e,28,,exception table,,cFile.cpp,0,
+0x0049104a,43,,exception table,,cFile.cpp,1,0x00416bf5
+0x00491075,1,,data,,cFile.cpp,1,0x00417594
+0x00491076,1,1,data,,cFile.cpp,3,0x00417160 0x0041732c 0x00417594
+0x00491077,259,1,data,,cFile.cpp,2,0x00417160 0x0041732c
+0x0049117a,256,,data,,cFile.cpp,1,0x00417160
+0x0049127a,16,,exception table,,cFile.cpp,0,
+0x0049128a,16,,exception table,,cFile.cpp,0,
+0x0049129a,32,,exception table,,cFile.cpp,1,0x00417594
+0x004912ba,22,,string,Saved widgets (*.wgt),cFile.cpp,1,0x00415936
+0x004912d7,12,,string,Load widget,cFile.cpp,1,0x00415936
+0x004912e3,4,,string,wgt,cFile.cpp,1,0x00415936
+0x004912e7,22,,string,Saved widgets (*.wgt),cFile.cpp,1,0x00415c1f
+0x00491304,15,,string,Save Widget as,cFile.cpp,1,0x00415c1f
+0x00491313,4,,string,wgt,cFile.cpp,1,0x00415c1f
+0x00491317,5,,string,.EXE,cFile.cpp,1,0x00415ece
+0x0049131c,5,,string,.WGT,cFile.cpp,1,0x00415ece
+0x00491321,5,,string,.SLF,cFile.cpp,1,0x004165a7
+0x00491326,81,,string,Can't find file: WIDGET.SLF It must b...,cFile.cpp,1,0x004165a7
+0x00491377,5,,string,.EXE,cFile.cpp,1,0x004165a7
+0x0049137c,29,,string,Self running widgets (*.exe),cFile.cpp,1,0x004165a7
+0x004913a0,29,,string,Save Into Stand Alone Widget,cFile.cpp,1,0x004165a7
+0x004913bd,4,,string,exe,cFile.cpp,1,0x004165a7
+0x004913c1,50,,string,Unable to save self-running widget wi...,cFile.cpp,1,0x004165a7
+0x004913f3,29,,string,Self running widgets (*.exe),cFile.cpp,1,0x00416bf5
+0x00491417,32,,string,Import from self-running widget,cFile.cpp,1,0x00416bf5
+0x00491437,4,,string,exe,cFile.cpp,1,0x00416bf5
+0x0049143b,5,,string,.WGT,cFile.cpp,1,0x00416bf5
+0x00491440,21,,string,Widget Workshop - %s,cFile.cpp,1,0x00417092
+0x00491455,1,,data,,cFile.cpp,1,0x00417160
+0x00491456,1,,data,,cFile.cpp,1,0x00417160
+0x00491457,1,,data,,cFile.cpp,1,0x0041732c
+0x00491458,1,,data,,cFile.cpp,1,0x0041732c
+0x00491459,1,,data,,cFile.cpp,1,0x0041732c
+0x0049145a,1,,data,,cFile.cpp,1,0x0041732c
+0x0049145b,31,,string,%s This file name is not valid,cFile.cpp,1,0x0041732c
+0x0049147a,1,,data,,cFile.cpp,1,0x0041732c
+0x0049147b,1,,data,,cFile.cpp,1,0x0041732c
+0x0049147c,11,,string,WidgetHome,cFile.cpp,1,0x00417594
+0x00491487,1,,data,,cFile.cpp,1,0x00417594
+0x00491488,4,4,data,,CWFontSet.cpp,5,0x0041783b 0x00417915 0x00417931 0x0041794d 0x00417969
+0x0049148c,64,,exception table,,CWFontSet.cpp,0,
+0x004914cc,20,,exception table,,CWFontSet.cpp,1,0x004179a6
+0x004914e0,12,,string,Small Fonts,CWFontSet.cpp,1,0x0041783b
+0x004914ec,10,,string,Helvetica,CWFontSet.cpp,1,0x0041783b
+0x004914f6,10,,string,Helvetica,CWFontSet.cpp,1,0x0041783b
+0x00491500,10,,string,Helvetica,CWFontSet.cpp,1,0x0041783b
+0x00491518,28,,vtable,cDialogControl,cDialogControl.cpp,2,0x00417bbc 0x00417c18
+0x00491540,36,,vtable,cBoolControl,cDialogControl.cpp,2,0x00417ca0 0x00417ccb
+0x00491570,36,,vtable,cButton,cButton.cpp,2,0x00417d54 0x00417d8c
+0x00491594,16,,exception table,,cButton.cpp,0,
+0x004915a4,16,,exception table,,cButton.cpp,0,
+0x004915b4,56,,exception table,,cButton.cpp,1,0x00417df8
+0x004915ec,16,,exception table,,cButton.cpp,0,
+0x004915fc,32,,exception table,,cButton.cpp,1,0x004185e1
+0x0049161c,14,,string,MS Sans Serif,cButton.cpp,1,0x00417df8
+0x0049162a,14,,string,MS Sans Serif,cButton.cpp,1,0x00417df8
+0x00491638,14,,string,MS Sans Serif,cButton.cpp,1,0x00417df8
+0x00491670,16,,exception table,,,0,
+0x00491680,16,,exception table,,,0,
+0x00491690,56,,exception table,,cDialogGadgetGraphic.cpp,1,0x00418cd0
+0x004916c8,16,,exception table,,cDialogGadgetGraphic.cpp,0,
+0x004916d8,32,,exception table,,cDialogGadgetGraphic.cpp,1,0x00418e03
+0x004916f8,16,,exception table,,cDialogGadgetGraphic.cpp,0,
+0x00491708,20,,exception table,,cDialogGadgetGraphic.cpp,1,0x00418e92
+0x0049171c,6,,string,%lf%c,cEditText.cpp,1,0x00419828
+0x00491722,6,,string,%lf%c,cEditText.cpp,1,0x00419904
+0x00491728,5,,string,%d%c,cEditText.cpp,1,0x004199e1
+0x0049172d,5,,string,%d%c,cEditText.cpp,1,0x00419a59
+0x00491732,1,,data,,cEditText.cpp,1,0x00419c1a
+0x00491733,4,,string,%lf,cEditText.cpp,1,0x00419d61
+0x00491737,17,,data,,cEditText.cpp,1,0x00419dd2
+0x00491748,28,,vtable,cEditText,cEditText.cpp,2,0x00419c1a 0x00419d9b
+0x00491770,36,,vtable,cIntControl,cIntControl.cpp,2,0x00419e18 0x00419e43
+0x00491794,16,,exception table,,,0,
+0x004917a4,16,,exception table,,,0,
+0x004917b4,56,,exception table,,cRadioGroup.cpp,1,0x00419f19
+0x004917ec,16,,exception table,,cRadioGroup.cpp,0,
+0x004917fc,44,,exception table,,cRadioGroup.cpp,1,0x0041a1af
+0x00491828,36,,vtable,cRadioGroup,cRadioGroup.cpp,2,0x00419ecc 0x0041a1af
+0x00491858,28,,vtable,cTextControl,cTextControl.cpp,2,0x0041a3ec 0x0041a417
+0x00491874,8,,data,,cDialog.cpp,1,0x0041a528
+0x0049187c,64,,data,,cDialog.cpp,0,
+0x004918bc,4,1,data,,cDialog.cpp,2,0x0041a686 0x0041acb9
+0x004918c0,4,4,data,,cDialog.cpp,1,0x0041a686
+0x004918c4,40,,exception table,,cDialog.cpp,0,
+0x004918ec,20,,exception table,,cDialog.cpp,1,0x0041a912
+0x00491900,16,,exception table,,cDialog.cpp,0,
+0x00491910,16,,exception table,,cDialog.cpp,0,
+0x00491920,16,,exception table,,cDialog.cpp,0,
+0x00491930,16,,exception table,,cDialog.cpp,0,
+0x00491940,16,,exception table,,cDialog.cpp,0,
+0x00491950,16,,exception table,,cDialog.cpp,0,
+0x00491960,16,,exception table,,cDialog.cpp,0,
+0x00491970,16,,exception table,,cDialog.cpp,0,
+0x00491980,16,,exception table,,cDialog.cpp,0,
+0x00491990,16,,exception table,,cDialog.cpp,0,
+0x004919a0,16,,exception table,,cDialog.cpp,0,
+0x004919b0,16,,exception table,,cDialog.cpp,0,
+0x004919c0,16,,exception table,,cDialog.cpp,0,
+0x004919d0,16,,exception table,,cDialog.cpp,0,
+0x004919e0,16,,exception table,,cDialog.cpp,0,
+0x004919f0,16,,exception table,,cDialog.cpp,0,
+0x00491a00,16,,exception table,,cDialog.cpp,0,
+0x00491a10,16,,exception table,,cDialog.cpp,0,
+0x00491a20,356,,exception table,,cDialog.cpp,1,0x0041acb9
+0x00491b84,16,,exception table,,cDialog.cpp,0,
+0x00491b94,16,,exception table,,cDialog.cpp,0,
+0x00491ba4,16,,exception table,,cDialog.cpp,0,
+0x00491bb4,16,,exception table,,cDialog.cpp,0,
+0x00491bc4,16,,exception table,,cDialog.cpp,0,
+0x00491bd4,16,,exception table,,cDialog.cpp,0,
+0x00491be4,16,,exception table,,cDialog.cpp,0,
+0x00491bf4,16,,exception table,,cDialog.cpp,0,
+0x00491c04,16,,exception table,,cDialog.cpp,0,
+0x00491c14,224,,exception table,,cDialog.cpp,1,0x0041bb8b
+0x00491cf4,16,,exception table,,cDialog.cpp,0,
+0x00491d04,20,,exception table,,cDialog.cpp,1,0x0041c43b
+0x00491d18,7,,string,Button,cDialog.cpp,1,0x0041acb9
+0x00491d1f,6,,string,Pic%d,cDialog.cpp,1,0x0041acb9
+0x00491d25,9,,string,ComboBox,cDialog.cpp,1,0x0041acb9
+0x00491d2e,7,,string,Static,cDialog.cpp,1,0x0041acb9
+0x00491d35,5,,string,Edit,cDialog.cpp,1,0x0041acb9
+0x00491d70,132,,vtable,cDialog,cDialog.cpp,2,0x0041baac 0x0041bb8b
+0x00491df4,4,4,data,,cGadget.cpp,2,0x0041cf8a 0x0041d2bd
+0x00491df8,16,,exception table,,cGadget.cpp,0,
+0x00491e08,32,,exception table,,cGadget.cpp,1,0x0041cf8a
+0x00491e28,16,,exception table,,cGadget.cpp,0,
+0x00491e38,32,,exception table,,cGadget.cpp,1,0x0041d4b5
+0x00491e58,84,,vtable,cGadget,cGadget.cpp,3,0x0041d076 0x0041d166 0x0041d2bd
+0x00491eac,16,,exception table,,,0,
+0x00491ebc,16,,exception table,,,0,
+0x00491ecc,16,,exception table,,,0,
+0x00491edc,16,,exception table,,,0,
+0x00491eec,16,,exception table,,,0,
+0x00491efc,16,,exception table,,,0,
+0x00491f0c,16,,exception table,,,0,
+0x00491f1c,16,,exception table,,,0,
+0x00491f2c,16,,exception table,,,0,
+0x00491f3c,16,,exception table,,,0,
+0x00491f4c,16,,exception table,,,0,
+0x00491f5c,16,,exception table,,,0,
+0x00491f6c,16,,exception table,,,0,
+0x00491f7c,16,,exception table,,,0,
+0x00491f8c,16,,exception table,,,0,
+0x00491f9c,16,,exception table,,,0,
+0x00491fac,16,,exception table,,,0,
+0x00491fbc,16,,exception table,,,0,
+0x00491fcc,16,,exception table,,,0,
+0x00491fdc,16,,exception table,,,0,
+0x00491fec,16,,exception table,,,0,
+0x00491ffc,16,,exception table,,,0,
+0x0049200c,16,,exception table,,,0,
+0x0049201c,16,,exception table,,,0,
+0x0049202c,16,,exception table,,,0,
+0x0049203c,16,,exception table,,,0,
+0x0049204c,16,,exception table,,,0,
+0x0049205c,16,,exception table,,,0,
+0x0049206c,16,,exception table,,,0,
+0x0049207c,16,,exception table,,,0,
+0x0049208c,16,,exception table,,,0,
+0x0049209c,16,,exception table,,,0,
+0x004920ac,16,,exception table,,,0,
+0x004920bc,16,,exception table,,,0,
+0x004920cc,16,,exception table,,,0,
+0x004920dc,16,,exception table,,,0,
+0x004920ec,16,,exception table,,,0,
+0x004920fc,16,,exception table,,,0,
+0x0049210c,16,,exception table,,,0,
+0x0049211c,16,,exception table,,,0,
+0x0049212c,16,,exception table,,,0,
+0x0049213c,16,,exception table,,,0,
+0x0049214c,16,,exception table,,,0,
+0x0049215c,16,,exception table,,,0,
+0x0049216c,16,,exception table,,,0,
+0x0049217c,16,,exception table,,,0,
+0x0049218c,16,,exception table,,,0,
+0x0049219c,16,,exception table,,,0,
+0x004921ac,16,,exception table,,,0,
+0x004921bc,16,,exception table,,,0,
+0x004921cc,16,,exception table,,,0,
+0x004921dc,16,,exception table,,,0,
+0x004921ec,16,,exception table,,,0,
+0x004921fc,16,,exception table,,,0,
+0x0049220c,16,,exception table,,,0,
+0x0049221c,16,,exception table,,,0,
+0x0049222c,16,,exception table,,,0,
+0x0049223c,16,,exception table,,,0,
+0x0049224c,16,,exception table,,,0,
+0x0049225c,16,,exception table,,,0,
+0x0049226c,16,,exception table,,,0,
+0x0049227c,16,,exception table,,,0,
+0x0049228c,16,,exception table,,,0,
+0x0049229c,16,,exception table,,,0,
+0x004922ac,16,,exception table,,,0,
+0x004922bc,16,,exception table,,,0,
+0x004922cc,16,,exception table,,,0,
+0x004922dc,16,,exception table,,,0,
+0x004922ec,16,,exception table,,,0,
+0x004922fc,16,,exception table,,,0,
+0x0049230c,16,,exception table,,,0,
+0x0049231c,16,,exception table,,,0,
+0x0049232c,16,,exception table,,,0,
+0x0049233c,16,,exception table,,,0,
+0x0049234c,16,,exception table,,,0,
+0x0049235c,16,,exception table,,,0,
+0x0049236c,16,,exception table,,,0,
+0x0049237c,16,,exception table,,,0,
+0x0049238c,16,,exception table,,,0,
+0x0049239c,16,,exception table,,,0,
+0x004923ac,16,,exception table,,,0,
+0x004923bc,16,,exception table,,,0,
+0x004923cc,16,,exception table,,,0,
+0x004923dc,16,,exception table,,,0,
+0x004923ec,16,,exception table,,,0,
+0x004923fc,16,,exception table,,,0,
+0x0049240c,16,,exception table,,,0,
+0x0049241c,16,,exception table,,,0,
+0x0049242c,16,,exception table,,,0,
+0x0049243c,16,,exception table,,,0,
+0x0049244c,16,,exception table,,,0,
+0x0049245c,16,,exception table,,,0,
+0x0049246c,16,,exception table,,,0,
+0x0049247c,16,,exception table,,,0,
+0x0049248c,16,,exception table,,,0,
+0x0049249c,16,,exception table,,,0,
+0x004924ac,16,,exception table,,,0,
+0x004924bc,16,,exception table,,,0,
+0x004924cc,16,,exception table,,,0,
+0x004924dc,16,,exception table,,,0,
+0x004924ec,16,,exception table,,,0,
+0x004924fc,16,,exception table,,,0,
+0x0049250c,16,,exception table,,,0,
+0x0049251c,16,,exception table,,,0,
+0x0049252c,16,,exception table,,,0,
+0x0049253c,16,,exception table,,,0,
+0x0049254c,16,,exception table,,,0,
+0x0049255c,16,,exception table,,,0,
+0x0049256c,16,,exception table,,,0,
+0x0049257c,16,,exception table,,,0,
+0x0049258c,16,,exception table,,,0,
+0x0049259c,16,,exception table,,,0,
+0x004925ac,16,,exception table,,,0,
+0x004925bc,16,,exception table,,,0,
+0x004925cc,16,,exception table,,,0,
+0x004925dc,16,,exception table,,,0,
+0x004925ec,16,,exception table,,,0,
+0x004925fc,16,,exception table,,,0,
+0x0049260c,16,,exception table,,,0,
+0x0049261c,16,,exception table,,,0,
+0x0049262c,16,,exception table,,,0,
+0x0049263c,16,,exception table,,,0,
+0x0049264c,16,,exception table,,,0,
+0x0049265c,16,,exception table,,,0,
+0x0049266c,16,,exception table,,,0,
+0x0049267c,16,,exception table,,,0,
+0x0049268c,16,,exception table,,,0,
+0x0049269c,16,,exception table,,,0,
+0x004926ac,2312,,exception table,,unit_0041f194.cpp,1,0x0041f194
+0x00492fb4,16,,data,,cFrameSet.cpp,2,0x00422940 0x004229c3
+0x00492fc4,32,,vtable,cAbstractPane,cAbstractPane.cpp,3,0x004230e4 0x0042313a 0x004231bf
+0x00492fe4,16,,exception table,,,0,
+0x00492ff4,16,,exception table,,,0,
+0x00493004,56,,exception table,,cWorksheetPane.cpp,1,0x00423268
+0x0049303c,16,,exception table,,cWorksheetPane.cpp,0,
+0x0049304c,32,,exception table,,cWorksheetPane.cpp,1,0x004233dc
+0x0049306c,16,,exception table,,cWorksheetPane.cpp,0,
+0x0049307c,20,,exception table,,cWorksheetPane.cpp,1,0x004234b8
+0x00493090,16,,exception table,,cWorksheetPane.cpp,0,
+0x004930a0,20,,exception table,,cWorksheetPane.cpp,1,0x00423756
+0x004930b4,16,,exception table,,cWorksheetPane.cpp,0,
+0x004930c4,16,,exception table,,cWorksheetPane.cpp,0,
+0x004930d4,56,,exception table,,cWorksheetPane.cpp,1,0x00423ec3
+0x0049310c,16,,exception table,,cWorksheetPane.cpp,0,
+0x0049311c,32,,exception table,,cWorksheetPane.cpp,1,0x0042450c
+0x0049313c,16,,exception table,,cWorksheetPane.cpp,0,
+0x0049314c,32,,exception table,,cWorksheetPane.cpp,1,0x00424571
+0x0049316c,16,,exception table,,cWorksheetPane.cpp,0,
+0x0049317c,32,,exception table,,cWorksheetPane.cpp,1,0x004245d6
+0x0049319c,16,,exception table,,cWorksheetPane.cpp,0,
+0x004931ac,32,,exception table,,cWorksheetPane.cpp,1,0x004246be
+0x004931cc,4,4,data,,cWorksheetPane.cpp,1,0x00424944
+0x004931d0,16,,exception table,,cWorksheetPane.cpp,0,
+0x004931e0,32,,exception table,,cWorksheetPane.cpp,1,0x00424b27
+0x00493200,16,,exception table,,cWorksheetPane.cpp,0,
+0x00493210,32,,exception table,,cWorksheetPane.cpp,1,0x0042503e
+0x00493230,16,,exception table,,cWorksheetPane.cpp,0,
+0x00493240,44,,exception table,,cWorksheetPane.cpp,1,0x004255ba
+0x0049326c,32,,vtable,cWorksheetPane,cWorksheetPane.cpp,2,0x00423268 0x004233dc
+0x0049328c,16,,exception table,,,0,
+0x0049329c,20,,exception table,,CWGadgetDragger.cpp,1,0x00426878
+0x004932b0,16,,exception table,,CWGadgetDragger.cpp,0,
+0x004932c0,20,,exception table,,CWGadgetDragger.cpp,1,0x00426b94
+0x004932d4,16,,exception table,,CWGadgetDragger.cpp,0,
+0x004932e4,16,,exception table,,CWGadgetDragger.cpp,0,
+0x004932f4,16,,exception table,,CWGadgetDragger.cpp,0,
+0x00493304,68,,exception table,,CWGadgetDragger.cpp,1,0x00426df7
+0x00493348,16,,exception table,,CWGadgetDragger.cpp,0,
+0x00493358,20,,exception table,,CWGadgetDragger.cpp,1,0x004272f7
+0x0049336c,16,,exception table,,CWGadgetDragger.cpp,0,
+0x0049337c,32,,exception table,,CWGadgetDragger.cpp,1,0x004277d9
+0x0049339c,16,,exception table,,CWGadgetDragger.cpp,0,
+0x004933ac,32,,exception table,,CWGadgetDragger.cpp,1,0x0042795e
+0x004933cc,32,,exception table,,,0,
+0x004933ec,16,,exception table,,,0,
+0x004933fc,44,,exception table,,FList.cpp,1,0x00427cc9
+0x00493428,32,,exception table,,FList.cpp,0,
+0x00493448,16,,exception table,,FList.cpp,0,
+0x00493458,44,,exception table,,FList.cpp,1,0x00427e91
+0x00493484,32,,exception table,,FList.cpp,0,
+0x004934a4,16,,exception table,,FList.cpp,0,
+0x004934b4,56,,exception table,,FList.cpp,1,0x004280f5
+0x004934ec,8,,vtable,FList,FList.cpp,19,0x004121b9 0x00412297 0x00412838 0x004130d0 0x00413375 0x004139db 0x00413b58 0x00413c22
+0x00493500,20,,vtable,cKnotUpdateElement,FList.cpp,2,0x004280f5 0x004284f1
+0x00493520,20,,vtable,cConnectionSegmentUpdateElement,FList.cpp,2,0x00427e91 0x004288ac
+0x00493540,8,,vtable,FTElement<cOffscreenUpdateElement>,FList.cpp,3,0x00427cc9 0x00427e91 0x004280f5
+0x00493554,20,,vtable,cOffscreenUpdateElement,FList.cpp,3,0x00427cc9 0x00427e91 0x004280f5
+0x00493574,20,,vtable,cGadgetUpdateElement,,2,0x00427cc9 0x00428aba
+0x00493594,8,,vtable,FTList<cOffscreenUpdateElement>,,5,0x00426878 0x00426b94 0x00426df7 0x004272f7 0x004277d9
+0x004935a8,8,,vtable,cOffscreenUpdateList,,5,0x00426878 0x00426b94 0x00426df7 0x004272f7 0x004277d9
+0x004935b0,4,,string,Fit,CStdWinFitRectDialog.cpp,1,0x0042932b
+0x004935b4,8,,string,FitSize,CStdWinFitRectDialog.cpp,2,0x004298b9 0x00429ad6
+0x004935bc,16,,exception table,,CStdWinFitRectDialog.cpp,0,
+0x004935cc,20,,exception table,,CStdWinFitRectDialog.cpp,1,0x0042932b
+0x004935e0,16,,exception table,,CStdWinFitRectDialog.cpp,0,
+0x004935f0,20,,exception table,,CStdWinFitRectDialog.cpp,1,0x00429591
+0x00493604,15,,string,Nothing to fit,CStdWinFitRectDialog.cpp,1,0x004294fe
+0x00493613,49,,string,Your widget is already fit to any Win...,CStdWinFitRectDialog.cpp,1,0x004294fe
+0x00493650,132,,vtable,CStdWinFitRectDialog,CStdWinFitRectDialog.cpp,1,0x00429591
+0x004936e0,132,,vtable,CWrksFitDialog,CStdWinFitRectDialog.cpp,1,0x0042932b
+0x00493764,8,,data,,CAboutWnd.cpp,1,0x00429bc4
+0x0049376c,128,,data,,CAboutWnd.cpp,0,
+0x004937ec,16,,exception table,,CAboutWnd.cpp,0,
+0x004937fc,20,,exception table,,CAboutWnd.cpp,1,0x00429bf2
+0x00493810,88,,exception table,,CAboutWnd.cpp,0,
+0x00493868,16,,exception table,,CAboutWnd.cpp,0,
+0x00493878,32,,exception table,,CAboutWnd.cpp,1,0x00429ca5
+0x00493898,15,,string,AfxFrameOrView,CAboutWnd.cpp,1,0x00429ca5
+0x004938a7,22,,string,About Widget Workshop,CAboutWnd.cpp,1,0x00429ca5
+0x004938cc,112,,vtable,CAboutWnd,CAboutWnd.cpp,1,0x00429ca5
+0x0049393c,28,,exception table,,,0,
+0x00493958,16,,exception table,,,0,
+0x00493968,16,,exception table,,,0,
+0x00493978,16,,exception table,,,0,
+0x00493988,76,,exception table,,,0,
+0x004939d4,16,,exception table,,,0,
+0x004939e4,92,,exception table,,cIntro.cpp,1,0x0042b07c
+0x00493a40,14,,string,NoIntroPlease,cIntro.cpp,1,0x0042b07c
+0x00493a4e,12,,string,wwintro.dll,cIntro.cpp,1,0x0042b07c
+0x00493a5a,7,,string,AfxWnd,cIntro.cpp,1,0x0042b07c
+0x00493a61,15,,data,,cIntro.cpp,1,0x0042b07c
+0x00493a70,132,,vtable,CIntroDialog,cIntro.cpp,1,0x0042b07c
+0x00493af4,258,,data,,cPuzzleDlg.cpp,1,0x0042cef8
+0x00493bf6,80,,string,Do you really want to mark all puzzle...,cPuzzleDlg.cpp,1,0x0042d01e
+0x00493c46,16,,exception table,,cPuzzleDlg.cpp,0,
+0x00493c56,32,,exception table,,cPuzzleDlg.cpp,1,0x0042d284
+0x00493c76,132,,vtable,cPuzzleDlg,cPuzzleDlg.cpp,1,0x0042d284
+0x00493cfc,16,,exception table,,,0,
+0x00493d0c,16,,exception table,,,0,
+0x00493d1c,32,,exception table,,cPuzzle.cpp,1,0x0042d5dd
+0x00493d3c,16,,exception table,,cPuzzle.cpp,0,
+0x00493d4c,32,,exception table,,cPuzzle.cpp,1,0x0042d642
+0x00493d6c,16,,exception table,,cPuzzle.cpp,0,
+0x00493d7c,32,,exception table,,cPuzzle.cpp,1,0x0042d74d
+0x00493d9c,7,,string,widget,cPuzzle.cpp,1,0x0042d3fc
+0x00493da3,5,,string,.pzl,cPuzzle.cpp,1,0x0042d3fc
+0x00493da8,7,,string,puzzle,cPuzzle.cpp,1,0x0042d5b3
+0x00493dbc,4,,vtable,cPuzzle,cPuzzle.cpp,2,0x0042d3fc 0x0042d487
+0x00493dc0,5,,string,Done,CWBmpButton.cpp,2,0x0042d82d 0x0042d915
+0x00493dc5,19,,data,,CWBmpButton.cpp,1,0x0042d82d
+0x00493dd8,4,4,data,,CWBmpButton.cpp,4,0x00424778 0x004254ba 0x0042febc 0x00431281
+0x00493ddc,1,1,data,,CWBmpButton.cpp,8,0x00418e92 0x0041acb9 0x004305f2 0x00430d2c 0x00433e52 0x0043d209 0x0043dc4a 0x0045b51e
+0x00493ddd,1,1,data,,CWBmpButton.cpp,11,0x004305f2 0x00430d2c 0x004359f7 0x004402cc 0x004403ea 0x004404a8 0x0044073f 0x00440787
+0x00493dde,2,2,data,,CWBmpButton.cpp,28,0x00414b7e 0x00414d0d 0x004234b8 0x00423756 0x0042385d 0x00424778 0x00424944 0x0042498f
+0x00493de0,4,4,data,,CWBmpButton.cpp,3,0x00430fb2 0x00432c05 0x00432c92
+0x00493de4,4,4,data,,CWBmpButton.cpp,2,0x00430536 0x00430f63
+0x00493de8,16,,exception table,,CWBmpButton.cpp,0,
+0x00493df8,32,,exception table,,CWBmpButton.cpp,1,0x0042e0ff
+0x00493e18,32,,exception table,,CWBmpButton.cpp,0,
+0x00493e38,16,,exception table,,CWBmpButton.cpp,0,
+0x00493e48,16,,exception table,,CWBmpButton.cpp,0,
+0x00493e58,68,,exception table,,CWBmpButton.cpp,1,0x0042e880
+0x00493e9c,16,,exception table,,CWBmpButton.cpp,0,
+0x00493eac,32,,exception table,,CWBmpButton.cpp,1,0x0042ebc5
+0x00493ecc,16,,exception table,,CWBmpButton.cpp,0,
+0x00493edc,32,,exception table,,CWBmpButton.cpp,1,0x0042ec53
+0x00493efc,4,4,data,,CWBmpButton.cpp,1,0x0042ecea
+0x00493f00,16,,exception table,,CWBmpButton.cpp,0,
+0x00493f10,32,,exception table,,CWBmpButton.cpp,1,0x0042ecea
+0x00493f30,16,,exception table,,CWBmpButton.cpp,0,
+0x00493f40,20,,exception table,,CWBmpButton.cpp,1,0x0042f419
+0x00493f54,28,,exception table,,CWBmpButton.cpp,0,
+0x00493f70,20,,exception table,,CWBmpButton.cpp,1,0x0042f592
+0x00493f84,32,,exception table,,CWBmpButton.cpp,0,
+0x00493fa4,16,,exception table,,CWBmpButton.cpp,0,
+0x00493fb4,44,,exception table,,CWBmpButton.cpp,1,0x0042fb3b
+0x00493fe0,8,,data,,CWBmpButton.cpp,1,0x0042fcc2
+0x00493fe8,224,,data,,CWBmpButton.cpp,0,
+0x004940c8,16,,exception table,,CWBmpButton.cpp,0,
+0x004940d8,20,,exception table,,CWBmpButton.cpp,1,0x00430172
+0x004940ec,16,,exception table,,CWBmpButton.cpp,0,
+0x004940fc,20,,exception table,,CWBmpButton.cpp,1,0x00430536
+0x00494110,32,,exception table,,CWBmpButton.cpp,0,
+0x00494130,20,,exception table,,CWBmpButton.cpp,1,0x004305f2
+0x00494144,32,,data,,CWBmpButton.cpp,0,
+0x00494164,16,,data,,CWBmpButton.cpp,0,
+0x00494174,36,,data,,CWBmpButton.cpp,0,
+0x00494198,100,,data,,CWBmpButton.cpp,0,
+0x004941fc,44,,data,,CWBmpButton.cpp,0,
+0x00494228,68,,data,,CWBmpButton.cpp,0,
+0x0049426c,32,,data,,CWBmpButton.cpp,0,
+0x0049428c,32,,data,,CWBmpButton.cpp,1,0x00431281
+0x004942ac,16,,data,,CWBmpButton.cpp,1,0x00431281
+0x004942bc,208,,data,,CWBmpButton.cpp,1,0x00431281
+0x0049438c,96,,data,,CWBmpButton.cpp,1,0x00431281
+0x004943ec,32,,exception table,,CWBmpButton.cpp,0,
+0x0049440c,20,,exception table,,CWBmpButton.cpp,1,0x00431281
+0x00494420,12,,string,Small Fonts,CWBmpButton.cpp,1,0x0042db12
+0x0049442c,7,,string,AfxWnd,CWBmpButton.cpp,1,0x0042fb3b
+0x00494433,13,,data,,CWBmpButton.cpp,1,0x00431281
+0x00494440,16,,vtable,CWStaticText,CWBmpButton.cpp,1,0x00430fb2
+0x0049445c,12,,vtable,CWTrayToolbar,CWBmpButton.cpp,1,0x00430fb2
+0x00494474,12,,vtable,CWScrollNumber,CWBmpButton.cpp,1,0x00430fb2
+0x0049448c,20,,vtable,CWBmpPushButton,CWBmpButton.cpp,1,0x00430fb2
+0x004944ac,116,,vtable,CWidgetTbar,CWBmpButton.cpp,1,0x00430fb2
+0x0049452c,116,,vtable,CWTbar,CWBmpButton.cpp,2,0x0042fa33 0x0042fab2
+0x004945ac,4,,vtable,CWGrayTraySlot,CWBmpButton.cpp,1,0x0042f419
+0x004945bc,4,,vtable,CWTraySlot,CWBmpButton.cpp,2,0x0042e001 0x0042e046
+0x004945cc,16,,vtable,CWBmpButton,CWBmpButton.cpp,2,0x0042db7c 0x0042dbbb
+0x004945e8,12,,vtable,CWToolbarElement,CWBmpButton.cpp,2,0x0042db7c 0x00430fb2
+0x004945f4,8,,data,,CWBmpButton.cpp,1,0x00433010
+0x004945fc,608,,data,,CWBmpButton.cpp,0,
+0x0049485c,16,,exception table,,CWBmpButton.cpp,0,
+0x0049486c,32,,exception table,,CWBmpButton.cpp,1,0x0043308b
+0x0049488c,8,,data,,CWBmpButton.cpp,1,0x0043322b
+0x00494894,32,,data,,CWBmpButton.cpp,0,
+0x004948b4,16,,exception table,,CWBmpButton.cpp,0,
+0x004948c4,20,,exception table,,CWBmpButton.cpp,1,0x00433235
+0x004948d8,16,,exception table,,CWBmpButton.cpp,0,
+0x004948e8,49,,exception table,,CWBmpButton.cpp,1,0x0043353a
+0x00494919,19,,string,No3DControlsPlease,CWBmpButton.cpp,1,0x0043308b
+0x0049492c,5,,string,"%s,0",CWBmpButton.cpp,1,0x0043308b
+0x00494931,19,,string,Widget\DefaultIcon,CWBmpButton.cpp,1,0x0043308b
+0x00494944,5,,string,.HLP,CWBmpButton.cpp,1,0x004333f5
+0x00494949,1,,data,,CWBmpButton.cpp,1,0x004333f5
+0x0049494a,1,,data,,CWBmpButton.cpp,1,0x004333f5
+0x0049494b,96,,string,Can't find help file It should be in ...,CWBmpButton.cpp,1,0x004333f5
+0x004949b8,132,,vtable,CAboutDlg,CWBmpButton.cpp,1,0x004331ff
+0x00494a48,124,,vtable,CWidgetApp,CWBmpButton.cpp,2,0x0043301a 0x0043304c
+0x00494ac4,16,,exception table,,,0,
+0x00494ad4,32,,exception table,,CWidgetDoc.cpp,1,0x004336c0
+0x00494af4,24,,data,,CWidgetDoc.cpp,3,0x0043308b 0x00433706 0x0043380c
+0x00494b0c,1,,data,,CWidgetDoc.cpp,1,0x0043380c
+0x00494b0d,8,,data,,CWidgetDoc.cpp,1,0x00433710
+0x00494b15,160,,data,,CWidgetDoc.cpp,0,
+0x00494bb5,11,,string,CWidgetDoc,CWidgetDoc.cpp,0,
+0x00494bcc,128,,vtable,CWidgetDoc,CWidgetDoc.cpp,2,0x0043371a 0x0043373b
+0x00494c4c,16,,exception table,,,0,
+0x00494c5c,32,,exception table,,CWidgetView.cpp,1,0x0043388c
+0x00494c7c,24,,data,,CWidgetView.cpp,3,0x0043308b 0x004338d2 0x00434bcc
+0x00494c94,1,,data,,CWidgetView.cpp,1,0x00434bcc
+0x00494c95,8,,data,,CWidgetView.cpp,1,0x004338dc
+0x00494c9d,672,,data,,CWidgetView.cpp,0,
+0x00494f3d,32,,exception table,,CWidgetView.cpp,0,
+0x00494f5d,16,,exception table,,CWidgetView.cpp,0,
+0x00494f6d,44,,exception table,,CWidgetView.cpp,1,0x004338e6
+0x00494f99,16,,exception table,,CWidgetView.cpp,0,
+0x00494fa9,35,,exception table,,CWidgetView.cpp,1,0x00433afa
+0x00494fcc,4,4,data,,CWidgetView.cpp,1,0x00433e52
+0x00494fd0,16,,exception table,,CWidgetView.cpp,0,
+0x00494fe0,32,,exception table,,CWidgetView.cpp,1,0x004341c0
+0x00495000,16,,exception table,,CWidgetView.cpp,0,
+0x00495010,32,,exception table,,CWidgetView.cpp,1,0x0043473a
+0x00495030,16,,exception table,,CWidgetView.cpp,0,
+0x00495040,20,,exception table,,CWidgetView.cpp,1,0x0043480e
+0x00495054,12,,string,CWidgetView,CWidgetView.cpp,0,
+0x00495060,27,,string,Failed to create worksheet,CWidgetView.cpp,0,
+0x0049507b,27,,string,Failed to create worksheet,CWidgetView.cpp,1,0x004340f0
+0x004950a4,20,,vtable,CFont,CWidgetView.cpp,4,0x004179a6 0x00417df8 0x00430fb2 0x00434c2f
+0x004950c4,20,,vtable,CGroupBox,CWidgetView.cpp,2,0x00430fb2 0x004338e6
+0x004950e4,16,,vtable,CWBmpRadioButton,CWidgetView.cpp,3,0x00430fb2 0x00432d65 0x004338e6
+0x00495100,116,,vtable,CMainTbar,CWidgetView.cpp,1,0x004338e6
+0x00495180,184,,vtable,CWidgetView,CWidgetView.cpp,2,0x004338e6 0x00433afa
+0x00495238,16,,exception table,,,0,
+0x00495248,32,,exception table,,CMainFrame.cpp,1,0x0043573c
+0x00495268,24,,data,,CMainFrame.cpp,3,0x0043308b 0x00435782 0x00435bd6
+0x00495280,1,,data,,CMainFrame.cpp,1,0x00435bd6
+0x00495281,8,,data,,CMainFrame.cpp,1,0x0043578c
+0x00495289,320,,data,,CMainFrame.cpp,0,
+0x004953c9,11,,string,CMainFrame,CMainFrame.cpp,0,
+0x00495472,1,,data,,CMainFrame.cpp,1,0x00435b2b
+0x00495473,13,,data,,CMainFrame.cpp,1,0x00435b2b
+0x00495480,172,,vtable,CMainFrame,CMainFrame.cpp,2,0x00435796 0x00435805
+0x0049552c,528,,data,,unit_00435c60.cpp,2,0x00435c60 0x00435c93
+0x0049573c,16,,exception table,,,0,
+0x0049574c,32,,exception table,,FElement.cpp,1,0x0043604e
+0x0049576c,16,,exception table,,FElement.cpp,0,
+0x0049577c,44,,exception table,,FElement.cpp,1,0x004361cc
+0x004957a8,8,,vtable,FElement,,7,0x00412297 0x004130d0 0x00413375 0x00427cc9 0x00427e91 0x004280f5 0x0043645a
+0x004957b0,1028,,data,,unit_0043649c.cpp,1,0x00436519
+0x00495bb4,1028,,data,,unit_0043649c.cpp,1,0x00436747
+0x00495fb8,16,,exception table,,,0,
+0x00495fc8,32,,exception table,,CWinGDib.cpp,1,0x004368a6
+0x00495fe8,16,,exception table,,CWinGDib.cpp,0,
+0x00495ff8,32,,exception table,,CWinGDib.cpp,1,0x00436bb3
+0x00496018,16,,exception table,,CWinGDib.cpp,0,
+0x00496028,47,,exception table,,CWinGDib.cpp,1,0x00437631
+0x00496057,20,,string,Allow16ColorsPlease,CWinGDib.cpp,1,0x004368a6
+0x0049606b,115,,string,Your display is currently in 16-color...,CWinGDib.cpp,1,0x004368a6
+0x004960de,16,,string,Widget Workshop,CWinGDib.cpp,1,0x004368a6
+0x004960ee,25,,string,NoWarnNon256ColorsPlease,CWinGDib.cpp,1,0x004368a6
+0x00496107,127,,string,Your display is currently in 16-color...,CWinGDib.cpp,1,0x004368a6
+0x00496186,16,,string,Widget Workshop,CWinGDib.cpp,1,0x004368a6
+0x00496196,25,,string,NoWarnNon256ColorsPlease,CWinGDib.cpp,1,0x004368a6
+0x004961af,124,,string,Your display is not in 256-color mode...,CWinGDib.cpp,1,0x004368a6
+0x0049622b,16,,string,Widget Workshop,CWinGDib.cpp,1,0x004368a6
+0x0049623b,17,,string,MonochromePlease,CWinGDib.cpp,1,0x004368a6
+0x0049624c,21,,string,Out of memory. Sorry,CWinGDib.cpp,1,0x00436c3d
+0x004962d4,68,,vtable,CWinGDib,CWinGDib.cpp,3,0x00436dd4 0x00436fd5 0x0043720c
+0x00496324,28,,vtable,CWReadOnlyUnpackedSprite,CWinGDib.cpp,2,0x00436dd4 0x0043720c
+0x0049634c,36,,vtable,CWUnpackedSprite,CWinGDib.cpp,2,0x00436dd4 0x0043720c
+0x00496370,4,4,data,,CWResPic.cpp,6,0x00438b60 0x00438bb2 0x00438c3c 0x00438c96 0x00438d0c 0x00438db5
+0x00496374,4,4,data,,CWResPic.cpp,3,0x00438b60 0x00438d0c 0x00438db5
+0x00496378,4,4,data,,CWResPic.cpp,3,0x00438c96 0x00438d0c 0x00438db5
+0x0049637c,4,4,data,,CWResPic.cpp,3,0x00438bb2 0x00438d0c 0x00438db5
+0x00496380,4,4,data,,CWResPic.cpp,3,0x00438c3c 0x00438d0c 0x00438db5
+0x00496384,11,,string,WING32.DLL,CWResPic.cpp,1,0x00438d0c
+0x0049638f,13,,string,WinGCreateDC,CWResPic.cpp,1,0x00438d0c
+0x0049639c,17,,string,WinGCreateBitmap,CWResPic.cpp,1,0x00438d0c
+0x004963ad,23,,string,WinGRecommendDIBFormat,CWResPic.cpp,1,0x00438d0c
+0x004963c4,11,,string,WinGBitBlt,CWResPic.cpp,1,0x00438d0c
+0x004963cf,13,,string,NoWinGPlease,CWResPic.cpp,1,0x00438dfa
+0x004963dc,14,,string,UseWinGPlease,CWResPic.cpp,1,0x00438dfa
+0x004963ea,40,,string,This program needs either WinG or Win32,CWResPic.cpp,1,0x00438dfa
+0x00496420,12,,vtable,CWSprite,CWResPic.cpp,3,0x00436dd4 0x0043720c 0x00438fe4
+0x00496438,28,,vtable,CWResPic,CWResPic.cpp,1,0x00438ea5
+0x00496454,16,,exception table,,,0,
+0x00496464,32,,exception table,,CWInputTool.cpp,1,0x00439237
+0x00496484,16,,exception table,,CWInputTool.cpp,0,
+0x00496494,44,,exception table,,CWInputTool.cpp,1,0x004395f5
+0x004964c0,40,,vtable,CWorksheetDragTool,CWInputTool.cpp,3,0x00439237 0x00439580 0x00439a12
+0x004964f4,40,,vtable,CWInputTool,CWInputTool.cpp,2,0x004390b4 0x00439ac6
+0x00496528,40,,vtable,CWPlaceGadgetTool,CWInputTool.cpp,2,0x00439237 0x00439580
+0x00496550,16,,exception table,,,0,
+0x00496560,20,,exception table,,CWCursor.cpp,1,0x00439d73
+0x00496574,64,,data,,CDitheredBrush.cpp,1,0x00439f8a
+0x004965b4,4,4,data,,CDitheredBrush.cpp,1,0x00439f8a
+0x004965b8,4,4,data,,CDitheredBrush.cpp,1,0x00439f8a
+0x004965bc,16,,exception table,,CDitheredBrush.cpp,0,
+0x004965cc,32,,exception table,,CDitheredBrush.cpp,1,0x0043a226
+0x004965ec,20,,vtable,CBitmap,CDitheredBrush.cpp,2,0x0043a226 0x0043a3d2
+0x0049660c,20,,vtable,CDitheredBrush,CDitheredBrush.cpp,1,0x0043a226
+0x00496620,8,8,data,,CDitheredBrush.cpp,2,0x0043b7ca 0x0043c470
+0x00496628,16,,exception table,,CDitheredBrush.cpp,0,
+0x00496638,20,,exception table,,CDitheredBrush.cpp,1,0x0043a489
+0x0049664c,16,,exception table,,CDitheredBrush.cpp,0,
+0x0049665c,16,,exception table,,CDitheredBrush.cpp,0,
+0x0049666c,16,,exception table,,CDitheredBrush.cpp,0,
+0x0049667c,16,,exception table,,CDitheredBrush.cpp,0,
+0x0049668c,104,,exception table,,CDitheredBrush.cpp,1,0x0043b010
+0x004966f4,16,,exception table,,CDitheredBrush.cpp,0,
+0x00496704,20,,exception table,,CDitheredBrush.cpp,1,0x0043bb96
+0x00496718,16,,exception table,,CDitheredBrush.cpp,0,
+0x00496728,16,,exception table,,CDitheredBrush.cpp,0,
+0x00496738,56,,exception table,,CDitheredBrush.cpp,1,0x0043c470
+0x00496770,16,,exception table,,,0,
+0x00496780,20,,exception table,,cKnot.cpp,1,0x0043cc9b
+0x00496794,16,,exception table,,cKnot.cpp,0,
+0x004967a4,32,,exception table,,cKnot.cpp,1,0x0043d0c4
+0x004967c4,16,,exception table,,cKnot.cpp,0,
+0x004967d4,32,,exception table,,cKnot.cpp,1,0x0043d946
+0x004967f4,16,,exception table,,cKnot.cpp,0,
+0x00496804,32,,exception table,,cKnot.cpp,1,0x0043da08
+0x00496824,16,,exception table,,cKnot.cpp,0,
+0x00496834,32,,exception table,,cKnot.cpp,1,0x0043daca
+0x00496854,16,,exception table,,cKnot.cpp,0,
+0x00496864,32,,exception table,,cKnot.cpp,1,0x0043db97
+0x00496884,256,,data,,cKnot.cpp,1,0x0043dd54
+0x00496984,16,,exception table,,cKnot.cpp,0,
+0x00496994,16,,exception table,,cKnot.cpp,0,
+0x004969a4,16,,exception table,,cKnot.cpp,0,
+0x004969b4,67,,exception table,,cKnot.cpp,1,0x0043deda
+0x004969f7,1,,data,,cKnot.cpp,1,0x0043dd54
+0x004969f8,1,,data,,cKnot.cpp,1,0x0043dd54
+0x004969f9,29,,string,Import from Wave format file,cKnot.cpp,1,0x0043deda
+0x00496a16,19,,string,Wave files (*.wav),cKnot.cpp,1,0x0043deda
+0x00496a30,4,,string,WAV,cKnot.cpp,1,0x0043deda
+0x00496a34,3,,data,,cKnot.cpp,1,0x0043deda
+0x00496a37,17,,string, Can`t open file,cKnot.cpp,1,0x0043deda
+0x00496a48,17,,string, Bad file format,cKnot.cpp,1,0x0043deda
+0x00496a59,30,,string, Can't import non-8 bit sound,cKnot.cpp,1,0x0043deda
+0x00496a78,16,,data,,unit_0043e170.cpp,1,0x0043e170
+0x00496a88,4,4,data,,unit_0043e170.cpp,3,0x0043e2db 0x0043e411 0x0043e446
+0x00496a8c,448,,data,,unit_0043e170.cpp,1,0x0043e2db
+0x00496c4c,4,,data,,unit_0043e474.cpp,1,0x0043e4a4
+0x00496c50,4,4,data,,HWaveOut.cpp,7,0x0043f1a5 0x0043f39f 0x0043f5b8 0x0043f799 0x0043f7c3 0x0043f8b8 0x0043f8c4
+0x00496c54,4,4,data,,HWaveOut.cpp,3,0x0043edce 0x0043f1a5 0x0043f5b8
+0x00496c58,4,4,data,,HWaveOut.cpp,6,0x0043e7f7 0x0043e88c 0x0043ea58 0x0043f1a5 0x0043f39f 0x0043f48e
+0x00496c5c,4,4,data,,HWaveOut.cpp,3,0x0043e660 0x0043f1a5 0x0043f8c4
+0x00496c60,4,4,data,,HWaveOut.cpp,3,0x0043f1a5 0x0043f5b8 0x0043f799
+0x00496c64,4,4,data,,HWaveOut.cpp,3,0x0043edce 0x004402cc 0x004404a8
+0x00496c68,4,4,data,,HWaveOut.cpp,2,0x0043ea58 0x0043edce
+0x00496c6c,4,4,data,,HWaveOut.cpp,3,0x0043ea58 0x0043edce 0x0043f1a5
+0x00496c70,4,4,data,,HWaveOut.cpp,2,0x0043edce 0x0043f8be
+0x00496c74,8,,string,general,HWaveOut.cpp,1,0x0043edce
+0x00496c7c,8,,string,default,HWaveOut.cpp,2,0x0043e578 0x0043edce
+0x00496c84,20,,string,Widget Sound System,HWaveOut.cpp,2,0x0043ea58 0x0043edce
+0x00496c98,4,4,data,,HWaveOut.cpp,4,0x0043e97c 0x0043ea58 0x0043ed89 0x0043f1a5
+0x00496c9c,9,,string,hwaveout,HWaveOut.cpp,1,0x0043e97c
+0x00496ca8,4,4,data,,HWaveOut.cpp,1,0x0043e97c
+0x00496cac,4,,data,,HWaveOut.cpp,1,0x0043ea58
+0x00496cb0,4,4,data,,HWaveOut.cpp,1,0x0043ea58
+0x00496cb4,8,4,data,,HWaveOut.cpp,1,0x0043ea58
+0x00496cbc,27,,string,Subsequent play positions ,HWaveOut.cpp,1,0x0043ea58
+0x00496dbc,32,,exception table,,HWaveOut.cpp,0,
+0x00496ddc,16,,exception table,,HWaveOut.cpp,0,
+0x00496dec,16,,exception table,,HWaveOut.cpp,0,
+0x00496dfc,68,,exception table,,HWaveOut.cpp,1,0x0043ea58
+0x00496e40,4,,data,,HWaveOut.cpp,1,0x0043f1a5
+0x00496e44,4,4,data,,HWaveOut.cpp,1,0x0043f1a5
+0x00496e48,8,4,data,,HWaveOut.cpp,1,0x0043f1a5
+0x00496e50,16,,exception table,,HWaveOut.cpp,0,
+0x00496e60,108,,exception table,,HWaveOut.cpp,1,0x0043f94e
+0x00496ecc,40,,data,,HWaveOut.cpp,1,0x0043e97c
+0x00496ef4,4,,string,%i ,HWaveOut.cpp,1,0x0043ea58
+0x00496ef8,14,,string,NoSoundPlease,HWaveOut.cpp,1,0x0043edce
+0x00496f06,14,,string,WaveOutDevice,HWaveOut.cpp,1,0x0043edce
+0x00496f14,12,,string,ShowDevices,HWaveOut.cpp,1,0x0043edce
+0x00496f20,17,,string,Device name: %s ,HWaveOut.cpp,1,0x0043edce
+0x00496f31,15,,string,not compatible,HWaveOut.cpp,1,0x0043edce
+0x00496f40,26,,string,Incompatible sound driver,HWaveOut.cpp,1,0x0043edce
+0x00496f5a,13,,string,No Low Level,HWaveOut.cpp,1,0x0043edce
+0x00496f67,18,,string,SimpleSoundPlease,HWaveOut.cpp,1,0x0043edce
+0x00496f79,28,,string,Low level sound is disabled,HWaveOut.cpp,1,0x0043edce
+0x00496f95,14,,string,SamplesPerSec,HWaveOut.cpp,1,0x0043edce
+0x00496fa3,6,,string,Remix,HWaveOut.cpp,1,0x0043edce
+0x00496fa9,12,,string,GoodWavePos,HWaveOut.cpp,1,0x0043edce
+0x00496fb5,11,,string,WaveBlocks,HWaveOut.cpp,1,0x0043edce
+0x00496fc0,13,,string,WaveBlockLen,HWaveOut.cpp,1,0x0043edce
+0x00496fcd,74,,string,Remix=%i GoodWavePos=%i SamplesPer11K...,HWaveOut.cpp,1,0x0043edce
+0x004970b8,16,,exception table,,,0,
+0x004970c8,20,,exception table,,PowTab.cpp,1,0x0043fb5b
+0x004970dc,4,4,data,,unit_0043fd1c.cpp,2,0x0043fd4a 0x0043fe8d
+0x004970e0,2,2,data,,unit_0043fd1c.cpp,2,0x0043fd4a 0x0043fe8d
+0x004970e2,2,2,data,,unit_0043fd1c.cpp,2,0x0043fd4a 0x0043fe8d
+0x004970e4,4,4,data,,unit_0043fd1c.cpp,1,0x0043fd4a
+0x004970e8,2,,data,,unit_0043fd1c.cpp,1,0x0043fd4a
+0x004970ea,2,,data,,unit_0043fd1c.cpp,1,0x0043fe8d
+0x004970ec,4,,data,,unit_0043fd1c.cpp,1,0x0043fe8d
+0x004970f0,72,,data,,unit_0043fd1c.cpp,1,0x0043fe8d
+0x00497138,11,,data,,unit_0043fd1c.cpp,2,0x0043fd4a 0x0043fe8d
+0x00497143,7361,,data,,unit_0043fd1c.cpp,1,0x0043fd4a
+0x00498e04,4,4,data,,,3,0x004106b0 0x00423268 0x004233dc
+0x00498e08,1,1,data,,cHeart.cpp,17,0x00440144 0x0044028e 0x004402bd 0x004402cc 0x00440352 0x00440384 0x004403cf 0x004403ea
+0x00498e09,5,,string,RIFF,cHeart.cpp,1,0x004404a8
+0x00498e0d,36,4,data,,cHeart.cpp,1,0x004404a8
+0x00498e31,4,4,data,,cHeart.cpp,1,0x004404a8
+0x00498e35,32,,exception table,,cHeart.cpp,0,
+0x00498e55,32,,exception table,,cHeart.cpp,0,
+0x00498e75,32,,exception table,,cHeart.cpp,0,
+0x00498e95,44,,exception table,,cHeart.cpp,1,0x004404a8
+0x00498ec1,14,,string,NoSoundPlease,cHeart.cpp,1,0x00440144
+0x00498ed0,2,2,data,,cHeart.cpp,2,0x00440880 0x00440c19
+0x00498ed2,4,,data,,cHeart.cpp,1,0x00440c8a
+0x00498ed6,4,,data,,cHeart.cpp,1,0x00440c8a
+0x00498eda,4,,data,,cHeart.cpp,1,0x00440c8a
+0x00498ede,116,,data,,cHeart.cpp,1,0x00440c8a
+0x00498f52,16,,exception table,,cHeart.cpp,0,
+0x00498f62,44,,exception table,,cHeart.cpp,1,0x00440880
+0x00498f8e,84,,vtable,cHeart,cHeart.cpp,3,0x0044092f 0x00440ab3 0x00440c19
+0x00498ff0,84,,vtable,cAdder,cAdder.cpp,2,0x00440e20 0x00440e69
+0x00499044,16,,exception table,,,0,
+0x00499054,44,,exception table,,cAndGate.cpp,1,0x00440f2c
+0x00499080,84,,vtable,cAndGate,cAndGate.cpp,3,0x00440fd7 0x0044115f 0x00441355
+0x004990d4,2,2,data,,cAnimalSound.cpp,2,0x00441410 0x004416d5
+0x004990d6,4,,data,,cAnimalSound.cpp,1,0x00441744
+0x004990da,16,,exception table,,cAnimalSound.cpp,0,
+0x004990ea,44,,exception table,,cAnimalSound.cpp,1,0x00441410
+0x00499116,84,,vtable,cAnimalSound,cAnimalSound.cpp,3,0x004414e1 0x00441679 0x004416d5
+0x0049916c,16,,exception table,,,0,
+0x0049917c,32,,exception table,,cAreaVolume.cpp,1,0x00441a8c
+0x0049919c,16,,exception table,,cAreaVolume.cpp,0,
+0x004991ac,32,,exception table,,cAreaVolume.cpp,1,0x004420fd
+0x004991cc,84,,vtable,cAreaVolume,cAreaVolume.cpp,3,0x00441b53 0x00441cd2 0x0044208c
+0x00499220,2,2,data,,cCoinToss.cpp,2,0x00442190 0x0044259e
+0x00499222,16,,exception table,,cCoinToss.cpp,0,
+0x00499232,32,,exception table,,cCoinToss.cpp,1,0x00442190
+0x00499252,16,,exception table,,cCoinToss.cpp,0,
+0x00499262,32,,exception table,,cCoinToss.cpp,1,0x00442788
+0x00499282,84,,vtable,cCoinToss,cCoinToss.cpp,3,0x00442223 0x0044259e 0x0044261a
+0x004992d8,6,,data,,cComparison.cpp,1,0x00442bf2
+0x004992de,16,,exception table,,cComparison.cpp,0,
+0x004992ee,44,,exception table,,cComparison.cpp,1,0x0044281c
+0x0049931a,84,,vtable,cComparison,cComparison.cpp,3,0x004428c0 0x00442a33 0x00442d0a
+0x00499370,16,,exception table,,,0,
+0x00499380,32,,exception table,,cConstant.cpp,1,0x00442e22
+0x004993a0,16,,exception table,,cConstant.cpp,0,
+0x004993b0,20,,exception table,,cConstant.cpp,1,0x004438b5
+0x004993c4,16,,data,,cConstant.cpp,1,0x00442dc4
+0x004993d4,84,,vtable,cConstant,cConstant.cpp,3,0x00443098 0x00443214 0x00443615
+0x00499428,16,,exception table,,,0,
+0x00499438,32,,exception table,,cConversion.cpp,1,0x00443994
+0x00499458,16,,exception table,,cConversion.cpp,0,
+0x00499468,32,,exception table,,cConversion.cpp,1,0x00444183
+0x00499488,84,,vtable,cConversion,cConversion.cpp,3,0x00443a5b 0x00443bdd 0x00444112
+0x004994dc,2,2,data,,cCounter.cpp,2,0x00444218 0x004444ab
+0x004994de,16,,exception table,,cCounter.cpp,0,
+0x004994ee,32,,exception table,,cCounter.cpp,1,0x00444218
+0x0049950e,16,,exception table,,cCounter.cpp,0,
+0x0049951e,32,,exception table,,cCounter.cpp,1,0x00444973
+0x0049953e,84,,vtable,cCounter,cCounter.cpp,3,0x004442e3 0x00444460 0x004444ab
+0x00499594,16,,exception table,,,0,
+0x004995a4,32,,exception table,,cDigitalClock.cpp,1,0x00444a08
+0x004995c4,16,,exception table,,cDigitalClock.cpp,0,
+0x004995d4,32,,exception table,,cDigitalClock.cpp,1,0x00445474
+0x004995f4,84,,vtable,cDigitalClock,cDigitalClock.cpp,3,0x00444ac5 0x00444c49 0x00445310
+0x00499648,2,2,data,,cDisplay10.cpp,2,0x0044550c 0x004457db
+0x0049964a,16,,exception table,,cDisplay10.cpp,0,
+0x0049965a,16,,exception table,,cDisplay10.cpp,0,
+0x0049966a,56,,exception table,,cDisplay10.cpp,1,0x0044550c
+0x004996a2,16,,exception table,,cDisplay10.cpp,0,
+0x004996b2,32,,exception table,,cDisplay10.cpp,1,0x00445b06
+0x004996d2,84,,vtable,cDisplay10,cDisplay10.cpp,3,0x00445613 0x00445790 0x004457db
+0x00499728,2,2,data,,cDisplay.cpp,2,0x00445b98 0x00445e67
+0x0049972a,16,,exception table,,cDisplay.cpp,0,
+0x0049973a,16,,exception table,,cDisplay.cpp,0,
+0x0049974a,56,,exception table,,cDisplay.cpp,1,0x00445b98
+0x00499782,16,,exception table,,cDisplay.cpp,0,
+0x00499792,32,,exception table,,cDisplay.cpp,1,0x00446470
+0x004997b2,84,,vtable,cDisplay,cDisplay.cpp,3,0x00445c9f 0x00445e1c 0x00445e67
+0x00499814,84,,vtable,cDivider,cDivider.cpp,2,0x00446504 0x0044654d
+0x00499868,6,,data,,cDropChamber.cpp,2,0x00446966 0x00446de0
+0x0049986e,6,,data,,cDropChamber.cpp,1,0x00446966
+0x00499874,6,,data,,cDropChamber.cpp,1,0x00446966
+0x0049987a,16,,exception table,,cDropChamber.cpp,0,
+0x0049988a,32,,exception table,,cDropChamber.cpp,1,0x00446614
+0x004998aa,16,,exception table,,cDropChamber.cpp,0,
+0x004998ba,20,,exception table,,cDropChamber.cpp,1,0x004470dd
+0x004998ce,4,,string,%lf,cDropChamber.cpp,1,0x0044690d
+0x004998e0,84,,vtable,cDropChamber,cDropChamber.cpp,3,0x004466e7 0x0044687d 0x00446d59
+0x00499934,2,2,data,,cDynamitePlunger.cpp,2,0x00447174 0x00447550
+0x00499936,16,,exception table,,cDynamitePlunger.cpp,0,
+0x00499946,44,,exception table,,cDynamitePlunger.cpp,1,0x00447174
+0x00499972,84,,vtable,cDynamitePlunger,cDynamitePlunger.cpp,3,0x0044722a 0x004473a7 0x00447550
+0x004999c8,16,,exception table,,,0,
+0x004999d8,32,,exception table,,cFirstThru.cpp,1,0x00447624
+0x004999f8,16,,exception table,,cFirstThru.cpp,0,
+0x00499a08,32,,exception table,,cFirstThru.cpp,1,0x00447ca4
+0x00499a28,84,,vtable,cFirstThru,cFirstThru.cpp,3,0x004476a3 0x0044786e 0x00447c3e
+0x00499a88,84,,vtable,cGate,cGate.cpp,3,0x00447d38 0x00447d67 0x00447d94
+0x00499adc,2,2,data,,cGraphicProjector.cpp,2,0x00447dcc 0x0044806a
+0x00499ade,16,,exception table,,cGraphicProjector.cpp,0,
+0x00499aee,32,,exception table,,cGraphicProjector.cpp,1,0x00447dcc
+0x00499b0e,6,,data,,cGraphicProjector.cpp,1,0x00448692
+0x00499b14,16,,exception table,,cGraphicProjector.cpp,0,
+0x00499b24,32,,exception table,,cGraphicProjector.cpp,1,0x00448692
+0x00499b44,16,,exception table,,cGraphicProjector.cpp,0,
+0x00499b54,32,,exception table,,cGraphicProjector.cpp,1,0x004487a7
+0x00499b74,84,,vtable,cGraphicProjector,cGraphicProjector.cpp,3,0x00447ea2 0x0044801f 0x0044806a
+0x00499bc8,2,2,data,,cKey.cpp,2,0x00448844 0x00448ee2
+0x00499bca,16,,exception table,,cKey.cpp,0,
+0x00499bda,32,,exception table,,cKey.cpp,1,0x00448844
+0x00499bfa,2,1,data,,cKey.cpp,1,0x00448ad0
+0x00499bfc,16,,exception table,,cKey.cpp,0,
+0x00499c0c,32,,exception table,,cKey.cpp,1,0x00448f5a
+0x00499c2c,84,,vtable,cKey,cKey.cpp,3,0x004488fa 0x00448a85 0x00448ee2
+0x00499c80,2,2,data,,cLightBulb.cpp,2,0x00448fe8 0x0044925b
+0x00499c82,16,,exception table,,cLightBulb.cpp,0,
+0x00499c92,44,,exception table,,cLightBulb.cpp,1,0x00448fe8
+0x00499cbe,84,,vtable,cLightBulb,cLightBulb.cpp,3,0x00449093 0x00449210 0x0044925b
+0x00499d14,4,,data,,cMetronome.cpp,1,0x0044982a
+0x00499d18,16,,exception table,,cMetronome.cpp,0,
+0x00499d28,32,,exception table,,cMetronome.cpp,1,0x004494ec
+0x00499d48,40,,data,,cMetronome.cpp,1,0x004497de
+0x00499d70,84,,vtable,cMetronome,cMetronome.cpp,3,0x004495ac 0x00449722 0x0044976d
+0x00499dc4,16,,exception table,,,0,
+0x00499dd4,32,,exception table,,cMiniConstant.cpp,1,0x00449b82
+0x00499df4,16,,exception table,,cMiniConstant.cpp,0,
+0x00499e04,20,,exception table,,cMiniConstant.cpp,1,0x0044a1b4
+0x00499e18,16,,data,,cMiniConstant.cpp,1,0x00449b24
+0x00499e28,84,,vtable,cMiniConstant,cMiniConstant.cpp,3,0x00449c4c 0x00449db8 0x0044a107
+0x00499e7c,2,2,data,,cMiscSound.cpp,2,0x0044a24c 0x0044a507
+0x00499e7e,16,,exception table,,cMiscSound.cpp,0,
+0x00499e8e,44,,exception table,,cMiscSound.cpp,1,0x0044a24c
+0x00499eba,84,,vtable,cMiscSound,cMiscSound.cpp,3,0x0044a31d 0x0044a4ab 0x0044a507
+0x00499f10,2,2,data,,cMouseClick.cpp,2,0x0044a8b0 0x0044acb2
+0x00499f12,16,,exception table,,cMouseClick.cpp,0,
+0x00499f22,44,,exception table,,cMouseClick.cpp,1,0x0044a8b0
+0x00499f4e,84,,vtable,cMouseClick,cMouseClick.cpp,3,0x0044a92d 0x0044aaee 0x0044acb2
+0x00499fa4,2,2,data,,cMouseMove.cpp,2,0x0044ae04 0x0044b26f
+0x00499fa6,16,,exception table,,cMouseMove.cpp,0,
+0x00499fb6,34,,exception table,,cMouseMove.cpp,1,0x0044ae04
+0x00499fd8,20,8,data,,cMouseMove.cpp,1,0x0044b2dc
+0x00499fec,84,,vtable,cMouseMove,cMouseMove.cpp,3,0x0044aea5 0x0044b074 0x0044b26f
+0x0049a040,2,2,data,,cMultiplexer.cpp,2,0x0044b534 0x0044b8fe
+0x0049a042,16,,exception table,,cMultiplexer.cpp,0,
+0x0049a052,44,,exception table,,cMultiplexer.cpp,1,0x0044b534
+0x0049a07e,84,,vtable,cMultiplexer,cMultiplexer.cpp,3,0x0044b610 0x0044b77d 0x0044b8fe
+0x0049a0e0,84,,vtable,cMultiplier,cMultiplier.cpp,2,0x0044bc00 0x0044bc49
+0x0049a134,16,,exception table,,,0,
+0x0049a144,32,,exception table,,cNoiseMaker.cpp,1,0x0044bd10
+0x0049a164,16,,exception table,,cNoiseMaker.cpp,0,
+0x0049a174,32,,exception table,,cNoiseMaker.cpp,1,0x0044c241
+0x0049a194,84,,vtable,cNoiseMaker,cNoiseMaker.cpp,3,0x0044bd8f 0x0044bf35 0x0044c1db
+0x0049a1e8,16,,exception table,,,0,
+0x0049a1f8,44,,exception table,,cNotGate.cpp,1,0x0044c2d4
+0x0049a224,84,,vtable,cNotGate,cNotGate.cpp,3,0x0044c37f 0x0044c4eb 0x0044c6bb
+0x0049a278,8,,data,,cNumberCruncher.cpp,1,0x0044ca43
+0x0049a280,16,,exception table,,cNumberCruncher.cpp,0,
+0x0049a290,32,,exception table,,cNumberCruncher.cpp,1,0x0044c778
+0x0049a2b0,16,,exception table,,cNumberCruncher.cpp,0,
+0x0049a2c0,32,,exception table,,cNumberCruncher.cpp,1,0x0044cf79
+0x0049a2e0,84,,vtable,cNumberCruncher,cNumberCruncher.cpp,3,0x0044c85c 0x0044c9c8 0x0044cc09
+0x0049a334,16,,exception table,,,0,
+0x0049a344,32,,exception table,,cNumericKeyPad.cpp,1,0x0044d0b6
+0x0049a364,28,,exception table,,cNumericKeyPad.cpp,0,
+0x0049a380,20,,exception table,,cNumericKeyPad.cpp,1,0x0044db5d
+0x0049a394,6,,string,%10lf,cNumericKeyPad.cpp,1,0x0044da9d
+0x0049a3a8,84,,vtable,cNumericKeyPad,cNumericKeyPad.cpp,3,0x0044d1a3 0x0044d30f 0x0044d36a
+0x0049a3fc,4,,data,,cOneNumberCruncher.cpp,1,0x0044def5
+0x0049a400,1364,,data,,cOneNumberCruncher.cpp,1,0x0044def5
+0x0049a954,7,,data,,cOneNumberCruncher.cpp,1,0x0044e195
+0x0049a95b,16,,exception table,,cOneNumberCruncher.cpp,0,
+0x0049a96b,32,,exception table,,cOneNumberCruncher.cpp,1,0x0044dc58
+0x0049a98b,16,,exception table,,cOneNumberCruncher.cpp,0,
+0x0049a99b,32,,exception table,,cOneNumberCruncher.cpp,1,0x0044e3c8
+0x0049a9bb,84,,vtable,cOneNumberCruncher,cOneNumberCruncher.cpp,3,0x0044dd1f 0x0044de97 0x0044e357
+0x0049aa10,16,,exception table,,,0,
+0x0049aa20,44,,exception table,,cOrGate.cpp,1,0x0044e464
+0x0049aa4c,84,,vtable,cOrGate,cOrGate.cpp,3,0x0044e50f 0x0044e697 0x0044e88d
+0x0049aaa4,4,8,data,,cPendulum.cpp,2,0x0044ec1a 0x0044f1b7
+0x0049aaa8,4,4,data,,cPendulum.cpp,1,0x0044f1b7
+0x0049aaac,16,,exception table,,cPendulum.cpp,0,
+0x0049aabc,32,,exception table,,cPendulum.cpp,1,0x0044e944
+0x0049aadc,16,,exception table,,cPendulum.cpp,0,
+0x0049aaec,20,,exception table,,cPendulum.cpp,1,0x0044ec4b
+0x0049ab00,16,,exception table,,cPendulum.cpp,0,
+0x0049ab10,32,,exception table,,cPendulum.cpp,1,0x0044f404
+0x0049ab30,84,,vtable,cPendulum,cPendulum.cpp,3,0x0044ea05 0x0044eb8e 0x0044f05b
+0x0049ab84,4,2,data,,cPhysicsCanon.cpp,2,0x0044f498 0x0044f790
+0x0049ab88,40,,data,,cPhysicsCanon.cpp,1,0x0044faf1
+0x0049abb0,16,,exception table,,cPhysicsCanon.cpp,0,
+0x0049abc0,44,,exception table,,cPhysicsCanon.cpp,1,0x0044f498
+0x0049abec,84,,vtable,cPhysicsCanon,cPhysicsCanon.cpp,3,0x0044f520 0x0044f6de 0x0044f790
+0x0049ac40,2,2,data,,cPlanet.cpp,2,0x0044feec 0x004504e6
+0x0049ac42,612,,data,,cPlanet.cpp,2,0x00450152 0x00450553
+0x0049aea6,16,,exception table,,cPlanet.cpp,0,
+0x0049aeb6,32,,exception table,,cPlanet.cpp,1,0x0044feec
+0x0049aed6,8,,string,MERCURY,cPlanet.cpp,0,
+0x0049aede,6,,string,VENUS,cPlanet.cpp,0,
+0x0049aee4,6,,string,EARTH,cPlanet.cpp,0,
+0x0049aeea,5,,string,MARS,cPlanet.cpp,0,
+0x0049aeef,8,,string,JUPITER,cPlanet.cpp,0,
+0x0049aef7,7,,string,SATURN,cPlanet.cpp,0,
+0x0049aefe,7,,string,URANUS,cPlanet.cpp,0,
+0x0049af05,8,,string,NEPTUNE,cPlanet.cpp,0,
+0x0049af0d,6,,string,PLUTO,cPlanet.cpp,0,
+0x0049af20,84,,vtable,cPlanet,cPlanet.cpp,3,0x0044ffa0 0x00450117 0x004504e6
+0x0049af74,2,2,data,,cRandomNumberGenerator.cpp,2,0x004506dc 0x00450a87
+0x0049af76,16,,exception table,,cRandomNumberGenerator.cpp,0,
+0x0049af86,32,,exception table,,cRandomNumberGenerator.cpp,1,0x004506dc
+0x0049afa6,3,,data,,cRandomNumberGenerator.cpp,1,0x00450aff
+0x0049afa9,15,,data,,cRandomNumberGenerator.cpp,1,0x00450aff
+0x0049afb8,84,,vtable,cRandomNumberGenerator,cRandomNumberGenerator.cpp,3,0x00450792 0x0045091b 0x00450a87
+0x0049b00c,16,,exception table,,,0,
+0x0049b01c,32,,exception table,,cRGBDisplay.cpp,1,0x00450ddc
+0x0049b03c,16,,exception table,,cRGBDisplay.cpp,0,
+0x0049b04c,32,,exception table,,cRGBDisplay.cpp,1,0x004511f2
+0x0049b06c,84,,vtable,cRGBDisplay,cRGBDisplay.cpp,3,0x00450e9c 0x00451019 0x0045155d
+0x0049b0c0,16,,exception table,,,0,
+0x0049b0d0,32,,exception table,,cSlider.cpp,1,0x004516c5
+0x0049b0f0,16,,exception table,,cSlider.cpp,0,
+0x0049b100,32,,exception table,,cSlider.cpp,1,0x004526cd
+0x0049b120,84,,vtable,cSlider,cSlider.cpp,3,0x004519a3 0x00451b49 0x00452043
+0x0049b174,8,2,data,,cSoundSwitch.cpp,3,0x0045279c 0x00452c09 0x00452e0a
+0x0049b17c,32,,exception table,,cSoundSwitch.cpp,0,
+0x0049b19c,16,,exception table,,cSoundSwitch.cpp,0,
+0x0049b1ac,44,,exception table,,cSoundSwitch.cpp,1,0x0045279c
+0x0049b1d8,4,4,data,,cSoundSwitch.cpp,3,0x00452c09 0x00452c52 0x00452c87
+0x0049b1dc,4,4,data,,cSoundSwitch.cpp,2,0x00452c09 0x00452c87
+0x0049b1e0,6,,data,,cSoundSwitch.cpp,1,0x00452c87
+0x0049b1e6,16,,exception table,,cSoundSwitch.cpp,0,
+0x0049b1f6,32,,exception table,,cSoundSwitch.cpp,1,0x00452e8e
+0x0049b216,84,,vtable,cSoundSwitch,cSoundSwitch.cpp,3,0x00452889 0x00452a06 0x00452e0a
+0x0049b26c,2,2,data,,cSoundTransformer.cpp,2,0x00452f24 0x004531c6
+0x0049b26e,16,,exception table,,cSoundTransformer.cpp,0,
+0x0049b27e,34,,exception table,,cSoundTransformer.cpp,1,0x00452f24
+0x0049b2a0,48,,data,,cSoundTransformer.cpp,1,0x004534c2
+0x0049b2d0,16,,exception table,,cSoundTransformer.cpp,0,
+0x0049b2e0,32,,exception table,,cSoundTransformer.cpp,1,0x0045377f
+0x0049b300,84,,vtable,cSoundTransformer,cSoundTransformer.cpp,3,0x0045301e 0x0045318b 0x004531c6
+0x0049b354,2,2,data,,cSpeaker.cpp,2,0x00453960 0x00453c9f
+0x0049b356,16,,exception table,,cSpeaker.cpp,0,
+0x0049b366,44,,exception table,,cSpeaker.cpp,1,0x00453960
+0x0049b392,84,,vtable,cSpeaker,cSpeaker.cpp,3,0x004539dd 0x00453c9f 0x00453d05
+0x0049b3e8,16,,exception table,,,0,
+0x0049b3f8,44,,exception table,,cSplitter.cpp,1,0x00453f1c
+0x0049b424,84,,vtable,cSplitter,cSplitter.cpp,3,0x00453fa7 0x00453fd1 0x00454234
+0x0049b484,84,,vtable,cSplitter2,cSplitter2.cpp,2,0x0045429c 0x00454441
+0x0049b4e4,84,,vtable,cSplitter3,cSplitter3.cpp,2,0x00454540 0x004546e5
+0x0049b544,84,,vtable,cSplitter4,cSplitter4.cpp,2,0x004547e4 0x00454989
+0x0049b5a4,84,,vtable,cSticker,cSticker.cpp,3,0x00454adc 0x00454b0d 0x00454b43
+0x0049b5f8,16,,exception table,,,0,
+0x0049b608,44,,exception table,,cSticker10.cpp,1,0x00454b80
+0x0049b634,84,,vtable,cSticker10,cSticker10.cpp,3,0x00454c3f 0x00454db7 0x00454df2
+0x0049b688,16,,exception table,,,0,
+0x0049b698,44,,exception table,,cSticker1.cpp,1,0x00454fb8
+0x0049b6c4,84,,vtable,cSticker1,cSticker1.cpp,3,0x00455077 0x004551ef 0x0045522a
+0x0049b718,16,,exception table,,,0,
+0x0049b728,44,,exception table,,cSticker2.cpp,1,0x004553f0
+0x0049b754,84,,vtable,cSticker2,cSticker2.cpp,3,0x004554af 0x00455627 0x00455662
+0x0049b7a8,16,,exception table,,,0,
+0x0049b7b8,44,,exception table,,cSticker3.cpp,1,0x00455828
+0x0049b7e4,84,,vtable,cSticker3,cSticker3.cpp,3,0x004558e7 0x00455a5f 0x00455a9a
+0x0049b838,16,,exception table,,,0,
+0x0049b848,44,,exception table,,cSticker4.cpp,1,0x00455c60
+0x0049b874,84,,vtable,cSticker4,cSticker4.cpp,3,0x00455d1f 0x00455e97 0x00455ed2
+0x0049b8c8,16,,exception table,,,0,
+0x0049b8d8,44,,exception table,,cSticker5.cpp,1,0x00456098
+0x0049b904,84,,vtable,cSticker5,cSticker5.cpp,3,0x00456157 0x004562cf 0x0045630a
+0x0049b958,16,,exception table,,,0,
+0x0049b968,44,,exception table,,cSticker6.cpp,1,0x004564d0
+0x0049b994,84,,vtable,cSticker6,cSticker6.cpp,3,0x0045658f 0x00456707 0x00456742
+0x0049b9e8,16,,exception table,,,0,
+0x0049b9f8,44,,exception table,,cSticker7.cpp,1,0x00456908
+0x0049ba24,84,,vtable,cSticker7,cSticker7.cpp,3,0x004569c7 0x00456b3f 0x00456b7a
+0x0049ba78,16,,exception table,,,0,
+0x0049ba88,44,,exception table,,cSticker8.cpp,1,0x00456d40
+0x0049bab4,84,,vtable,cSticker8,cSticker8.cpp,3,0x00456dff 0x00456f77 0x00456fb2
+0x0049bb08,16,,exception table,,,0,
+0x0049bb18,44,,exception table,,cSticker9.cpp,1,0x00457178
+0x0049bb44,84,,vtable,cSticker9,cSticker9.cpp,3,0x00457237 0x004573af 0x004573ea
+0x0049bb98,2,2,data,,cStopper.cpp,2,0x00457604 0x00457af0
+0x0049bb9a,16,,exception table,,cStopper.cpp,0,
+0x0049bbaa,32,,exception table,,cStopper.cpp,1,0x00457604
+0x0049bbca,16,,exception table,,cStopper.cpp,0,
+0x0049bbda,20,,exception table,,cStopper.cpp,1,0x004580a7
+0x0049bbee,2,,data,,cStopper.cpp,1,0x004576e0
+0x0049bbf0,4,,string,%lf,cStopper.cpp,1,0x00457b77
+0x0049bc00,84,,vtable,cStopper,cStopper.cpp,3,0x004576e0 0x0045786b 0x00457af0
+0x0049bc54,16,,exception table,,,0,
+0x0049bc64,32,,exception table,,cStopWatch.cpp,1,0x0045813c
+0x0049bc84,16,,exception table,,cStopWatch.cpp,0,
+0x0049bc94,32,,exception table,,cStopWatch.cpp,1,0x00458adf
+0x0049bcb4,84,,vtable,cStopWatch,cStopWatch.cpp,3,0x00458220 0x0045838c 0x00458769
+0x0049bd08,16,,exception table,,,0,
+0x0049bd18,32,,exception table,,cStripChart.cpp,1,0x00458b9f
+0x0049bd38,16,,exception table,,cStripChart.cpp,0,
+0x0049bd48,20,,exception table,,cStripChart.cpp,1,0x00458ea7
+0x0049bd5c,20,,data,,cStripChart.cpp,1,0x004592f5
+0x0049bd70,16,,exception table,,cStripChart.cpp,0,
+0x0049bd80,20,,exception table,,cStripChart.cpp,1,0x00459686
+0x0049bd94,2,,data,,cStripChart.cpp,1,0x00458b74
+0x0049bd96,4,,string,100,cStripChart.cpp,1,0x00458b74
+0x0049bd9a,2,,data,,cStripChart.cpp,1,0x00458ca6
+0x0049bd9c,4,,string,100,cStripChart.cpp,1,0x00458ca6
+0x0049bda0,21,,data,,cStripChart.cpp,1,0x00458ca6
+0x0049bdb5,4,,string,%lf,cStripChart.cpp,1,0x004592f5
+0x0049bdb9,4,,string,%lf,cStripChart.cpp,1,0x004592f5
+0x0049bdbd,4,,string,%lf,cStripChart.cpp,1,0x004592f5
+0x0049be04,84,,vtable,cStripChart,cStripChart.cpp,3,0x00458ca6 0x00458e5c 0x00459226
+0x0049be64,84,,vtable,cSubtracter,cSubtracter.cpp,2,0x00459718 0x00459761
+0x0049beb8,2,2,data,,cSwitch.cpp,2,0x0045989a 0x00459cd8
+0x0049beba,16,,exception table,,cSwitch.cpp,0,
+0x0049beca,44,,exception table,,cSwitch.cpp,1,0x0045989a
+0x0049bef6,84,,vtable,cSwitch,cSwitch.cpp,3,0x0045995a 0x00459ad7 0x00459cd8
+0x0049bf4c,2,2,data,,cTapePlayer.cpp,3,0x0045a057 0x0045a585 0x0045a726
+0x0049bf4e,32,,exception table,,cTapePlayer.cpp,0,
+0x0049bf6e,16,,exception table,,cTapePlayer.cpp,0,
+0x0049bf7e,16,,exception table,,cTapePlayer.cpp,0,
+0x0049bf8e,68,,exception table,,cTapePlayer.cpp,1,0x00459db3
+0x0049bfd2,16,,exception table,,cTapePlayer.cpp,0,
+0x0049bfe2,20,,exception table,,cTapePlayer.cpp,1,0x00459fe8
+0x0049bff6,16,,exception table,,cTapePlayer.cpp,0,
+0x0049c006,32,,exception table,,cTapePlayer.cpp,1,0x0045a057
+0x0049c026,16,,exception table,,cTapePlayer.cpp,0,
+0x0049c036,20,,exception table,,cTapePlayer.cpp,1,0x0045a753
+0x0049c04a,41,,string,There was an error while recording sound,cTapePlayer.cpp,0,
+0x0049c080,84,,vtable,cTapePlayer,cTapePlayer.cpp,3,0x0045a1a0 0x0045a30d 0x0045a585
+0x0049c0d4,2,2,data,,cTextBox.cpp,2,0x0045a801 0x0045ae1b
+0x0049c0d6,16,,exception table,,cTextBox.cpp,0,
+0x0049c0e6,32,,exception table,,cTextBox.cpp,1,0x0045a801
+0x0049c106,1,,data,,cTextBox.cpp,1,0x0045a7e8
+0x0049c107,84,,string,You can enter up to  four lines of st...,cTextBox.cpp,1,0x0045a8d4
+0x0049c18c,84,,vtable,cTextBox,cTextBox.cpp,3,0x0045a8d4 0x0045ab9b 0x0045ae1b
+0x0049c1e0,6,,string,Label,cTextLabel.cpp,1,0x0045b126
+0x0049c1e6,16,,exception table,,cTextLabel.cpp,0,
+0x0049c1f6,20,,exception table,,cTextLabel.cpp,1,0x0045af79
+0x0049c20a,14,,data,,cTextLabel.cpp,1,0x0045b645
+0x0049c218,84,,vtable,cTextLabel,cTextLabel.cpp,2,0x0045b126 0x0045b2d3
+0x0049c26c,2,2,data,,cTextLabel.cpp,2,0x0045b70a 0x0045bcf1
+0x0049c26e,16,,exception table,,cTextLabel.cpp,0,
+0x0049c27e,32,,exception table,,cTextLabel.cpp,1,0x0045b70a
+0x0049c29e,1,,data,,cTextLabel.cpp,1,0x0045b6e0
+0x0049c29f,12,,string,Message One,cTextLabel.cpp,1,0x0045b7d6
+0x0049c2ab,12,,string,Message Two,cTextLabel.cpp,1,0x0045b7d6
+0x0049c2b7,14,,string,Message Three,cTextLabel.cpp,1,0x0045b7d6
+0x0049c2c5,13,,string,Message Four,cTextLabel.cpp,1,0x0045b7d6
+0x0049c2e0,84,,vtable,cTextLine,cTextLabel.cpp,3,0x0045b7d6 0x0045b9a5 0x0045bcf1
+0x0049c334,4,,data,,cTotaler.cpp,1,0x0045c0b4
+0x0049c338,16,,exception table,,cTotaler.cpp,0,
+0x0049c348,32,,exception table,,cTotaler.cpp,1,0x0045be1c
+0x0049c368,16,,exception table,,cTotaler.cpp,0,
+0x0049c378,32,,exception table,,cTotaler.cpp,1,0x0045c635
+0x0049c398,84,,vtable,cTotaler,cTotaler.cpp,3,0x0045bee5 0x0045c05d 0x0045c41c
+0x0049c3ec,4,2,data,,cTuningFork.cpp,2,0x0045c710 0x0045cac3
+0x0049c3f0,104,,data,,cTuningFork.cpp,1,0x0045ca67
+0x0049c458,16,,exception table,,cTuningFork.cpp,0,
+0x0049c468,44,,exception table,,cTuningFork.cpp,1,0x0045c710
+0x0049c494,84,,vtable,cTuningFork,cTuningFork.cpp,3,0x0045c79b 0x0045cac3 0x0045cb34
+0x0049c4e8,16,,exception table,,,0,
+0x0049c4f8,44,,exception table,,cXorGate.cpp,1,0x0045cd70
+0x0049c524,84,,vtable,cXorGate,cXorGate.cpp,3,0x0045ce1b 0x0045cfa3 0x0045d1a5
+0x0049c578,4,4,data,,,4,0x0045d360 0x0045d45f 0x0045d56a 0x0046c7d8
+0x0049c57c,16,,exception table,,,0,
+0x0049c58c,32,,exception table,,afxstate.cpp,1,0x0045d56a
+0x0049c5ac,12,,string,CTL3D32.DLL,app3d.cpp,1,0x0045d734
+0x0049c5b8,8,,data,,appcore.cpp,1,0x0045d8f0
+0x0049c5c0,128,,data,,appcore.cpp,0,
+0x0049c640,16,,exception table,,appcore.cpp,0,
+0x0049c650,16,,exception table,,appcore.cpp,0,
+0x0049c660,56,,exception table,,appcore.cpp,1,0x0045dacc
+0x0049c698,24,,data,,appcore.cpp,2,0x0045deb0 0x0045deba
+0x0049c6b0,1,,data,,appcore.cpp,1,0x0045deba
+0x0049c6b1,16,,exception table,,appcore.cpp,0,
+0x0049c6c1,20,,exception table,,appcore.cpp,1,0x0045deba
+0x0049c6d5,8,,string,CWinApp,appcore.cpp,0,
+0x0049c6ec,124,,vtable,CWinApp,appcore.cpp,2,0x0045d97d 0x0045dacc
+0x0049c768,8,,data,,appdlg.cpp,1,0x0045e004
+0x0049c770,64,,data,,appdlg.cpp,0,
+0x0049c7b0,16,,exception table,,appdlg.cpp,0,
+0x0049c7c0,20,,exception table,,appdlg.cpp,1,0x0045e00e
+0x0049c7d4,16,,exception table,,appdlg.cpp,0,
+0x0049c7e4,20,,exception table,,appdlg.cpp,1,0x0045e22f
+0x0049c7f8,16,,exception table,,appdlg.cpp,0,
+0x0049c808,20,,exception table,,appdlg.cpp,1,0x0045e33b
+0x0049c81c,28,,exception table,,appdlg.cpp,0,
+0x0049c838,20,,exception table,,appdlg.cpp,1,0x0045e3c1
+0x0049c84c,64,,exception table,,appdlg.cpp,0,
+0x0049c88c,20,,exception table,,appdlg.cpp,1,0x0045e4d1
+0x0049c8a0,4,,string,*.*,appdlg.cpp,1,0x0045e4d1
+0x0049c8b0,132,,vtable,CNewTypeDlg,appdlg.cpp,2,0x0045e22f 0x0045e787
+0x0049c934,15,,string,RegisterPenApp,appinit.cpp,1,0x0045ea32
+0x0049c943,5,,string,.HLP,appinit.cpp,1,0x0045ec08
+0x0049c948,5,,string,.INI,appinit.cpp,1,0x0045ec08
+0x0049c950,16,,exception table,,,0,
+0x0049c960,16,,exception table,,,0,
+0x0049c970,16,,exception table,,,0,
+0x0049c980,44,,exception table,,appprnt.cpp,1,0x0045ede2
+0x0049c9ac,16,,exception table,,appprnt.cpp,0,
+0x0049c9bc,136,,exception table,,appprnt.cpp,1,0x0045f21e
+0x0049ca44,16,,exception table,,,0,
+0x0049ca54,20,,exception table,,appui.cpp,1,0x0045f9c2
+0x0049ca68,8,,string,"[open(""",appui.cpp,1,0x0045f552
+0x0049ca70,7,,string,system,appui2.cpp,1,0x0045fb34
+0x0049ca77,17,,string,%s\shell\open\%s,appui2.cpp,1,0x0045fb91
+0x0049ca88,8,,string,ddeexec,appui2.cpp,1,0x0045fb91
+0x0049ca90,8,,string,command,appui2.cpp,1,0x0045fb91
+0x0049caa5,6,,string," ""%1""",appui2.cpp,1,0x0045fb91
+0x0049caab,40,,exception table,,appui2.cpp,0,
+0x0049cad3,21,,exception table,,appui2.cpp,1,0x0045fb91
+0x0049cae8,9,,string,Software,appui3.cpp,1,0x0045fee2
+0x0049caf1,17,,string,Recent File List,appui3.cpp,1,0x0045fdd7
+0x0049cb02,7,,string,File%d,appui3.cpp,1,0x0045fdd7
+0x0049cb09,9,,string,Settings,appui3.cpp,2,0x0045fd84 0x0045fdd7
+0x0049cb12,13,,string,PreviewPages,appui3.cpp,2,0x0045fd84 0x0045fdd7
+0x0049cb1f,16,,exception table,,appui3.cpp,0,
+0x0049cb2f,32,,exception table,,appui3.cpp,1,0x0045fdd7
+0x0049cb4f,16,,exception table,,appui3.cpp,0,
+0x0049cb5f,16,,exception table,,appui3.cpp,0,
+0x0049cb6f,16,,exception table,,appui3.cpp,0,
+0x0049cb7f,16,,exception table,,appui3.cpp,0,
+0x0049cb8f,16,,exception table,,appui3.cpp,0,
+0x0049cb9f,16,,exception table,,appui3.cpp,0,
+0x0049cbaf,16,,exception table,,appui3.cpp,0,
+0x0049cbbf,92,,exception table,,appui3.cpp,1,0x00460056
+0x0049cc1b,5,,data,,appui3.cpp,1,0x004601f6
+0x0049cc20,16,,exception table,,,0,
+0x0049cc30,32,,exception table,,arccore.cpp,1,0x004609eb
+0x0049cc50,16,,exception table,,,0,
+0x0049cc60,32,,exception table,,arcex.cpp,1,0x00460f7c
+0x0049cc80,24,,data,,arcex.cpp,3,0x00460fff 0x00461009 0x00467f41
+0x0049cc98,1,,data,,arcex.cpp,1,0x00461009
+0x0049cc99,18,,string,CArchiveException,,0,
+0x0049ccb8,20,,vtable,CArchiveException,,2,0x00460f7c 0x00461098
+0x0049cccc,16,,exception table,,,0,
+0x0049ccdc,32,,exception table,,arcobj.cpp,1,0x004610d8
+0x0049ccfc,16,,exception table,,arcobj.cpp,0,
+0x0049cd0c,32,,exception table,,arcobj.cpp,1,0x00461322
+0x0049cd2c,24,,data,,array_p.cpp,2,0x00461a5e 0x00461a68
+0x0049cd44,1,,data,,array_p.cpp,1,0x00461a68
+0x0049cd45,10,,string,CPtrArray,array_p.cpp,0,
+0x0049cd5c,20,,vtable,CPtrArray,array_p.cpp,2,0x004615ec 0x00461630
+0x0049cd70,16,,exception table,,,0,
+0x0049cd80,32,,exception table,,array_w.cpp,1,0x00462015
+0x0049cda0,24,,data,,array_w.cpp,3,0x0046205b 0x00462065 0x00462084
+0x0049cdb8,1,,data,,array_w.cpp,1,0x00462084
+0x0049cdb9,11,,string,CWordArray,array_w.cpp,0,
+0x0049cdd0,20,,vtable,CWordArray,array_w.cpp,2,0x00461ad0 0x00461b14
+0x0049cde4,28,,exception table,,,0,
+0x0049ce00,20,,exception table,,auxdata.cpp,1,0x00462539
+0x0049ce14,2,,data,,auxdata.cpp,1,0x00462104
+0x0049ce16,11,,string,USER32.DLL,auxdata.cpp,1,0x00462104
+0x0049ce21,14,,string,SetScrollInfo,auxdata.cpp,1,0x00462104
+0x0049ce2f,14,,string,GetScrollInfo,auxdata.cpp,1,0x00462104
+0x0049ce40,8,,data,,barcore.cpp,1,0x00462694
+0x0049ce48,128,,data,,barcore.cpp,0,
+0x0049cec8,16,,exception table,,barcore.cpp,0,
+0x0049ced8,20,,exception table,,barcore.cpp,1,0x004626df
+0x0049ceec,16,,exception table,,barcore.cpp,0,
+0x0049cefc,20,,exception table,,barcore.cpp,1,0x00462866
+0x0049cf10,16,,exception table,,barcore.cpp,0,
+0x0049cf20,16,,exception table,,barcore.cpp,0,
+0x0049cf30,56,,exception table,,barcore.cpp,1,0x00462a49
+0x0049cf68,16,,exception table,,barcore.cpp,0,
+0x0049cf78,32,,exception table,,barcore.cpp,1,0x00462b35
+0x0049cf98,100,,data,,barcore.cpp,1,0x00462c37
+0x0049cffc,8,,data,,barcore.cpp,1,0x004635a5
+0x0049d004,544,,data,,barcore.cpp,0,
+0x0049d224,16,,exception table,,barcore.cpp,0,
+0x0049d234,32,,exception table,,barcore.cpp,1,0x004637bb
+0x0049d254,16,,exception table,,barcore.cpp,0,
+0x0049d264,32,,exception table,,barcore.cpp,1,0x00463d1c
+0x0049d284,152,,vtable,CControlBar,barcore.cpp,2,0x004635af 0x00463735
+0x0049d328,112,,vtable,AFX_TOOLTIP,barcore.cpp,1,0x0046269e
+0x0049d398,24,,data,,bardlg.cpp,2,0x00464794 0x0046479e
+0x0049d3b0,1,,data,,bardlg.cpp,1,0x0046479e
+0x0049d3b1,11,,string,CDialogBar,bardlg.cpp,0,
+0x0049d3c8,152,,vtable,CDialogBar,bardlg.cpp,2,0x00464544 0x00464565
+0x0049d460,8,,data,,cmdtarg.cpp,1,0x00464b22
+0x0049d468,32,,data,,cmdtarg.cpp,0,
+0x0049d488,4,,data,,cmdtarg.cpp,0,
+0x0049d48c,12,,data,,cmdtarg.cpp,1,0x00464b2c
+0x0049d498,42,,data,,cmdtarg.cpp,0,
+0x0049d4c2,8,,data,,cmdtarg.cpp,1,0x00464b36
+0x0049d4ca,16,,data,,cmdtarg.cpp,0,
+0x0049d4da,16,,data,,cmdtarg.cpp,0,
+0x0049d4ea,16,,exception table,,cmdtarg.cpp,0,
+0x0049d4fa,32,,exception table,,cmdtarg.cpp,1,0x00464b40
+0x0049d51a,5,,data,,cmdtarg.cpp,1,0x00464ec7
+0x0049d51f,24,,data,,cmdtarg.cpp,2,0x00464fff 0x00465009
+0x0049d537,1,,data,,cmdtarg.cpp,1,0x00465009
+0x0049d538,11,,string,CCmdTarget,cmdtarg.cpp,0,
+0x0049d550,16,,vtable,CCmdUI,cmdtarg.cpp,1,0x00464bc3
+0x0049d56c,48,,vtable,CCmdTarget,cmdtarg.cpp,2,0x004647b4 0x00464808
+0x0049d59c,32,,exception table,,,0,
+0x0049d5bc,20,,exception table,,dcprev.cpp,1,0x00465bfa
+0x0049d5d0,32,,exception table,,dcprev.cpp,0,
+0x0049d5f0,20,,exception table,,dcprev.cpp,1,0x00465d44
+0x0049d604,24,,data,,dcprev.cpp,2,0x00466489 0x00466493
+0x0049d61c,1,,data,,dcprev.cpp,1,0x00466493
+0x0049d61d,2,,data,,dcprev.cpp,1,0x004658c3
+0x0049d61f,2,,data,,dcprev.cpp,1,0x004658c3
+0x0049d621,11,,string,CPreviewDC,dcprev.cpp,0,
+0x0049d638,124,,vtable,CPreviewDC,dcprev.cpp,2,0x00465038 0x0046513f
+0x0049d6b4,4,4,data,,dlgcomm.cpp,2,0x004664a8 0x0046662d
+0x0049d6b8,4,4,data,,dlgcomm.cpp,2,0x004664a8 0x0046662d
+0x0049d6bc,4,4,data,,dlgcomm.cpp,2,0x004664a8 0x0046662d
+0x0049d6c0,4,4,data,,dlgcomm.cpp,2,0x004664a8 0x0046662d
+0x0049d6c4,4,4,data,,dlgcomm.cpp,2,0x004664a8 0x0046662d
+0x0049d6c8,4,4,data,,dlgcomm.cpp,2,0x004664a8 0x0046662d
+0x0049d6cc,27,,string,commdlg_LBSelChangedNotify,dlgcomm.cpp,1,0x0046662d
+0x0049d6e7,23,,string,commdlg_ShareViolation,dlgcomm.cpp,1,0x0046662d
+0x0049d6fe,19,,string,commdlg_FileNameOK,dlgcomm.cpp,1,0x0046662d
+0x0049d711,16,,string,commdlg_ColorOK,dlgcomm.cpp,1,0x0046662d
+0x0049d721,13,,string,commdlg_help,dlgcomm.cpp,1,0x0046662d
+0x0049d72e,20,,string,commdlg_SetRGBColor,dlgcomm.cpp,1,0x0046662d
+0x0049d744,32,,exception table,,,0,
+0x0049d764,20,,exception table,,dlgcore.cpp,1,0x00466688
+0x0049d778,8,,data,,dlgcore.cpp,1,0x004667c4
+0x0049d780,224,,data,,dlgcore.cpp,0,
+0x0049d860,24,,data,,dlgcore.cpp,3,0x00466e26 0x00466e30 0x0047227a
+0x0049d878,1,,data,,dlgcore.cpp,1,0x00466e30
+0x0049d879,8,,string,CDialog,dlgcore.cpp,0,
+0x0049d890,132,,vtable,CDialog,dlgcore.cpp,4,0x004668c7 0x004668fb 0x00466a9c 0x00466afe
+0x0049d914,16,,exception table,,dlgcore.cpp,0,
+0x0049d924,16,,exception table,,dlgcore.cpp,0,
+0x0049d934,32,,exception table,,dlgcore.cpp,1,0x00467046
+0x0049d954,24,,data,,dlgcore.cpp,2,0x0046710b 0x00467115
+0x0049d96c,1,,data,,dlgcore.cpp,1,0x00467115
+0x0049d96d,12,,string,CFileDialog,dlgcore.cpp,0,
+0x0049d988,144,,vtable,CFileDialog,dlgcore.cpp,1,0x00466e58
+0x0049da18,8,,data,,dlgprnt.cpp,1,0x004671d4
+0x0049da20,64,,data,,dlgprnt.cpp,0,
+0x0049da60,16,,exception table,,dlgprnt.cpp,0,
+0x0049da70,32,,exception table,,dlgprnt.cpp,1,0x0046730a
+0x0049da90,16,,exception table,,dlgprnt.cpp,0,
+0x0049daa0,32,,exception table,,dlgprnt.cpp,1,0x0046738b
+0x0049dac0,16,,exception table,,dlgprnt.cpp,0,
+0x0049dad0,16,,exception table,,dlgprnt.cpp,0,
+0x0049dae0,32,,exception table,,dlgprnt.cpp,1,0x00467555
+0x0049db00,16,,exception table,,dlgprnt.cpp,0,
+0x0049db10,16,,exception table,,dlgprnt.cpp,0,
+0x0049db20,32,,exception table,,dlgprnt.cpp,1,0x004675d3
+0x0049db40,16,,exception table,,dlgprnt.cpp,0,
+0x0049db50,16,,exception table,,dlgprnt.cpp,0,
+0x0049db60,32,,exception table,,dlgprnt.cpp,1,0x00467652
+0x0049db80,24,,data,,dlgprnt.cpp,2,0x004676d1 0x004676db
+0x0049db98,1,,data,,dlgprnt.cpp,1,0x004676db
+0x0049db99,13,,string,CPrintDialog,dlgprnt.cpp,0,
+0x0049dbb4,132,,vtable,CCommonDialog,dlgprnt.cpp,3,0x00466e58 0x004671de 0x004672ca
+0x0049dc44,136,,vtable,CPrintDialog,dlgprnt.cpp,2,0x004671de 0x004672ca
+0x0049dccc,8,,data,,doccore.cpp,1,0x004676f0
+0x0049dcd4,128,,data,,doccore.cpp,0,
+0x0049dd54,32,,exception table,,doccore.cpp,0,
+0x0049dd74,16,,exception table,,doccore.cpp,0,
+0x0049dd84,16,,exception table,,doccore.cpp,0,
+0x0049dd94,44,,exception table,,doccore.cpp,1,0x00467bc6
+0x0049ddc0,28,,exception table,,doccore.cpp,0,
+0x0049dddc,20,,exception table,,doccore.cpp,1,0x00467ddb
+0x0049ddf0,16,,exception table,,doccore.cpp,0,
+0x0049de00,20,,exception table,,doccore.cpp,1,0x00467f41
+0x0049de14,16,,exception table,,doccore.cpp,0,
+0x0049de24,16,,exception table,,doccore.cpp,0,
+0x0049de34,56,,exception table,,doccore.cpp,1,0x00468082
+0x0049de6c,32,,exception table,,doccore.cpp,0,
+0x0049de8c,32,,exception table,,doccore.cpp,0,
+0x0049deac,28,,exception table,,doccore.cpp,0,
+0x0049dec8,16,,exception table,,doccore.cpp,0,
+0x0049ded8,16,,exception table,,doccore.cpp,0,
+0x0049dee8,92,,exception table,,doccore.cpp,1,0x00468169
+0x0049df44,32,,exception table,,doccore.cpp,0,
+0x0049df64,32,,exception table,,doccore.cpp,0,
+0x0049df84,28,,exception table,,doccore.cpp,0,
+0x0049dfa0,16,,exception table,,doccore.cpp,0,
+0x0049dfb0,16,,exception table,,doccore.cpp,0,
+0x0049dfc0,92,,exception table,,doccore.cpp,1,0x004683ee
+0x0049e01c,16,,exception table,,doccore.cpp,0,
+0x0049e02c,32,,exception table,,doccore.cpp,1,0x0046864d
+0x0049e04c,24,,data,,doccore.cpp,2,0x004688cb 0x004688d5
+0x0049e064,1,,data,,doccore.cpp,1,0x004688d5
+0x0049e065,7,,string, #%;/\,doccore.cpp,1,0x00467bc6
+0x0049e06c,10,,string,CDocument,doccore.cpp,0,
+0x0049e084,128,,vtable,CDocument,doccore.cpp,2,0x004676fa 0x00467768
+0x0049e104,16,,exception table,,,0,
+0x0049e114,32,,exception table,,docsingl.cpp,1,0x00468a15
+0x0049e134,16,,exception table,,docsingl.cpp,0,
+0x0049e144,20,,exception table,,docsingl.cpp,1,0x00468cca
+0x0049e158,24,,data,,docsingl.cpp,2,0x00468d4d 0x00468d57
+0x0049e170,1,,data,,docsingl.cpp,1,0x00468d57
+0x0049e171,19,,string,CSingleDocTemplate,docsingl.cpp,0,
+0x0049e190,104,,vtable,CSingleDocTemplate,docsingl.cpp,2,0x00468930 0x00468967
+0x0049e1f8,16,,exception table,,,0,
+0x0049e208,20,,exception table,,doctempl.cpp,1,0x004690c2
+0x0049e21c,24,,data,,doctempl.cpp,2,0x0046953c 0x00469546
+0x0049e234,1,,data,,doctempl.cpp,1,0x00469546
+0x0049e235,13,,string,CDocTemplate,doctempl.cpp,0,
+0x0049e250,104,,vtable,CDocTemplate,doctempl.cpp,2,0x00468e4c 0x00468fc3
+0x0049e2b8,16,,exception table,,,0,
+0x0049e2c8,32,,exception table,,except.cpp,1,0x0046961f
+0x0049e2e8,24,,data,,except.cpp,2,0x00469753 0x004697c3
+0x0049e300,1,,data,,except.cpp,1,0x004697c3
+0x0049e301,24,,data,,except.cpp,3,0x0045dd51 0x0046975d 0x004697c3
+0x0049e319,1,,data,,except.cpp,1,0x004697c3
+0x0049e31a,8,4,data,,except.cpp,2,0x00469771 0x004697c3
+0x0049e322,24,,data,,except.cpp,2,0x00469767 0x004697c3
+0x0049e33a,1,,data,,except.cpp,1,0x004697c3
+0x0049e33b,8,4,data,,except.cpp,2,0x0046979a 0x004697c3
+0x0049e343,28,,exception table,,except.cpp,0,
+0x0049e35f,20,,exception table,,except.cpp,1,0x004697c3
+0x0049e373,11,,string,CException,except.cpp,0,
+0x0049e37e,17,,string,CMemoryException,except.cpp,0,
+0x0049e38f,23,,string,CNotSupportedException,except.cpp,0,
+0x0049e3b4,20,,vtable,CMemoryException,except.cpp,5,0x004109d4 0x0042e880 0x00459db3 0x004697c3 0x00469902
+0x0049e3d4,20,,vtable,CNotSupportedException,except.cpp,2,0x004697c3 0x004699c7
+0x0049e3e8,16,,exception table,,,0,
+0x0049e3f8,20,,exception table,,filecore.cpp,1,0x00469a7b
+0x0049e40c,16,,exception table,,filecore.cpp,0,
+0x0049e41c,16,,exception table,,filecore.cpp,0,
+0x0049e42c,56,,exception table,,filecore.cpp,1,0x00469b78
+0x0049e464,24,,data,,filecore.cpp,2,0x0046a2e3 0x0046a2ed
+0x0049e47c,1,,data,,filecore.cpp,1,0x0046a2ed
+0x0049e47d,6,,string,CFile,filecore.cpp,0,
+0x0049e490,76,,vtable,CFile,filecore.cpp,4,0x00469a08 0x00469a42 0x00469a7b 0x00469b21
+0x0049e4dc,16,,exception table,,,0,
+0x0049e4ec,32,,exception table,,filelist.cpp,1,0x0046a364
+0x0049e50c,16,,exception table,,filelist.cpp,0,
+0x0049e51c,32,,exception table,,filelist.cpp,1,0x0046a43a
+0x0049e53c,16,,exception table,,filelist.cpp,0,
+0x0049e54c,28,,exception table,,filelist.cpp,0,
+0x0049e568,32,,exception table,,filelist.cpp,1,0x0046a662
+0x0049e588,16,,exception table,,filelist.cpp,0,
+0x0049e598,20,,exception table,,filelist.cpp,1,0x0046a8f3
+0x0049e5ac,2,,data,,filelist.cpp,1,0x0046a662
+0x0049e5ae,5,,string,&%d ,filelist.cpp,1,0x0046a662
+0x0049e5b3,5,,string,\...,filelist.cpp,1,0x0046a9ac
+0x0049e5c4,20,,vtable,CRecentFileList,filelist.cpp,2,0x0046a364 0x0046a43a
+0x0049e5d8,16,,exception table,,,0,
+0x0049e5e8,32,,exception table,,filex.cpp,1,0x0046ab9b
+0x0049e608,24,,data,,filex.cpp,3,0x00467f41 0x0046b2b4 0x0046b2be
+0x0049e620,1,,data,,filex.cpp,1,0x0046b2be
+0x0049e621,15,,string,CFileException,,0,
+0x0049e63c,20,,vtable,CFileException,,6,0x00412838 0x00468169 0x004683ee 0x00469a7b 0x0046ab9b 0x0046b346
+0x0049e650,24,,data,,list_p.cpp,2,0x0046b8c6 0x0046b8d0
+0x0049e668,1,,data,,list_p.cpp,1,0x0046b8d0
+0x0049e669,9,,string,CPtrList,list_p.cpp,0,
+0x0049e680,20,,vtable,CPtrList,list_p.cpp,2,0x0046b388 0x0046b412
+0x0049e694,24,,data,,map_pp.cpp,2,0x0046bd40 0x0046bd4a
+0x0049e6ac,1,,data,,map_pp.cpp,1,0x0046bd4a
+0x0049e6ad,13,,string,CMapPtrToPtr,map_pp.cpp,0,
+0x0049e6c8,20,,vtable,CMapPtrToPtr,map_pp.cpp,2,0x0046b8e4 0x0046b9e0
+0x0049e6dc,24,,data,,objcore.cpp,2,0x0046bdb8 0x0046bf10
+0x0049e6f4,1,,data,,objcore.cpp,1,0x0046bf10
+0x0049e6f5,32,,exception table,,objcore.cpp,0,
+0x0049e715,20,,exception table,,objcore.cpp,1,0x0046bdfe
+0x0049e729,8,,string,CObject,,0,
+0x0049e734,1,,data,,,7,0x00460056 0x004605ec 0x00462a49 0x0046a8f3 0x0046a9ac 0x0046bfa0 0x0046bfbc
+0x0049e735,16,,exception table,,,0,
+0x0049e745,16,,exception table,,,0,
+0x0049e755,16,,exception table,,,0,
+0x0049e765,44,,exception table,,strcore.cpp,1,0x0046c2ff
+0x0049e791,16,,exception table,,strcore.cpp,0,
+0x0049e7a1,16,,exception table,,strcore.cpp,0,
+0x0049e7b1,16,,exception table,,strcore.cpp,0,
+0x0049e7c1,44,,exception table,,strcore.cpp,1,0x0046c37f
+0x0049e7ed,16,,exception table,,strcore.cpp,0,
+0x0049e7fd,16,,exception table,,strcore.cpp,0,
+0x0049e80d,16,,exception table,,strcore.cpp,0,
+0x0049e81d,44,,exception table,,strcore.cpp,1,0x0046c410
+0x0049e849,16,,exception table,,strcore.cpp,0,
+0x0049e859,23,,exception table,,strcore.cpp,1,0x0046c783
+0x0049e870,16,,exception table,,,0,
+0x0049e880,20,,exception table,,thrdcore.cpp,1,0x0046c7d8
+0x0049e894,16,,exception table,,thrdcore.cpp,0,
+0x0049e8a4,32,,exception table,,thrdcore.cpp,1,0x0046cadc
+0x0049e8c4,24,,data,,thrdcore.cpp,2,0x0046d285 0x0046d28f
+0x0049e8dc,1,,data,,thrdcore.cpp,1,0x0046d28f
+0x0049e8dd,11,,string,CWinThread,thrdcore.cpp,0,
+0x0049e8f4,92,,vtable,CWinThread,thrdcore.cpp,3,0x0046c95c 0x0046c998 0x0046ca1d
+0x0049e950,8,,data,,viewcore.cpp,1,0x0046d310
+0x0049e958,384,,data,,viewcore.cpp,0,
+0x0049ead8,16,,exception table,,viewcore.cpp,0,
+0x0049eae8,32,,exception table,,viewcore.cpp,1,0x0046d457
+0x0049eb08,16,,exception table,,viewcore.cpp,0,
+0x0049eb18,20,,exception table,,viewcore.cpp,1,0x0046d5ca
+0x0049eb2c,24,,data,,viewcore.cpp,3,0x0046d728 0x0046da5e 0x0046da68
+0x0049eb44,1,,data,,viewcore.cpp,1,0x0046da68
+0x0049eb45,13,,string,CSplitterWnd,viewcore.cpp,0,
+0x0049eb60,184,,vtable,CView,viewcore.cpp,2,0x0046d31a 0x0046d343
+0x0049ec18,16,,exception table,,,0,
+0x0049ec28,32,,exception table,,viewprev.cpp,1,0x0046dad9
+0x0049ec48,16,,exception table,,viewprev.cpp,0,
+0x0049ec58,16,,exception table,,viewprev.cpp,0,
+0x0049ec68,16,,exception table,,viewprev.cpp,0,
+0x0049ec78,16,,exception table,,viewprev.cpp,0,
+0x0049ec88,104,,exception table,,viewprev.cpp,1,0x0046db5b
+0x0049ecf0,8,,data,,viewprev.cpp,1,0x0046deb2
+0x0049ecf8,640,,data,,viewprev.cpp,0,
+0x0049ef78,16,,exception table,,viewprev.cpp,0,
+0x0049ef88,16,,exception table,,viewprev.cpp,0,
+0x0049ef98,56,,exception table,,viewprev.cpp,1,0x0046df84
+0x0049efd0,16,,exception table,,viewprev.cpp,0,
+0x0049efe0,16,,exception table,,viewprev.cpp,0,
+0x0049eff0,56,,exception table,,viewprev.cpp,1,0x0046e0e3
+0x0049f028,16,,exception table,,viewprev.cpp,0,
+0x0049f038,20,,exception table,,viewprev.cpp,1,0x0046eb1f
+0x0049f04c,28,,exception table,,viewprev.cpp,0,
+0x0049f068,20,,exception table,,viewprev.cpp,1,0x0046ebf0
+0x0049f07c,16,,exception table,,viewprev.cpp,0,
+0x0049f08c,20,,exception table,,viewprev.cpp,1,0x0046fabe
+0x0049f0a0,16,,exception table,,viewprev.cpp,0,
+0x0049f0b0,20,,exception table,,viewprev.cpp,1,0x0046fb67
+0x0049f0c4,16,,exception table,,viewprev.cpp,0,
+0x0049f0d4,32,,exception table,,viewprev.cpp,1,0x0046fd96
+0x0049f0f4,24,,data,,viewprev.cpp,3,0x0046dad9 0x0046fddc 0x0046fde6
+0x0049f10c,1,,data,,viewprev.cpp,1,0x0046fde6
+0x0049f10d,13,,string,CPreviewView,viewprev.cpp,0,
+0x0049f128,196,,vtable,CPreviewView,viewprev.cpp,2,0x0046debc 0x0046df84
+0x0049f1ec,16,,exception table,,,0,
+0x0049f1fc,52,,exception table,,,0,
+0x0049f230,16,,exception table,,,0,
+0x0049f240,16,,exception table,,,0,
+0x0049f250,56,,exception table,,viewprnt.cpp,1,0x004701d6
+0x0049f288,16,,exception table,,viewprnt.cpp,0,
+0x0049f298,32,,exception table,,viewprnt.cpp,1,0x0047082a
+0x0049f2b8,16,,exception table,,viewprnt.cpp,0,
+0x0049f2c8,104,,exception table,,viewprnt.cpp,1,0x004708e5
+0x0049f330,132,,vtable,CPrintingDialog,viewprnt.cpp,2,0x004701d6 0x00470be0
+0x0049f3b4,8,,data,,viewscrl.cpp,1,0x00470c20
+0x0049f3bc,128,,data,,viewscrl.cpp,0,
+0x0049f43c,8,,data,,viewscrl.cpp,2,0x0046e0e3 0x0046e817
+0x0049f444,16,,exception table,,viewscrl.cpp,0,
+0x0049f454,20,,exception table,,viewscrl.cpp,1,0x00470f10
+0x0049f468,16,,exception table,,viewscrl.cpp,0,
+0x0049f478,20,,exception table,,viewscrl.cpp,1,0x00471114
+0x0049f48c,16,,exception table,,viewscrl.cpp,0,
+0x0049f49c,20,,exception table,,viewscrl.cpp,1,0x004711c5
+0x0049f4b0,24,,data,,viewscrl.cpp,2,0x0047207c 0x00472086
+0x0049f4c8,1,,data,,viewscrl.cpp,1,0x00472086
+0x0049f4c9,12,,string,CScrollView,viewscrl.cpp,0,
+0x0049f4e4,184,,vtable,CScrollView,viewscrl.cpp,2,0x00470c2a 0x00470c66
+0x0049f59c,28,,data,,,5,0x0042fccc 0x004302f7 0x00472da0 0x00475625 0x004756a6
+0x0049f5b8,20,4,data,,,2,0x0042fccc 0x004302f7
+0x0049f5cc,28,,data,,,5,0x00429ca5 0x0045f6a5 0x00472da0 0x00475625 0x004756a6
+0x0049f5e8,20,4,data,,,2,0x00429ca5 0x0045f6a5
+0x0049f5fc,28,,data,,,5,0x00429ca5 0x0043047f 0x00472da0 0x00475625 0x004756a6
+0x0049f618,20,4,data,,,2,0x00429ca5 0x0043047f
+0x0049f62c,48,,data,,wincore.cpp,3,0x00472da0 0x00475625 0x004756a6
+0x0049f65c,7,,string,AfxWnd,wincore.cpp,2,0x0045ea32 0x00472d27
+0x0049f663,14,,string,AfxControlBar,wincore.cpp,2,0x0045ea32 0x004645b0
+0x0049f671,12,,string,AfxMDIFrame,wincore.cpp,1,0x0045ea32
+0x0049f67d,15,,string,AfxFrameOrView,wincore.cpp,3,0x0045ea32 0x0046d39c 0x00476175
+0x0049f68c,32,,exception table,,wincore.cpp,0,
+0x0049f6ac,20,,exception table,,wincore.cpp,1,0x00472481
+0x0049f6c0,2,2,data,,wincore.cpp,3,0x00472727 0x00472978 0x00475625
+0x0049f6c2,32,,exception table,,wincore.cpp,0,
+0x0049f6e2,20,,exception table,,wincore.cpp,1,0x00472727
+0x0049f6f6,8,,data,,wincore.cpp,1,0x0047349a
+0x0049f6fe,640,,data,,wincore.cpp,0,
+0x0049f97e,28,,exception table,,wincore.cpp,0,
+0x0049f99a,20,,exception table,,wincore.cpp,1,0x004734a4
+0x0049f9ae,52,,exception table,,wincore.cpp,0,
+0x0049f9e2,20,,exception table,,wincore.cpp,1,0x00474fa3
+0x0049f9f6,16,,exception table,,wincore.cpp,0,
+0x0049fa06,20,,exception table,,wincore.cpp,1,0x004753c4
+0x0049fa1a,16,,exception table,,wincore.cpp,0,
+0x0049fa2a,32,,exception table,,wincore.cpp,1,0x004755d5
+0x0049fa4a,24,,data,,wincore.cpp,3,0x0045d360 0x0047561b 0x00475625
+0x0049fa62,1,,data,,wincore.cpp,1,0x00475625
+0x0049fa63,52,,exception table,,wincore.cpp,0,
+0x0049fa97,20,,exception table,,wincore.cpp,1,0x00475625
+0x0049faab,14,,string,AfxOldWndProc,wincore.cpp,1,0x00475625
+0x0049fab9,7,,string,Afx:%x,wincore.cpp,1,0x004732ae
+0x0049fac0,16,,string,Afx:%x:%x:%x:%x,wincore.cpp,1,0x004732ae
+0x0049fad0,5,,string,CWnd,wincore.cpp,0,
+0x0049fae4,16,,vtable,CTestCmdUI,wincore.cpp,1,0x00473f2f
+0x0049fb00,112,,vtable,CWnd,wincore.cpp,3,0x00472140 0x00472174 0x00472da0
+0x0049fb70,4,4,data,,winfrm.cpp,2,0x0047643d 0x00478186
+0x0049fb74,4,4,data,,winfrm.cpp,1,0x00478186
+0x0049fb78,4,4,data,,winfrm.cpp,1,0x00478186
+0x0049fb7c,4,4,data,,winfrm.cpp,1,0x00478186
+0x0049fb80,8,,data,,winfrm.cpp,1,0x004757c8
+0x0049fb88,1216,,data,,winfrm.cpp,0,
+0x004a0048,16,,exception table,,winfrm.cpp,0,
+0x004a0058,32,,exception table,,winfrm.cpp,1,0x00475aff
+0x004a0078,16,,exception table,,winfrm.cpp,0,
+0x004a0088,20,,exception table,,winfrm.cpp,1,0x0047643d
+0x004a009c,16,,exception table,,winfrm.cpp,0,
+0x004a00ac,20,,exception table,,winfrm.cpp,1,0x00477389
+0x004a00c0,16,,exception table,,winfrm.cpp,0,
+0x004a00d0,20,,exception table,,winfrm.cpp,1,0x004774fa
+0x004a00e4,16,,exception table,,winfrm.cpp,0,
+0x004a00f4,20,,exception table,,winfrm.cpp,1,0x004776e5
+0x004a0108,16,,exception table,,winfrm.cpp,0,
+0x004a0118,32,,exception table,,winfrm.cpp,1,0x00478122
+0x004a0138,24,,data,,winfrm.cpp,2,0x00478168 0x00478186
+0x004a0150,1,,data,,winfrm.cpp,1,0x00478186
+0x004a0151,24,,data,,winfrm.cpp,3,0x0046932d 0x00478172 0x00478186
+0x004a0169,1,,data,,winfrm.cpp,1,0x00478186
+0x004a016a,24,,data,,winfrm.cpp,2,0x0047817c 0x00478186
+0x004a0182,1,,data,,winfrm.cpp,1,0x00478186
+0x004a0183,4,,string,:%d,winfrm.cpp,1,0x004778c7
+0x004a0187,4,,string, - ,winfrm.cpp,1,0x004778c7
+0x004a018b,4,,string, - ,winfrm.cpp,1,0x004778c7
+0x004a018f,4,,string,:%d,winfrm.cpp,1,0x004778c7
+0x004a0193,10,,string,CFrameWnd,winfrm.cpp,0,
+0x004a019d,6,,string,CView,winfrm.cpp,0,
+0x004a01a3,12,,string,CControlBar,winfrm.cpp,0,
+0x004a01bc,172,,vtable,CFrameWnd,winfrm.cpp,2,0x004757d2 0x00475905
+0x004a0268,24,,data,,wingdi.cpp,2,0x00479df3 0x00479f72
+0x004a0280,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a0281,8,4,data,,wingdi.cpp,2,0x00479f20 0x00479f72
+0x004a0289,24,,data,,wingdi.cpp,4,0x0045dd51 0x00467f41 0x00479dfd 0x00479f72
+0x004a02a1,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a02a2,8,4,data,,wingdi.cpp,2,0x00479f49 0x00479f72
+0x004a02aa,16,,exception table,,wingdi.cpp,0,
+0x004a02ba,32,,exception table,,wingdi.cpp,1,0x00479e07
+0x004a02da,24,,data,,wingdi.cpp,3,0x0045d360 0x00479e4d 0x00479f72
+0x004a02f2,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a02f3,24,,data,,wingdi.cpp,2,0x00479e57 0x00479f72
+0x004a030b,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a030c,24,,data,,wingdi.cpp,2,0x00479e61 0x00479f72
+0x004a0324,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a0325,24,,data,,wingdi.cpp,2,0x00479e6b 0x00479f72
+0x004a033d,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a033e,16,,exception table,,wingdi.cpp,0,
+0x004a034e,32,,exception table,,wingdi.cpp,1,0x00479e75
+0x004a036e,24,,data,,wingdi.cpp,3,0x0045d360 0x00479eda 0x00479f72
+0x004a0386,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a0387,24,,data,,wingdi.cpp,2,0x00479ee4 0x00479f72
+0x004a039f,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a03a0,24,,data,,wingdi.cpp,2,0x00479eee 0x00479f72
+0x004a03b8,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a03b9,24,,data,,wingdi.cpp,2,0x00479ef8 0x00479f72
+0x004a03d1,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a03d2,24,,data,,wingdi.cpp,2,0x00479f02 0x00479f72
+0x004a03ea,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a03eb,24,,data,,wingdi.cpp,2,0x00479f0c 0x00479f72
+0x004a0403,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a0404,24,,data,,wingdi.cpp,2,0x00479f16 0x00479f72
+0x004a041c,1,,data,,wingdi.cpp,1,0x00479f72
+0x004a041d,28,,exception table,,wingdi.cpp,0,
+0x004a0439,20,,exception table,,wingdi.cpp,1,0x00479f72
+0x004a044d,19,,string,CResourceException,wingdi.cpp,0,
+0x004a0460,15,,string,CUserException,wingdi.cpp,0,
+0x004a046f,4,,string,CDC,wingdi.cpp,0,
+0x004a0473,10,,string,CClientDC,wingdi.cpp,0,
+0x004a047d,10,,string,CWindowDC,wingdi.cpp,0,
+0x004a0487,9,,string,CPaintDC,wingdi.cpp,0,
+0x004a0490,11,,string,CGdiObject,wingdi.cpp,0,
+0x004a049b,5,,string,CPen,wingdi.cpp,0,
+0x004a04a0,7,,string,CBrush,wingdi.cpp,0,
+0x004a04a7,6,,string,CFont,wingdi.cpp,0,
+0x004a04ad,8,,string,CBitmap,wingdi.cpp,0,
+0x004a04b5,9,,string,CPalette,wingdi.cpp,0,
+0x004a04be,5,,string,CRgn,wingdi.cpp,0,
+0x004a04d0,20,,vtable,CException,wingdi.cpp,3,0x004695bc 0x004695ee 0x0047a154
+0x004a04f0,20,,vtable,CPen,wingdi.cpp,6,0x0043a489 0x0043bb96 0x0046ebf0 0x00479c0a 0x00479c6d 0x0047a229
+0x004a0510,20,,vtable,CBrush,wingdi.cpp,5,0x0043a226 0x00479cd6 0x00479d33 0x00479d93 0x0047a2cb
+0x004a0530,20,,vtable,CUserException,wingdi.cpp,2,0x00479f72 0x0047a4ed
+0x004a0550,20,,vtable,CResourceException,wingdi.cpp,2,0x00479f72 0x0047a5d5
+0x004a0570,124,,vtable,CPaintDC,wingdi.cpp,2,0x00479a84 0x00479ad3
+0x004a05f8,124,,vtable,CWindowDC,wingdi.cpp,2,0x004799de 0x00479a30
+0x004a0680,124,,vtable,CClientDC,wingdi.cpp,2,0x00479938 0x0047998a
+0x004a0708,124,,vtable,CDC,wingdi.cpp,2,0x0047839c 0x004784d9
+0x004a0784,64,,exception table,,,0,
+0x004a07c4,20,,exception table,,wingdix.cpp,1,0x0047a937
+0x004a07d8,16,,exception table,,wingdix.cpp,0,
+0x004a07e8,32,,exception table,,wingdix.cpp,1,0x0047b06c
+0x004a0808,20,,vtable,CGdiObject,,36,0x004179a6 0x00417abc 0x00417df8 0x004185e1 0x00418e92 0x0041a912 0x0041d4b5 0x004234b8
+0x004a0828,20,,vtable,CRgn,,3,0x004234b8 0x0047a937 0x0047b18e
+0x004a083c,16,,exception table,,,0,
+0x004a084c,32,,exception table,,winhand.cpp,1,0x0047b41b
+0x004a086c,16,,exception table,,,0,
+0x004a087c,32,,exception table,,winmenu.cpp,1,0x0047b5d9
+0x004a089c,24,,data,,winmenu.cpp,3,0x0045d360 0x0047b63e 0x0047b648
+0x004a08b4,1,,data,,winmenu.cpp,1,0x0047b648
+0x004a08b5,6,,string,CMenu,,0,
+0x004a08c8,20,,vtable,CObject,,29,0x004179a6 0x00417df8 0x004234b8 0x00430fb2 0x00435796 0x0043a226 0x0043a489 0x0043bb96
+0x004a08e8,28,,vtable,CMenu,,4,0x00435796 0x00435805 0x0047b5d9 0x0047b73e
+0x004a0904,9,,string,combobox,winutil.cpp,1,0x0047b929
+0x004a0914,8,,data,,,0,
+0x004a091c,16,,exception table,,,0,
+0x004a092c,20,,exception table,,xalloc.cpp,1,0x0047bf7c
+0x004a0940,16,,exception table,,,0,
+0x004a0950,32,,exception table,,xmsg.cpp,1,0x0047bfdc
+0x004a0970,16,,exception table,,xmsg.cpp,0,
+0x004a0980,32,,exception table,,xmsg.cpp,1,0x0047c044
+0x004a09a0,8,,data,,xmsg.cpp,0,
+0x004a09a8,8,,exception table,,xmsg.cpp,1,0x0047c0e8
+0x004a09b0,16,,exception table,,xmsg.cpp,0,
+0x004a09c0,32,,exception table,,xmsg.cpp,1,0x0047c130
+0x004a09e0,32,,exception table,,,0,
+0x004a0a00,32,,exception table,,,0,
+0x004a0a20,32,,exception table,,xx.cpp,1,0x0047c696
+0x004a0a40,32,,exception table,,xx.cpp,0,
+0x004a0a60,20,,exception table,,xx.cpp,1,0x0047c959
+0x004a0a74,32,,exception table,,xx.cpp,0,
+0x004a0a94,32,,exception table,,xx.cpp,0,
+0x004a0ab4,32,,exception table,,xx.cpp,1,0x0047d0f3
+0x004a0ad4,9,,string,<notype>,xx.cpp,1,0x0047c1cb
+0x004a0add,9,,string,**BCCxh1,xx.cpp,1,0x0047d66b
+0x004a0af4,4,,vtable,typeinfo,xx.cpp,2,0x0047d6cb 0x0047d709
+0x004a0af8,28,,library data,___CPPexceptionList,xxv.cpp,1,0x0047dc9c
+0x004a0b14,136,4,library data,___exceptStaticBuffP,xxv.cpp,1,0x0047dc9c
+0x004a0b9c,32,,exception table,,xxv.cpp,0,
+0x004a0bbc,24,,exception table,,xxv.cpp,1,0x0047db37
+0x004a0bd4,19,,string,__GetExceptDLLinfo,xxv.cpp,1,0x0047dbe3
+0x004a0be8,4,4,library data,__stkchk,except.c,1,0x0047dcd0
+0x004a0bec,16,,string,Stack Overflow!,except.c,1,0x0047dcd0
+0x004a0bfc,48,,library data,__streams,,7,0x0047e020 0x0047e21c 0x0047e674 0x0047f55c 0x0047fcf8 0x0047fd20 0x0047fd58
+0x004a0c2c,912,,data,,,1,0x0047e9f4
+0x004a0fbc,4,4,library data,__nfile,,18,0x0047e020 0x0047e21c 0x0047f55c 0x0047fcf8 0x0047fd58 0x0047fda4 0x0047fe9c 0x00480084
+0x004a0fc0,1,,library data,__openfd,,9,0x0047fda4 0x0047fe9c 0x0048043c 0x0048047c 0x004804e4 0x00480500 0x00480594 0x00480854
+0x004a0fc1,159,,data,,,5,0x0047e174 0x0047e5a8 0x0047f55c 0x0047fe9c 0x00480084
+0x004a1060,4,,library data,__fmode,,0,
+0x004a1064,4,4,library data,__fmodeptr,,3,0x0047e080 0x0047e0b4 0x0048093c
+0x004a1068,4,,string,TMP,mkname.c,1,0x0047e960
+0x004a106c,5,,string,.$$$,mkname.c,1,0x0047e960
+0x004a1074,196,,library data,__sys_errlist,perror.c,1,0x0047e9f4
+0x004a1138,4,4,library data,__sys_nerr,perror.c,2,0x0047e9f4 0x004806d8
+0x004a113c,8,,string,Error 0,perror.c,0,
+0x004a1144,24,,string,Invalid function number,perror.c,0,
+0x004a115c,26,,string,No such file or directory,perror.c,0,
+0x004a1176,15,,string,Path not found,perror.c,0,
+0x004a1185,20,,string,Too many open files,perror.c,0,
+0x004a1199,18,,string,Permission denied,perror.c,0,
+0x004a11ab,16,,string,Bad file number,perror.c,0,
+0x004a11bb,21,,string,Memory arena trashed,perror.c,0,
+0x004a11d0,18,,string,Not enough memory,perror.c,0,
+0x004a11e2,29,,string,Invalid memory block address,perror.c,0,
+0x004a11ff,20,,string,Invalid environment,perror.c,0,
+0x004a1213,15,,string,Invalid format,perror.c,0,
+0x004a1222,20,,string,Invalid access code,perror.c,0,
+0x004a1236,13,,string,Invalid data,perror.c,0,
+0x004a1243,12,,string,Bad address,perror.c,0,
+0x004a124f,15,,string,No such device,perror.c,0,
+0x004a125e,38,,string,Attempted to remove current directory,perror.c,0,
+0x004a1284,16,,string,Not same device,perror.c,0,
+0x004a1294,14,,string,No more files,perror.c,0,
+0x004a12a2,17,,string,Invalid argument,perror.c,0,
+0x004a12b3,17,,string,Arg list too big,perror.c,0,
+0x004a12c4,18,,string,Exec format error,perror.c,0,
+0x004a12d6,18,,string,Cross-device link,perror.c,0,
+0x004a12e8,20,,string,Too many open files,perror.c,0,
+0x004a12fc,19,,string,No child processes,perror.c,0,
+0x004a130f,36,,string,Inappropriate I/O control operation,perror.c,0,
+0x004a1333,23,,string,Executable file in use,perror.c,0,
+0x004a134a,15,,string,File too large,perror.c,0,
+0x004a1359,24,,string,No space left on device,perror.c,0,
+0x004a1371,13,,string,Illegal seek,perror.c,0,
+0x004a137e,22,,string,Read-only file system,perror.c,0,
+0x004a1394,15,,string,Too many links,perror.c,0,
+0x004a13a3,12,,string,Broken pipe,perror.c,0,
+0x004a13af,14,,string,Math argument,perror.c,0,
+0x004a13bd,17,,string,Result too large,perror.c,0,
+0x004a13ce,20,,string,File already exists,perror.c,0,
+0x004a13e2,18,,string,Possible deadlock,perror.c,0,
+0x004a13f4,24,,string,Operation not permitted,perror.c,0,
+0x004a140c,16,,string,No such process,perror.c,0,
+0x004a141c,26,,string,Interrupted function call,perror.c,0,
+0x004a1436,19,,string,Input/output error,perror.c,0,
+0x004a1449,26,,string,No such device or address,perror.c,0,
+0x004a1463,33,,string,Resource temporarily unavailable,perror.c,0,
+0x004a1484,22,,string,Block device required,perror.c,0,
+0x004a149a,14,,string,Resource busy,perror.c,0,
+0x004a14a8,16,,string,Not a directory,perror.c,0,
+0x004a14b8,15,,string,Is a directory,perror.c,0,
+0x004a14c7,1,,data,,perror.c,0,
+0x004a14c8,18,,string,Filename too long,perror.c,0,
+0x004a14da,14,,string,Unknown error,perror.c,1,0x0047e9f4
+0x004a14e8,3,,data,,perror.c,1,0x0047e9f4
+0x004a14eb,5,,data,,perror.c,1,0x0047e9f4
+0x004a14f0,103,,data,,scanner.c,1,0x0047ea70
+0x004a1557,25,,data,,vprinter.c,1,0x0047f69c
+0x004a1570,7,,string,(null),vprinter.c,1,0x0047f69c
+0x004a15dc,4,4,library data,__cfinfo_get,handles.c,1,0x00480594
+0x004a15e0,4,4,library data,__notUmask,,2,0x0047fd8c 0x0048093c
+0x004a15e4,304,,library data,__dosErrorToSV,ioerror.c,1,0x004806d8
+0x004a1714,48,4,library data,__localeconvention,,4,0x00480b48 0x0048157c 0x004815b4 0x00481864
+0x004a1744,2,,data,,,0,
+0x004a1746,1,,data,,,0,
+0x004a1747,1,,data,,,0,
+0x004a1748,1,,data,,,0,
+0x004a1749,1,,data,,,0,
+0x004a174a,1,,data,,,0,
+0x004a174b,1,,data,,,0,
+0x004a174c,1,,data,,,0,
+0x004a174d,1,,data,,,0,
+0x004a174e,2,,data,,,0,
+0x004a1750,1,,library data,__ctype,,1,0x00484334
+0x004a1751,263,,data,,,12,0x00419ab1 0x0044586a 0x00448ad0 0x0044cff6 0x0044d3f1 0x00451bc4 0x0045c0b4 0x0047f00c
+0x004a1858,4,4,data,,cos.ASM,1,0x00480c00
+0x004a185c,4,4,data,,cos.ASM,1,0x00480c00
+0x004a1860,4,,string,cos,cos.ASM,1,0x00480c00
+0x004a1864,8,,data,,pow.ASM,1,0x00480f84
+0x004a186c,8,,data,,pow.ASM,1,0x00480f84
+0x004a1874,8,,data,,pow.ASM,1,0x00480f84
+0x004a187c,4,,string,pow,pow.ASM,1,0x00480f84
+0x004a1880,4,4,data,,sin.ASM,1,0x004811e4
+0x004a1884,4,4,data,,sin.ASM,1,0x004811e4
+0x004a1888,4,,string,sin,sin.ASM,1,0x004811e4
+0x004a188c,4,4,data,,sqrt.ASM,1,0x00481228
+0x004a1890,4,4,data,,sqrt.ASM,1,0x00481228
+0x004a1894,5,,string,sqrt,sqrt.ASM,1,0x00481228
+0x004a189c,4,4,data,,tan.ASM,1,0x00481264
+0x004a18a0,4,4,data,,tan.ASM,1,0x00481264
+0x004a18a4,4,,string,tan,tan.ASM,1,0x00481264
+0x004a18a8,4,4,library data,__realcvtptr,,2,0x00480c6c 0x0048184c
+0x004a18ac,4,4,library data,__nextrealptr,,2,0x00480c72 0x0048184c
+0x004a18b0,4,4,library data,__scantodptr,,2,0x00480c78 0x00481d2c
+0x004a18b4,4,4,library data,__scanrsltptr,,2,0x00480c7e 0x00481d2c
+0x004a18b8,43,,string,printf : floating point formats not l...,rtl_00481314.cpp,1,0x00481314
+0x004a18e3,42,,string,scanf : floating point formats not li...,rtl_00481314.cpp,1,0x00481320
+0x004a1910,8,4,library data,__default87,,2,0x00480eac 0x004832f8
+0x004a1918,4,4,library data,__huge_dble,,3,0x00439dfc 0x00480f84 0x00481cbc
+0x004a191c,36,4,data,,,2,0x00439dfc 0x00481cbc
+0x004a1940,4,4,library data,__pmatherr,,2,0x004814e4 0x00482014
+0x004a1944,28,4,library data,__pmatherrl,,2,0x004814e4 0x00482014
+0x004a1960,7,,string,DOMAIN,,0,
+0x004a1967,5,,string,SING,,0,
+0x004a196c,9,,string,OVERFLOW,,0,
+0x004a1975,10,,string,UNDERFLOW,,0,
+0x004a197f,6,,string,TLOSS,,0,
+0x004a1985,6,,string,PLOSS,,0,
+0x004a198c,4,4,data,,rand.c,3,0x00481500 0x00481514 0x00481530
+0x004a1990,4,4,data,,rand.c,2,0x00481500 0x00481530
+0x004a1994,5,,string,-INF,realcvt.c,1,0x004815b4
+0x004a1999,5,,string,+INF,realcvt.c,1,0x004815b4
+0x004a199e,5,,string,-NAN,realcvt.c,1,0x004815b4
+0x004a19a3,5,,string,+NAN,realcvt.c,1,0x004815b4
+0x004a19a8,4,10,data,,scantod.c,2,0x00481864 0x00481cbc
+0x004a19ac,4,4,data,,scantod.c,1,0x00481864
+0x004a19b0,2,2,data,,scantod.c,1,0x00481864
+0x004a19b2,4,4,data,,scantod.c,1,0x00481864
+0x004a19b6,4,4,data,,scantod.c,1,0x00481864
+0x004a19ba,2,2,data,,scantod.c,1,0x00481864
+0x004a19bc,4,4,data,,scantod.c,1,0x00481864
+0x004a19c0,4,4,data,,scantod.c,1,0x00481864
+0x004a19c4,2,2,data,,scantod.c,1,0x00481864
+0x004a19c6,4,4,data,,scantod.c,1,0x00481864
+0x004a19ca,4,4,data,,scantod.c,1,0x00481864
+0x004a19ce,2,2,data,,scantod.c,1,0x00481864
+0x004a19d0,13,,string,%s: %s error,_matherr.c,1,0x00482014
+0x004a19e0,4,,data,,_pow10.c,1,0x004820c0
+0x004a19e4,4,,data,,_pow10.c,1,0x004820c0
+0x004a19e8,72,,data,,_pow10.c,1,0x004820c0
+0x004a1a30,12,10,data,,_pow10.c,1,0x004820c0
+0x004a1a3c,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a46,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a50,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a5a,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a64,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a6e,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a78,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a82,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a8c,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1a96,10,10,data,,_pow10.c,1,0x004820c0
+0x004a1aa0,4,4,library data,__heap_brk,getmem.c,1,0x00482264
+0x004a1aa4,4,4,library data,__heap_top,getmem.c,1,0x00482264
+0x004a1aa8,4,,library data,___xalloc,,6,0x00482870 0x00482914 0x0048296c 0x00483b94 0x00483d10 0x00483d9c
+0x004a1aac,4,4,data,,new.cpp,1,0x00482870
+0x004a1ab0,16,,exception table,,new.cpp,0,
+0x004a1ac0,20,,exception table,,new.cpp,1,0x00482870
+0x004a1ad4,4,4,library data,__new_handler,new.cpp,2,0x004828cc 0x004828e0
+0x004a1ad8,28,,exception table,,new.cpp,0,
+0x004a1af4,20,,exception table,,new.cpp,1,0x00482914
+0x004a1b08,14,,string,Out of memory,new.cpp,1,0x00482914
+0x004a1b18,32,,string,Illegal mode in _vector_delete_,rtl_004829c0.cpp,1,0x004829c0
+0x004a1b38,29,,string,Illegal mode in _vector_new_,vnew.cpp,1,0x00482acc
+0x004a1b58,4,4,data,,virtmem.c,1,0x00482b90
+0x004a1b5c,4,4,library data,_errno,,7,0x0047e9f4 0x004802b0 0x004806d8 0x00480818 0x0048132c 0x00482014 0x0048348c
+0x004a1b60,29,,string,Pure virtual function called,pureerr.cpp,1,0x00482cb8
+0x004a1b80,3,,data,,errormsg.c,1,0x00482d20
+0x004a1b83,5,,data,,errormsg.c,1,0x00482d20
+0x004a1b88,13,,string,kernel32.dll,rtl_00482df8.cpp,1,0x00482df8
+0x004a1b95,10,,string,Borland32,rtl_00482df8.cpp,1,0x00482df8
+0x004a1ba0,29,,string,Abnormal program termination,abort.c,1,0x00482e3c
+0x004a1bc0,4,4,library data,__atexitcnt,,2,0x00482e60 0x00482e90
+0x004a1bc4,4,4,library data,__exitbuf,,2,0x0047de84 0x00482e90
+0x004a1bc8,4,4,library data,__exitfopen,,2,0x0047e0b4 0x00482e90
+0x004a1bcc,8,4,library data,__exitopen,exit.c,1,0x00482e90
+0x004a1bd4,4,4,library data,__expandptr,setargv.c,1,0x00482f8c
+0x004a1bd8,34,,string,No space for copy of command line,setargv.c,1,0x00482f8c
+0x004a1bfa,42,,string,No space for command line argument ve...,setargv.c,1,0x0048313c
+0x004a1c24,35,,string,No space for command line argument,setargv.c,1,0x0048313c
+0x004a1c4c,4,1,data,,signal.c,1,0x0048348c
+0x004a1c50,40,,data,,signal.c,3,0x004832f8 0x0048348c 0x004834ec
+0x004a1c78,40,,data,,signal.c,2,0x004832d8 0x004832f8
+0x004a1ca0,16,,data,,signal.c,1,0x004834ec
+0x004a1cb0,8,,data,,,0,
+0x004a1cb8,8,,exception table,,ctor2.cpp,1,0x0048380c
+0x004a1cc0,12,,data,,,0,
+0x004a1ccc,16,,exception table,,,0,
+0x004a1cdc,32,,exception table,,ctor3.cpp,1,0x00483844
+0x004a1cfc,4,,data,,,0,
+0x004a1d00,8,,exception table,,strings.cpp,1,0x00483964
+0x004a1d08,8,,data,,strings.cpp,0,
+0x004a1d10,28,,exception table,,strings.cpp,0,
+0x004a1d2c,16,,exception table,,strings.cpp,0,
+0x004a1d3c,32,,exception table,,strings.cpp,1,0x004839c0
+0x004a1d5c,8,,data,,strings.cpp,0,
+0x004a1d64,28,,exception table,,strings.cpp,0,
+0x004a1d80,16,,exception table,,strings.cpp,0,
+0x004a1d90,32,,exception table,,strings.cpp,1,0x00483a5c
+0x004a1db0,8,,data,,strings.cpp,0,
+0x004a1db8,28,,exception table,,strings.cpp,0,
+0x004a1dd4,16,,exception table,,strings.cpp,0,
+0x004a1de4,32,,exception table,,strings.cpp,1,0x00483af8
+0x004a1e04,4,,data,,strings.cpp,0,
+0x004a1e08,8,,exception table,,strings.cpp,1,0x00483c20
+0x004a1e10,12,,data,,strings.cpp,0,
+0x004a1e1c,8,,exception table,,strings.cpp,1,0x00483c64
+0x004a1e24,4,,data,,strings.cpp,0,
+0x004a1e28,8,,exception table,,strings.cpp,1,0x00483cbc
+0x004a1e30,12,,data,,strings.cpp,0,
+0x004a1e3c,8,,exception table,,strings.cpp,1,0x00483d10
+0x004a1e44,4,,data,,strings.cpp,0,
+0x004a1e48,8,,exception table,,strings.cpp,1,0x00483d60
+0x004a1e50,12,,data,,strings.cpp,0,
+0x004a1e5c,8,,exception table,,strings.cpp,1,0x00483d9c
+0x004a1e64,4,4,library data,@string@case_sensitive,strings.cpp,1,0x00483ec4
+0x004a1e68,4,4,library data,@string@paranoid_check,strings.cpp,1,0x00483ed8
+0x004a1e6c,4,4,library data,@string@skip_white,strings.cpp,1,0x00483eec
+0x004a1e70,4,4,library data,@string@initial_capac,strings.cpp,2,0x00483d60 0x00483f00
+0x004a1e74,4,4,library data,@string@resize_inc,strings.cpp,2,0x00483d60 0x00483f14
+0x004a1e78,4,4,library data,@string@freeboard,strings.cpp,4,0x00483c64 0x00483cbc 0x00483d9c 0x00483f38
+0x004a1e7c,30,,string,String reference out of range,strings.cpp,1,0x004839c0
+0x004a1e9a,30,,string,String reference out of range,strings.cpp,1,0x00483a5c
+0x004a1eb8,30,,string,String reference out of range,strings.cpp,1,0x00483af8
+0x004a1f78,8,,library data,__Days,,2,0x00484184 0x004845d0
+0x004a1f80,4,,data,,tzset.c,1,0x004844bc
+0x004a1f84,52,,library data,__YDays,tzset.c,2,0x004844bc 0x004845d0
+0x004a1fb8,4,,string,Sun,tzset.c,0,
+0x004a1fbc,4,,string,Mon,tzset.c,0,
+0x004a1fc0,4,,string,Tue,tzset.c,0,
+0x004a1fc4,4,,string,Wed,tzset.c,0,
+0x004a1fc8,4,,string,Thu,tzset.c,0,
+0x004a1fcc,4,,string,Fri,tzset.c,0,
+0x004a1fd0,4,,string,Sat,tzset.c,0,
+0x004a1fd4,7,,string,Sunday,tzset.c,0,
+0x004a1fdb,7,,string,Monday,tzset.c,0,
+0x004a1fe2,8,,string,Tuesday,tzset.c,0,
+0x004a1fea,10,,string,Wednesday,tzset.c,0,
+0x004a1ff4,9,,string,Thursday,tzset.c,0,
+0x004a1ffd,7,,string,Friday,tzset.c,0,
+0x004a2004,9,,string,Saturday,tzset.c,0,
+0x004a200d,4,,string,Jan,tzset.c,0,
+0x004a2011,4,,string,Feb,tzset.c,0,
+0x004a2015,4,,string,Mar,tzset.c,0,
+0x004a2019,4,,string,Apr,tzset.c,0,
+0x004a201d,4,,string,May,tzset.c,0,
+0x004a2021,4,,string,Jun,tzset.c,0,
+0x004a2025,4,,string,Jul,tzset.c,0,
+0x004a2029,4,,string,Aug,tzset.c,0,
+0x004a202d,4,,string,Sep,tzset.c,0,
+0x004a2031,4,,string,Oct,tzset.c,0,
+0x004a2035,4,,string,Nov,tzset.c,0,
+0x004a2039,4,,string,Dec,tzset.c,0,
+0x004a203d,8,,string,January,tzset.c,0,
+0x004a2045,9,,string,February,tzset.c,0,
+0x004a204e,6,,string,March,tzset.c,0,
+0x004a2054,6,,string,April,tzset.c,0,
+0x004a205a,4,,string,May,tzset.c,0,
+0x004a205e,5,,string,June,tzset.c,0,
+0x004a2063,5,,string,July,tzset.c,0,
+0x004a2068,7,,string,August,tzset.c,0,
+0x004a206f,10,,string,September,tzset.c,0,
+0x004a2079,8,,string,October,tzset.c,0,
+0x004a2081,9,,string,November,tzset.c,0,
+0x004a208a,9,,string,December,tzset.c,0,
+0x004a2093,3,,data,,tzset.c,0,
+0x004a2096,6,,data,,tzset.c,0,
+0x004a209c,4,4,library data,__tzname,tzset.c,1,0x00484334
+0x004a20a0,4,4,data,,tzset.c,1,0x00484334
+0x004a20a4,4,4,library data,__timezone,tzset.c,3,0x00484308 0x00484334 0x004845d0
+0x004a20a8,4,4,library data,__daylight,tzset.c,3,0x00484184 0x00484334 0x004845d0
+0x004a20ac,3,,data,,tzset.c,1,0x00484334
+0x004a20af,1,,data,,tzset.c,1,0x00484334
+0x004a20b0,4,,data,,tzset.c,1,0x00484334
+0x004a20b4,558,,_INIT_ table,,,0,
+0x004a22e2,294,,_EXIT_ table,,,0,
+0x004a2408,4,4,data,,,1,0x00480c97
+0x004a240c,10,10,data,,,1,0x00480c97
+0x004a2416,6,4,data,,,1,0x00480c97
+0x004a241c,24,4,data,,,1,0x00480d5e
+0x004a2434,20,10,data,,,1,0x00480da6
+0x004a2448,4,4,data,,,1,0x00480da6
+0x004a244c,3,4,data,,,1,0x00480da6
+0x004a244f,1,,data,,,1,0x004101dc
+0x004a2450,264,,bss,,,6,0x00410000 0x00410074 0x004100a1 0x004100e6 0x0041011b 0x004101dc
+0x004a2558,4,,bss,,CWHInstanceInit.cpp,2,0x00410394 0x004103c2
+0x004a255c,4,4,bss,,CWHInstanceInit.cpp,2,0x00410230 0x0041028e
+0x004a2560,4,4,bss,,CWHInstanceInit.cpp,1,0x00410230
+0x004a2564,260,,bss,,unit_004104c4.cpp,1,0x004104c4
+0x004a2668,4,4,bss,,,15,0x00410c22 0x00410c84 0x00410d4b 0x004120ec 0x00415854 0x00415865 0x00415936 0x00415ece
+0x004a266c,4,,bss,,,0,
+0x004a2670,4,4,bss,,gDefaultSound.cpp,2,0x00410d8c 0x00410ea3
+0x004a2674,2,2,bss,,gDefaultSound.cpp,2,0x00410d8c 0x00410ea3
+0x004a2676,4,4,bss,,gDefaultSound.cpp,3,0x00410d8c 0x00410ea3 0x0045c710
+0x004a267a,4,4,bss,,gDefaultSound.cpp,2,0x00410d8c 0x00410ea3
+0x004a267e,2,2,bss,,gDefaultSound.cpp,1,0x00410d8c
+0x004a2680,4,4,bss,,gDefaultSound.cpp,3,0x00410d8c 0x00410e70 0x00410ea3
+0x004a2684,4,4,bss,,gDefaultSound.cpp,2,0x00410d8c 0x004111ed
+0x004a2688,4,4,bss,,gDefaultSound.cpp,3,0x00410d8c 0x00410e70 0x004111ed
+0x004a268c,4,4,bss,,gDefaultSound.cpp,3,0x00410d8c 0x00410e70 0x004111ed
+0x004a2690,4,,bss,,gDefaultSound.cpp,0,
+0x004a2694,4,4,bss,,gDefaultSound.cpp,4,0x004111ed 0x00411274 0x00411342 0x0041ed9d
+0x004a2698,1,,bss,,gDefaultSound.cpp,1,0x00410f93
+0x004a2699,63,,bss,,gDefaultSound.cpp,1,0x00410f93
+0x004a26d8,4,4,bss,,CWResourceDir.cpp,5,0x00412625 0x00412838 0x00412d27 0x00413375 0x00413784
+0x004a26dc,4,4,bss,,CWResourceDir.cpp,9,0x00412625 0x00412838 0x00412d27 0x004130d0 0x00413258 0x00413375 0x00413693 0x00413726
+0x004a26e0,4,4,bss,,CWResourceDir.cpp,10,0x00412297 0x00412625 0x00412838 0x00412d27 0x004130d0 0x00413258 0x00413375 0x00413693
+0x004a26e4,4,4,bss,,CWResourceDir.cpp,5,0x00412297 0x00412625 0x00412838 0x00412d27 0x00413375
+0x004a26e8,4,4,bss,,unit_00413e78.cpp,4,0x00413e78 0x00414102 0x00414492 0x00414781
+0x004a26ec,4,4,bss,,,15,0x00414e93 0x00414ef5 0x00414fc6 0x00415471 0x004154b4 0x00416142 0x0041616a 0x00426488
+0x004a26f0,8,,bss,,,0,
+0x004a26f8,4,4,bss,,,5,0x00415095 0x004150f7 0x004151c9 0x00448da7 0x00457ba2
+0x004a26fc,8,,bss,,,0,
+0x004a2704,4,4,bss,,,28,0x004109d4 0x00414d0d 0x00415678 0x004156da 0x004157a0 0x00415865 0x00415a3b 0x00415c1f
+0x004a2708,4,,bss,,,0,
+0x004a270c,4,4,bss,,,33,0x00414d47 0x00417594 0x0041765c 0x004177ba 0x00423c2d 0x00423ec3 0x004255ba 0x0042566c
+0x004a2710,4,,bss,,,0,
+0x004a2714,1,,bss,,,9,0x004179a6 0x00417abc 0x00429ca5 0x00448ad0 0x00450152 0x0045abe3 0x0045af79 0x0045b31c
+0x004a2715,4,4,bss,,CWFontSet.cpp,4,0x0041783b 0x00417915 0x004179a6 0x00417abc
+0x004a2719,4,4,bss,,CWFontSet.cpp,1,0x004179a6
+0x004a271d,4,4,bss,,CWFontSet.cpp,4,0x0041783b 0x0041794d 0x004179a6 0x00417abc
+0x004a2721,4,4,bss,,CWFontSet.cpp,1,0x004179a6
+0x004a2725,4,4,bss,,CWFontSet.cpp,4,0x0041783b 0x00417931 0x004179a6 0x00417abc
+0x004a2729,4,4,bss,,CWFontSet.cpp,1,0x004179a6
+0x004a272d,4,4,bss,,CWFontSet.cpp,4,0x0041783b 0x00417969 0x004179a6 0x00417abc
+0x004a2731,11,4,bss,,CWFontSet.cpp,1,0x004179a6
+0x004a273c,4,4,bss,,cGadget.cpp,3,0x0041cf8a 0x0041d2bd 0x0041d4b5
+0x004a2740,4,4,bss,,cGadget.cpp,1,0x0041ef34
+0x004a2744,4,,bss,,cGadget.cpp,1,0x0041ef34
+0x004a2748,16,,bss,,cGadget.cpp,1,0x0041ef34
+0x004a2758,240,,bss,,cGadget.cpp,1,0x0041ef34
+0x004a2848,4,4,bss,,,75,0x00414dcc 0x00414e6c 0x004154b4 0x00415546 0x00415865 0x00415a3b 0x00415c1f 0x00415ece
+0x004a284c,4,4,bss,,CStdWinFitRectDialog.cpp,2,0x0042932b 0x00429b4a
+0x004a2850,8,4,bss,,CAboutWnd.cpp,2,0x00429bf2 0x00429ca5
+0x004a2858,4,4,bss,,,15,0x00414d47 0x00415865 0x00415936 0x00415a3b 0x00415c1f 0x00415ece 0x00416348 0x004165a7
+0x004a285c,8,,bss,,,0,
+0x004a2864,4,4,bss,,,28,0x00415865 0x00415a3b 0x00415c1f 0x00415ece 0x00416348 0x0041642c 0x00416bf5 0x00416f1a
+0x004a2868,4,4,bss,,,5,0x00417027 0x0042385d 0x00429ca5 0x004305f2 0x00457ba2
+0x004a286c,216,,bss,,CWBmpButton.cpp,2,0x0043353a 0x00433568
+0x004a2944,4,4,bss,,,34,0x00417092 0x0041c43b 0x00423756 0x00424778 0x00425909 0x00426878 0x00426b94 0x00426df7
+0x004a2948,4,4,bss,,CWinGDib.cpp,3,0x004368a6 0x00436cc6 0x00436e58
+0x004a294c,2,2,bss,,CWinGDib.cpp,8,0x00436e58 0x0043705e 0x004370cb 0x004371ba 0x00437528 0x00437631 0x0043765f 0x00437885
+0x004a294e,1024,,bss,,CWinGDib.cpp,2,0x00436cc6 0x00439f8a
+0x004a2d4e,4,4,bss,,CWinGDib.cpp,11,0x00418ae2 0x00418b22 0x004197b1 0x0041a912 0x00429bf2 0x00429ca5 0x0042f592 0x00430536
+0x004a2d52,4,4,bss,,CWinGDib.cpp,1,0x00436c3d
+0x004a2d56,10,4,bss,,CWinGDib.cpp,1,0x00436c3d
+0x004a2d60,48,,bss,,,11,0x004165a7 0x00416bf5 0x004177f9 0x00426878 0x00426b94 0x0042b07c 0x00434550 0x0043920f
+0x004a2d90,264,,bss,,cKnot.cpp,2,0x0043dd54 0x0043e15b
+0x004a2e98,4,4,bss,,unit_0043e170.cpp,2,0x0043e2db 0x0043e411
+0x004a2e9c,4,4,bss,,unit_0043e170.cpp,1,0x0043e2db
+0x004a2ea0,8,4,bss,,unit_0043e170.cpp,1,0x0043e2db
+0x004a2ea8,4,4,bss,,unit_0043e170.cpp,1,0x0043e2db
+0x004a2eac,4,4,bss,,unit_0043e170.cpp,1,0x0043e2db
+0x004a2eb0,4,4,bss,,unit_0043e170.cpp,1,0x0043e2db
+0x004a2eb4,4,4,bss,,unit_0043e170.cpp,1,0x0043e2db
+0x004a2eb8,160,,bss,,HWaveOut.cpp,6,0x0043e660 0x0043e76c 0x0043f1a5 0x0043f39f 0x0043f559 0x0043f7c3
+0x004a2f58,16,,bss,,HWaveOut.cpp,4,0x0043e88c 0x0043f1a5 0x0043f39f 0x0043f48e
+0x004a2f68,16,,bss,,HWaveOut.cpp,3,0x0043e88c 0x0043f1a5 0x0043f39f
+0x004a2f78,160,,bss,,HWaveOut.cpp,1,0x0043f1a5
+0x004a3018,4,4,bss,,HWaveOut.cpp,1,0x0043f48e
+0x004a301c,12,4,bss,,HWaveOut.cpp,1,0x0043f48e
+0x004a3028,4,4,bss,,HWaveOut.cpp,2,0x0043f39f 0x0043f48e
+0x004a302c,12,4,bss,,HWaveOut.cpp,1,0x0043f48e
+0x004a3038,4,4,bss,,HWaveOut.cpp,2,0x0043edce 0x0043f163
+0x004a303c,24,,bss,,HWaveOut.cpp,7,0x0043e88c 0x0043edce 0x0043f1a5 0x0043f48e 0x0043f5b8 0x0043f7c3 0x0043f8c4
+0x004a3054,4,4,bss,,HWaveOut.cpp,6,0x0043e88c 0x0043f1a5 0x0043f48e 0x0043f5b8 0x0043f7c3 0x0043f8c4
+0x004a3058,4,4,bss,,HWaveOut.cpp,6,0x0043e88c 0x0043f1a5 0x0043f48e 0x0043f5b8 0x0043f7c3 0x0043f8c4
+0x004a305c,4,4,bss,,HWaveOut.cpp,2,0x0043e7c1 0x0043e7f7
+0x004a3060,4,4,bss,,HWaveOut.cpp,4,0x0043e88c 0x0043edce 0x0043f1a5 0x0043f39f
+0x004a3064,4,4,bss,,HWaveOut.cpp,9,0x0043e660 0x0043e7f7 0x0043e88c 0x0043edce 0x0043f1a5 0x0043f48e 0x0043f5b8 0x0043f7c3
+0x004a3068,4,4,bss,,HWaveOut.cpp,5,0x0043edce 0x0043f48e 0x0043f5b8 0x0043f7c3 0x0043f8c4
+0x004a306c,4,4,bss,,HWaveOut.cpp,3,0x0043e7c1 0x0043e7f7 0x0043edce
+0x004a3070,4,4,bss,,HWaveOut.cpp,5,0x0043e7c1 0x0043e7f7 0x0043ea58 0x0043edce 0x0043f1a5
+0x004a3074,4,4,bss,,HWaveOut.cpp,2,0x0043e578 0x0043edce
+0x004a3078,4,4,bss,,HWaveOut.cpp,4,0x0043e88c 0x0043f1a5 0x0043f39f 0x0043f48e
+0x004a307c,4,,bss,,HWaveOut.cpp,2,0x0043f94e 0x0043f97c
+0x004a3080,4,4,bss,,PowTab.cpp,4,0x0043fa74 0x0043fb89 0x0043fb9d 0x0043fced
+0x004a3084,4,,bss,,PowTab.cpp,1,0x0043fb5b
+0x004a3088,96,,bss,,unit_0043fd1c.cpp,1,0x00440109
+0x004a30e8,4,4,bss,,cHeart.cpp,4,0x00440880 0x0044092f 0x00440afe 0x00440c19
+0x004a30ec,4,2,bss,,cAndGate.cpp,2,0x00440f2c 0x00441355
+0x004a30f0,4,4,bss,,cAndGate.cpp,4,0x00440f2c 0x00440fd7 0x0044124a 0x00441355
+0x004a30f4,4,4,bss,,cAnimalSound.cpp,4,0x00441410 0x004414e1 0x004416d5 0x00441744
+0x004a30f8,4,2,bss,,cAreaVolume.cpp,2,0x00441a8c 0x0044208c
+0x004a30fc,4,4,bss,,cAreaVolume.cpp,3,0x00441a8c 0x00441ecc 0x0044208c
+0x004a3100,8,,bss,,cAreaVolume.cpp,5,0x00441a8c 0x00441ecc 0x0044208c 0x004420fd 0x0044212b
+0x004a3108,4,4,bss,,cCoinToss.cpp,5,0x00442190 0x00442223 0x004423da 0x0044259e 0x0044261a
+0x004a310c,8,,bss,,cCoinToss.cpp,5,0x00442190 0x004423da 0x0044259e 0x00442788 0x004427b6
+0x004a3114,4,2,bss,,cComparison.cpp,2,0x0044281c 0x00442d0a
+0x004a3118,4,4,bss,,cComparison.cpp,4,0x0044281c 0x00442a33 0x00442bf2 0x00442d0a
+0x004a311c,4,2,bss,,cConstant.cpp,2,0x00442e22 0x00443615
+0x004a3120,4,4,bss,,cConstant.cpp,3,0x00442e22 0x0044326f 0x00443615
+0x004a3124,6,,bss,,cConstant.cpp,5,0x00442e22 0x0044326f 0x00443615 0x004438b5 0x00443913
+0x004a312a,4,,bss,,cConstant.cpp,3,0x00442e22 0x0044369b 0x004438b5
+0x004a312e,20,,bss,,cConstant.cpp,1,0x00442e22
+0x004a3142,4,,bss,,cConstant.cpp,3,0x00442e22 0x0044369b 0x004438b5
+0x004a3146,22,,bss,,cConstant.cpp,1,0x00442e22
+0x004a315c,4,2,bss,,cConversion.cpp,2,0x00443994 0x00444112
+0x004a3160,4,4,bss,,cConversion.cpp,3,0x00443994 0x00443e93 0x00444112
+0x004a3164,8,,bss,,cConversion.cpp,5,0x00443994 0x00443e93 0x00444112 0x00444183 0x004441b1
+0x004a316c,4,4,bss,,cCounter.cpp,4,0x00444218 0x004442e3 0x004444ab 0x0044455e
+0x004a3170,8,,bss,,cCounter.cpp,5,0x00444218 0x004444ab 0x0044455e 0x00444973 0x004449a1
+0x004a3178,4,2,bss,,cDigitalClock.cpp,2,0x00444a08 0x00445310
+0x004a317c,4,4,bss,,cDigitalClock.cpp,3,0x00444a08 0x00444cac 0x00445310
+0x004a3180,44,,bss,,cDigitalClock.cpp,5,0x00444a08 0x00444cac 0x00445310 0x00445474 0x004454a2
+0x004a31ac,4,4,bss,,cDisplay10.cpp,4,0x0044550c 0x00445613 0x004457db 0x0044586a
+0x004a31b0,4,4,bss,,cDisplay10.cpp,3,0x0044550c 0x004457db 0x0044586a
+0x004a31b4,8,,bss,,cDisplay10.cpp,5,0x0044550c 0x004457db 0x0044586a 0x00445b06 0x00445b34
+0x004a31bc,4,4,bss,,cDisplay.cpp,4,0x00445b98 0x00445c9f 0x00445e67 0x00445ef6
+0x004a31c0,4,4,bss,,cDisplay.cpp,3,0x00445b98 0x00445e67 0x00445ef6
+0x004a31c4,12,,bss,,cDisplay.cpp,5,0x00445b98 0x00445e67 0x00445ef6 0x00446470 0x0044649e
+0x004a31d0,4,4,bss,,cDropChamber.cpp,3,0x00446614 0x00446966 0x00446d59
+0x004a31d4,2,2,bss,,cDropChamber.cpp,2,0x00446614 0x00446d59
+0x004a31d6,6,,bss,,cDropChamber.cpp,5,0x00446614 0x00446966 0x00446d59 0x004470dd 0x0044710b
+0x004a31dc,4,4,bss,,cDynamitePlunger.cpp,4,0x00447174 0x0044722a 0x004473f2 0x00447550
+0x004a31e0,4,2,bss,,cFirstThru.cpp,2,0x00447624 0x00447c3e
+0x004a31e4,4,4,bss,,cFirstThru.cpp,5,0x00447624 0x004476a3 0x0044786e 0x00447a6e 0x00447c3e
+0x004a31e8,12,,bss,,cFirstThru.cpp,4,0x00447624 0x00447a6e 0x00447ca4 0x00447cd2
+0x004a31f4,4,4,bss,,cGraphicProjector.cpp,4,0x00447dcc 0x00447ea2 0x0044806a 0x00448122
+0x004a31f8,8,,bss,,cGraphicProjector.cpp,5,0x00447dcc 0x0044806a 0x00448122 0x004487a7 0x004487d5
+0x004a3200,24,,bss,,cGraphicProjector.cpp,4,0x00447dcc 0x0044806a 0x00448122 0x00448692
+0x004a3218,4,4,bss,,cKey.cpp,4,0x00448844 0x004488fa 0x00448c57 0x00448ee2
+0x004a321c,8,,bss,,cKey.cpp,4,0x00448844 0x00448ee2 0x00448f5a 0x00448f88
+0x004a3224,4,4,bss,,cLightBulb.cpp,4,0x00448fe8 0x00449093 0x0044925b 0x004492c1
+0x004a3228,4,4,bss,,cMetronome.cpp,3,0x004494ec 0x0044976d 0x0044982a
+0x004a322c,4,2,bss,,cMetronome.cpp,2,0x004494ec 0x0044976d
+0x004a3230,4,2,bss,,cMiniConstant.cpp,2,0x00449b82 0x0044a107
+0x004a3234,4,4,bss,,cMiniConstant.cpp,3,0x00449b82 0x00449e13 0x0044a107
+0x004a3238,8,,bss,,cMiniConstant.cpp,5,0x00449b82 0x00449e13 0x0044a107 0x0044a1b4 0x0044a1e2
+0x004a3240,4,4,bss,,cMiscSound.cpp,4,0x0044a24c 0x0044a31d 0x0044a507 0x0044a576
+0x004a3244,4,4,bss,,cMouseClick.cpp,5,0x0044a8b0 0x0044a92d 0x0044aaee 0x0044ab97 0x0044acb2
+0x004a3248,4,4,bss,,cMouseMove.cpp,5,0x0044ae04 0x0044aea5 0x0044b074 0x0044b113 0x0044b26f
+0x004a324c,4,4,bss,,cMultiplexer.cpp,4,0x0044b534 0x0044b610 0x0044b7b8 0x0044b8fe
+0x004a3250,4,2,bss,,cNoiseMaker.cpp,2,0x0044bd10 0x0044c1db
+0x004a3254,4,4,bss,,cNoiseMaker.cpp,5,0x0044bd10 0x0044bd8f 0x0044bf35 0x0044c042 0x0044c1db
+0x004a3258,8,,bss,,cNoiseMaker.cpp,4,0x0044bd10 0x0044c042 0x0044c241 0x0044c26f
+0x004a3260,4,2,bss,,cNotGate.cpp,2,0x0044c2d4 0x0044c6bb
+0x004a3264,4,4,bss,,cNotGate.cpp,3,0x0044c2d4 0x0044c5b0 0x0044c6bb
+0x004a3268,4,4,bss,,cNumberCruncher.cpp,3,0x0044c778 0x0044ca43 0x0044cc09
+0x004a326c,2,2,bss,,cNumberCruncher.cpp,2,0x0044c778 0x0044cc09
+0x004a326e,6,,bss,,cNumberCruncher.cpp,5,0x0044c778 0x0044ca43 0x0044cc09 0x0044cf79 0x0044cfa7
+0x004a3274,4,2,bss,,cNumericKeyPad.cpp,2,0x0044d0b6 0x0044d36a
+0x004a3278,4,4,bss,,cNumericKeyPad.cpp,4,0x0044d0b6 0x0044d36a 0x0044d3f1 0x0044d53e
+0x004a327c,6,,bss,,cNumericKeyPad.cpp,5,0x0044d0b6 0x0044d36a 0x0044d3f1 0x0044db5d 0x0044db96
+0x004a3282,6,,bss,,cNumericKeyPad.cpp,6,0x0044d0b6 0x0044d36a 0x0044d53e 0x0044d86b 0x0044db5d 0x0044db96
+0x004a3288,4,2,bss,,cOneNumberCruncher.cpp,2,0x0044dc58 0x0044e357
+0x004a328c,4,4,bss,,cOneNumberCruncher.cpp,3,0x0044dc58 0x0044e195 0x0044e357
+0x004a3290,8,,bss,,cOneNumberCruncher.cpp,5,0x0044dc58 0x0044e195 0x0044e357 0x0044e3c8 0x0044e3f6
+0x004a3298,4,2,bss,,cOrGate.cpp,2,0x0044e464 0x0044e88d
+0x004a329c,4,4,bss,,cOrGate.cpp,4,0x0044e464 0x0044e50f 0x0044e782 0x0044e88d
+0x004a32a0,4,4,bss,,cPendulum.cpp,3,0x0044e944 0x0044ec4b 0x0044f05b
+0x004a32a4,2,2,bss,,cPendulum.cpp,2,0x0044e944 0x0044f05b
+0x004a32a6,6,,bss,,cPendulum.cpp,5,0x0044e944 0x0044ec4b 0x0044f05b 0x0044f404 0x0044f432
+0x004a32ac,4,4,bss,,cPhysicsCanon.cpp,5,0x0044f498 0x0044f520 0x0044f6de 0x0044f790 0x0044f836
+0x004a32b0,4,4,bss,,cPlanet.cpp,4,0x0044feec 0x0044ffa0 0x00450152 0x004504e6
+0x004a32b4,4,4,bss,,cRandomNumberGenerator.cpp,4,0x004506dc 0x00450792 0x00450972 0x00450a87
+0x004a32b8,4,2,bss,,cRGBDisplay.cpp,2,0x00450ddc 0x0045155d
+0x004a32bc,4,4,bss,,cRGBDisplay.cpp,4,0x00450ddc 0x00450e9c 0x004511f2 0x0045155d
+0x004a32c0,4,2,bss,,cSlider.cpp,2,0x004516c5 0x00452043
+0x004a32c4,4,4,bss,,cSlider.cpp,4,0x004516c5 0x00451bc4 0x00452043 0x004520bb
+0x004a32c8,6,,bss,,cSlider.cpp,6,0x004516c5 0x00451bc4 0x00452043 0x004520bb 0x004526cd 0x0045273a
+0x004a32ce,4,4,bss,,cSlider.cpp,3,0x004516c5 0x004520bb 0x004526cd
+0x004a32d2,4,4,bss,,cSlider.cpp,1,0x004516c5
+0x004a32d6,4,4,bss,,cSlider.cpp,3,0x004516c5 0x004520bb 0x004526cd
+0x004a32da,4,4,bss,,cSlider.cpp,1,0x004516c5
+0x004a32de,2,4,bss,,cSlider.cpp,2,0x004516c5 0x004526cd
+0x004a32e0,2,2,bss,,cSlider.cpp,3,0x004520bb 0x0045238c 0x004524ad
+0x004a32e2,2,4,bss,,cSlider.cpp,1,0x004516c5
+0x004a32e4,4,2,bss,,cSlider.cpp,3,0x004520bb 0x0045238c 0x004524ad
+0x004a32e8,4,4,bss,,cSoundSwitch.cpp,4,0x0045279c 0x00452889 0x00452a51 0x00452e0a
+0x004a32ec,8,,bss,,cSoundSwitch.cpp,5,0x0045279c 0x00452a51 0x00452e0a 0x00452e8e 0x00452ebc
+0x004a32f4,4,4,bss,,cSoundSwitch.cpp,2,0x00452c09 0x00452c87
+0x004a32f8,4,4,bss,,cSoundSwitch.cpp,4,0x0045279c 0x00452c09 0x00452c87 0x00452e0a
+0x004a32fc,4,4,bss,,cSoundTransformer.cpp,4,0x00452f24 0x0045301e 0x004531c6 0x00453269
+0x004a3300,8,,bss,,cSoundTransformer.cpp,5,0x00452f24 0x004531c6 0x00453269 0x0045377f 0x004537ad
+0x004a3308,4,4,bss,,cSpeaker.cpp,5,0x00453960 0x004539dd 0x00453b94 0x00453c9f 0x00453d05
+0x004a330c,16,,bss,,cSpeaker.cpp,2,0x0045381c 0x00453d8c
+0x004a331c,16,,bss,,cSpeaker.cpp,1,0x0045381c
+0x004a332c,4,2,bss,,cSplitter.cpp,2,0x00453f1c 0x00454234
+0x004a3330,4,4,bss,,,9,0x00453f1c 0x004540f0 0x00454234 0x0045429c 0x00454441 0x00454540 0x004546e5 0x004547e4
+0x004a3334,4,2,bss,,cSticker10.cpp,2,0x00454b80 0x00454df2
+0x004a3338,4,4,bss,,cSticker10.cpp,4,0x00454b80 0x00454c3f 0x00454df2 0x00454e58
+0x004a333c,4,2,bss,,cSticker1.cpp,2,0x00454fb8 0x0045522a
+0x004a3340,4,4,bss,,cSticker1.cpp,4,0x00454fb8 0x00455077 0x0045522a 0x00455290
+0x004a3344,4,2,bss,,cSticker2.cpp,2,0x004553f0 0x00455662
+0x004a3348,4,4,bss,,cSticker2.cpp,4,0x004553f0 0x004554af 0x00455662 0x004556c8
+0x004a334c,4,2,bss,,cSticker3.cpp,2,0x00455828 0x00455a9a
+0x004a3350,4,4,bss,,cSticker3.cpp,4,0x00455828 0x004558e7 0x00455a9a 0x00455b00
+0x004a3354,4,2,bss,,cSticker4.cpp,2,0x00455c60 0x00455ed2
+0x004a3358,4,4,bss,,cSticker4.cpp,4,0x00455c60 0x00455d1f 0x00455ed2 0x00455f38
+0x004a335c,4,2,bss,,cSticker5.cpp,2,0x00456098 0x0045630a
+0x004a3360,4,4,bss,,cSticker5.cpp,4,0x00456098 0x00456157 0x0045630a 0x00456370
+0x004a3364,4,2,bss,,cSticker6.cpp,2,0x004564d0 0x00456742
+0x004a3368,4,4,bss,,cSticker6.cpp,4,0x004564d0 0x0045658f 0x00456742 0x004567a8
+0x004a336c,4,2,bss,,cSticker7.cpp,2,0x00456908 0x00456b7a
+0x004a3370,4,4,bss,,cSticker7.cpp,4,0x00456908 0x004569c7 0x00456b7a 0x00456be0
+0x004a3374,4,2,bss,,cSticker8.cpp,2,0x00456d40 0x00456fb2
+0x004a3378,4,4,bss,,cSticker8.cpp,4,0x00456d40 0x00456dff 0x00456fb2 0x00457018
+0x004a337c,4,2,bss,,cSticker9.cpp,2,0x00457178 0x004573ea
+0x004a3380,4,4,bss,,cSticker9.cpp,4,0x00457178 0x00457237 0x004573ea 0x00457450
+0x004a3384,4,4,bss,,cStopper.cpp,4,0x00457604 0x004576e0 0x004578c8 0x00457af0
+0x004a3388,8,,bss,,cStopper.cpp,5,0x00457604 0x004578c8 0x00457af0 0x004580a7 0x004580d5
+0x004a3390,4,2,bss,,cStopWatch.cpp,2,0x0045813c 0x00458769
+0x004a3394,4,4,bss,,cStopWatch.cpp,3,0x0045813c 0x004583d7 0x00458769
+0x004a3398,8,,bss,,cStopWatch.cpp,5,0x0045813c 0x004583d7 0x00458769 0x00458adf 0x00458b0d
+0x004a33a0,4,2,bss,,cStripChart.cpp,2,0x00458b9f 0x00459226
+0x004a33a4,4,4,bss,,cStripChart.cpp,3,0x00458b9f 0x00458ea7 0x00459226
+0x004a33a8,12,,bss,,cStripChart.cpp,5,0x00458b9f 0x00458ea7 0x00459226 0x00459686 0x004596b4
+0x004a33b4,4,4,bss,,cSwitch.cpp,4,0x0045989a 0x0045995a 0x00459b22 0x00459cd8
+0x004a33b8,4,4,bss,,cTapePlayer.cpp,4,0x0045a057 0x0045a1a0 0x0045a377 0x0045a585
+0x004a33bc,8,,bss,,cTapePlayer.cpp,5,0x0045a057 0x0045a377 0x0045a585 0x0045a753 0x0045a781
+0x004a33c4,4,4,bss,,cTapePlayer.cpp,2,0x00459d98 0x00459db3
+0x004a33c8,4,4,bss,,cTextBox.cpp,4,0x0045a801 0x0045a8d4 0x0045acd5 0x0045ae1b
+0x004a33cc,4,4,bss,,cTextLabel.cpp,4,0x0045b70a 0x0045b7d6 0x0045bb9b 0x0045bcf1
+0x004a33d0,4,2,bss,,cTotaler.cpp,2,0x0045be1c 0x0045c41c
+0x004a33d4,4,4,bss,,cTotaler.cpp,3,0x0045be1c 0x0045c0b4 0x0045c41c
+0x004a33d8,8,,bss,,cTotaler.cpp,5,0x0045be1c 0x0045c0b4 0x0045c41c 0x0045c635 0x0045c663
+0x004a33e0,4,4,bss,,cTuningFork.cpp,5,0x0045c710 0x0045c79b 0x0045c952 0x0045cac3 0x0045cb34
+0x004a33e4,4,2,bss,,cXorGate.cpp,2,0x0045cd70 0x0045d1a5
+0x004a33e8,4,4,bss,,cXorGate.cpp,4,0x0045cd70 0x0045ce1b 0x0045d09a 0x0045d1a5
+0x004a33ec,432,,bss,,afxstate.cpp,2,0x0045d3f0 0x0045d439
+0x004a359c,4,4,bss,,afxstate.cpp,2,0x0045d3f0 0x0045d439
+0x004a35a0,116,,bss,,,16,0x0045d734 0x0045deba 0x0045defa 0x0045e7c8 0x0045ea32 0x0045f294 0x0046c7d8 0x00470020
+0x004a3614,8,4,bss,,,2,0x004700af 0x004701d6
+0x004a361c,4,4,bss,,,3,0x0047bb0a 0x0047bb18 0x0047bb1f
+0x004a3620,4,4,bss,,,1,0x0047bb49
+0x004a3624,4,4,bss,,,50,0x00410420 0x00423756 0x004267a1 0x0042fccc 0x004302f7 0x00434550 0x004359f7 0x0045d97d
+0x004a3628,4,4,bss,,,14,0x00417160 0x0041732c 0x0041abc2 0x0043dd54 0x0045d734 0x0045f294 0x0045fb91 0x004645b0
+0x004a362c,4,4,bss,,,14,0x0043480e 0x0045e9e4 0x004645b0 0x0046694f 0x00466bef 0x00468efd 0x00468f8e 0x0046fcef
+0x004a3630,8,4,bss,,,2,0x0045fa3b 0x0047007c
+0x004a3638,4,4,bss,,,1,0x0046971e
+0x004a363c,4,,bss,,appdata.cpp,1,0x0045dfeb
+0x004a3640,4,4,bss,,,6,0x00462343 0x00462539 0x00462578 0x0046d4b1 0x00471761 0x00474d8a
+0x004a3644,12,4,bss,,,3,0x00462343 0x0046d4b1 0x00471761
+0x004a3650,4,4,bss,,barcore.cpp,2,0x00463a7b 0x004643bb
+0x004a3654,4,4,bss,,barcore.cpp,3,0x00463a7b 0x00464216 0x004643bb
+0x004a3658,4,4,bss,,barcore.cpp,4,0x00465f9b 0x0046e652 0x0047a6d8 0x0047a79a
+0x004a365c,20,4,bss,,barcore.cpp,4,0x00465f9b 0x0046e652 0x0047a6d8 0x0047a79a
+0x004a3670,28,4,bss,,barcore.cpp,1,0x00463d81
+0x004a368c,4,4,bss,,barcore.cpp,1,0x00464216
+0x004a3690,4,4,bss,,barcore.cpp,1,0x00464216
+0x004a3694,4,4,bss,,barcore.cpp,1,0x00463d81
+0x004a3698,4,4,bss,,barcore.cpp,1,0x00464216
+0x004a369c,4,4,bss,,barcore.cpp,1,0x0045f6f5
+0x004a36a0,4,4,bss,,barcore.cpp,1,0x0045ea32
+0x004a36a4,8,4,bss,,barcore.cpp,1,0x00475bdf
+0x004a36ac,4,4,bss,,barcore.cpp,3,0x0046269e 0x004626df 0x00462866
+0x004a36b0,4,4,bss,,barcore.cpp,2,0x00464d73 0x00464ec7
+0x004a36b4,4,4,bss,,barcore.cpp,2,0x004102bb 0x0047b8ed
+0x004a36b8,4,4,bss,,barcore.cpp,2,0x004102bb 0x0047b8ed
+0x004a36bc,4,4,bss,,barcore.cpp,9,0x004102bb 0x0045d734 0x00462343 0x00463644 0x00464216 0x00466e58 0x0046d39c 0x00476175
+0x004a36c0,4,4,bss,,barcore.cpp,1,0x004102bb
+0x004a36c4,4,4,bss,,barcore.cpp,1,0x004102bb
+0x004a36c8,4,4,bss,,barcore.cpp,3,0x004102bb 0x0045fe82 0x00472a84
+0x004a36cc,4,4,bss,,barcore.cpp,1,0x00474606
+0x004a36d0,4,4,bss,,barcore.cpp,1,0x0047466c
+0x004a36d4,24,,bss,,barcore.cpp,8,0x0045f6f5 0x00462539 0x00462578 0x00462b35 0x00462c37 0x00463178 0x0046d246 0x0047a89e
+0x004a36ec,4,4,bss,,barcore.cpp,2,0x00462b35 0x00462c37
+0x004a36f0,4,4,bss,,barcore.cpp,3,0x00462b35 0x00463178 0x00463559
+0x004a36f4,4,4,bss,,barcore.cpp,2,0x00462b35 0x00462c37
+0x004a36f8,4,4,bss,,barcore.cpp,1,0x00463178
+0x004a36fc,4,4,bss,,barcore.cpp,1,0x00463178
+0x004a3700,4,4,bss,,barcore.cpp,3,0x00462c37 0x00463178 0x00463c9a
+0x004a3704,12,,bss,,,5,0x00467555 0x004675d3 0x00467652 0x0046c783 0x0046c7b1
+0x004a3710,4,4,bss,,,4,0x00462c37 0x00463178 0x00463c9a 0x0046d246
+0x004a3714,3072,,bss,,wincore.cpp,1,0x004734a4
+0x004a4314,4,4,bss,,wingdix.cpp,3,0x0047a89e 0x0047b096 0x0047b230
+0x004a4318,8,,bss,,,0,
+0x004a4320,4,4,bss,,xx.cpp,1,0x0047cce6
+0x004a4324,4,4,bss,,xx.cpp,1,0x0047ce73
+0x004a4328,1,,bss,,xx.cpp,1,0x0047d7bb
+0x004a4329,7,,bss,,xx.cpp,1,0x0047d970
+0x004a4330,4,4,library data,__DestructorCountPtr,,708,0x00410000 0x004102bb 0x0041036e 0x004106b0 0x004109d4 0x00410af4 0x00410b03 0x00410c22
+0x004a4334,4,4,library data,__HandlerPtr,,3,0x0047dcd0 0x0047ddb8 0x0048348c
+0x004a4338,164,4,library data,__UserHandlerPtr,except.c,4,0x0047dcd0 0x0047dd98 0x0047ddac 0x0047ddb8
+0x004a43dc,4,4,library data,__handles,,9,0x0048043c 0x0048047c 0x00480500 0x00480594 0x00480750 0x004807b4 0x00480854 0x00480894
+0x004a43e0,4,4,bss,,,1,0x00480594
+0x004a43e4,152,4,bss,,,1,0x00480594
+0x004a447c,10,1,bss,,lgetc.c,1,0x0047e720
+0x004a4486,18,,bss,,mkname.c,1,0x0047e960
+0x004a4498,4,4,library data,__doserrno,,2,0x0046ab7a 0x004806d8
+0x004a449c,4,,library data,__heaps,heap.c,2,0x00482360 0x00482434
+0x004a44a0,508,,bss,,heap.c,1,0x00482434
+0x004a469c,12,4,library data,__nheaps,heap.c,3,0x00482338 0x00482360 0x00482434
+0x004a46a8,8,,bss,,heap.c,1,0x00482338
+0x004a46b0,4,4,library data,__free_list,heap.c,2,0x00482338 0x0048239c
+0x004a46b4,4,4,library data,__rover,,5,0x00482338 0x0048239c 0x004824d8 0x004825c0 0x004826dc
+0x004a46b8,4,4,library data,__ostype,,3,0x004802b0 0x00482b90 0x00482df8
+0x004a46bc,128,,library data,__atexittbl,,2,0x00482e60 0x00482e90
+0x004a473c,4,4,library data,__argc,,4,0x00410188 0x004104c4 0x00482f8c 0x0048313c
+0x004a4740,4,4,library data,__argv,,11,0x00410188 0x004104c4 0x00410704 0x0041642c 0x004165a7 0x0042d3fc 0x0043308b 0x004333f5
+0x004a4744,4,4,bss,,setargv.c,2,0x00482f8c 0x0048313c
+0x004a4748,8,4,library data,__environ,,2,0x00482f38 0x00483254
+0x004a4750,8,,library data,__dll_table,startup.c,1,0x00483780
+0x004a4758,4,4,library data,__ExcRegPtr,startup.c,3,0x0047ddd0 0x0047dde4 0x0048361c
+0x004a475c,4,4,library data,__osenv,startup.c,2,0x00483254 0x0048361c
+0x004a4760,4,4,library data,__oscmd,startup.c,2,0x00482f8c 0x0048361c
+0x004a4764,4,4,library data,__C0argc,startup.c,2,0x00482f8c 0x0048361c
+0x004a4768,4,4,library data,__C0argv,startup.c,2,0x00482f8c 0x0048361c
+0x004a476c,4,4,library data,__C0environ,startup.c,2,0x00483254 0x0048361c
+0x004a4770,4,4,bss,,startup.c,2,0x0048361c 0x00483780
+0x004a4774,8,4,bss,,startup.c,1,0x0048361c
+0x004a477c,4,4,library data,__isWindows,startup.c,1,0x0048361c
+0x004a4780,36,,bss,,gmtime.c,1,0x00484184
+0x004a47a4,4,,bss,,,0,
+0x004a47a8,4,,bss,,,0,
+0x004a47ac,2132,,bss,,,1,0x00410000

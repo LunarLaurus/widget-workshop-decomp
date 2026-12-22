@@ -1,0 +1,967 @@
+address,end,size,kind,name,file
+0x00410073,0x00410074,1,padding,,C0W32
+0x0041022f,0x00410230,1,padding,,unit_00410074.cpp
+0x004103d2,0x0041041e,76,type record,CWHInstanceInit,CWHInstanceInit.cpp
+0x0041041e,0x00410420,2,padding,,CWHInstanceInit.cpp
+0x004104c1,0x004104c4,3,padding,,unit_00410420.cpp
+0x004105ff,0x00410600,1,padding,,unit_004104c4.cpp
+0x00410637,0x00410638,1,padding,,unit_00410600.cpp
+0x00410703,0x00410704,1,padding,,unit_00410638.cpp
+0x004109d2,0x004109d4,2,padding,,unit_00410704.cpp
+0x00410ac7,0x00410ac8,1,padding,,unit_004109d4.cpp
+0x00410af3,0x00410af4,1,padding,,unit_00410ac8.cpp
+0x00410caa,0x00410cf2,72,type record,cAlertInit,cAlert.cpp
+0x00410cf2,0x00410d07,21,type record,cAlert *,cAlert.cpp
+0x00410d07,0x00410d4b,68,type record,cAlert,cAlert.cpp
+0x00410d8a,0x00410d8c,2,padding,,cAlert.cpp
+0x00410f7e,0x00410f7f,1,constant,fill,gDefaultSound.cpp
+0x00410f7f,0x00410f89,10,constant,,gDefaultSound.cpp
+0x00410f89,0x00410f8b,2,constant,fill,gDefaultSound.cpp
+0x00410f8b,0x00410f8f,4,constant,,gDefaultSound.cpp
+0x00410f8f,0x00410f93,4,constant,,gDefaultSound.cpp
+0x004110a7,0x004110ab,4,constant,,gDefaultSound.cpp
+0x004110ab,0x004110b3,8,constant,,gDefaultSound.cpp
+0x004110b3,0x004110b7,4,constant,,gDefaultSound.cpp
+0x004110b7,0x004110bf,8,constant,,gDefaultSound.cpp
+0x004110bf,0x004110c3,4,constant,,gDefaultSound.cpp
+0x00411185,0x00411187,2,constant,fill,gDefaultSound.cpp
+0x00411187,0x0041118b,4,constant,,gDefaultSound.cpp
+0x0041118b,0x00411193,8,constant,,gDefaultSound.cpp
+0x00411193,0x0041119b,8,constant,,gDefaultSound.cpp
+0x0041119b,0x004111a3,8,constant,,gDefaultSound.cpp
+0x004111a3,0x004111ab,8,constant,,gDefaultSound.cpp
+0x004111ab,0x004111b3,8,constant,,gDefaultSound.cpp
+0x004112a6,0x004112f6,80,type record,gDefaultSoundInit,gDefaultSound.cpp
+0x004112f6,0x00411342,76,type record,gRedXFrameInit,gDefaultSound.cpp
+0x004113a7,0x004113a8,1,padding,,gDefaultSound.cpp
+0x004113ca,0x004113cc,2,constant,fill,unit_004113a8.cpp
+0x004113cc,0x004113d4,8,constant,,unit_004113a8.cpp
+0x004113ee,0x004113f0,2,padding,,unit_004113a8.cpp
+0x0041155e,0x00411560,2,padding,,cPointSet.cpp
+0x00411919,0x0041191c,3,padding,,cPtrList.cpp
+0x00411f4b,0x00411f4c,1,padding,,unit_0041191c.cpp
+0x00412097,0x00412098,1,padding,,cRectSet.cpp
+0x00412d07,0x00412d27,32,type record,CWResourceTypeDir *,CWResourceDir.cpp
+0x00413074,0x00413090,28,type record,CWResourceDir *,CWResourceDir.cpp
+0x00413090,0x004130b0,32,type record,CWResourceLangDir *,CWResourceDir.cpp
+0x004130b0,0x004130d0,32,type record,CWResourceElement *,CWResourceDir.cpp
+0x004137fb,0x00413857,92,type record,CWResourceElement,CWResourceDir.cpp
+0x00413857,0x004138bb,100,type record,CWResourceLangDir,CWResourceDir.cpp
+0x004138bb,0x0041391b,96,type record,CWResourceDir,CWResourceDir.cpp
+0x0041391b,0x0041397b,96,type record,CWResourceTypeDir,CWResourceDir.cpp
+0x0041397b,0x004139db,96,type record,FTList<CWResourceDir>,CWResourceDir.cpp
+0x00413a15,0x00413a7d,104,type record,FTElement<CWResourceElement>,CWResourceDir.cpp
+0x00413af4,0x00413b58,100,type record,FTList<CWResourceElement>,CWResourceDir.cpp
+0x00413b92,0x00413bfa,104,type record,FTElement<CWResourceLangDir>,CWResourceDir.cpp
+0x00413c81,0x00413ce5,100,type record,FTList<CWResourceLangDir>,CWResourceDir.cpp
+0x00413d1f,0x00413d83,100,type record,FTElement<CWResourceDir>,CWResourceDir.cpp
+0x00413e77,0x00413e78,1,padding,,CWResourceDir.cpp
+0x004149c6,0x004149c8,2,padding,,unit_00413e78.cpp
+0x00414f1b,0x00414f67,76,type record,cMenuBarInit,cMenuBar.cpp
+0x00414f67,0x00414f7e,23,type record,cMenuBar *,cMenuBar.cpp
+0x00414f7e,0x00414fc6,72,type record,cMenuBar,cMenuBar.cpp
+0x00415005,0x00415008,3,padding,,cMenuBar.cpp
+0x0041511d,0x00415169,76,type record,cKeyboardInit,cKeyboard.cpp
+0x00415169,0x00415181,24,type record,cKeyboard *,cKeyboard.cpp
+0x00415181,0x004151c9,72,type record,cKeyboard,cKeyboard.cpp
+0x004153ff,0x00415400,1,padding,,cKeyboard.cpp
+0x00415700,0x00415748,72,type record,cUndoInit,cUndo.cpp
+0x00415748,0x0041575c,20,type record,cUndo *,cUndo.cpp
+0x0041575c,0x004157a0,68,type record,cUndo,cUndo.cpp
+0x004157df,0x004157e0,1,padding,,cUndo.cpp
+0x00417682,0x004176ce,76,type record,CWResourceFile,cFile.cpp
+0x004176ce,0x0041771a,76,type record,cSpinnerCursor,cFile.cpp
+0x0041771a,0x00417762,72,type record,cFileInit,cFile.cpp
+0x00417762,0x00417776,20,type record,cFile *,cFile.cpp
+0x00417776,0x004177ba,68,type record,cFile,cFile.cpp
+0x00417829,0x0041782c,3,padding,,cFile.cpp
+0x00417b74,0x00417bbc,72,type record,CWFontSet,CWFontSet.cpp
+0x00417d53,0x00417d54,1,padding,,cDialogControl.cpp
+0x00418cce,0x00418cd0,2,padding,,cButton.cpp
+0x00419827,0x00419828,1,padding,,cDialogGadgetGraphic.cpp
+0x00419e15,0x00419e18,3,padding,,cEditText.cpp
+0x00419ecb,0x00419ecc,1,padding,,cIntControl.cpp
+0x0041a3e9,0x0041a3ec,3,padding,,cRadioGroup.cpp
+0x0041a525,0x0041a528,3,padding,,cTextControl.cpp
+0x0041adeb,0x0041adf7,12,switch values,,cDialog.cpp
+0x0041adf7,0x0041ae0b,20,jump table,,cDialog.cpp
+0x0041c1cf,0x0041c1d1,2,constant,fill,cDialog.cpp
+0x0041c1d1,0x0041c1d9,8,constant,,cDialog.cpp
+0x0041cb12,0x0041cb5e,76,type record,cDialogControl,cDialog.cpp
+0x0041cb5e,0x0041cbb6,88,type record,cBoolControl,cDialog.cpp
+0x0041cbb6,0x0041cc06,80,type record,cButton,cDialog.cpp
+0x0041cc06,0x0041cc5a,84,type record,cEditText,cDialog.cpp
+0x0041cc5a,0x0041ccb2,88,type record,cTextControl,cDialog.cpp
+0x0041ccb2,0x0041cd06,84,type record,cIntControl,cDialog.cpp
+0x0041cd06,0x0041cd21,27,type record,cBoolControl *,cDialog.cpp
+0x0041cd21,0x0041cd7d,92,type record,cRadioGroup,cDialog.cpp
+0x0041cd7d,0x0041cda0,35,type record,cDialogGadgetGraphic *,cDialog.cpp
+0x0041cda0,0x0041cdbd,29,type record,cDialogDocItem *,cDialog.cpp
+0x0041cdbd,0x0041cdd7,26,type record,cRadioGroup *,cDialog.cpp
+0x0041cdd7,0x0041cded,22,type record,cButton *,cDialog.cpp
+0x0041cded,0x0041ce07,26,type record,cIntControl *,cDialog.cpp
+0x0041ce07,0x0041ce22,27,type record,cTextControl *,cDialog.cpp
+0x0041ce22,0x0041ce3a,24,type record,cEditText *,cDialog.cpp
+0x0041ce3a,0x0041ce9e,100,type record,cDialogDocItem,cDialog.cpp
+0x0041ce9e,0x0041cef2,84,type record,cDialogGadgetGraphic,cDialog.cpp
+0x0041cef2,0x0041cef4,2,padding,,cDialog.cpp
+0x0041e611,0x0041e612,1,constant,fill,cGadget.cpp
+0x0041e612,0x0041e61a,8,constant,,cGadget.cpp
+0x0041e61a,0x0041e622,8,constant,,cGadget.cpp
+0x0041e622,0x0041e62a,8,constant,,cGadget.cpp
+0x0041f191,0x0041f194,3,padding,,cGadget.cpp
+0x00422274,0x0042228d,25,type record,cLightBulb *,unit_0041f194.cpp
+0x0042228d,0x004222a5,24,type record,cConstant *,unit_0041f194.cpp
+0x004222a5,0x004222c1,28,type record,cMiniConstant *,unit_0041f194.cpp
+0x004222c1,0x004222d7,22,type record,cSwitch *,unit_0041f194.cpp
+0x004222d7,0x004222ec,21,type record,cHeart *,unit_0041f194.cpp
+0x004222ec,0x00422303,23,type record,cDisplay *,unit_0041f194.cpp
+0x00422303,0x0042231c,25,type record,cDisplay10 *,unit_0041f194.cpp
+0x0042231c,0x00422333,23,type record,cAndGate *,unit_0041f194.cpp
+0x00422333,0x00422349,22,type record,cOrGate *,unit_0041f194.cpp
+0x00422349,0x00422360,23,type record,cXorGate *,unit_0041f194.cpp
+0x00422360,0x00422377,23,type record,cNotGate *,unit_0041f194.cpp
+0x00422377,0x00422391,26,type record,cRGBDisplay *,unit_0041f194.cpp
+0x00422391,0x004223b6,37,type record,cRandomNumberGenerator *,unit_0041f194.cpp
+0x004223b6,0x004223d2,28,type record,cPhysicsCanon *,unit_0041f194.cpp
+0x004223d2,0x004223f3,33,type record,cOneNumberCruncher *,unit_0041f194.cpp
+0x004223f3,0x00422409,22,type record,cPlanet *,unit_0041f194.cpp
+0x00422409,0x00422423,26,type record,cAreaVolume *,unit_0041f194.cpp
+0x00422423,0x00422439,22,type record,cSlider *,unit_0041f194.cpp
+0x00422439,0x00422456,29,type record,cNumericKeyPad *,unit_0041f194.cpp
+0x00422456,0x00422470,26,type record,cConversion *,unit_0041f194.cpp
+0x00422470,0x0042248a,26,type record,cComparison *,unit_0041f194.cpp
+0x0042248a,0x004224a2,24,type record,cPendulum *,unit_0041f194.cpp
+0x004224a2,0x004224bd,27,type record,cDropChamber *,unit_0041f194.cpp
+0x004224bd,0x004224d6,25,type record,cStopWatch *,unit_0041f194.cpp
+0x004224d6,0x004224ed,23,type record,cTotaler *,unit_0041f194.cpp
+0x004224ed,0x00422505,24,type record,cCoinToss *,unit_0041f194.cpp
+0x00422505,0x0042251f,26,type record,cTuningFork *,unit_0041f194.cpp
+0x0042251f,0x0042253b,28,type record,cDigitalClock *,unit_0041f194.cpp
+0x0042253b,0x0042254e,19,type record,cKey *,unit_0041f194.cpp
+0x0042254e,0x00422567,25,type record,cMetronome *,unit_0041f194.cpp
+0x00422567,0x00422582,27,type record,cMultiplexer *,unit_0041f194.cpp
+0x00422582,0x0042259c,26,type record,cTapePlayer *,unit_0041f194.cpp
+0x0042259c,0x004225b3,23,type record,cSpeaker *,unit_0041f194.cpp
+0x004225b3,0x004225cc,25,type record,cMouseMove *,unit_0041f194.cpp
+0x004225cc,0x004225e6,26,type record,cMouseClick *,unit_0041f194.cpp
+0x004225e6,0x004225fd,23,type record,cCounter *,unit_0041f194.cpp
+0x004225fd,0x00422615,24,type record,cTextLine *,unit_0041f194.cpp
+0x00422615,0x0042262c,23,type record,cTextBox *,unit_0041f194.cpp
+0x0042262c,0x00422645,25,type record,cTextLabel *,unit_0041f194.cpp
+0x00422645,0x00422664,31,type record,cDynamitePlunger *,unit_0041f194.cpp
+0x00422664,0x0042267e,26,type record,cStripChart *,unit_0041f194.cpp
+0x0042267e,0x0042269e,32,type record,cGraphicProjector *,unit_0041f194.cpp
+0x0042269e,0x004226b5,23,type record,cStopper *,unit_0041f194.cpp
+0x004226b5,0x004226ca,21,type record,cAdder *,unit_0041f194.cpp
+0x004226ca,0x004226e4,26,type record,cSubtracter *,unit_0041f194.cpp
+0x004226e4,0x004226fe,26,type record,cMultiplier *,unit_0041f194.cpp
+0x004226fe,0x00422715,23,type record,cDivider *,unit_0041f194.cpp
+0x00422715,0x0042272e,25,type record,cSplitter2 *,unit_0041f194.cpp
+0x0042272e,0x00422747,25,type record,cSplitter3 *,unit_0041f194.cpp
+0x00422747,0x00422760,25,type record,cSplitter4 *,unit_0041f194.cpp
+0x00422760,0x0042277b,27,type record,cAnimalSound *,unit_0041f194.cpp
+0x0042277b,0x00422794,25,type record,cMiscSound *,unit_0041f194.cpp
+0x00422794,0x004227b4,32,type record,cSoundTransformer *,unit_0041f194.cpp
+0x004227b4,0x004227cf,27,type record,cSoundSwitch *,unit_0041f194.cpp
+0x004227cf,0x004227e7,24,type record,cSticker1 *,unit_0041f194.cpp
+0x004227e7,0x004227ff,24,type record,cSticker2 *,unit_0041f194.cpp
+0x004227ff,0x00422817,24,type record,cSticker3 *,unit_0041f194.cpp
+0x00422817,0x0042282f,24,type record,cSticker4 *,unit_0041f194.cpp
+0x0042282f,0x00422847,24,type record,cSticker5 *,unit_0041f194.cpp
+0x00422847,0x0042285f,24,type record,cSticker6 *,unit_0041f194.cpp
+0x0042285f,0x00422877,24,type record,cSticker7 *,unit_0041f194.cpp
+0x00422877,0x0042288f,24,type record,cSticker8 *,unit_0041f194.cpp
+0x0042288f,0x004228a7,24,type record,cSticker9 *,unit_0041f194.cpp
+0x004228a7,0x004228c0,25,type record,cSticker10 *,unit_0041f194.cpp
+0x0042293e,0x00422940,2,padding,,unit_0041f194.cpp
+0x004230de,0x004230e4,6,padding,,cFrameSet.cpp
+0x00423267,0x00423268,1,padding,,cAbstractPane.cpp
+0x00426691,0x00426711,128,type record,cDialog,cWorksheetPane.cpp
+0x00426711,0x0042672b,26,type record,cBackground *,cWorksheetPane.cpp
+0x0042672b,0x00426743,24,type record,cSoundOut *,cWorksheetPane.cpp
+0x00426743,0x0042678b,72,type record,WCapture,cWorksheetPane.cpp
+0x0042678b,0x004267a1,22,type record,cDialog *,cWorksheetPane.cpp
+0x004267dd,0x00426825,72,type record,cSoundOut,cWorksheetPane.cpp
+0x00426825,0x00426875,80,type record,cBackground,cWorksheetPane.cpp
+0x00426875,0x00426878,3,padding,,cWorksheetPane.cpp
+0x00427be8,0x00427c2c,68,type record,FList,CWGadgetDragger.cpp
+0x00427c5f,0x00427c79,26,type record,cConnection *,FList.cpp
+0x00427c79,0x00427cc9,80,type record,cConnection,FList.cpp
+0x00428095,0x004280f5,96,type record,cOffscreenUpdateList,FList.cpp
+0x0042827f,0x004282a2,35,type record,cOffscreenUpdateList *,FList.cpp
+0x004282a2,0x004282c5,35,type record,cGadgetUpdateElement *,FList.cpp
+0x004282c5,0x004282f3,46,type record,cConnectionSegmentUpdateElement *,FList.cpp
+0x004282f3,0x00428314,33,type record,cKnotUpdateElement *,FList.cpp
+0x00428314,0x00428378,100,type record,cKnotUpdateElement,FList.cpp
+0x00428378,0x004283e0,104,type record,cConnectionSegmentUpdateElement,FList.cpp
+0x004283e0,0x00428448,104,type record,cGadgetUpdateElement,FList.cpp
+0x00428489,0x004284f1,104,type record,FTList<cOffscreenUpdateElement>,cKnotUpdateElement.cpp
+0x00428997,0x00428a03,108,type record,FTElement<cOffscreenUpdateElement>,cKnotUpdateElement.cpp
+0x00428a2b,0x00428a8b,96,type record,cOffscreenUpdateElement,cKnotUpdateElement.cpp
+0x00428f19,0x00428f1c,3,padding,,cKnotUpdateElement.cpp
+0x0042904d,0x00429050,3,constant,fill,CStdWinFitRectDialog.cpp
+0x00429050,0x00429058,8,constant,,CStdWinFitRectDialog.cpp
+0x00429058,0x00429060,8,constant,,CStdWinFitRectDialog.cpp
+0x00429795,0x004297ed,88,type record,CWrksFitDialog,CStdWinFitRectDialog.cpp
+0x004297ed,0x0042984d,96,type record,CStdWinFitRectDialog,CStdWinFitRectDialog.cpp
+0x00429bc3,0x00429bc4,1,padding,,CStdWinFitRectDialog.cpp
+0x0042aed6,0x0042af32,92,type record,CAboutWnd,CAboutWnd.cpp
+0x0042af32,0x0042af7e,76,type record,CAboutCapture,CAboutWnd.cpp
+0x0042b021,0x0042b024,3,padding,,CAboutWnd.cpp
+0x0042cd0b,0x0042cd4f,68,type record,CSong,cIntro.cpp
+0x0042cd4f,0x0042cd9f,80,type record,CCapture,cIntro.cpp
+0x0042cd9f,0x0042cdf7,88,type record,CIntroDialog,cIntro.cpp
+0x0042ced6,0x0042ced8,2,padding,,cIntro.cpp
+0x0042d371,0x0042d3c5,84,type record,cPuzzleDlg,cPuzzleDlg.cpp
+0x0042d3fb,0x0042d3fc,1,padding,,cPuzzleDlg.cpp
+0x0042d6ab,0x0042d6f3,72,type record,cPuzzleInit,cPuzzle.cpp
+0x0042d6f3,0x0042d709,22,type record,cPuzzle *,cPuzzle.cpp
+0x0042d709,0x0042d74d,68,type record,cPuzzle,cPuzzle.cpp
+0x0042d7cb,0x0042d7cc,1,padding,,cPuzzle.cpp
+0x00432cb7,0x00432cd4,29,type record,CWTraySlotInfo *,CWBmpButton.cpp
+0x00432cd4,0x00432cf4,32,type record,CWPlaceGadgetTool *,CWBmpButton.cpp
+0x00432cf4,0x00432d0d,25,type record,CWTraySlot *,CWBmpButton.cpp
+0x00432d0d,0x00432d65,88,type record,CWGrayTraySlot,CWBmpButton.cpp
+0x00432db5,0x00432e0d,88,type record,CWTraySlot,CWBmpButton.cpp
+0x00432e0d,0x00432e45,56,type record,CWTraySlotInfo,CWBmpButton.cpp
+0x00432f75,0x00432fb9,68,type record,CWScrollNumber,CWBmpButton.cpp
+0x00433578,0x00433599,33,type record,CSingleDocTemplate *,CWBmpButton.cpp
+0x00433599,0x004335e1,72,type record,cAboutBox,CWBmpButton.cpp
+0x004335e1,0x00433635,84,type record,CWidgetApp,CWBmpButton.cpp
+0x00433635,0x00433689,84,type record,CAboutDlg,CWBmpButton.cpp
+0x004336bf,0x004336c0,1,padding,,CWBmpButton.cpp
+0x0043381f,0x00433838,25,type record,CWidgetDoc *,CWidgetDoc.cpp
+0x00433838,0x0043388c,84,type record,CWidgetDoc,CWidgetDoc.cpp
+0x00434bdf,0x00434c2f,80,type record,CFont,CWidgetView.cpp
+0x00434c81,0x00434cc9,72,type record,cPtrList,CWidgetView.cpp
+0x00434cc9,0x00434d15,76,type record,cAbstractPane,CWidgetView.cpp
+0x00434d15,0x00434d7d,104,type record,cWorksheetPane,CWidgetView.cpp
+0x00434d7d,0x00434de5,104,type record,CWStaticText,CWidgetView.cpp
+0x00434e60,0x00434ec0,96,type record,CWTrayToolbar,CWidgetView.cpp
+0x00434ec0,0x00434f18,88,type record,CWBmpPushButton,CWidgetView.cpp
+0x00434f46,0x00434f9a,84,type record,CGroupBox,CWidgetView.cpp
+0x00434fd0,0x0043502c,92,type record,CWBmpRadioButton,CWidgetView.cpp
+0x0043505a,0x0043511e,196,type record,CWidgetTbar,CMainFrame.cpp
+0x004352f7,0x00435357,96,type record,CWTbar,CMainFrame.cpp
+0x00435357,0x004353ab,84,type record,CWBmpButton,CMainFrame.cpp
+0x004353ab,0x004353f3,72,type record,CWToolbarElement,CMainFrame.cpp
+0x004353f3,0x0043542f,60,type record,CRect,CMainFrame.cpp
+0x0043542f,0x00435453,36,type record,CWBmpRadioButton[7],CMainFrame.cpp
+0x00435453,0x00435473,32,type record,CWTrayFolder[7],CMainFrame.cpp
+0x004354a5,0x004354f9,84,type record,CWTrayFolder,CMainFrame.cpp
+0x004354f9,0x00435511,24,type record,tagRECT,CMainFrame.cpp
+0x00435511,0x0043552b,26,type record,CWidgetView *,CMainFrame.cpp
+0x0043552b,0x00435548,29,type record,cWorksheetPane *,CMainFrame.cpp
+0x00435548,0x00435562,26,type record,CWInputTool *,CMainFrame.cpp
+0x00435562,0x004355a6,68,type record,cIntro,CMainFrame.cpp
+0x004355a6,0x00435612,108,type record,CWidgetView,CMainFrame.cpp
+0x00435612,0x0043568e,124,type record,CMainTbar,CMainFrame.cpp
+0x00435be9,0x00435c02,25,type record,CMainFrame *,CMainFrame.cpp
+0x00435c02,0x00435c5e,92,type record,CMainFrame,CMainFrame.cpp
+0x00435c5e,0x00435c60,2,padding,,CMainFrame.cpp
+0x00435cc6,0x00435cc8,2,padding,,unit_00435c60.cpp
+0x00435ee6,0x00435ee8,2,padding,,unit_00435cc8.cpp
+0x00436412,0x0043645a,72,type record,FElement,FElement.cpp
+0x00436484,0x0043649b,23,type record,FElement *,FElement.cpp
+0x0043649b,0x0043649c,1,padding,,FElement.cpp
+0x00436806,0x00436808,2,padding,,unit_0043649c.cpp
+0x0043766f,0x00437686,23,type record,CWinGDib *,CWinGDib.cpp
+0x00437686,0x004376e2,92,type record,CWinGDib,CWinGDib.cpp
+0x004376e2,0x0043773e,92,type record,CWUnpackedSprite,CWinGDib.cpp
+0x004377df,0x00437827,72,type record,CWinGInfo,CWinGDib.cpp
+0x004378ff,0x00437900,1,padding,,CWinGDib.cpp
+0x00438b5d,0x00438b60,3,padding,,CWReadOnlyUnpackedSprite.cpp
+0x00438f10,0x00438f74,100,type record,CWReadOnlyUnpackedSprite,CWResPic.cpp
+0x00438f9c,0x00438fe4,72,type record,CWSprite,CWResPic.cpp
+0x0043900e,0x00439062,84,type record,CWResPic,CWResPic.cpp
+0x004390b1,0x004390b4,3,padding,,CWResPic.cpp
+0x004390f1,0x0043910d,28,jump table,,CWInputTool.cpp
+0x00439944,0x0043995a,22,type record,cGadget *,CWInputTool.cpp
+0x0043995a,0x004399b6,92,type record,CWPlaceGadgetTool,CWInputTool.cpp
+0x004399b6,0x00439a12,92,type record,CWorksheetDragTool,CWInputTool.cpp
+0x00439a4f,0x00439a97,72,type record,CWInputTool,CWInputTool.cpp
+0x00439afa,0x00439b18,30,type record,CWGadgetDragger *,CWInputTool.cpp
+0x00439b18,0x00439b64,76,type record,CWGadgetDragger,CWInputTool.cpp
+0x00439b87,0x00439b88,1,padding,,CWInputTool.cpp
+0x00439db1,0x00439df9,72,type record,CWCursor,CWCursor.cpp
+0x00439df9,0x00439dfc,3,padding,,CWCursor.cpp
+0x00439e74,0x00439e75,1,constant,fill,unit_00439dfc.cpp
+0x00439e75,0x00439e7d,8,constant,,unit_00439dfc.cpp
+0x00439e7d,0x00439e85,8,constant,,unit_00439dfc.cpp
+0x00439e85,0x00439e88,3,padding,,unit_00439dfc.cpp
+0x0043a382,0x0043a3d2,80,type record,CBitmap,CDitheredBrush.cpp
+0x0043ae76,0x0043ae78,2,constant,fill,CDitheredBrush.cpp
+0x0043ae78,0x0043ae7c,4,constant,,CDitheredBrush.cpp
+0x0043aeef,0x0043aef3,4,constant,,CDitheredBrush.cpp
+0x0043af23,0x0043af27,4,unreached code,,CDitheredBrush.cpp
+0x0043bb88,0x0043bb8a,2,constant,fill,CDitheredBrush.cpp
+0x0043bb8a,0x0043bb8e,4,constant,,CDitheredBrush.cpp
+0x0043bb8e,0x0043bb92,4,constant,,CDitheredBrush.cpp
+0x0043bb92,0x0043bb96,4,constant,,CDitheredBrush.cpp
+0x0043c1d7,0x0043c1d8,1,constant,fill,CDitheredBrush.cpp
+0x0043c1d8,0x0043c1e0,8,constant,,CDitheredBrush.cpp
+0x0043c1e0,0x0043c1e8,8,constant,,CDitheredBrush.cpp
+0x0043c896,0x0043c898,2,constant,fill,CDitheredBrush.cpp
+0x0043c898,0x0043c89c,4,constant,,CDitheredBrush.cpp
+0x0043c89c,0x0043c8a0,4,constant,,CDitheredBrush.cpp
+0x0043c8a0,0x0043c8a4,4,constant,,CDitheredBrush.cpp
+0x0043ca7f,0x0043ca9a,27,type record,cPtrListNode *,CDitheredBrush.cpp
+0x0043ca9a,0x0043cae6,76,type record,cPtrListNode,CDitheredBrush.cpp
+0x0043cae6,0x0043cafa,20,type record,cKnot *,CDitheredBrush.cpp
+0x0043cafa,0x0043cb3e,68,type record,cKnot,CDitheredBrush.cpp
+0x0043cb3e,0x0043cb40,2,padding,,CDitheredBrush.cpp
+0x0043e16e,0x0043e170,2,padding,,cKnot.cpp
+0x0043e473,0x0043e474,1,padding,,unit_0043e170.cpp
+0x0043e575,0x0043e578,3,padding,,unit_0043e474.cpp
+0x0043e65d,0x0043e660,3,unreached code,,HWaveOut.cpp
+0x0043f98c,0x0043f9d4,72,type record,HWaveOut,HWaveOut.cpp
+0x0043fa60,0x0043fa6a,10,constant,,PowTab.cpp
+0x0043fa6a,0x0043fa6c,2,constant,fill,PowTab.cpp
+0x0043fa6c,0x0043fa70,4,constant,,PowTab.cpp
+0x0043fa70,0x0043fa74,4,constant,,PowTab.cpp
+0x0043fc90,0x0043fc91,1,constant,fill,PowTab.cpp
+0x0043fc91,0x0043fc9b,10,constant,,PowTab.cpp
+0x0043fc9b,0x0043fc9d,2,constant,fill,PowTab.cpp
+0x0043fc9d,0x0043fca1,4,constant,,PowTab.cpp
+0x0043fca1,0x0043fca5,4,constant,,PowTab.cpp
+0x0043fca5,0x0043fced,72,type record,PowTabInit,PowTab.cpp
+0x0043fd1a,0x0043fd1c,2,padding,,PowTab.cpp
+0x00440141,0x00440144,3,padding,,unit_0043fd1c.cpp
+0x00440da5,0x00440da6,1,constant,fill,cHeart.cpp
+0x00440da6,0x00440daa,4,constant,,cHeart.cpp
+0x00440dce,0x00440e1e,80,type record,cHeart,cHeart.cpp
+0x00440e1e,0x00440e20,2,padding,,cHeart.cpp
+0x00440eac,0x00440efc,80,type record,cAdder,cAdder.cpp
+0x00440f2a,0x00440f2c,2,padding,,cAdder.cpp
+0x00441246,0x0044124a,4,constant,,cAndGate.cpp
+0x004413bb,0x0044140f,84,type record,cAndGate,cAndGate.cpp
+0x0044140f,0x00441410,1,padding,,cAndGate.cpp
+0x00441a2d,0x00441a2f,2,constant,fill,cAnimalSound.cpp
+0x00441a2f,0x00441a33,4,constant,,cAnimalSound.cpp
+0x00441a33,0x00441a8b,88,type record,cAnimalSound,cAnimalSound.cpp
+0x00441a8b,0x00441a8c,1,padding,,cAnimalSound.cpp
+0x00441eb7,0x00441eb8,1,constant,fill,cAreaVolume.cpp
+0x00441eb8,0x00441ebc,4,constant,,cAreaVolume.cpp
+0x00441ebc,0x00441ec4,8,constant,,cAreaVolume.cpp
+0x00441ec4,0x00441ecc,8,constant,,cAreaVolume.cpp
+0x0044213b,0x0044218f,84,type record,cAreaVolume,cAreaVolume.cpp
+0x0044218f,0x00442190,1,padding,,cAreaVolume.cpp
+0x00442598,0x0044259a,2,constant,fill,cCoinToss.cpp
+0x0044259a,0x0044259e,4,constant,,cCoinToss.cpp
+0x00442774,0x0044277c,8,constant,,cCoinToss.cpp
+0x0044277c,0x00442784,8,constant,,cCoinToss.cpp
+0x00442784,0x00442788,4,constant,,cCoinToss.cpp
+0x004427c6,0x0044281a,84,type record,cCoinToss,cCoinToss.cpp
+0x0044281a,0x0044281c,2,padding,,cCoinToss.cpp
+0x00442b00,0x00442b18,24,jump table,,cComparison.cpp
+0x00442d70,0x00442dc4,84,type record,cComparison,cComparison.cpp
+0x00443923,0x00443977,84,type record,cConstant,cConstant.cpp
+0x00443992,0x00443994,2,padding,,cConstant.cpp
+0x00443cca,0x00443ce2,24,jump table,,cConversion.cpp
+0x00443e43,0x00443e47,4,constant,,cConversion.cpp
+0x00443e47,0x00443e4f,8,constant,,cConversion.cpp
+0x00443e4f,0x00443e53,4,constant,,cConversion.cpp
+0x00443e53,0x00443e57,4,constant,,cConversion.cpp
+0x00443e57,0x00443e61,10,constant,,cConversion.cpp
+0x00443e61,0x00443e63,2,constant,fill,cConversion.cpp
+0x00443e63,0x00443e6b,8,constant,,cConversion.cpp
+0x00443e6b,0x00443e75,10,constant,,cConversion.cpp
+0x00443e75,0x00443e77,2,constant,fill,cConversion.cpp
+0x00443e77,0x00443e7f,8,constant,,cConversion.cpp
+0x00443e7f,0x00443e89,10,constant,,cConversion.cpp
+0x00443e89,0x00443e8b,2,constant,fill,cConversion.cpp
+0x00443e8b,0x00443e93,8,constant,,cConversion.cpp
+0x004441c1,0x00444215,84,type record,cConversion,cConversion.cpp
+0x00444215,0x00444218,3,padding,,cConversion.cpp
+0x004449b1,0x00444a05,84,type record,cCounter,cCounter.cpp
+0x00444a05,0x00444a08,3,padding,,cCounter.cpp
+0x004454b2,0x0044550a,88,type record,cDigitalClock,cDigitalClock.cpp
+0x0044550a,0x0044550c,2,padding,,cDigitalClock.cpp
+0x00445b44,0x00445b98,84,type record,cDisplay10,cDisplay10.cpp
+0x0044646a,0x0044646c,2,constant,fill,cDisplay.cpp
+0x0044646c,0x00446470,4,constant,,cDisplay.cpp
+0x004464ae,0x00446502,84,type record,cDisplay,cDisplay.cpp
+0x00446502,0x00446504,2,padding,,cDisplay.cpp
+0x00446590,0x004465e4,84,type record,cDivider,cDivider.cpp
+0x00446612,0x00446614,2,padding,,cDivider.cpp
+0x00446e00,0x00446e18,24,jump table,,cDropChamber.cpp
+0x00447057,0x00447058,1,constant,fill,cDropChamber.cpp
+0x00447058,0x0044705c,4,constant,,cDropChamber.cpp
+0x0044705c,0x00447066,10,constant,,cDropChamber.cpp
+0x00447066,0x00447068,2,constant,fill,cDropChamber.cpp
+0x00447068,0x0044706c,4,constant,,cDropChamber.cpp
+0x0044711b,0x00447173,88,type record,cDropChamber,cDropChamber.cpp
+0x00447173,0x00447174,1,padding,,cDropChamber.cpp
+0x004475c8,0x00447624,92,type record,cDynamitePlunger,cDynamitePlunger.cpp
+0x00447c37,0x00447c3a,3,constant,fill,cFirstThru.cpp
+0x00447c3a,0x00447c3e,4,constant,,cFirstThru.cpp
+0x00447ce2,0x00447d36,84,type record,cFirstThru,cFirstThru.cpp
+0x00447d36,0x00447d38,2,padding,,cFirstThru.cpp
+0x00447dcb,0x00447dcc,1,padding,,cGate.cpp
+0x004487e5,0x00448841,92,type record,cGraphicProjector,cGraphicProjector.cpp
+0x00448841,0x00448844,3,padding,,cGraphicProjector.cpp
+0x00448f98,0x00448fe8,80,type record,cKey,cKey.cpp
+0x0044948f,0x00449492,3,constant,fill,cLightBulb.cpp
+0x00449492,0x00449496,4,constant,,cLightBulb.cpp
+0x00449496,0x004494ea,84,type record,cLightBulb,cLightBulb.cpp
+0x004494ea,0x004494ec,2,padding,,cLightBulb.cpp
+0x00449acf,0x00449b23,84,type record,cMetronome,cMetronome.cpp
+0x00449b23,0x00449b24,1,padding,,cMetronome.cpp
+0x0044a1f2,0x0044a24a,88,type record,cMiniConstant,cMiniConstant.cpp
+0x0044a24a,0x0044a24c,2,padding,,cMiniConstant.cpp
+0x0044a853,0x0044a855,2,constant,fill,cMiscSound.cpp
+0x0044a855,0x0044a859,4,constant,,cMiscSound.cpp
+0x0044a859,0x0044a8ad,84,type record,cMiscSound,cMiscSound.cpp
+0x0044a8ad,0x0044a8b0,3,padding,,cMiscSound.cpp
+0x0044adb0,0x0044ae04,84,type record,cMouseClick,cMouseClick.cpp
+0x0044b4c4,0x0044b4ce,10,constant,,cMouseMove.cpp
+0x0044b4ce,0x0044b4d0,2,constant,fill,cMouseMove.cpp
+0x0044b4d0,0x0044b4d4,4,constant,,cMouseMove.cpp
+0x0044b4d4,0x0044b4d8,4,constant,,cMouseMove.cpp
+0x0044b4d8,0x0044b4dc,4,constant,,cMouseMove.cpp
+0x0044b4dc,0x0044b4e0,4,constant,,cMouseMove.cpp
+0x0044b4e0,0x0044b534,84,type record,cMouseMove,cMouseMove.cpp
+0x0044bba2,0x0044bba3,1,constant,fill,cMultiplexer.cpp
+0x0044bba3,0x0044bba7,4,constant,,cMultiplexer.cpp
+0x0044bba7,0x0044bbff,88,type record,cMultiplexer,cMultiplexer.cpp
+0x0044bbff,0x0044bc00,1,padding,,cMultiplexer.cpp
+0x0044bc8c,0x0044bce0,84,type record,cMultiplier,cMultiplier.cpp
+0x0044bd0e,0x0044bd10,2,padding,,cMultiplier.cpp
+0x0044c27f,0x0044c2d3,84,type record,cNoiseMaker,cNoiseMaker.cpp
+0x0044c2d3,0x0044c2d4,1,padding,,cNoiseMaker.cpp
+0x0044c721,0x0044c775,84,type record,cNotGate,cNotGate.cpp
+0x0044c775,0x0044c778,3,padding,,cNotGate.cpp
+0x0044cf66,0x0044cf69,3,constant,fill,cNumberCruncher.cpp
+0x0044cf69,0x0044cf6d,4,constant,,cNumberCruncher.cpp
+0x0044cf6d,0x0044cf71,4,constant,,cNumberCruncher.cpp
+0x0044cf71,0x0044cf79,8,constant,,cNumberCruncher.cpp
+0x0044cfb7,0x0044cfb8,1,padding,,cNumberCruncher.cpp
+0x0044db27,0x0044db29,2,constant,fill,cNumericKeyPad.cpp
+0x0044db29,0x0044db2d,4,constant,,cNumericKeyPad.cpp
+0x0044dbb5,0x0044dc0d,88,type record,cNumericKeyPad,cNumericKeyPad.cpp
+0x0044dc0d,0x0044dc55,72,type record,cRectSet,cNumericKeyPad.cpp
+0x0044dc55,0x0044dc58,3,padding,,cNumericKeyPad.cpp
+0x0044df73,0x0044df8f,28,jump table,,cOneNumberCruncher.cpp
+0x0044e189,0x0044e18d,4,constant,,cOneNumberCruncher.cpp
+0x0044e18d,0x0044e195,8,constant,,cOneNumberCruncher.cpp
+0x0044e406,0x0044e462,92,type record,cOneNumberCruncher,cOneNumberCruncher.cpp
+0x0044e462,0x0044e464,2,padding,,cOneNumberCruncher.cpp
+0x0044e77e,0x0044e782,4,constant,,cOrGate.cpp
+0x0044e8f3,0x0044e943,80,type record,cOrGate,cOrGate.cpp
+0x0044e943,0x0044e944,1,padding,,cOrGate.cpp
+0x0044f04f,0x0044f057,8,constant,,cPendulum.cpp
+0x0044f057,0x0044f05b,4,constant,,cPendulum.cpp
+0x0044f115,0x0044f117,2,constant,fill,cPendulum.cpp
+0x0044f117,0x0044f121,10,constant,,cPendulum.cpp
+0x0044f121,0x0044f123,2,constant,fill,cPendulum.cpp
+0x0044f123,0x0044f127,4,constant,,cPendulum.cpp
+0x0044f127,0x0044f12f,8,constant,,cPendulum.cpp
+0x0044f12f,0x0044f137,8,constant,,cPendulum.cpp
+0x0044f1ac,0x0044f1af,3,constant,fill,cPendulum.cpp
+0x0044f1af,0x0044f1b7,8,constant,,cPendulum.cpp
+0x0044f37a,0x0044f37b,1,constant,fill,cPendulum.cpp
+0x0044f37b,0x0044f385,10,constant,,cPendulum.cpp
+0x0044f385,0x0044f387,2,constant,fill,cPendulum.cpp
+0x0044f387,0x0044f38b,4,constant,,cPendulum.cpp
+0x0044f38b,0x0044f393,8,constant,,cPendulum.cpp
+0x0044f442,0x0044f496,84,type record,cPendulum,cPendulum.cpp
+0x0044f496,0x0044f498,2,padding,,cPendulum.cpp
+0x0044faec,0x0044faed,1,constant,fill,cPhysicsCanon.cpp
+0x0044faed,0x0044faf1,4,constant,,cPhysicsCanon.cpp
+0x0044fdf5,0x0044fdff,10,constant,,cPhysicsCanon.cpp
+0x0044fdff,0x0044fe01,2,constant,fill,cPhysicsCanon.cpp
+0x0044fe01,0x0044fe05,4,constant,,cPhysicsCanon.cpp
+0x0044fe05,0x0044fe0d,8,constant,,cPhysicsCanon.cpp
+0x0044fe0d,0x0044fe11,4,constant,,cPhysicsCanon.cpp
+0x0044fe11,0x0044fe15,4,constant,,cPhysicsCanon.cpp
+0x0044fe15,0x0044fe1d,8,constant,,cPhysicsCanon.cpp
+0x0044fe1d,0x0044fe21,4,constant,,cPhysicsCanon.cpp
+0x0044fe92,0x0044feea,88,type record,cPhysicsCanon,cPhysicsCanon.cpp
+0x0044feea,0x0044feec,2,padding,,cPhysicsCanon.cpp
+0x0045057d,0x0045059d,32,jump table,,cPlanet.cpp
+0x00450689,0x004506d9,80,type record,cPlanet,cPlanet.cpp
+0x004506d9,0x004506dc,3,padding,,cPlanet.cpp
+0x00450cc6,0x00450cc7,1,constant,fill,cRandomNumberGenerator.cpp
+0x00450cc7,0x00450cd1,10,constant,,cRandomNumberGenerator.cpp
+0x00450cd1,0x00450cd3,2,constant,fill,cRandomNumberGenerator.cpp
+0x00450cd3,0x00450cd7,4,constant,,cRandomNumberGenerator.cpp
+0x00450cd7,0x00450cdb,4,constant,,cRandomNumberGenerator.cpp
+0x00450d7b,0x00450ddb,96,type record,cRandomNumberGenerator,cRandomNumberGenerator.cpp
+0x00450ddb,0x00450ddc,1,padding,,cRandomNumberGenerator.cpp
+0x00451103,0x00451104,1,constant,fill,cRGBDisplay.cpp
+0x00451104,0x00451108,4,constant,,cRGBDisplay.cpp
+0x00451108,0x0045110c,4,constant,,cRGBDisplay.cpp
+0x0045110c,0x00451114,8,constant,,cRGBDisplay.cpp
+0x004515c3,0x00451617,84,type record,cRGBDisplay,cRGBDisplay.cpp
+0x00451617,0x0045166f,88,type record,CDitheredBrush,cRGBDisplay.cpp
+0x004516bf,0x004516c0,1,padding,,cRGBDisplay.cpp
+0x004524a6,0x004524a9,3,constant,fill,cSlider.cpp
+0x004524a9,0x004524ad,4,constant,,cSlider.cpp
+0x0045274a,0x0045279a,80,type record,cSlider,cSlider.cpp
+0x0045279a,0x0045279c,2,padding,,cSlider.cpp
+0x00452ecc,0x00452f24,88,type record,cSoundSwitch,cSoundSwitch.cpp
+0x004536df,0x004536e2,3,constant,fill,cSoundTransformer.cpp
+0x004536e2,0x004536e6,4,constant,,cSoundTransformer.cpp
+0x004536e6,0x004536ea,4,constant,,cSoundTransformer.cpp
+0x004537bd,0x00453819,92,type record,cSoundTransformer,cSoundTransformer.cpp
+0x00453819,0x0045381c,3,padding,,cSoundTransformer.cpp
+0x00453948,0x00453952,10,constant,,cSpeaker.cpp
+0x00453952,0x00453954,2,constant,fill,cSpeaker.cpp
+0x00453954,0x00453958,4,constant,,cSpeaker.cpp
+0x00453958,0x0045395c,4,constant,,cSpeaker.cpp
+0x0045395c,0x00453960,4,constant,,cSpeaker.cpp
+0x00453ec6,0x00453f1a,84,type record,cSpeaker,cSpeaker.cpp
+0x00453f1a,0x00453f1c,2,padding,,cSpeaker.cpp
+0x0045429a,0x0045429c,2,padding,,cSplitter.cpp
+0x004544bc,0x00454510,84,type record,cSplitter2,cSplitter2.cpp
+0x0045453e,0x00454540,2,padding,,cSplitter2.cpp
+0x00454760,0x004547b4,84,type record,cSplitter3,cSplitter3.cpp
+0x004547e2,0x004547e4,2,padding,,cSplitter3.cpp
+0x00454a04,0x00454a58,84,type record,cSplitter4,cSplitter4.cpp
+0x00454a58,0x00454aac,84,type record,cSplitter,cSplitter4.cpp
+0x00454ada,0x00454adc,2,padding,,cSplitter4.cpp
+0x00454b7f,0x00454b80,1,padding,,cSticker.cpp
+0x00454f63,0x00454fb7,84,type record,cSticker10,cSticker10.cpp
+0x00454fb7,0x00454fb8,1,padding,,cSticker10.cpp
+0x0045539b,0x004553ef,84,type record,cSticker1,cSticker1.cpp
+0x004553ef,0x004553f0,1,padding,,cSticker1.cpp
+0x004557d3,0x00455827,84,type record,cSticker2,cSticker2.cpp
+0x00455827,0x00455828,1,padding,,cSticker2.cpp
+0x00455c0b,0x00455c5f,84,type record,cSticker3,cSticker3.cpp
+0x00455c5f,0x00455c60,1,padding,,cSticker3.cpp
+0x00456043,0x00456097,84,type record,cSticker4,cSticker4.cpp
+0x00456097,0x00456098,1,padding,,cSticker4.cpp
+0x0045647b,0x004564cf,84,type record,cSticker5,cSticker5.cpp
+0x004564cf,0x004564d0,1,padding,,cSticker5.cpp
+0x004568b3,0x00456907,84,type record,cSticker6,cSticker6.cpp
+0x00456907,0x00456908,1,padding,,cSticker6.cpp
+0x00456ceb,0x00456d3f,84,type record,cSticker7,cSticker7.cpp
+0x00456d3f,0x00456d40,1,padding,,cSticker7.cpp
+0x00457123,0x00457177,84,type record,cSticker8,cSticker8.cpp
+0x00457177,0x00457178,1,padding,,cSticker8.cpp
+0x0045755b,0x004575af,84,type record,cSticker9,cSticker9.cpp
+0x004575af,0x00457603,84,type record,cSticker,cSticker9.cpp
+0x00457603,0x00457604,1,padding,,cSticker9.cpp
+0x00457d38,0x00457d50,24,jump table,,cStopper.cpp
+0x004580e5,0x00458139,84,type record,cStopper,cStopper.cpp
+0x00458139,0x0045813c,3,padding,,cStopper.cpp
+0x00458ada,0x00458adb,1,constant,fill,cStopWatch.cpp
+0x00458adb,0x00458adf,4,constant,,cStopWatch.cpp
+0x00458b1d,0x00458b71,84,type record,cStopWatch,cStopWatch.cpp
+0x00458b71,0x00458b74,3,padding,,cStopWatch.cpp
+0x00459465,0x00459469,4,constant,,cStripChart.cpp
+0x0045960c,0x0045960d,1,constant,fill,cStripChart.cpp
+0x0045960d,0x00459611,4,constant,,cStripChart.cpp
+0x00459611,0x00459615,4,constant,,cStripChart.cpp
+0x004596c4,0x00459718,84,type record,cStripChart,cStripChart.cpp
+0x004597a4,0x004597f8,84,type record,cSubtracter,cSubtracter.cpp
+0x004597f8,0x00459850,88,type record,cNumberCruncher,cSubtracter.cpp
+0x0045987e,0x00459880,2,padding,,cSubtracter.cpp
+0x00459d45,0x00459d95,80,type record,cSwitch,cSwitch.cpp
+0x00459d95,0x00459d98,3,padding,,cSwitch.cpp
+0x0045a6cb,0x0045a6cf,4,constant,,cTapePlayer.cpp
+0x0045a791,0x0045a7e5,84,type record,cTapePlayer,cTapePlayer.cpp
+0x0045a7e5,0x0045a7e8,3,padding,,cTapePlayer.cpp
+0x0045aece,0x0045aed1,3,constant,fill,cTextBox.cpp
+0x0045aed1,0x0045aed5,4,constant,,cTextBox.cpp
+0x0045af1d,0x0045af71,84,type record,cTextBox,cTextBox.cpp
+0x0045af71,0x0045af74,3,padding,,cTextBox.cpp
+0x0045b65e,0x0045b6b2,84,type record,cTextLabel,cTextLabel.cpp
+0x0045bdc5,0x0045be19,84,type record,cTextLine,cTextLabel.cpp
+0x0045be19,0x0045be1c,3,padding,,cTextLabel.cpp
+0x0045c413,0x0045c414,1,constant,fill,cTotaler.cpp
+0x0045c414,0x0045c41c,8,constant,,cTotaler.cpp
+0x0045c673,0x0045c6c7,84,type record,cTotaler,cTotaler.cpp
+0x0045c6c7,0x0045c70f,72,type record,cPointSet,cTotaler.cpp
+0x0045c70f,0x0045c710,1,padding,,cTotaler.cpp
+0x0045cca4,0x0045cca5,1,constant,fill,cTuningFork.cpp
+0x0045cca5,0x0045cca9,4,constant,,cTuningFork.cpp
+0x0045cd1a,0x0045cd6e,84,type record,cTuningFork,cTuningFork.cpp
+0x0045cd6e,0x0045cd70,2,padding,,cTuningFork.cpp
+0x0045d096,0x0045d09a,4,constant,,cXorGate.cpp
+0x0045d20b,0x0045d223,24,type record,cFrameSet *,cXorGate.cpp
+0x0045d223,0x0045d26b,72,type record,cFrameSet,cXorGate.cpp
+0x0045d26b,0x0045d2af,68,type record,cGadget,cXorGate.cpp
+0x0045d2af,0x0045d303,84,type record,cXorGate,cXorGate.cpp
+0x0045d303,0x0045d353,80,type record,cGate,cXorGate.cpp
+0x0045d353,0x0045d354,1,padding,,cXorGate.cpp
+0x0045d35f,0x0045d360,1,padding,,afxabort.cpp
+0x0045d603,0x0045d622,31,type record,AFX_THREAD_STATE *,afxstate.cpp
+0x0045d622,0x0045d692,112,type record,AFX_THREAD_STATE,afxstate.cpp
+0x0045d692,0x0045d6ea,88,type record,CHandleMap,afxstate.cpp
+0x0045d729,0x0045d72c,3,padding,,afxstate.cpp
+0x0045d732,0x0045d734,2,padding,,afxver.cpp
+0x0045d8ed,0x0045d8f0,3,padding,,app3d.cpp
+0x0045df0a,0x0045df62,88,type record,CWinApp,appcore.cpp
+0x0045df62,0x0045df7d,27,type record,CDocTemplate *,appcore.cpp
+0x0045df7d,0x0045dfc9,76,type record,AFX_WIN_STATE,appcore.cpp
+0x0045dfc9,0x0045dfcc,3,padding,,appcore.cpp
+0x0045e002,0x0045e004,2,padding,,appdata.cpp
+0x0045e733,0x0045e787,84,type record,CNewTypeDlg,appdlg.cpp
+0x0045e7c6,0x0045e7c8,2,padding,,appdlg.cpp
+0x0045e807,0x0045e808,1,padding,,appgray.cpp
+0x0045e9e1,0x0045e9e4,3,padding,,apphelp.cpp
+0x0045ed67,0x0045ed68,1,padding,,appinit.cpp
+0x0045f293,0x0045f294,1,padding,,appprnt.cpp
+0x0045f382,0x0045f384,2,padding,,appterm.cpp
+0x0045fb31,0x0045fb34,3,padding,,appui.cpp
+0x0045fd83,0x0045fd84,1,padding,,appui2.cpp
+0x0046036c,0x0046038a,30,type record,CRecentFileList *,appui3.cpp
+0x0046038a,0x0046038c,2,padding,,appui3.cpp
+0x00460f7b,0x00460f7c,1,padding,,arccore.cpp
+0x0046101c,0x0046103c,32,type record,CArchiveException *,arcex.cpp
+0x0046103c,0x00461098,92,type record,CArchiveException,arcex.cpp
+0x004615b9,0x004615d4,27,type record,CMapPtrToPtr *,arcobj.cpp
+0x004615d4,0x004615ec,24,type record,CPtrArray *,arcobj.cpp
+0x00461a7b,0x00461acf,84,type record,CPtrArray,array_p.cpp
+0x00461acf,0x00461ad0,1,padding,,array_p.cpp
+0x00462097,0x004620eb,84,type record,CWordArray,array_w.cpp
+0x004620eb,0x00462104,25,type record,CWordArray *,array_w.cpp
+0x00462599,0x004625e1,72,type record,AUX_DATA,auxdata.cpp
+0x004625e1,0x00462641,96,type record,AFX_CRITICAL_SECTION,auxdata.cpp
+0x0046266a,0x00462692,40,type record,_RTL_CRITICAL_SECTION,auxdata.cpp
+0x00462692,0x00462694,2,padding,,auxdata.cpp
+0x00463458,0x00463470,24,jump table,,barcore.cpp
+0x00464476,0x00464490,26,type record,AFX_TOOLTIP *,barcore.cpp
+0x0046449e,0x004644b8,26,type record,CControlBar *,barcore.cpp
+0x004644b8,0x0046450c,84,type record,AFX_TOOLTIP,barcore.cpp
+0x00464542,0x00464544,2,padding,,barcore.cpp
+0x004647b1,0x004647b4,3,padding,,bardlg.cpp
+0x004648c0,0x004648e9,41,switch values,,cmdtarg.cpp
+0x004648e9,0x00464915,44,jump table,,cmdtarg.cpp
+0x0046501c,0x00465035,25,type record,CCmdTarget *,cmdtarg.cpp
+0x00465035,0x00465038,3,padding,,cmdtarg.cpp
+0x004664a6,0x004664a8,2,padding,,dcprev.cpp
+0x00467128,0x00467184,92,type record,CFileDialog,dlgcore.cpp
+0x004676ee,0x004676f0,2,padding,,dlgprnt.cpp
+0x00467fe7,0x00467ff5,14,switch values,,doccore.cpp
+0x00467ff5,0x00468009,20,jump table,,doccore.cpp
+0x004688e8,0x00468930,72,type record,CArchive,doccore.cpp
+0x00468d6a,0x00468dc6,92,type record,CSingleDocTemplate,docsingl.cpp
+0x00468dc6,0x00468e32,108,type record,CDocument,docsingl.cpp
+0x00468e32,0x00468e4a,24,type record,CDocument *,docsingl.cpp
+0x00468e4a,0x00468e4c,2,padding,,docsingl.cpp
+0x00469559,0x004695b9,96,type record,CDocTemplate,doctempl.cpp
+0x004695b9,0x004695bc,3,padding,,doctempl.cpp
+0x00469887,0x004698a6,31,type record,CMemoryException *,except.cpp
+0x004698a6,0x00469902,92,type record,CMemoryException,except.cpp
+0x00469942,0x00469967,37,type record,CNotSupportedException *,except.cpp
+0x00469967,0x004699c7,96,type record,CNotSupportedException,except.cpp
+0x00469a07,0x00469a08,1,padding,,except.cpp
+0x0046a300,0x0046a350,80,type record,CFile,filecore.cpp
+0x0046a350,0x0046a364,20,type record,CFile *,filecore.cpp
+0x0046aaca,0x0046ab26,92,type record,CRecentFileList,filelist.cpp
+0x0046ab26,0x0046ab41,27,type record,CString ( *)[],filelist.cpp
+0x0046ab41,0x0046ab5b,26,type record,CString[],filelist.cpp
+0x0046ab5b,0x0046ab5c,1,padding,,filelist.cpp
+0x0046ac49,0x0046ac72,41,switch values,,filex.cpp
+0x0046ac72,0x0046ac92,32,jump table,,filex.cpp
+0x0046acf1,0x0046adf5,260,jump table,,filex.cpp
+0x0046ae17,0x0046af03,236,jump table,,filex.cpp
+0x0046b2d1,0x0046b2ee,29,type record,CFileException *,filex.cpp
+0x0046b2ee,0x0046b346,88,type record,CFileException,filex.cpp
+0x0046b386,0x0046b388,2,padding,,filex.cpp
+0x0046b8e3,0x0046b8e4,1,padding,,list_p.cpp
+0x0046bd5d,0x0046bdb5,88,type record,CMapPtrToPtr,map_pp.cpp
+0x0046bdb5,0x0046bdb8,3,padding,,map_pp.cpp
+0x0046bf23,0x0046bf24,1,padding,,objcore.cpp
+0x0046bf9f,0x0046bfa0,1,padding,,plex.cpp
+0x0046c7c1,0x0046c7d7,22,type record,CString *,strcore.cpp
+0x0046c7d7,0x0046c7d8,1,padding,,strcore.cpp
+0x0046d2a2,0x0046d2f6,84,type record,CWinThread,thrdcore.cpp
+0x0046d2f6,0x0046d30f,25,type record,CWinThread *,thrdcore.cpp
+0x0046d30f,0x0046d310,1,padding,,thrdcore.cpp
+0x0046da87,0x0046da9b,20,type record,CView *,viewcore.cpp
+0x0046da9b,0x0046da9c,1,padding,,viewcore.cpp
+0x0046f357,0x0046f377,32,jump table,,viewprev.cpp
+0x0046fdf9,0x0046fe4d,84,type record,CControlBar,viewprev.cpp
+0x0046fe4d,0x0046fea1,84,type record,CDialogBar,viewprev.cpp
+0x0046fea1,0x0046fef5,84,type record,CPreviewDC,viewprev.cpp
+0x0046fef5,0x0046ff16,33,type record,CPrintPreviewState *,viewprev.cpp
+0x0046ff16,0x0046ff2f,25,type record,CDialogBar *,viewprev.cpp
+0x0046ff2f,0x0046ff4a,27,type record,CPreviewView *,viewprev.cpp
+0x0046ff52,0x0046ff6b,25,type record,CPrintInfo *,viewprev.cpp
+0x0046ff6b,0x0046ff84,25,type record,CPreviewDC *,viewprev.cpp
+0x0046ff84,0x0046ffe4,96,type record,CPreviewView,viewprev.cpp
+0x0046ffe4,0x00470020,60,type record,CPrintPreviewState,viewprev.cpp
+0x004709aa,0x004709fa,80,type record,CDialog,viewprnt.cpp
+0x004709fa,0x00470a52,88,type record,CCommonDialog,viewprnt.cpp
+0x00470a88,0x00470ae0,88,type record,CPrintDialog,viewprnt.cpp
+0x00470b1d,0x00470b38,27,type record,CPrintDialog *,viewprnt.cpp
+0x00470b38,0x00470b88,80,type record,CPrintInfo,viewprnt.cpp
+0x00470b88,0x00470be0,88,type record,CPrintingDialog,viewprnt.cpp
+0x00470c1f,0x00470c20,1,padding,,viewprnt.cpp
+0x00471cf7,0x00471d17,32,jump table,,viewscrl.cpp
+0x00471d89,0x00471da9,32,jump table,,viewscrl.cpp
+0x00472099,0x004720e9,80,type record,CView,viewscrl.cpp
+0x004720e9,0x0047213d,84,type record,CScrollView,viewscrl.cpp
+0x0047213d,0x00472140,3,padding,,viewscrl.cpp
+0x00473765,0x00473811,172,jump table,,wincore.cpp
+0x004756e3,0x004756fc,25,type record,CException *,wincore.cpp
+0x004756fc,0x0047570f,19,type record,CWnd *,wincore.cpp
+0x0047570f,0x0047573f,48,type record,CCmdUI,wincore.cpp
+0x0047574d,0x0047578d,64,type record,CTestCmdUI,wincore.cpp
+0x0047578d,0x00475790,3,padding,,wincore.cpp
+0x004757c5,0x004757c8,3,padding,,wincore.cpp
+0x004781df,0x00478223,68,type record,CString,winfrm.cpp
+0x00478223,0x00478273,80,type record,CWnd,winfrm.cpp
+0x00478278,0x004782cc,84,type record,CCmdTarget,winfrm.cpp
+0x004782cc,0x00478320,84,type record,CPtrList,winfrm.cpp
+0x00478320,0x00478384,100,type record,CFrameWnd,winfrm.cpp
+0x00478384,0x0047839c,24,type record,CFrameWnd *,winfrm.cpp
+0x0047a0ea,0x0047a13e,84,type record,CException,wingdi.cpp
+0x0047a18d,0x0047a1d9,76,type record,CDC,wingdi.cpp
+0x0047a1d9,0x0047a229,80,type record,CPen,wingdi.cpp
+0x0047a27b,0x0047a2cb,80,type record,CBrush,wingdi.cpp
+0x0047a31d,0x0047a371,84,type record,CPaintDC,wingdi.cpp
+0x0047a371,0x0047a3c5,84,type record,CClientDC,wingdi.cpp
+0x0047a3c5,0x0047a419,84,type record,CWindowDC,wingdi.cpp
+0x0047a478,0x0047a495,29,type record,CUserException *,wingdi.cpp
+0x0047a495,0x0047a4ed,88,type record,CUserException,wingdi.cpp
+0x0047a52d,0x0047a53f,18,type record,CDC *,wingdi.cpp
+0x0047a53f,0x0047a558,25,type record,CGdiObject *,wingdi.cpp
+0x0047a558,0x0047a579,33,type record,CResourceException *,wingdi.cpp
+0x0047a579,0x0047a5d5,92,type record,CResourceException,wingdi.cpp
+0x0047a6d7,0x0047a6d8,1,padding,,wingdi.cpp
+0x0047b0a8,0x0047b0fc,84,type record,CGdiObject,wingdix.cpp
+0x0047b13e,0x0047b18e,80,type record,CRgn,wingdix.cpp
+0x0047b1e0,0x0047b230,80,type record,_AFX_WINGDIX_TERM,wingdix.cpp
+0x0047b25b,0x0047b25c,1,padding,,wingdix.cpp
+0x0047b4e4,0x0047b4fa,22,type record,CObject *,winhand.cpp
+0x0047b4fa,0x0047b4fc,2,padding,,winhand.cpp
+0x0047b65b,0x0047b69f,68,type record,CObject,winmenu.cpp
+0x0047b6ee,0x0047b73e,80,type record,CMenu,winmenu.cpp
+0x0047b780,0x0047b794,20,type record,CMenu *,winmenu.cpp
+0x0047b89e,0x0047b8a0,2,padding,,winmenu.cpp
+0x0047bab6,0x0047bab8,2,padding,,winutil.cpp
+0x0047bb4f,0x0047bb50,1,padding,,olelock.cpp
+0x0047bb6e,0x0047bb70,2,padding,,memchr.ASM
+0x0047bbde,0x0047bbe0,2,padding,,memmove.ASM
+0x0047bc0e,0x0047bc10,2,padding,,memset.ASM
+0x0047bc9f,0x0047bca0,1,padding,,strcmp.ASM
+0x0047bccf,0x0047bcd0,1,padding,,strcpy.ASM
+0x0047bce9,0x0047bcec,3,padding,,strlen.ASM
+0x0047bd1f,0x0047bd20,1,padding,,strncmp.ASM
+0x0047bd61,0x0047bd64,3,padding,,memcmp.c
+0x0047bd96,0x0047bd98,2,padding,,strdup.c
+0x0047bdd9,0x0047bddc,3,padding,,stricmp.c
+0x0047be2b,0x0047be2c,1,padding,,strncpy.c
+0x0047be57,0x0047be58,1,padding,,strpbrk.c
+0x0047be81,0x0047be84,3,padding,,strrchr.c
+0x0047bf26,0x0047bf28,2,padding,,strstr.c
+0x0047bf7a,0x0047bf7c,2,padding,,xalloc.cpp
+0x0047bfd9,0x0047bfdc,3,padding,,xalloc.cpp
+0x0047c043,0x0047c044,1,padding,,xmsg.cpp
+0x0047c0ad,0x0047c0b0,3,padding,,xmsg.cpp
+0x0047c0e6,0x0047c0e8,2,padding,,xmsg.cpp
+0x0047c12e,0x0047c130,2,padding,,xmsg.cpp
+0x0047c1ad,0x0047c1c2,21,type record,string *,xmsg.cpp
+0x0047c1c2,0x0047c1c4,2,padding,,xmsg.cpp
+0x0047ce6b,0x0047ce73,8,text,**BCCxh1,xx.cpp
+0x0047cf62,0x0047cf7a,24,jump table,,xx.cpp
+0x0047da35,0x0047da4c,23,type record,typeinfo *,xx.cpp
+0x0047da4c,0x0047da68,28,type record,Bad_typeid,xx.cpp
+0x0047da68,0x0047da84,28,type record,Bad_cast,xx.cpp
+0x0047da84,0x0047dacc,72,type record,typeinfo,xx.cpp
+0x0047db0a,0x0047db0c,2,padding,,xxa.cpp
+0x0047dcce,0x0047dcd0,2,padding,,defhandl.c
+0x0047dd86,0x0047dd88,2,padding,,except.c
+0x0047dd97,0x0047dd98,1,padding,,except.c
+0x0047ddab,0x0047ddac,1,padding,,except.c
+0x0047ddb7,0x0047ddb8,1,padding,,except.c
+0x0047ddcd,0x0047ddd0,3,padding,,except.c
+0x0047dde1,0x0047dde4,3,padding,,except.c
+0x0047ddf5,0x0047ddf8,3,padding,,except.c
+0x0047de1a,0x0047de1c,2,padding,,ta.ASM
+0x0047de62,0x0047de64,2,padding,,setexc.ASM
+0x0047de69,0x0047de6c,3,padding,,access.ASM
+0x0047de71,0x0047de74,3,padding,,flushall.ASM
+0x0047de79,0x0047de7c,3,padding,,fnsplit.ASM
+0x0047de81,0x0047de84,3,padding,,unlink.ASM
+0x0047df01,0x0047df04,3,padding,,allocbuf.c
+0x0047df96,0x0047df98,2,padding,,fclose.c
+0x0047e01b,0x0047e020,5,padding,,fflush.c
+0x0047e07a,0x0047e080,6,padding,,flushout.c
+0x0047e08d,0x0047e090,3,padding,,fmodeptr.c
+0x0047e0b1,0x0047e0b4,3,padding,,fnmerge.c
+0x0047e171,0x0047e174,3,padding,,fopen.c
+0x0047e21a,0x0047e21c,2,padding,,fopen.c
+0x0047e246,0x0047e248,2,padding,,fopen.c
+0x0047e271,0x0047e274,3,padding,,fopen.c
+0x0047e343,0x0047e344,1,padding,,fputn.c
+0x0047e382,0x0047e384,2,padding,,fputs.c
+0x0047e4b2,0x0047e4b4,2,padding,,fread.c
+0x0047e4e7,0x0047e4e8,1,padding,,fread.c
+0x0047e542,0x0047e544,2,padding,,fseek.c
+0x0047e5a5,0x0047e5a8,3,padding,,fseek.c
+0x0047e62a,0x0047e62c,2,padding,,fseek.c
+0x0047e673,0x0047e674,1,padding,,getcwd.c
+0x0047e70b,0x0047e70c,1,padding,,lgetc.c
+0x0047e71e,0x0047e720,2,padding,,lgetc.c
+0x0047e7eb,0x0047e7ec,1,padding,,lgetc.c
+0x0047e8df,0x0047e8e0,1,padding,,lputc.c
+0x0047e95d,0x0047e960,3,padding,,makepath.c
+0x0047e9ad,0x0047e9b0,3,padding,,mkname.c
+0x0047e9f1,0x0047e9f4,3,padding,,mkname.c
+0x0047ea6d,0x0047ea70,3,padding,,perror.c
+0x0047eb5f,0x0047ebb7,88,jump table,,scanner.c
+0x0047f009,0x0047f00c,3,padding,,scanner.c
+0x0047f1b7,0x0047f1b8,1,padding,,scantol.c
+0x0047f219,0x0047f21c,3,padding,,setvbuf.c
+0x0047f273,0x0047f274,1,padding,,splitpth.c
+0x0047f2ab,0x0047f2ac,1,padding,,splitpth.c
+0x0047f453,0x0047f454,1,padding,,splitpth.c
+0x0047f475,0x0047f478,3,padding,,splitpth.c
+0x0047f505,0x0047f508,3,padding,,sscanf.c
+0x0047f512,0x0047f514,2,padding,,sscanf.c
+0x0047f537,0x0047f538,1,padding,,sscanf.c
+0x0047f55b,0x0047f55c,1,padding,,sscanf.c
+0x0047f60d,0x0047f610,3,padding,,streams.c
+0x0047f63f,0x0047f640,1,padding,,vprinter.c
+0x0047f666,0x0047f668,2,padding,,vprinter.c
+0x0047f72f,0x0047f78f,96,jump table,,vprinter.c
+0x0047fcf5,0x0047fcf8,3,padding,,vprinter.c
+0x0047fd1f,0x0047fd20,1,padding,,xfclose.c
+0x0047fd42,0x0047fd44,2,padding,,xfflush.c
+0x0047fd55,0x0047fd58,3,padding,,rtl_0047fd44.cpp
+0x0047fd8a,0x0047fd8c,2,padding,,_flshall.c
+0x0047fda3,0x0047fda4,1,padding,,_umask.c
+0x0047fe2e,0x0047fe30,2,padding,,__eof.c
+0x0047fe9b,0x0047fe9c,1,padding,,__read.c
+0x0047ffca,0x0047ffcc,2,padding,,__read.c
+0x00480083,0x00480084,1,padding,,__write.c
+0x0048017e,0x00480180,2,padding,,rmdir.c
+0x004801c1,0x004801c4,3,padding,,chmod.c
+0x00480206,0x00480208,2,padding,,dosgdriv.c
+0x004802af,0x004802b0,1,padding,,dosgdriv.c
+0x0048040d,0x00480410,3,padding,,getdcwd.c
+0x0048041e,0x00480420,2,padding,,getdisk.c
+0x0048043b,0x0048043c,1,padding,,getdisk.c
+0x004804fd,0x00480500,3,padding,,handles.c
+0x00480591,0x00480594,3,padding,,handles.c
+0x004806d5,0x004806d8,3,padding,,handles.c
+0x0048071a,0x0048071c,2,padding,,ioerror.c
+0x0048074e,0x00480750,2,padding,,ioerror.c
+0x00480796,0x00480798,2,padding,,_read.c
+0x004807b1,0x004807b4,3,padding,,_read.c
+0x004807fa,0x004807fc,2,padding,,_write.c
+0x00480815,0x00480818,3,padding,,_write.c
+0x004808c1,0x004808c4,3,padding,,__isatty.c
+0x00480b46,0x00480b48,2,padding,,__unlink.c
+0x00480b4e,0x00480b54,6,padding,,rtl_00480b48.cpp
+0x00480b77,0x00480b78,1,padding,,strlwr.c
+0x00480b9b,0x00480b9c,1,padding,,strupr.c
+0x00480bff,0x00480c00,1,padding,,clear87.ASM
+0x00480c42,0x00480c44,2,padding,,cos.ASM
+0x00480d51,0x00480d54,3,padding,,f87exp.ASM
+0x00480e7e,0x00480e80,2,padding,,f87sine.ASM
+0x00480e8d,0x00480e90,3,padding,,fabs.ASM
+0x00480ec3,0x00480ec4,1,padding,,fpreset.ASM
+0x00480ee9,0x00480eec,3,padding,,ftol.ASM
+0x00480f19,0x00480f1c,3,padding,,fuildq.ASM
+0x00480f3d,0x00480f40,3,padding,,fuistq.ASM
+0x00480f51,0x00480f54,3,padding,,fxam.ASM
+0x0048115e,0x00481160,2,padding,,pow.ASM
+0x00481185,0x00481188,3,padding,,qdiv10.ASM
+0x004811b6,0x004811b8,2,padding,,qmul10.ASM
+0x00481226,0x00481228,2,padding,,sin.ASM
+0x00481262,0x00481264,2,padding,,sqrt.ASM
+0x004812a6,0x004812a8,2,padding,,tan.ASM
+0x00481313,0x00481314,1,padding,,atol.c
+0x00481421,0x00481424,3,padding,,ldtrunc.c
+0x00481495,0x00481498,3,padding,,longtoa.c
+0x004814b3,0x004814b4,1,padding,,longtoa.c
+0x004814e2,0x004814e4,2,padding,,matherrl.c
+0x004814f9,0x00481500,7,padding,,mathptr.c
+0x0048152d,0x00481530,3,padding,,rand.c
+0x0048157a,0x0048157c,2,padding,,rand.c
+0x004815b3,0x004815b4,1,padding,,realcvt.c
+0x00481832,0x00481834,2,padding,,realcvt.c
+0x0048184a,0x0048184c,2,padding,,realcvt.c
+0x00481861,0x00481864,3,padding,,realcvt.c
+0x00481cb9,0x00481cbc,3,padding,,scantod.c
+0x00481d41,0x00481d44,3,padding,,scantod.c
+0x00482011,0x00482014,3,padding,,xcvt.c
+0x004820b8,0x004820c0,8,constant,,_matherr.c
+0x00482219,0x0048221c,3,constant,fill,_pow10.c
+0x0048221c,0x00482226,10,constant,,_pow10.c
+0x00482226,0x00482228,2,constant,fill,_pow10.c
+0x00482228,0x00482232,10,constant,,_pow10.c
+0x00482232,0x00482234,2,constant,fill,_pow10.c
+0x00482234,0x00482238,4,constant,,_pow10.c
+0x00482263,0x00482264,1,padding,,calloc.c
+0x00482335,0x00482338,3,padding,,getmem.c
+0x0048235e,0x00482360,2,padding,,heap.c
+0x0048239b,0x0048239c,1,padding,,heap.c
+0x00482432,0x00482434,2,padding,,heap.c
+0x004824d7,0x004824d8,1,padding,,heap.c
+0x004825be,0x004825c0,2,padding,,heap.c
+0x004826db,0x004826dc,1,padding,,realloc.c
+0x0048284f,0x00482850,1,padding,,realloc.c
+0x0048285f,0x00482860,1,padding,,del.cpp
+0x0048286f,0x00482870,1,padding,,delarray.cpp
+0x004828ca,0x004828cc,2,padding,,new.cpp
+0x004828df,0x004828e0,1,padding,,new.cpp
+0x00482969,0x0048296c,3,padding,,new.cpp
+0x004829af,0x004829b0,1,padding,,new.cpp
+0x004829bf,0x004829c0,1,padding,,newarray.cpp
+0x00482a81,0x00482a84,3,padding,,rtl_004829c0.cpp
+0x00482c4e,0x00482c50,2,padding,,virtmem.c
+0x00482c8f,0x00482c90,1,padding,,virtmem.c
+0x00482cb1,0x00482cb8,7,padding,,virtmem.c
+0x00482cd6,0x00482cd8,2,padding,,errormsg.c
+0x00482d1e,0x00482d20,2,padding,,errormsg.c
+0x00482dcd,0x00482dd0,3,padding,,errormsg.c
+0x00482ddf,0x00482de0,1,padding,,errormsg.c
+0x00482df7,0x00482df8,1,padding,,errormsg.c
+0x00482e3b,0x00482e3c,1,padding,,rtl_00482df8.cpp
+0x00482e5e,0x00482e60,2,padding,,abort.c
+0x00482e8d,0x00482e90,3,padding,,exit.c
+0x00482efd,0x00482f00,3,padding,,exit.c
+0x00482f15,0x00482f18,3,padding,,exit.c
+0x00482f27,0x00482f28,1,padding,,exit.c
+0x00482f37,0x00482f38,1,padding,,exit.c
+0x00482f87,0x00482f88,1,padding,,getenv.c
+0x00482f89,0x00482f8c,3,padding,,nowild.c
+0x0048310a,0x0048310c,2,padding,,setargv.c
+0x004831ea,0x004831ec,2,padding,,setargv.c
+0x004831ff,0x00483200,1,padding,,setargv.c
+0x00483251,0x00483254,3,padding,,rtl_00483200.cpp
+0x004832f7,0x004832f8,1,padding,,signal.c
+0x00483467,0x00483468,1,padding,,signal.c
+0x00483489,0x0048348c,3,padding,,signal.c
+0x004834eb,0x004834ec,1,padding,,signal.c
+0x00483566,0x00483568,2,padding,,signal.c
+0x0048356b,0x0048356c,1,padding,,startup.c
+0x0048356f,0x00483570,1,padding,,startup.c
+0x00483619,0x0048361c,3,padding,,startup.c
+0x0048377f,0x00483780,1,padding,,startup.c
+0x004837f6,0x004837f8,2,padding,,startup.c
+0x00483806,0x00483808,2,padding,,startup.c
+0x00483809,0x0048380c,3,padding,,startup.c
+0x00483841,0x00483844,3,padding,,ctor2.cpp
+0x004838c3,0x004838dc,25,type record,TStringRef *,ctor3.cpp
+0x004838dc,0x00483930,84,type record,TStringRef,ctor3.cpp
+0x00483930,0x00483964,52,type record,TReference,ctor3.cpp
+0x004839bf,0x004839c0,1,padding,,strings.cpp
+0x00483b92,0x00483b94,2,padding,,strings.cpp
+0x00483c1d,0x00483c20,3,padding,,strings.cpp
+0x00483d0f,0x00483d10,1,padding,,strings.cpp
+0x00483d5e,0x00483d60,2,padding,,strings.cpp
+0x00483ec2,0x00483ec4,2,padding,,strings.cpp
+0x00483ed7,0x00483ed8,1,padding,,strings.cpp
+0x00483eeb,0x00483eec,1,padding,,strings.cpp
+0x00483eff,0x00483f00,1,padding,,strings.cpp
+0x00483f13,0x00483f14,1,padding,,strings.cpp
+0x00483f35,0x00483f38,3,padding,,strings.cpp
+0x00483f4b,0x00483f9b,80,type record,xalloc,strings.cpp
+0x00483fc8,0x0048400c,68,type record,xmsg,strings.cpp
+0x0048400c,0x00484050,68,type record,string,strings.cpp
+0x00484050,0x004840ac,92,type record,string::lengtherror,strings.cpp
+0x004840d9,0x00484135,92,type record,string::outofrange,strings.cpp
+0x004842ed,0x004842f0,3,padding,,gmtime.c
+0x00484305,0x00484308,3,padding,,gmtime.c
+0x0048432d,0x00484334,7,padding,,gmtime.c
+0x004844bb,0x004844bc,1,padding,,tzset.c
+0x00484746,0x00484748,2,padding,,tzset.c

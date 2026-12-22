@@ -1,0 +1,996 @@
+address,size,name,file,state
+0x0045d354,11,AfxAbort(),afxabort.cpp,match
+0x0045d360,144,AFX_THREAD_STATE::AFX_THREAD_STATE(),afxstate.cpp,match
+0x0045d3f0,73,AFX_THREAD_STATE::operator new(unsigned int),afxstate.cpp,match
+0x0045d439,38,AFX_THREAD_STATE::operator delete(void*),afxstate.cpp,match
+0x0045d45f,267,AFX_THREAD_STATE::~AFX_THREAD_STATE(),afxstate.cpp,match
+0x0045d56a,153,AfxGetThreadState(),afxstate.cpp,match
+0x0045d6ea,63,CHandleMap::~CHandleMap(),afxstate.cpp,match
+0x0045d72c,6,_afx_version,afxver.cpp,match
+0x0045d734,441,CWinApp::Enable3dControls(),app3d.cpp,match
+0x0045d8f0,10,CWinApp::GetMessageMap() const,appcore.cpp,match
+0x0045d8fa,66,AFX_WIN_STATE::AFX_WIN_STATE(),appcore.cpp,match
+0x0045d93c,65,AFX_WIN_STATE::~AFX_WIN_STATE(),appcore.cpp,match
+0x0045d97d,315,CWinApp::CWinApp(const char*),appcore.cpp,match
+0x0045dab8,10,CWinApp::InitApplication(),appcore.cpp,match
+0x0045dac2,10,CWinApp::InitInstance(),appcore.cpp,match
+0x0045dacc,384,CWinApp::~CWinApp(),appcore.cpp,match
+0x0045dc4c,20,CWinApp::ExitInstance(),appcore.cpp,match
+0x0045dc60,39,CWinApp::Run(),appcore.cpp,match
+0x0045dc87,66,AfxPostQuitMessage(int),appcore.cpp,match
+0x0045dcca,19,CWinApp::PreTranslateMessage(tagMSG*),appcore.cpp,match
+0x0045dcdd,22,"CWinApp::ProcessMessageFilter(int,tagMSG*)",appcore.cpp,match
+0x0045dcf3,94,"CWinApp::WinHelpA(unsigned long,unsigned int)",appcore.cpp,match
+0x0045dd51,171,"CWinApp::ProcessWndProcException(CException*,const tagMSG*)",appcore.cpp,match
+0x0045ddfc,180,CWinApp::OnIdle(long),appcore.cpp,match
+0x0045deb0,10,CWinApp::GetRuntimeClass() const,appcore.cpp,match
+0x0045deba,64,static init of appcore.cpp,appcore.cpp,match
+0x0045defa,16,static exit of appcore.cpp,appcore.cpp,match
+0x0045dfcc,18,AFX_CORE_STATE::AFX_CORE_STATE(),appdata.cpp,match
+0x0045dfde,13,AFX_ALLOC_STATE::AFX_ALLOC_STATE(),appdata.cpp,match
+0x0045dfeb,23,static init of appdata.cpp,appdata.cpp,match
+0x0045e004,10,CNewTypeDlg::GetMessageMap() const,appdlg.cpp,match
+0x0045e00e,435,CNewTypeDlg::OnInitDialog(),appdlg.cpp,match
+0x0045e1c1,110,CNewTypeDlg::OnOK(),appdlg.cpp,match
+0x0045e22f,268,CWinApp::OnFileNew(),appdlg.cpp,match
+0x0045e33b,134,CWinApp::OnFileOpen(),appdlg.cpp,match
+0x0045e3c1,272,"AppendFilterSuffix(CString&,tagOFNA&,CDocTemplate*,CString*)",appdlg.cpp,match
+0x0045e4d1,610,"CWinApp::DoPromptFileName(CString&,unsigned int,unsigned long,int,CDocTemplate*)",appdlg.cpp,match
+0x0045e787,63,CNewTypeDlg::~CNewTypeDlg(),appdlg.cpp,match
+0x0045e7c8,63,"CWinApp::SetDialogBkColor(unsigned long,unsigned long)",appgray.cpp,match
+0x0045e808,61,"AfxFormatStrings(CString&,unsigned int,const char**,int)",apphelp.cpp,match
+0x0045e846,345,"AfxFormatStrings(CString&,const char*,const char**,int)",apphelp.cpp,match
+0x0045e9a0,23,"AfxFormatString1(CString&,unsigned int,const char*)",apphelp.cpp,match
+0x0045e9b8,40,"AfxFormatString2(CString&,unsigned int,const char*,const char*)",apphelp.cpp,match
+0x0045e9e4,77,"RegisterWithIcon(tagWNDCLASSA*,const char*,unsigned int)",appinit.cpp,match
+0x0045ea32,469,"AfxWinInit(HINSTANCE__*,HINSTANCE__*,char*,int)",appinit.cpp,match
+0x0045ec08,351,CWinApp::SetCurrentHandles(),appinit.cpp,match
+0x0045ed68,122,CWinApp::GetPrinterDeviceDefaults(tagPDA*),appprnt.cpp,match
+0x0045ede2,631,CWinApp::UpdatePrinterSelection(int),appprnt.cpp,match
+0x0045f059,453,CWinApp::DoPrintDialog(CPrintDialog*),appprnt.cpp,match
+0x0045f21e,117,CWinApp::OnFilePrintSetup(),appprnt.cpp,match
+0x0045f294,238,AfxWinTerm(),appterm.cpp,match
+0x0045f384,25,CWinApp::OnAppExit(),appui.cpp,match
+0x0045f39d,318,CWinApp::OpenDocumentFile(const char*),appui.cpp,match
+0x0045f4db,119,CWinApp::GetOpenDocumentCount(),appui.cpp,match
+0x0045f552,154,CWinApp::OnDDECommand(char*),appui.cpp,match
+0x0045f5ec,25,CWinApp::AddDocTemplate(CDocTemplate*),appui.cpp,match
+0x0045f605,84,CWinApp::SaveAllModified(),appui.cpp,match
+0x0045f659,76,CWinApp::CloseAllDocuments(int),appui.cpp,match
+0x0045f6a5,80,CWinApp::HideApplication(),appui.cpp,match
+0x0045f6f5,121,CWinApp::DoWaitCursor(int),appui.cpp,match
+0x0045f76e,193,"AfxGetSafeOwner(CWnd*,HWND__**)",appui.cpp,match
+0x0045f830,106,CWinApp::EnableModeless(int),appui.cpp,match
+0x0045f89a,261,"CWinApp::DoMessageBox(const char*,unsigned int,unsigned int)",appui.cpp,match
+0x0045f99f,34,"AfxMessageBox(const char*,unsigned int,unsigned int)",appui.cpp,match
+0x0045f9c2,120,"AfxMessageBox(unsigned int,unsigned int,unsigned int)",appui.cpp,match
+0x0045fa3b,66,"CWnd::MessageBoxA(const char*,const char*,unsigned int)",appui.cpp,match
+0x0045fa7d,49,CWinApp::OnOpenRecentFile(unsigned int),appui.cpp,match
+0x0045faae,68,CWinApp::AddToRecentFileList(const char*),appui.cpp,match
+0x0045faf2,63,CWinApp::OnUpdateRecentFileMenu(CCmdUI*),appui.cpp,match
+0x0045fb34,46,CWinApp::EnableShellOpen(),appui2.cpp,match
+0x0045fb62,46,"SetRegKey(const char*,const char*)",appui2.cpp,match
+0x0045fb91,498,CWinApp::RegisterShellFileTypes(),appui2.cpp,match
+0x0045fd84,83,CWinApp::SaveStdProfileSettings(),appui3.cpp,match
+0x0045fdd7,171,CWinApp::LoadStdProfileSettings(unsigned int),appui3.cpp,match
+0x0045fe82,50,CWinApp::SetRegistryKey(const char*),appui3.cpp,match
+0x0045feb4,46,CWinApp::SetRegistryKey(unsigned int),appui3.cpp,match
+0x0045fee2,163,CWinApp::GetAppRegistryKey(),appui3.cpp,match
+0x0045ff85,80,CWinApp::GetSectionKey(const char*),appui3.cpp,match
+0x0045ffd5,129,"CWinApp::GetProfileIntA(const char*,const char*,int)",appui3.cpp,match
+0x00460056,416,"CWinApp::GetProfileStringA(const char*,const char*,const char*)",appui3.cpp,match
+0x004601f6,136,"CWinApp::WriteProfileInt(const char*,const char*,int)",appui3.cpp,match
+0x0046027e,238,"CWinApp::WriteProfileStringA(const char*,const char*,const char*)",appui3.cpp,match
+0x0046038c,352,"operator <<(CArchive&,const CString&)",arccore.cpp,match
+0x004604ed,254,ReadStringLength(CArchive&),arccore.cpp,match
+0x004605ec,191,"operator >>(CArchive&,CString&)",arccore.cpp,match
+0x004606ac,79,"SerializeElements(CArchive&,CString*,int)",arccore.cpp,match
+0x004606fc,266,"CRuntimeClass::Load(CArchive&,unsigned int*)",arccore.cpp,match
+0x00460807,156,CRuntimeClass::Store(CArchive&),arccore.cpp,match
+0x004608a3,286,"CArchive::CArchive(CFile*,unsigned int,int,void*)",arccore.cpp,match
+0x004609c1,42,CArchive::~CArchive(),arccore.cpp,match
+0x004609eb,157,CArchive::Abort(),arccore.cpp,match
+0x00460a88,22,CArchive::Close(),arccore.cpp,match
+0x00460a9e,415,"CArchive::Read(void*,unsigned int)",arccore.cpp,match
+0x00460c3d,279,"CArchive::Write(const void*,unsigned int)",arccore.cpp,match
+0x00460d54,255,CArchive::Flush(),arccore.cpp,match
+0x00460e53,296,CArchive::FillBuffer(unsigned int),arccore.cpp,match
+0x00460f7c,130,AfxThrowArchiveException(int),arcex.cpp,match
+0x00460fff,10,CArchiveException::GetRuntimeClass() const,arcex.cpp,match
+0x00461009,19,static init of arcex.cpp,arcex.cpp,match
+0x00461098,64,CArchiveException::~CArchiveException(),arcex.cpp,match
+0x004610d8,586,CArchive::WriteObject(const CObject*),arcobj.cpp,match
+0x00461322,634,CArchive::ReadObject(const CRuntimeClass*),arcobj.cpp,match
+0x0046159c,29,CArchive::GetObjectSchema(),arcobj.cpp,match
+0x004615ec,68,CPtrArray::CPtrArray(),array_p.cpp,match
+0x00461630,69,CPtrArray::~CPtrArray(),array_p.cpp,match
+0x00461675,465,"CPtrArray::SetSize(int,int)",array_p.cpp,match
+0x00461846,114,CPtrArray::FreeExtra(),array_p.cpp,match
+0x004618b8,49,"CPtrArray::SetAtGrow(int,void*)",array_p.cpp,match
+0x004618e9,183,"CPtrArray::InsertAt(int,void*,int)",array_p.cpp,match
+0x004619a0,83,"CPtrArray::RemoveAt(int,int)",array_p.cpp,match
+0x004619f3,107,"CPtrArray::InsertAt(int,CPtrArray*)",array_p.cpp,match
+0x00461a5e,10,CPtrArray::GetRuntimeClass() const,array_p.cpp,match
+0x00461a68,19,static init of array_p.cpp,array_p.cpp,match
+0x00461ad0,68,CWordArray::CWordArray(),array_w.cpp,match
+0x00461b14,69,CWordArray::~CWordArray(),array_w.cpp,match
+0x00461b59,457,"CWordArray::SetSize(int,int)",array_w.cpp,match
+0x00461d22,112,CWordArray::FreeExtra(),array_w.cpp,match
+0x00461d92,51,"CWordArray::SetAtGrow(int,unsigned short)",array_w.cpp,match
+0x00461dc5,177,"CWordArray::InsertAt(int,unsigned short,int)",array_w.cpp,match
+0x00461e76,80,"CWordArray::RemoveAt(int,int)",array_w.cpp,match
+0x00461ec6,113,"CWordArray::InsertAt(int,CWordArray*)",array_w.cpp,match
+0x00461f37,222,CWordArray::Serialize(CArchive&),array_w.cpp,match
+0x00462015,69,CWordArray::Construct(void*),array_w.cpp,match
+0x0046205b,10,CWordArray::GetRuntimeClass() const,array_w.cpp,match
+0x00462065,30,"operator >>(CArchive&,CWordArray*&)",array_w.cpp,match
+0x00462084,19,static init of array_w.cpp,array_w.cpp,match
+0x00462104,575,AUX_DATA::AUX_DATA(),auxdata.cpp,match
+0x00462343,36,AfxEnableWin40Compatibility(),auxdata.cpp,match
+0x00462367,181,AUX_DATA::~AUX_DATA(),auxdata.cpp,match
+0x0046241c,285,AUX_DATA::UpdateSysColors(),auxdata.cpp,match
+0x00462539,63,static init of auxdata.cpp,auxdata.cpp,match
+0x00462578,33,static exit of auxdata.cpp,auxdata.cpp,match
+0x00462641,41,AFX_CRITICAL_SECTION::~AFX_CRITICAL_SECTION(),auxdata.cpp,match
+0x00462694,10,AFX_TOOLTIP::GetMessageMap() const,barcore.cpp,match
+0x0046269e,65,AFX_TOOLTIP::AFX_TOOLTIP(),barcore.cpp,match
+0x004626df,391,AFX_TOOLTIP::OnPaint(),barcore.cpp,match
+0x00462866,461,"AFX_TOOLTIP::OnSetText(unsigned int,long)",barcore.cpp,match
+0x00462a33,22,"AFX_TOOLTIP::OnDisableModal(unsigned int,long)",barcore.cpp,match
+0x00462a49,236,CControlBar::CreateToolTip(),barcore.cpp,match
+0x00462b35,258,"CControlBar::DestroyToolTip(int,int)",barcore.cpp,match
+0x00462c37,839,"CControlBar::ShowToolTip(CPoint,unsigned int)",barcore.cpp,match
+0x00462f7e,192,"CControlBar::OnCmdHitTest(CPoint,CPoint*)",barcore.cpp,match
+0x0046303e,314,"CControlBar::HitTestToolTip(CPoint,unsigned int*)",barcore.cpp,match
+0x00463178,993,"CControlBar::FilterToolTipMsg(unsigned int,CPoint)",barcore.cpp,match
+0x00463559,76,CControlBar::OnTimer(unsigned int),barcore.cpp,match
+0x004635a5,10,CControlBar::GetMessageMap() const,barcore.cpp,match
+0x004635af,149,CControlBar::CControlBar(),barcore.cpp,match
+0x00463644,173,CControlBar::PreCreateWindow(tagCREATESTRUCTA&),barcore.cpp,match
+0x004636f1,68,"CControlBar::AllocElements(int,int)",barcore.cpp,match
+0x00463735,134,CControlBar::~CControlBar(),barcore.cpp,match
+0x004637bb,99,CControlBar::PostNcDestroy(),barcore.cpp,match
+0x0046381e,77,"CControlBar::CalcFixedLayout(int,int)",barcore.cpp,match
+0x0046386b,7,CControlBar::IsDockBar() const,barcore.cpp,match
+0x00463872,62,CControlBar::IsFloating() const,barcore.cpp,match
+0x004638b0,206,CControlBar::PreTranslateMessage(tagMSG*),barcore.cpp,match
+0x0046397e,137,"CControlBar::WindowProc(unsigned int,unsigned int,long)",barcore.cpp,match
+0x00463a07,116,"CControlBar::OnHelpHitTest(unsigned int,long)",barcore.cpp,match
+0x00463a7b,381,CControlBar::OnWindowPosChanging(tagWINDOWPOS*),barcore.cpp,match
+0x00463bf8,101,CControlBar::OnCreate(tagCREATESTRUCTA*),barcore.cpp,match
+0x00463c5d,61,CControlBar::OnDestroy(),barcore.cpp,match
+0x00463c9a,52,"CControlBar::OnShowWindow(int,unsigned int)",barcore.cpp,match
+0x00463cce,35,CControlBar::OnCancelMode(),barcore.cpp,match
+0x00463cf1,43,"CControlBar::OnMouseActivate(CWnd*,unsigned int,unsigned int)",barcore.cpp,match
+0x00463d1c,101,CControlBar::OnPaint(),barcore.cpp,match
+0x00463d81,96,"CControlBar::OnCtlColor(CDC*,CWnd*,unsigned int)",barcore.cpp,match
+0x00463de1,90,"CControlBar::OnLButtonDown(unsigned int,CPoint)",barcore.cpp,match
+0x00463e3b,170,"CControlBar::OnIdleUpdateCmdUI(unsigned int,long)",barcore.cpp,match
+0x00463ee5,20,CControlBar::OnInitialUpdate(),barcore.cpp,match
+0x00463ef9,174,CControlBar::RecalcDelayShow(AFX_SIZEPARENTPARAMS*),barcore.cpp,match
+0x00463fa7,402,"CControlBar::OnSizeParent(unsigned int,long)",barcore.cpp,match
+0x00464139,80,CControlBar::DelayShow(int),barcore.cpp,match
+0x00464189,56,CControlBar::IsVisible() const,barcore.cpp,match
+0x004641c1,37,CControlBar::GetDockingFrame() const,barcore.cpp,match
+0x004641e6,48,CControlBar::DoPaint(CDC*),barcore.cpp,match
+0x00464216,421,"CControlBar::DrawBorders(CDC*,const CRect&)",barcore.cpp,match
+0x004643bb,186,"CControlBar::CalcInsideRect(CRect&,int) const",barcore.cpp,match
+0x00464475,1,static init of barcore.cpp,barcore.cpp,match
+0x00464490,14,CWnd::OnEraseBkgnd(CDC*),barcore.cpp,match
+0x0046450c,54,AFX_TOOLTIP::~AFX_TOOLTIP(),barcore.cpp,match
+0x00464544,33,CDialogBar::CDialogBar(),bardlg.cpp,match
+0x00464565,75,CDialogBar::~CDialogBar(),bardlg.cpp,match
+0x004645b0,352,"CDialogBar::Create(CWnd*,const char*,unsigned int,unsigned int)",bardlg.cpp,match
+0x00464710,110,"CDialogBar::CalcFixedLayout(int,int)",bardlg.cpp,match
+0x0046477e,22,"CDialogBar::OnUpdateCmdUI(CFrameWnd*,int)",bardlg.cpp,match
+0x00464794,10,CDialogBar::GetRuntimeClass() const,bardlg.cpp,match
+0x0046479e,19,static init of bardlg.cpp,bardlg.cpp,match
+0x004647b4,84,CCmdTarget::CCmdTarget(),cmdtarg.cpp,match
+0x00464808,83,CCmdTarget::~CCmdTarget(),cmdtarg.cpp,match
+0x0046485b,467,"DispatchCmdMsg(CCmdTarget*,unsigned int,int,void(CCmdTarget::*)(),void*,unsigned int,AFX_CMDHANDLERINFO*)",cmdtarg.cpp,match
+0x00464a2e,166,"CCmdTarget::OnCmdMsg(unsigned int,int,void*,AFX_CMDHANDLERINFO*)",cmdtarg.cpp,match
+0x00464ad4,26,CCmdTarget::BeginWaitCursor(),cmdtarg.cpp,match
+0x00464aee,26,CCmdTarget::EndWaitCursor(),cmdtarg.cpp,match
+0x00464b08,26,CCmdTarget::RestoreWaitCursor(),cmdtarg.cpp,match
+0x00464b22,10,CCmdTarget::GetMessageMap() const,cmdtarg.cpp,match
+0x00464b2c,10,CCmdTarget::GetDispatchMap() const,cmdtarg.cpp,match
+0x00464b36,10,CCmdTarget::GetInterfaceMap() const,cmdtarg.cpp,match
+0x00464b40,90,CCmdTarget::OnFinalRelease(),cmdtarg.cpp,match
+0x00464b9a,10,CCmdTarget::OnCreateAggregates(),cmdtarg.cpp,match
+0x00464ba4,7,CCmdTarget::GetInterfaceHook(const void*),cmdtarg.cpp,match
+0x00464bab,24,CCmdTarget::GetRoutingView(),cmdtarg.cpp,match
+0x00464bc3,79,CCmdUI::CCmdUI(),cmdtarg.cpp,match
+0x00464c12,214,CCmdUI::Enable(int),cmdtarg.cpp,match
+0x00464ce8,139,CCmdUI::SetCheck(int),cmdtarg.cpp,match
+0x00464d73,106,CCmdUI::SetRadio(int),cmdtarg.cpp,match
+0x00464ddd,99,CCmdUI::SetText(const char*),cmdtarg.cpp,match
+0x00464e40,135,"CCmdUI::DoUpdate(CCmdTarget*,int)",cmdtarg.cpp,match
+0x00464ec7,312,_AfxLoadDotBitmap(),cmdtarg.cpp,match
+0x00464fff,10,CCmdTarget::GetRuntimeClass() const,cmdtarg.cpp,match
+0x00465009,19,static init of cmdtarg.cpp,cmdtarg.cpp,match
+0x00465038,81,CPreviewDC::CPreviewDC(),dcprev.cpp,match
+0x00465089,101,CPreviewDC::SetOutputDC(HDC__*),dcprev.cpp,match
+0x004650ee,31,CPreviewDC::ReleaseOutputDC(),dcprev.cpp,match
+0x0046510d,50,CPreviewDC::SetAttribDC(HDC__*),dcprev.cpp,match
+0x0046513f,75,CPreviewDC::~CPreviewDC(),dcprev.cpp,match
+0x0046518a,54,"CPreviewDC::SetScaleRatio(int,int)",dcprev.cpp,match
+0x004651c0,101,CPreviewDC::SaveDC(),dcprev.cpp,match
+0x00465225,86,CPreviewDC::RestoreDC(int),dcprev.cpp,match
+0x0046527b,324,CPreviewDC::MirrorAttributes(),dcprev.cpp,match
+0x004653bf,142,CPreviewDC::SelectStockObject(int),dcprev.cpp,match
+0x0046544d,466,CPreviewDC::MirrorFont(),dcprev.cpp,match
+0x0046561f,82,CPreviewDC::SelectObject(CFont*),dcprev.cpp,match
+0x00465671,54,CPreviewDC::SetBkColor(unsigned long),dcprev.cpp,match
+0x004656a7,54,CPreviewDC::SetTextColor(unsigned long),dcprev.cpp,match
+0x004656dd,40,CPreviewDC::SetMapMode(int),dcprev.cpp,match
+0x00465705,57,"CPreviewDC::SetViewportOrg(int,int)",dcprev.cpp,match
+0x0046573e,57,"CPreviewDC::OffsetViewportOrg(int,int)",dcprev.cpp,match
+0x00465777,61,"CPreviewDC::SetViewportExt(int,int)",dcprev.cpp,match
+0x004657b4,67,"CPreviewDC::ScaleViewportExt(int,int,int,int)",dcprev.cpp,match
+0x004657f7,61,"CPreviewDC::SetWindowExt(int,int)",dcprev.cpp,match
+0x00465834,67,"CPreviewDC::ScaleWindowExt(int,int,int,int)",dcprev.cpp,match
+0x00465877,76,"ComputeNextTab(int,unsigned int,int*,int,int)",dcprev.cpp,match
+0x004658c3,786,"CPreviewDC::ComputeDeltas(int&,const char*,unsigned int&,int,unsigned int,int*,int,char*,int*,int&)",dcprev.cpp,match
+0x00465bd5,37,"CPreviewDC::TextOutA(int,int,const char*,int)",dcprev.cpp,match
+0x00465bfa,330,"CPreviewDC::ExtTextOutA(int,int,unsigned int,const tagRECT*,const char*,unsigned int,int*)",dcprev.cpp,match
+0x00465d44,356,"CPreviewDC::TabbedTextOutA(int,int,const char*,int,int,int*,int)",dcprev.cpp,match
+0x00465ea8,73,"CPreviewDC::DrawTextA(const char*,int,tagRECT*,unsigned int)",dcprev.cpp,match
+0x00465ef1,31,"CPreviewDC::GrayStringA(CBrush*,int(*)(HDC__*,long,int),long,int,int,int,int,int)",dcprev.cpp,match
+0x00465f10,139,"CPreviewDC::Escape(int,int,const char*,void*)",dcprev.cpp,match
+0x00465f9b,368,CPreviewDC::MirrorMappingMode(int),dcprev.cpp,match
+0x0046610b,138,CPreviewDC::MirrorViewportOrg(),dcprev.cpp,match
+0x00466195,29,CPreviewDC::SetTopLeftOffset(CSize),dcprev.cpp,match
+0x004661b2,166,CPreviewDC::ClipToPage(),dcprev.cpp,match
+0x00466258,120,CPreviewDC::PrinterDPtoScreenDP(tagPOINT*) const,dcprev.cpp,match
+0x004662d0,440,"MultMultDivDiv(int,int,int,int,int)",dcprev.cpp,match
+0x00466489,10,CPreviewDC::GetRuntimeClass() const,dcprev.cpp,match
+0x00466493,19,static init of dcprev.cpp,dcprev.cpp,match
+0x004664a8,343,"_AfxCommDlgProc(HWND__*,unsigned int,unsigned int,long)",dlgcomm.cpp,match
+0x00466600,31,CCommonDialog::OnOK(),dlgcomm.cpp,match
+0x0046661f,14,CCommonDialog::OnCancel(),dlgcomm.cpp,match
+0x0046662d,91,static init of dlgcomm.cpp,dlgcomm.cpp,match
+0x00466688,315,"AfxDlgProc(HWND__*,unsigned int,unsigned int,long)",dlgcore.cpp,match
+0x004667c4,10,CDialog::GetMessageMap() const,dlgcore.cpp,match
+0x004667ce,53,CDialog::PreTranslateMessage(tagMSG*),dlgcore.cpp,match
+0x00466803,196,"CDialog::OnCmdMsg(unsigned int,int,void*,AFX_CMDHANDLERINFO*)",dlgcore.cpp,match
+0x004668c7,52,CDialog::CDialog(),dlgcore.cpp,match
+0x004668fb,84,CDialog::~CDialog(),dlgcore.cpp,match
+0x0046694f,192,"CDialog::Create(const char*,CWnd*)",dlgcore.cpp,match
+0x00466a0f,141,"CDialog::CreateIndirect(const void*,CWnd*)",dlgcore.cpp,match
+0x00466a9c,98,"CDialog::CDialog(const char*,CWnd*)",dlgcore.cpp,match
+0x00466afe,80,"CDialog::CDialog(unsigned int,CWnd*)",dlgcore.cpp,match
+0x00466b4e,19,CDialog::InitModalIndirect(void*),dlgcore.cpp,match
+0x00466b61,77,CDialog::PreModal(),dlgcore.cpp,match
+0x00466bae,65,CDialog::PostModal(),dlgcore.cpp,match
+0x00466bef,115,CDialog::DoModal(),dlgcore.cpp,match
+0x00466c62,126,AfxHelpEnabled(),dlgcore.cpp,match
+0x00466ce0,5,CDialog::OnSetFont(CFont*),dlgcore.cpp,match
+0x00466ce5,141,CDialog::OnInitDialog(),dlgcore.cpp,match
+0x00466d72,35,CDialog::OnOK(),dlgcore.cpp,match
+0x00466d95,18,CDialog::OnCancel(),dlgcore.cpp,match
+0x00466da7,25,"CDialog::OnCtlColor(CDC*,CWnd*,unsigned int)",dlgcore.cpp,match
+0x00466dc0,73,"CDialog::OnCommandHelp(unsigned int,long)",dlgcore.cpp,match
+0x00466e09,29,"CDialog::OnHelpHitTest(unsigned int,long)",dlgcore.cpp,match
+0x00466e26,10,CDialog::GetRuntimeClass() const,dlgcore.cpp,match
+0x00466e30,19,static init of dlgcore.cpp,dlgcore.cpp,match
+0x00466e43,9,"__vc1$thunk__[B,0,7D,0]",dlgcore.cpp,match
+0x00466e4c,9,"__vc1$thunk__[B,0,81,0]",dlgcore.cpp,match
+0x00466e58,403,"CFileDialog::CFileDialog(int,const char*,const char*,unsigned long,const char*,CWnd*)",dlgfile.cpp,match
+0x00466feb,91,CFileDialog::DoModal(),dlgfile.cpp,match
+0x00467046,178,CFileDialog::GetFileName() const,dlgfile.cpp,match
+0x004670f8,7,CFileDialog::OnShareViolation(const char*),dlgfile.cpp,match
+0x004670ff,7,CFileDialog::OnFileNameOK(),dlgfile.cpp,match
+0x00467106,5,"CFileDialog::OnLBSelChangedNotify(unsigned int,unsigned int,unsigned int)",dlgfile.cpp,match
+0x0046710b,10,CFileDialog::GetRuntimeClass() const,dlgfile.cpp,match
+0x00467115,19,static init of dlgfile.cpp,dlgfile.cpp,match
+0x00467184,80,CFileDialog::~CFileDialog(),dlgfile.cpp,match
+0x004671d4,10,CPrintDialog::GetMessageMap() const,dlgprnt.cpp,match
+0x004671de,236,"CPrintDialog::CPrintDialog(int,unsigned long,CWnd*)",dlgprnt.cpp,match
+0x004672ca,64,CPrintDialog::CPrintDialog(tagPDA&),dlgprnt.cpp,match
+0x0046730a,129,CPrintDialog::AttachOnSetup(),dlgprnt.cpp,match
+0x0046738b,130,CPrintDialog::OnPrintSetup(),dlgprnt.cpp,match
+0x0046740d,64,CPrintDialog::DoModal(),dlgprnt.cpp,match
+0x0046744d,187,CPrintDialog::CreatePrinterDC(),dlgprnt.cpp,match
+0x00467508,42,CPrintDialog::GetCopies() const,dlgprnt.cpp,match
+0x00467532,35,CPrintDialog::GetDevMode() const,dlgprnt.cpp,match
+0x00467555,126,CPrintDialog::GetDriverName() const,dlgprnt.cpp,match
+0x004675d3,127,CPrintDialog::GetDeviceName() const,dlgprnt.cpp,match
+0x00467652,127,CPrintDialog::GetPortName() const,dlgprnt.cpp,match
+0x004676d1,10,CPrintDialog::GetRuntimeClass() const,dlgprnt.cpp,match
+0x004676db,19,static init of dlgprnt.cpp,dlgprnt.cpp,match
+0x004676f0,10,CDocument::GetMessageMap() const,doccore.cpp,match
+0x004676fa,110,CDocument::CDocument(),doccore.cpp,match
+0x00467768,159,CDocument::~CDocument(),doccore.cpp,match
+0x00467807,17,CDocument::OnFinalRelease(),doccore.cpp,match
+0x00467818,42,CDocument::DisconnectViews(),doccore.cpp,match
+0x00467842,32,CDocument::SetTitle(const char*),doccore.cpp,match
+0x00467862,5,CDocument::DeleteContents(),doccore.cpp,match
+0x00467867,54,CDocument::OnChangedViewList(),doccore.cpp,match
+0x0046789d,397,CDocument::UpdateFrameCounts(),doccore.cpp,match
+0x00467a2a,104,CDocument::CanCloseFrame(CFrameWnd*),doccore.cpp,match
+0x00467a92,5,CDocument::PreCloseFrame(CFrameWnd*),doccore.cpp,match
+0x00467a97,138,"CDocument::SetPathName(const char*,int)",doccore.cpp,match
+0x00467b21,33,CDocument::OnFileClose(),doccore.cpp,match
+0x00467b42,17,CDocument::OnFileSave(),doccore.cpp,match
+0x00467b53,25,CDocument::OnFileSaveAs(),doccore.cpp,match
+0x00467b6c,90,CDocument::DoFileSave(),doccore.cpp,match
+0x00467bc6,533,"CDocument::DoSave(const char*,int)",doccore.cpp,match
+0x00467ddb,344,CDocument::SaveModified(),doccore.cpp,match
+0x00467f33,7,CDocument::GetDefaultMenu(),doccore.cpp,match
+0x00467f3a,7,CDocument::GetDefaultAccelerator(),doccore.cpp,match
+0x00467f41,321,"CDocument::ReportSaveLoadException(const char*,CException*,int,unsigned int)",doccore.cpp,match
+0x00468082,181,"CDocument::GetFile(const char*,unsigned int,CFileException*)",doccore.cpp,match
+0x00468137,50,CDocument::OnNewDocument(),doccore.cpp,match
+0x00468169,645,CDocument::OnOpenDocument(const char*),doccore.cpp,match
+0x004683ee,607,CDocument::OnSaveDocument(const char*),doccore.cpp,match
+0x0046864d,201,CDocument::OnCloseDocument(),doccore.cpp,match
+0x00468716,5,CDocument::OnIdle(),doccore.cpp,match
+0x0046871b,44,CDocument::AddView(CView*),doccore.cpp,match
+0x00468747,61,CDocument::RemoveView(CView*),doccore.cpp,match
+0x00468784,11,CDocument::GetFirstViewPosition() const,doccore.cpp,match
+0x0046878f,58,CDocument::GetNextView(void*&) const,doccore.cpp,match
+0x004687c9,92,"CDocument::UpdateAllViews(CView*,long,CObject*)",doccore.cpp,match
+0x00468825,73,CDocument::SendInitialUpdate(),doccore.cpp,match
+0x0046886e,93,"CDocument::OnCmdMsg(unsigned int,int,void*,AFX_CMDHANDLERINFO*)",doccore.cpp,match
+0x004688cb,10,CDocument::GetRuntimeClass() const,doccore.cpp,match
+0x004688d5,19,static init of doccore.cpp,doccore.cpp,match
+0x00468930,55,"CSingleDocTemplate::CSingleDocTemplate(unsigned int,CRuntimeClass*,CRuntimeClass*,CRuntimeClass*)",docsingl.cpp,match
+0x00468967,63,CSingleDocTemplate::~CSingleDocTemplate(),docsingl.cpp,match
+0x004689a6,17,CSingleDocTemplate::GetFirstDocPosition() const,docsingl.cpp,match
+0x004689b7,39,CSingleDocTemplate::GetNextDoc(void*&) const,docsingl.cpp,match
+0x004689de,28,CSingleDocTemplate::AddDocument(CDocument*),docsingl.cpp,match
+0x004689fa,27,CSingleDocTemplate::RemoveDocument(CDocument*),docsingl.cpp,match
+0x00468a15,693,"CSingleDocTemplate::OpenDocumentFile(const char*,int)",docsingl.cpp,match
+0x00468cca,131,CSingleDocTemplate::SetDefaultTitle(CDocument*),docsingl.cpp,match
+0x00468d4d,10,CSingleDocTemplate::GetRuntimeClass() const,docsingl.cpp,match
+0x00468d57,19,static init of docsingl.cpp,docsingl.cpp,match
+0x00468e4c,177,"CDocTemplate::CDocTemplate(unsigned int,CRuntimeClass*,CRuntimeClass*,CRuntimeClass*)",doctempl.cpp,match
+0x00468efd,145,"CDocTemplate::SetServerInfo(unsigned int,unsigned int,CRuntimeClass*,CRuntimeClass*)",doctempl.cpp,match
+0x00468f8e,53,CDocTemplate::SetContainerInfo(unsigned int),doctempl.cpp,match
+0x00468fc3,204,CDocTemplate::~CDocTemplate(),doctempl.cpp,match
+0x0046908f,24,"CDocTemplate::GetDocString(CString&,CDocTemplate::DocStringIndex) const",doctempl.cpp,match
+0x004690a7,14,CDocTemplate::AddDocument(CDocument*),doctempl.cpp,match
+0x004690b5,13,CDocTemplate::RemoveDocument(CDocument*),doctempl.cpp,match
+0x004690c2,268,"CDocTemplate::MatchDocType(const char*,CDocument*&)",doctempl.cpp,match
+0x004691ce,67,CDocTemplate::CreateNewDocument(),doctempl.cpp,match
+0x00469211,141,"CDocTemplate::CreateNewFrame(CDocument*,CFrameWnd*)",doctempl.cpp,match
+0x0046929e,143,"CDocTemplate::CreateOleFrame(CWnd*,CDocument*,int)",doctempl.cpp,match
+0x0046932d,289,"CDocTemplate::InitialUpdateFrame(CFrameWnd*,CDocument*,int)",doctempl.cpp,match
+0x0046944e,83,CDocTemplate::SaveAllModified(),doctempl.cpp,match
+0x004694a1,85,CDocTemplate::CloseAllDocuments(int),doctempl.cpp,match
+0x004694f6,70,CDocTemplate::OnIdle(),doctempl.cpp,match
+0x0046953c,10,CDocTemplate::GetRuntimeClass() const,doctempl.cpp,match
+0x00469546,19,static init of doctempl.cpp,doctempl.cpp,match
+0x004695bc,50,CException::CException(),except.cpp,match
+0x004695ee,49,CException::CException(int),except.cpp,match
+0x0046961f,99,CException::Delete(),except.cpp,match
+0x00469682,54,AFX_EXCEPTION_LINK::AFX_EXCEPTION_LINK(),except.cpp,match
+0x004696b8,60,AfxTryCleanup(),except.cpp,match
+0x004696f4,42,AfxThrowLastCleanup(),except.cpp,match
+0x0046971e,7,AfxTerminate(),except.cpp,match
+0x00469725,39,AfxSetTerminate(void(*)()),except.cpp,match
+0x0046974d,6,AfxStandardTerminate(),except.cpp,match
+0x00469753,10,CException::GetRuntimeClass() const,except.cpp,match
+0x0046975d,10,CMemoryException::GetRuntimeClass() const,except.cpp,match
+0x00469767,10,CNotSupportedException::GetRuntimeClass() const,except.cpp,match
+0x00469771,41,AfxThrowMemoryException(),except.cpp,match
+0x0046979a,41,AfxThrowNotSupportedException(),except.cpp,match
+0x004697c3,153,static init of except.cpp,except.cpp,match
+0x0046985c,43,static exit of except.cpp,except.cpp,match
+0x00469902,64,CMemoryException::~CMemoryException(),except.cpp,match
+0x004699c7,64,CNotSupportedException::~CNotSupportedException(),except.cpp,match
+0x00469a08,58,CFile::CFile(),filecore.cpp,match
+0x00469a42,57,CFile::CFile(int),filecore.cpp,match
+0x00469a7b,166,"CFile::CFile(const char*,unsigned int)",filecore.cpp,match
+0x00469b21,87,CFile::~CFile(),filecore.cpp,match
+0x00469b78,222,CFile::Duplicate() const,filecore.cpp,match
+0x00469c56,293,"CFile::Open(const char*,unsigned int,CFileException*)",filecore.cpp,match
+0x00469d7b,59,"CFile::Read(void*,unsigned int)",filecore.cpp,match
+0x00469db6,68,"CFile::Write(const void*,unsigned int)",filecore.cpp,match
+0x00469dfa,49,"CFile::Seek(long,unsigned int)",filecore.cpp,match
+0x00469e2b,47,CFile::GetPosition() const,filecore.cpp,match
+0x00469e5a,40,CFile::Flush(),filecore.cpp,match
+0x00469e82,77,CFile::Close(),filecore.cpp,match
+0x00469ecf,35,CFile::Abort(),filecore.cpp,match
+0x00469ef2,41,"CFile::LockRange(unsigned long,unsigned long)",filecore.cpp,match
+0x00469f1b,41,"CFile::UnlockRange(unsigned long,unsigned long)",filecore.cpp,match
+0x00469f44,50,CFile::SetLength(unsigned long),filecore.cpp,match
+0x00469f76,83,CFile::GetLength() const,filecore.cpp,match
+0x00469fc9,7,"CFile::GetBufferPtr(unsigned int,unsigned int,void**,void**)",filecore.cpp,match
+0x00469fd0,32,"CFile::Rename(const char*,const char*)",filecore.cpp,match
+0x00469ff1,29,CFile::Remove(const char*),filecore.cpp,match
+0x0046a00f,514,"AfxFullPath(char*,const char*)",filecore.cpp,match
+0x0046a212,71,"AfxComparePath(const char*,const char*)",filecore.cpp,match
+0x0046a25a,136,"AfxGetFileTitle(const char*,char*,unsigned int)",filecore.cpp,match
+0x0046a2e3,10,CFile::GetRuntimeClass() const,filecore.cpp,match
+0x0046a2ed,19,static init of filecore.cpp,filecore.cpp,match
+0x0046a364,214,"CRecentFileList::CRecentFileList(unsigned int,const char*,const char*,int,int)",filelist.cpp,match
+0x0046a43a,145,CRecentFileList::~CRecentFileList(),filelist.cpp,match
+0x0046a4cb,154,CRecentFileList::Add(const char*),filelist.cpp,match
+0x0046a565,253,"CRecentFileList::GetDisplayName(CString&,int,const char*,int,int) const",filelist.cpp,match
+0x0046a662,506,CRecentFileList::UpdateMenu(CCmdUI*),filelist.cpp,match
+0x0046a85c,151,CRecentFileList::WriteList(),filelist.cpp,match
+0x0046a8f3,185,CRecentFileList::ReadList(),filelist.cpp,match
+0x0046a9ac,286,"AbbreviateName(char*,int,int)",filelist.cpp,match
+0x0046ab5c,29,CFileException::ThrowOsError(long),filex.cpp,match
+0x0046ab7a,32,CFileException::ThrowErrno(int),filex.cpp,match
+0x0046ab9b,145,"AfxThrowFileException(int,long)",filex.cpp,match
+0x0046ac2d,158,CFileException::ErrnoToException(int),filex.cpp,match
+0x0046accc,1511,CFileException::OsErrorToException(long),filex.cpp,match
+0x0046b2b4,10,CFileException::GetRuntimeClass() const,filex.cpp,match
+0x0046b2be,19,static init of filex.cpp,filex.cpp,match
+0x0046b346,64,CFileException::~CFileException(),filex.cpp,match
+0x0046b388,85,CPtrList::CPtrList(int),list_p.cpp,match
+0x0046b3dd,53,CPtrList::RemoveAll(),list_p.cpp,match
+0x0046b412,66,CPtrList::~CPtrList(),list_p.cpp,match
+0x0046b454,184,@CPtrList@NewNode$qp14CPtrList@CNodet1,list_p.cpp,match
+0x0046b50c,31,CPtrList::FreeNode(CPtrList::CNode*),list_p.cpp,match
+0x0046b52b,82,CPtrList::AddHead(void*),list_p.cpp,match
+0x0046b57d,81,CPtrList::AddTail(void*),list_p.cpp,match
+0x0046b5ce,65,CPtrList::AddHead(CPtrList*),list_p.cpp,match
+0x0046b60f,64,CPtrList::AddTail(CPtrList*),list_p.cpp,match
+0x0046b64f,86,CPtrList::RemoveHead(),list_p.cpp,match
+0x0046b6a5,86,CPtrList::RemoveTail(),list_p.cpp,match
+0x0046b6fb,113,"CPtrList::InsertBefore(void*,void*)",list_p.cpp,match
+0x0046b76c,110,"CPtrList::InsertAfter(void*,void*)",list_p.cpp,match
+0x0046b7da,103,CPtrList::RemoveAt(void*),list_p.cpp,match
+0x0046b841,56,CPtrList::FindIndex(int) const,list_p.cpp,match
+0x0046b879,77,"CPtrList::Find(void*,void*) const",list_p.cpp,match
+0x0046b8c6,10,CPtrList::GetRuntimeClass() const,list_p.cpp,match
+0x0046b8d0,19,static init of list_p.cpp,list_p.cpp,match
+0x0046b8e4,91,CMapPtrToPtr::CMapPtrToPtr(int),map_pp.cpp,match
+0x0046b93f,91,"CMapPtrToPtr::InitHashTable(unsigned int,int)",map_pp.cpp,match
+0x0046b99a,70,CMapPtrToPtr::RemoveAll(),map_pp.cpp,match
+0x0046b9e0,66,CMapPtrToPtr::~CMapPtrToPtr(),map_pp.cpp,match
+0x0046ba22,183,CMapPtrToPtr::NewAssoc(),map_pp.cpp,match
+0x0046bad9,31,CMapPtrToPtr::FreeAssoc(CMapPtrToPtr::CAssoc*),map_pp.cpp,match
+0x0046baf8,98,"CMapPtrToPtr::GetAssocAt(void*,unsigned int&) const",map_pp.cpp,match
+0x0046bb5a,57,"CMapPtrToPtr::Lookup(void*,void*&) const",map_pp.cpp,match
+0x0046bb93,131,CMapPtrToPtr::operator [](void*),map_pp.cpp,match
+0x0046bc16,129,CMapPtrToPtr::RemoveKey(void*),map_pp.cpp,match
+0x0046bc97,169,"CMapPtrToPtr::GetNextAssoc(void*&,void*&,void*&) const",map_pp.cpp,match
+0x0046bd40,10,CMapPtrToPtr::GetRuntimeClass() const,map_pp.cpp,match
+0x0046bd4a,19,static init of map_pp.cpp,map_pp.cpp,match
+0x0046bdb8,10,CObject::GetRuntimeClass() const,objcore.cpp,match
+0x0046bdc2,60,CObject::IsKindOf(const CRuntimeClass*) const,objcore.cpp,match
+0x0046bdfe,146,CRuntimeClass::CreateObject(),objcore.cpp,match
+0x0046be90,32,CRuntimeClass::ConstructObject(void*),objcore.cpp,match
+0x0046beb0,29,CObject::IsSerializable() const,objcore.cpp,match
+0x0046becd,38,AFX_CLASSINIT::AFX_CLASSINIT(CRuntimeClass*),objcore.cpp,match
+0x0046bef3,12,AfxNewHandler(unsigned int),objcore.cpp,match
+0x0046beff,17,AfxInitialize(),objcore.cpp,match
+0x0046bf10,19,static init of objcore.cpp,objcore.cpp,match
+0x0046bf24,65,"CPlex::Create(CPlex*&,unsigned int,unsigned int)",plex.cpp,match
+0x0046bf66,57,CPlex::FreeDataChain(),plex.cpp,match
+0x0046bfa0,28,CString::Init(),strcore.cpp,match
+0x0046bfbc,24,CString::SafeDelete(char*),strcore.cpp,match
+0x0046bfd4,24,CString::CString(),strcore.cpp,match
+0x0046bfec,39,CString::CString(const CString&),strcore.cpp,match
+0x0046c013,68,CString::AllocBuffer(int),strcore.cpp,match
+0x0046c057,25,CString::Empty(),strcore.cpp,match
+0x0046c070,44,CString::~CString(),strcore.cpp,match
+0x0046c09c,73,"CString::AllocCopy(CString&,int,int,int) const",strcore.cpp,match
+0x0046c0e5,96,CString::CString(const char*),strcore.cpp,match
+0x0046c145,91,CString::CString(const wchar_t*),strcore.cpp,match
+0x0046c1a0,85,"CString::AssignCopy(int,const char*)",strcore.cpp,match
+0x0046c1f5,30,CString::operator =(const CString&),strcore.cpp,match
+0x0046c213,50,CString::operator =(const char*),strcore.cpp,match
+0x0046c245,114,CString::operator =(const wchar_t*),strcore.cpp,match
+0x0046c2b7,72,"CString::ConcatCopy(int,const char*,int,const char*)",strcore.cpp,match
+0x0046c2ff,127,"operator +(const CString&,const CString&)",strcore.cpp,match
+0x0046c37f,144,"operator +(const CString&,const char*)",strcore.cpp,match
+0x0046c410,144,"operator +(const char*,const CString&)",strcore.cpp,match
+0x0046c4a1,119,"CString::ConcatInPlace(int,const char*)",strcore.cpp,match
+0x0046c518,50,CString::operator +=(const char*),strcore.cpp,match
+0x0046c54a,25,CString::operator +=(char),strcore.cpp,match
+0x0046c563,30,CString::operator +=(const CString&),strcore.cpp,match
+0x0046c581,109,CString::GetBuffer(int),strcore.cpp,match
+0x0046c5ee,48,CString::ReleaseBuffer(int),strcore.cpp,match
+0x0046c61e,48,CString::GetBufferSetLength(int),strcore.cpp,match
+0x0046c64e,77,CString::FreeExtra(),strcore.cpp,match
+0x0046c69b,47,CString::Find(char) const,strcore.cpp,match
+0x0046c6ca,45,CString::FindOneOf(const char*) const,strcore.cpp,match
+0x0046c6f7,71,"_wcstombsz(char*,const wchar_t*,unsigned int)",strcore.cpp,match
+0x0046c73e,69,"_mbstowcsz(wchar_t*,const char*,unsigned int)",strcore.cpp,match
+0x0046c783,46,static init of strcore.cpp,strcore.cpp,match
+0x0046c7b1,16,static exit of strcore.cpp,strcore.cpp,match
+0x0046c7d8,346,_AfxThreadEntry(void*),thrdcore.cpp,match
+0x0046c933,16,AfxGetThread(),thrdcore.cpp,match
+0x0046c943,8,"AfxBeginThread(unsigned int(*)(void*),void*,int,unsigned int,unsigned long,_SECURITY_ATTRIBUTES*)",thrdcore.cpp,match
+0x0046c94c,8,"AfxBeginThread(CRuntimeClass*,int,unsigned int,unsigned long,_SECURITY_ATTRIBUTES*)",thrdcore.cpp,match
+0x0046c955,6,AfxEndThread(unsigned int),thrdcore.cpp,match
+0x0046c95c,60,"CWinThread::CWinThread(unsigned int(*)(void*),void*)",thrdcore.cpp,match
+0x0046c998,58,CWinThread::CWinThread(),thrdcore.cpp,match
+0x0046c9d2,75,CWinThread::CommonConstruct(),thrdcore.cpp,match
+0x0046ca1d,184,CWinThread::~CWinThread(),thrdcore.cpp,match
+0x0046cad5,7,"CWinThread::CreateThread(unsigned long,unsigned int,_SECURITY_ATTRIBUTES*)",thrdcore.cpp,match
+0x0046cadc,99,CWinThread::Delete(),thrdcore.cpp,match
+0x0046cb3f,7,CWinThread::InitInstance(),thrdcore.cpp,match
+0x0046cb46,181,CWinThread::Run(),thrdcore.cpp,match
+0x0046cbfb,199,CWinThread::IsIdleMessage(tagMSG*),thrdcore.cpp,match
+0x0046ccc2,19,CWinThread::ExitInstance(),thrdcore.cpp,match
+0x0046ccd5,373,CWinThread::OnIdle(long),thrdcore.cpp,match
+0x0046ce4a,171,CWinThread::PreTranslateMessage(tagMSG*),thrdcore.cpp,match
+0x0046cef5,46,"CWinThread::ProcessWndProcException(CException*,const tagMSG*)",thrdcore.cpp,match
+0x0046cf23,78,"_AfxMsgFilterHook(int,unsigned int,long)",thrdcore.cpp,match
+0x0046cf72,93,IsHelpKey(tagMSG*),thrdcore.cpp,match
+0x0046cfd0,505,"CWinThread::ProcessMessageFilter(int,tagMSG*)",thrdcore.cpp,match
+0x0046d1c9,28,CWinThread::GetMainWnd(),thrdcore.cpp,match
+0x0046d1e5,97,CWinThread::PumpMessage(),thrdcore.cpp,match
+0x0046d246,63,CControlBar::CancelToolTips(),thrdcore.cpp,match
+0x0046d285,10,CWinThread::GetRuntimeClass() const,thrdcore.cpp,match
+0x0046d28f,19,static init of thrdcore.cpp,thrdcore.cpp,match
+0x0046d310,10,CView::GetMessageMap() const,viewcore.cpp,match
+0x0046d31a,41,CView::CView(),viewcore.cpp,match
+0x0046d343,89,CView::~CView(),viewcore.cpp,match
+0x0046d39c,57,CView::PreCreateWindow(tagCREATESTRUCTA&),viewcore.cpp,match
+0x0046d3d5,67,CView::OnCreate(tagCREATESTRUCTA*),viewcore.cpp,match
+0x0046d418,63,CView::OnDestroy(),viewcore.cpp,match
+0x0046d457,90,CView::PostNcDestroy(),viewcore.cpp,match
+0x0046d4b1,141,"CView::CalcWindowRect(tagRECT*,unsigned int)",viewcore.cpp,match
+0x0046d53e,140,"CView::OnCmdMsg(unsigned int,int,void*,AFX_CMDHANDLERINFO*)",viewcore.cpp,match
+0x0046d5ca,108,CView::OnPaint(),viewcore.cpp,match
+0x0046d636,28,CView::OnInitialUpdate(),viewcore.cpp,match
+0x0046d652,20,"CView::OnUpdate(CView*,long,CObject*)",viewcore.cpp,match
+0x0046d666,25,"CView::OnPrint(CDC*,CPrintInfo*)",viewcore.cpp,match
+0x0046d67f,7,CView::IsSelected(const CObject*) const,viewcore.cpp,match
+0x0046d686,41,"CView::OnActivateView(int,CView*,CView*)",viewcore.cpp,match
+0x0046d6af,5,"CView::OnActivateFrame(unsigned int,CFrameWnd*)",viewcore.cpp,match
+0x0046d6b4,76,"CView::OnMouseActivate(CWnd*,unsigned int,unsigned int)",viewcore.cpp,match
+0x0046d700,7,"CView::OnScroll(unsigned int,unsigned int,int)",viewcore.cpp,match
+0x0046d707,7,"CView::OnScrollBy(CSize,int)",viewcore.cpp,match
+0x0046d70e,7,"CView::OnDragEnter(COleDataObject*,unsigned long,CPoint)",viewcore.cpp,match
+0x0046d715,7,"CView::OnDragOver(COleDataObject*,unsigned long,CPoint)",viewcore.cpp,match
+0x0046d71c,7,"CView::OnDrop(COleDataObject*,unsigned long,CPoint)",viewcore.cpp,match
+0x0046d723,5,CView::OnDragLeave(),viewcore.cpp,match
+0x0046d728,106,"CView::GetParentSplitter(const CWnd*,int)",viewcore.cpp,match
+0x0046d793,185,CView::GetScrollBarCtrl(int) const,viewcore.cpp,match
+0x0046d84c,44,CView::OnUpdateSplitCmd(CCmdUI*),viewcore.cpp,match
+0x0046d878,51,CView::OnSplitCmd(unsigned int),viewcore.cpp,match
+0x0046d8ab,87,CView::OnUpdateNextPaneMenu(CCmdUI*),viewcore.cpp,match
+0x0046d902,67,CView::OnNextPaneCmd(unsigned int),viewcore.cpp,match
+0x0046d945,54,"CView::OnPrepareDC(CDC*,CPrintInfo*)",viewcore.cpp,match
+0x0046d97b,10,CView::OnPreparePrinting(CPrintInfo*),viewcore.cpp,match
+0x0046d985,5,"CView::OnBeginPrinting(CDC*,CPrintInfo*)",viewcore.cpp,match
+0x0046d98a,5,"CView::OnEndPrinting(CDC*,CPrintInfo*)",viewcore.cpp,match
+0x0046d98f,207,"CView::OnEndPrintPreview(CDC*,CPrintInfo*,tagPOINT,CPreviewView*)",viewcore.cpp,match
+0x0046da5e,10,CSplitterWnd::GetRuntimeClass() const,viewcore.cpp,match
+0x0046da68,19,static init of viewcore.cpp,viewcore.cpp,match
+0x0046da7b,8,"__vc1$thunk__[B,0,91,0]",viewcore.cpp,match
+0x0046da9c,61,CPrintPreviewState::CPrintPreviewState(),viewprev.cpp,match
+0x0046dad9,130,CView::OnFilePrintPreview(),viewprev.cpp,match
+0x0046db5b,810,"CView::DoPrintPreview(unsigned int,CView*,CRuntimeClass*,CPrintPreviewState*)",viewprev.cpp,match
+0x0046de85,44,_AfxPreviewCloseProc(CFrameWnd*),viewprev.cpp,match
+0x0046deb2,10,CPreviewView::GetMessageMap() const,viewprev.cpp,match
+0x0046debc,200,CPreviewView::CPreviewView(),viewprev.cpp,match
+0x0046df84,290,CPreviewView::~CPreviewView(),viewprev.cpp,match
+0x0046e0a6,61,CPreviewView::OnCreate(tagCREATESTRUCTA*),viewprev.cpp,match
+0x0046e0e3,884,CPreviewView::SetPrintView(CView*),viewprev.cpp,match
+0x0046e457,148,"CPreviewView::OnSize(unsigned int,int,int)",viewprev.cpp,match
+0x0046e4eb,140,"CPreviewView::OnActivateView(int,CView*,CView*)",viewprev.cpp,match
+0x0046e577,125,CPreviewView::OnPreviewClose(),viewprev.cpp,match
+0x0046e5f4,94,"CPreviewView::CalcScaleRatio(CSize,CSize)",viewprev.cpp,match
+0x0046e652,262,CPreviewView::PositionPage(unsigned int),viewprev.cpp,match
+0x0046e758,191,CPreviewView::CalcPageDisplaySize(),viewprev.cpp,match
+0x0046e817,708,CPreviewView::SetScaledSize(unsigned int),viewprev.cpp,match
+0x0046eadb,68,"CPreviewView::OnPrepareDC(CDC*,CPrintInfo*)",viewprev.cpp,match
+0x0046eb1f,209,CPreviewView::OnEraseBkgnd(CDC*),viewprev.cpp,match
+0x0046ebf0,1802,CPreviewView::OnDraw(CDC*),viewprev.cpp,match
+0x0046f2fa,37,"CPreviewView::OnHScroll(unsigned int,unsigned int,CScrollBar*)",viewprev.cpp,match
+0x0046f31f,378,"CPreviewView::OnVScroll(unsigned int,unsigned int,CScrollBar*)",viewprev.cpp,match
+0x0046f499,88,CPreviewView::OnNumPageChange(),viewprev.cpp,match
+0x0046f4f1,29,CPreviewView::OnNextPage(),viewprev.cpp,match
+0x0046f50e,29,CPreviewView::OnPrevPage(),viewprev.cpp,match
+0x0046f52b,53,CPreviewView::OnPreviewPrint(),viewprev.cpp,match
+0x0046f560,341,"CPreviewView::FindPageRect(CPoint&,unsigned int&)",viewprev.cpp,match
+0x0046f6b5,87,"CPreviewView::OnLButtonDown(unsigned int,CPoint)",viewprev.cpp,match
+0x0046f70c,61,"CPreviewView::SetZoomState(unsigned int,unsigned int,CPoint)",viewprev.cpp,match
+0x0046f749,55,CPreviewView::OnZoomIn(),viewprev.cpp,match
+0x0046f780,55,CPreviewView::OnZoomOut(),viewprev.cpp,match
+0x0046f7b7,542,"CPreviewView::DoZoom(unsigned int,CPoint)",viewprev.cpp,match
+0x0046f9d5,233,"CPreviewView::SetCurrentPage(unsigned int,int)",viewprev.cpp,match
+0x0046fabe,169,"CPreviewView::OnDisplayPageNumber(unsigned int,unsigned int)",viewprev.cpp,match
+0x0046fb67,206,CPreviewView::OnUpdateNumPageChange(CCmdUI*),viewprev.cpp,match
+0x0046fc35,64,CPreviewView::OnUpdateNextPage(CCmdUI*),viewprev.cpp,match
+0x0046fc75,52,CPreviewView::OnUpdatePrevPage(CCmdUI*),viewprev.cpp,match
+0x0046fca9,35,CPreviewView::OnUpdateZoomIn(CCmdUI*),viewprev.cpp,match
+0x0046fccc,35,CPreviewView::OnUpdateZoomOut(CCmdUI*),viewprev.cpp,match
+0x0046fcef,167,"CPreviewView::OnSetCursor(CWnd*,unsigned int,unsigned int)",viewprev.cpp,match
+0x0046fd96,69,CPreviewView::Construct(void*),viewprev.cpp,match
+0x0046fddc,10,CPreviewView::GetRuntimeClass() const,viewprev.cpp,match
+0x0046fde6,19,static init of viewprev.cpp,viewprev.cpp,match
+0x0046ff4a,8,CPreviewView::PAGE_INFO::PAGE_INFO(),viewprev.cpp,match
+0x00470020,91,"_AfxAbortProc(HDC__*,int)",viewprnt.cpp,match
+0x0047007c,51,CPrintingDialog::OnInitDialog(),viewprnt.cpp,match
+0x004700af,24,CPrintingDialog::OnCancel(),viewprnt.cpp,match
+0x004700c7,271,CView::DoPreparePrinting(CPrintInfo*),viewprnt.cpp,match
+0x004701d6,1620,CView::OnFilePrint(),viewprnt.cpp,match
+0x0047082a,187,CPrintInfo::CPrintInfo(),viewprnt.cpp,match
+0x004708e5,192,CPrintInfo::~CPrintInfo(),viewprnt.cpp,match
+0x00470a52,54,CCommonDialog::~CCommonDialog(),viewprnt.cpp,match
+0x00470ae0,61,CPrintDialog::~CPrintDialog(),viewprnt.cpp,match
+0x00470be0,63,CPrintingDialog::~CPrintingDialog(),viewprnt.cpp,match
+0x00470c20,10,CScrollView::GetMessageMap() const,viewscrl.cpp,match
+0x00470c2a,60,CScrollView::CScrollView(),viewscrl.cpp,match
+0x00470c66,63,CScrollView::~CScrollView(),viewscrl.cpp,match
+0x00470ca5,382,"CScrollView::OnPrepareDC(CDC*,CPrintInfo*)",viewscrl.cpp,match
+0x00470e23,237,CScrollView::SetScaleToFitSize(tagSIZE),viewscrl.cpp,match
+0x00470f10,516,"CScrollView::SetScrollSizes(int,tagSIZE,const tagSIZE&,const tagSIZE&)",viewscrl.cpp,match
+0x00471114,177,CScrollView::GetScrollPosition() const,viewscrl.cpp,match
+0x004711c5,208,CScrollView::ScrollToPosition(tagPOINT),viewscrl.cpp,match
+0x00471295,171,CScrollView::GetDeviceScrollPosition() const,viewscrl.cpp,match
+0x00471340,74,"CScrollView::GetDeviceScrollSizes(int&,tagSIZE&,tagSIZE&,tagSIZE&) const",viewscrl.cpp,match
+0x0047138a,77,CScrollView::ScrollToDevicePosition(tagPOINT),viewscrl.cpp,match
+0x004713d7,70,CScrollView::GetScrollLimit(int),viewscrl.cpp,match
+0x0047141d,174,"CScrollView::FillOutsideRect(CDC*,CBrush*)",viewscrl.cpp,match
+0x004714cb,391,CScrollView::ResizeParentToFit(int),viewscrl.cpp,match
+0x00471652,54,"CScrollView::OnSize(unsigned int,int,int)",viewscrl.cpp,match
+0x00471688,217,CScrollView::CenterOnPoint(CPoint),viewscrl.cpp,match
+0x00471761,120,CScrollView::GetScrollBarSizes(CSize&),viewscrl.cpp,match
+0x004717d9,158,"CScrollView::GetTrueClientSize(CSize&,CSize&)",viewscrl.cpp,match
+0x00471877,325,"CScrollView::GetScrollBarState(CSize,CSize&,CSize&,CPoint&,int)",viewscrl.cpp,match
+0x004719bc,467,CScrollView::UpdateBars(),viewscrl.cpp,match
+0x00471b8f,238,"CScrollView::CalcWindowRect(tagRECT*,unsigned int)",viewscrl.cpp,match
+0x00471c7d,37,"CScrollView::OnHScroll(unsigned int,unsigned int,CScrollBar*)",viewscrl.cpp,match
+0x00471ca2,40,"CScrollView::OnVScroll(unsigned int,unsigned int,CScrollBar*)",viewscrl.cpp,match
+0x00471cca,373,"CScrollView::OnScroll(unsigned int,unsigned int,int)",viewscrl.cpp,match
+0x00471e3f,388,"CScrollView::OnScrollBy(CSize,int)",viewscrl.cpp,match
+0x00471fc3,185,"CScrollView::DoScrollWindow(int,int)",viewscrl.cpp,match
+0x0047207c,10,CScrollView::GetRuntimeClass() const,viewscrl.cpp,match
+0x00472086,19,static init of viewscrl.cpp,viewscrl.cpp,match
+0x00472140,52,CWnd::CWnd(),wincore.cpp,match
+0x00472174,61,CWnd::CWnd(HWND__*),wincore.cpp,match
+0x004721b1,101,"_AfxModifyStyle(HWND__*,int,unsigned long,unsigned long,unsigned int)",wincore.cpp,match
+0x00472217,25,"CWnd::ModifyStyle(HWND__*,unsigned long,unsigned long,unsigned int)",wincore.cpp,match
+0x00472231,25,"CWnd::ModifyStyleEx(HWND__*,unsigned long,unsigned long,unsigned int)",wincore.cpp,match
+0x0047224b,46,"_AfxHandleInitDialog1(CWnd*,tagRECT*,unsigned long*)",wincore.cpp,match
+0x0047227a,181,"_AfxHandleInitDialog2(CWnd*,const tagRECT&,unsigned long)",wincore.cpp,match
+0x00472330,214,"_AfxHandleActivate(CWnd*,unsigned int,CWnd*)",wincore.cpp,match
+0x00472407,121,"_AfxHandleSetCursor(CWnd*,unsigned int,unsigned int)",wincore.cpp,match
+0x00472481,274,"AfxCallWndProc(CWnd*,HWND__*,unsigned int,unsigned int,long)",wincore.cpp,match
+0x00472594,47,CWnd::GetCurrentMessage(),wincore.cpp,match
+0x004725c3,56,CWnd::Default(),wincore.cpp,match
+0x004725fb,16,CWnd::DeleteTempMap(),wincore.cpp,match
+0x0047260b,34,CWnd::FromHandle(HWND__*),wincore.cpp,match
+0x0047262e,57,CWnd::FromHandlePermanent(HWND__*),wincore.cpp,match
+0x00472668,73,CWnd::Attach(HWND__*),wincore.cpp,match
+0x004726b1,56,CWnd::Detach(),wincore.cpp,match
+0x004726e9,55,"AfxWndProc(HWND__*,unsigned int,unsigned int,long)",wincore.cpp,match
+0x00472721,6,AfxGetAfxWndProc(),wincore.cpp,match
+0x00472727,461,"_AfxActivationWndProc(HWND__*,unsigned int,unsigned int,long)",wincore.cpp,match
+0x004728f5,130,"_AfxGrayBackgroundWndProc(HWND__*,unsigned int,unsigned int,long)",wincore.cpp,match
+0x00472978,267,_AfxStandardSubclass(HWND__*),wincore.cpp,match
+0x00472a84,215,"_AfxCbtFilterHook(int,unsigned int,long)",wincore.cpp,match
+0x00472b5c,122,"_AfxSendMsgHook(int,unsigned int,long)",wincore.cpp,match
+0x00472bd7,45,AfxHookWindowCreate(CWnd*),wincore.cpp,match
+0x00472c05,80,AfxUnhookWindowCreate(),wincore.cpp,match
+0x00472c55,210,"CWnd::CreateEx(unsigned long,const char*,const char*,unsigned long,int,int,int,int,HWND__*,HMENU__*,void*)",wincore.cpp,match
+0x00472d27,29,CWnd::PreCreateWindow(tagCREATESTRUCTA&),wincore.cpp,match
+0x00472d44,92,"CWnd::Create(const char*,const char*,unsigned long,const tagRECT&,CWnd*,unsigned int,CCreateContext*)",wincore.cpp,match
+0x00472da0,124,CWnd::~CWnd(),wincore.cpp,match
+0x00472e1c,145,CWnd::OnNcDestroy(),wincore.cpp,match
+0x00472ead,5,CWnd::PostNcDestroy(),wincore.cpp,match
+0x00472eb2,40,CWnd::OnFinalRelease(),wincore.cpp,match
+0x00472eda,96,CWnd::DestroyWindow(),wincore.cpp,match
+0x00472f3a,112,"CWnd::DefWindowProcA(unsigned int,unsigned int,long)",wincore.cpp,match
+0x00472faa,11,CWnd::GetSuperWndProcAddr(),wincore.cpp,match
+0x00472fb5,7,CWnd::PreTranslateMessage(tagMSG*),wincore.cpp,match
+0x00472fbc,65,CWnd::GetWindowTextA(CString&) const,wincore.cpp,match
+0x00472ffd,103,"CWnd::OnDrawItem(int,tagDRAWITEMSTRUCT*)",wincore.cpp,match
+0x00473064,63,"CWnd::OnCompareItem(int,tagCOMPAREITEMSTRUCT*)",wincore.cpp,match
+0x004730a3,53,"CWnd::OnDeleteItem(int,tagDELETEITEMSTRUCT*)",wincore.cpp,match
+0x004730d8,146,"CMenu::TrackPopupMenu(unsigned int,int,int,CWnd*,const tagRECT*)",wincore.cpp,match
+0x0047316a,137,"FindPopupMenuFromID(CMenu*,unsigned int)",wincore.cpp,match
+0x004731f3,187,"CWnd::OnMeasureItem(int,tagMEASUREITEMSTRUCT*)",wincore.cpp,match
+0x004732ae,198,"AfxRegisterWndClass(unsigned int,HICON__*,HBRUSH__*,HICON__*)",wincore.cpp,match
+0x00473375,60,"CWnd::OnNTCtlColor(unsigned int,long)",wincore.cpp,match
+0x004733b1,233,"CWnd::WinHelpA(unsigned long,unsigned int)",wincore.cpp,match
+0x0047349a,10,CWnd::GetMessageMap() const,wincore.cpp,match
+0x004734a4,2699,"CWnd::WindowProc(unsigned int,unsigned int,long)",wincore.cpp,match
+0x00473f2f,36,CTestCmdUI::CTestCmdUI(),wincore.cpp,match
+0x00473f53,24,CTestCmdUI::Enable(int),wincore.cpp,match
+0x00473f6b,5,CTestCmdUI::SetCheck(int),wincore.cpp,match
+0x00473f70,5,CTestCmdUI::SetRadio(int),wincore.cpp,match
+0x00473f75,5,CTestCmdUI::SetText(const char*),wincore.cpp,match
+0x00473f7a,210,"CWnd::OnCommand(unsigned int,long)",wincore.cpp,match
+0x0047404c,160,"CWnd::OnNotify(unsigned int,long,long*)",wincore.cpp,match
+0x004740ec,97,CWnd::GetParentFrame() const,wincore.cpp,match
+0x0047414d,96,AfxGetParentOwner(HWND__*),wincore.cpp,match
+0x004741ae,69,CWnd::GetTopLevelParent() const,wincore.cpp,match
+0x004741f3,59,CWnd::IsTopParentActive() const,wincore.cpp,match
+0x0047422e,74,CWnd::ActivateTopParent(),wincore.cpp,match
+0x00474278,96,CWnd::GetTopLevelFrame() const,wincore.cpp,match
+0x004742d8,179,"CWnd::GetDescendantWindow(HWND__*,int,int)",wincore.cpp,match
+0x0047438c,167,"CWnd::SendMessageToDescendants(HWND__*,unsigned int,unsigned int,long,int,int)",wincore.cpp,match
+0x00474434,7,CWnd::GetScrollBarCtrl(int) const,wincore.cpp,match
+0x0047443b,87,"CWnd::SetScrollPos(int,int,int)",wincore.cpp,match
+0x00474492,61,CWnd::GetScrollPos(int) const,wincore.cpp,match
+0x004744cf,99,"CWnd::SetScrollRange(int,int,int,int)",wincore.cpp,match
+0x00474532,87,"CWnd::GetScrollRange(int,int*,int*) const",wincore.cpp,match
+0x00474589,125,"CWnd::EnableScrollBarCtrl(int,int)",wincore.cpp,match
+0x00474606,102,"CWnd::SetScrollInfo(int,tagSCROLLINFO*,int)",wincore.cpp,match
+0x0047466c,92,"CWnd::GetScrollInfo(int,tagSCROLLINFO*)",wincore.cpp,match
+0x004746c8,418,"CWnd::RepositionBars(unsigned int,unsigned int,unsigned int,unsigned int,tagRECT*,const tagRECT*,int)",wincore.cpp,match
+0x0047486a,206,"AfxRepositionWindow(AFX_SIZEPARENTPARAMS*,HWND__*,const tagRECT*)",wincore.cpp,match
+0x00474939,63,"CWnd::CalcWindowRect(tagRECT*,unsigned int)",wincore.cpp,match
+0x00474978,248,"CWnd::HandleFloatingSysCommand(unsigned int,long)",wincore.cpp,match
+0x00474a70,92,"IsCharAfterAmpersand(char*,char)",wincore.cpp,match
+0x00474acc,98,CWnd::GetFirstLevelChild(HWND__*),wincore.cpp,match
+0x00474b2e,377,"CWnd::FindNextControl(HWND__*,char)",wincore.cpp,match
+0x00474ca7,97,"CWnd::WalkPreTranslateTree(HWND__*,tagMSG*)",wincore.cpp,match
+0x00474d09,59,CWnd::SendChildNotifyLastMsg(long*),wincore.cpp,match
+0x00474d44,7,"CWnd::OnChildNotify(unsigned int,unsigned int,long,long*)",wincore.cpp,match
+0x00474d4b,63,"CWnd::OnParentNotify(unsigned int,long)",wincore.cpp,match
+0x00474d8a,125,CWnd::OnSysColorChange(),wincore.cpp,match
+0x00474e07,51,CWnd::OnWinIniChange(const char*),wincore.cpp,match
+0x00474e3a,37,"CWnd::OnHScroll(unsigned int,unsigned int,CScrollBar*)",wincore.cpp,match
+0x00474e5f,37,"CWnd::OnVScroll(unsigned int,unsigned int,CScrollBar*)",wincore.cpp,match
+0x00474e84,41,"CWnd::OnCtlColor(CDC*,CWnd*,unsigned int)",wincore.cpp,match
+0x00474ead,105,"CWnd::OnGrayCtlColor(CDC*,CWnd*,unsigned int)",wincore.cpp,match
+0x00474f16,130,"CWnd::GrayCtlColor(HDC__*,HWND__*,unsigned int,HBRUSH__*,unsigned long)",wincore.cpp,match
+0x00474f99,10,"CWnd::OnQuery3dControls(unsigned int,long)",wincore.cpp,match
+0x00474fa3,178,CWnd::UpdateData(int),wincore.cpp,match
+0x00475055,33,"CDataExchange::CDataExchange(CWnd*,int)",wincore.cpp,match
+0x00475076,386,CWnd::CenterWindow(CWnd*),wincore.cpp,match
+0x004751f8,195,CDialog::CheckAutoCenter(),wincore.cpp,match
+0x004752bb,265,CWnd::ExecuteDlgInit(const char*),wincore.cpp,match
+0x004753c4,269,"CWnd::UpdateDialogControls(CCmdTarget*,int)",wincore.cpp,match
+0x004754d1,71,CWnd::PreTranslateInput(tagMSG*),wincore.cpp,match
+0x00475518,7,CWnd::IsFrameWnd() const,wincore.cpp,match
+0x0047551f,10,CFrameWnd::IsFrameWnd() const,wincore.cpp,match
+0x00475529,56,CFrameWnd::IsTracking() const,wincore.cpp,match
+0x00475561,73,CWnd::SubclassCtl3d(int),wincore.cpp,match
+0x004755aa,43,CWnd::SubclassDlg3d(unsigned long),wincore.cpp,match
+0x004755d5,69,CWnd::Construct(void*),wincore.cpp,match
+0x0047561b,10,CWnd::GetRuntimeClass() const,wincore.cpp,match
+0x00475625,129,static init of wincore.cpp,wincore.cpp,match
+0x004756a6,61,static exit of wincore.cpp,wincore.cpp,match
+0x0047573f,14,"CWnd::OnSetCursor(CWnd*,unsigned int,unsigned int)",wincore.cpp,match
+0x00475790,52,"AfxFindMessageEntry(const AFX_MSGMAP_ENTRY*,unsigned int,unsigned int,unsigned int)",wincore.cpp,match
+0x004757c8,10,CFrameWnd::GetMessageMap() const,winfrm.cpp,match
+0x004757d2,307,CFrameWnd::CFrameWnd(),winfrm.cpp,match
+0x00475905,108,CFrameWnd::~CFrameWnd(),winfrm.cpp,match
+0x00475971,36,CFrameWnd::AddFrameWnd(),winfrm.cpp,match
+0x00475995,81,CFrameWnd::RemoveFrameWnd(),winfrm.cpp,match
+0x004759e6,45,CFrameWnd::LoadAccelTable(const char*),winfrm.cpp,match
+0x00475a13,68,CFrameWnd::GetDefaultAccelerator(),winfrm.cpp,match
+0x00475a57,168,CFrameWnd::PreTranslateMessage(tagMSG*),winfrm.cpp,match
+0x00475aff,90,CFrameWnd::PostNcDestroy(),winfrm.cpp,match
+0x00475b59,134,CFrameWnd::ExitHelpMode(),winfrm.cpp,match
+0x00475bdf,56,"CFrameWnd::OnSetCursor(CWnd*,unsigned int,unsigned int)",winfrm.cpp,match
+0x00475c17,99,"CFrameWnd::OnCommandHelp(unsigned int,long)",winfrm.cpp,match
+0x00475c7a,35,"CFrameWnd::OnHelpHitTest(unsigned int,long)",winfrm.cpp,match
+0x00475c9d,160,"CFrameWnd::OnCommand(unsigned int,long)",winfrm.cpp,match
+0x00475d3d,40,"AfxIsDescendant(HWND__*,HWND__*)",winfrm.cpp,match
+0x00475d66,348,CFrameWnd::BeginModalState(),winfrm.cpp,match
+0x00475ec2,142,CFrameWnd::EndModalState(),winfrm.cpp,match
+0x00475f50,200,CFrameWnd::ShowOwnedWindows(int),winfrm.cpp,match
+0x00476018,165,CFrameWnd::OnEnable(int),winfrm.cpp,match
+0x004760bd,184,CFrameWnd::NotifyFloatingWindows(unsigned long),winfrm.cpp,match
+0x00476175,76,CFrameWnd::PreCreateWindow(tagCREATESTRUCTA&),winfrm.cpp,match
+0x004761c1,195,"CFrameWnd::Create(const char*,const char*,unsigned long,const tagRECT&,CWnd*,const char*,unsigned long,CCreateContext*)",winfrm.cpp,match
+0x00476284,174,"CFrameWnd::OnCreateClient(tagCREATESTRUCTA*,CCreateContext*)",winfrm.cpp,match
+0x00476332,32,CFrameWnd::OnCreate(tagCREATESTRUCTA*),winfrm.cpp,match
+0x00476352,98,"CFrameWnd::OnCreateHelper(tagCREATESTRUCTA*,CCreateContext*)",winfrm.cpp,match
+0x004763b4,137,"CFrameWnd::GetIconWndClass(unsigned long,unsigned int)",winfrm.cpp,match
+0x0047643d,275,"CFrameWnd::LoadFrame(unsigned int,unsigned long,CWnd*,CCreateContext*)",winfrm.cpp,match
+0x00476550,78,CFrameWnd::OnUpdateFrameMenu(HMENU__*),winfrm.cpp,match
+0x0047659e,328,CFrameWnd::OnClose(),winfrm.cpp,match
+0x004766e6,98,CFrameWnd::OnDestroy(),winfrm.cpp,match
+0x00476748,54,CFrameWnd::RemoveControlBar(CControlBar*),winfrm.cpp,match
+0x0047677e,152,"CFrameWnd::OnCmdMsg(unsigned int,int,void*,AFX_CMDHANDLERINFO*)",winfrm.cpp,match
+0x00476816,76,"CFrameWnd::OnHScroll(unsigned int,unsigned int,CScrollBar*)",winfrm.cpp,match
+0x00476862,76,"CFrameWnd::OnVScroll(unsigned int,unsigned int,CScrollBar*)",winfrm.cpp,match
+0x004768ae,148,"CFrameWnd::OnActivateTopLevel(unsigned int,long)",winfrm.cpp,match
+0x00476942,280,"CFrameWnd::OnActivate(unsigned int,CWnd*,int)",winfrm.cpp,match
+0x00476a5a,60,CFrameWnd::OnNcActivate(int),winfrm.cpp,match
+0x00476a96,186,"CFrameWnd::OnSysCommand(unsigned int,long)",winfrm.cpp,match
+0x00476b50,131,CFrameWnd::OnDropFiles(HDROP__*),winfrm.cpp,match
+0x00476bd3,46,CFrameWnd::OnQueryEndSession(),winfrm.cpp,match
+0x00476c01,64,CFrameWnd::OnEndSession(int),winfrm.cpp,match
+0x00476c41,288,"CFrameWnd::OnDDEInitiate(unsigned int,long)",winfrm.cpp,match
+0x00476d61,149,"CFrameWnd::OnDDEExecute(unsigned int,long)",winfrm.cpp,match
+0x00476df6,29,"CFrameWnd::OnDDETerminate(unsigned int,long)",winfrm.cpp,match
+0x00476e13,14,CFrameWnd::GetActiveView() const,winfrm.cpp,match
+0x00476e21,130,"CFrameWnd::SetActiveView(CView*,int)",winfrm.cpp,match
+0x00476ea3,51,CFrameWnd::OnSetFocus(CWnd*),winfrm.cpp,match
+0x00476ed6,36,CFrameWnd::GetActiveDocument(),winfrm.cpp,match
+0x00476efa,376,"CFrameWnd::ShowControlBar(CControlBar*,int,int)",winfrm.cpp,match
+0x00477072,401,"CFrameWnd::OnInitMenuPopup(CMenu*,unsigned int,int)",winfrm.cpp,match
+0x00477203,308,"CFrameWnd::OnMenuSelect(unsigned int,unsigned int,HMENU__*)",winfrm.cpp,match
+0x00477337,82,"CFrameWnd::GetMessageString(unsigned int,CString&) const",winfrm.cpp,match
+0x00477389,227,"CFrameWnd::OnSetMessageString(unsigned int,long)",winfrm.cpp,match
+0x0047746c,23,CFrameWnd::GetMessageBar(),winfrm.cpp,match
+0x00477483,51,"CFrameWnd::OnEnterIdle(unsigned int,CWnd*)",winfrm.cpp,match
+0x004774b6,34,CFrameWnd::SetMessageText(const char*),winfrm.cpp,match
+0x004774d8,34,CFrameWnd::SetMessageText(unsigned int),winfrm.cpp,match
+0x004774fa,233,CFrameWnd::DestroyDockBars(),winfrm.cpp,match
+0x004775e3,92,CFrameWnd::GetControlBar(unsigned int),winfrm.cpp,match
+0x0047763f,85,CFrameWnd::OnUpdateControlBarMenu(CCmdUI*),winfrm.cpp,match
+0x00477694,81,CFrameWnd::OnBarCheck(unsigned int),winfrm.cpp,match
+0x004776e5,147,"CFrameWnd::OnToolTipText(unsigned int,tagNMHDR*,long*)",winfrm.cpp,match
+0x00477778,126,CFrameWnd::OnUpdateKeyIndicator(CCmdUI*),winfrm.cpp,match
+0x004777f6,93,CFrameWnd::OnUpdateContextHelp(CCmdUI*),winfrm.cpp,match
+0x00477853,116,CFrameWnd::OnUpdateFrameTitle(int),winfrm.cpp,match
+0x004778c7,274,CFrameWnd::UpdateFrameTitleForDocument(const char*),winfrm.cpp,match
+0x004779d9,718,"CFrameWnd::OnSetPreviewMode(int,CPrintPreviewState*)",winfrm.cpp,match
+0x00477ca7,27,CFrameWnd::DelayUpdateFrameMenu(HMENU__*),winfrm.cpp,match
+0x00477cc2,178,CFrameWnd::OnIdleUpdateCmdUI(),winfrm.cpp,match
+0x00477d74,8,CFrameWnd::GetActiveFrame(),winfrm.cpp,match
+0x00477d7c,332,CFrameWnd::RecalcLayout(int),winfrm.cpp,match
+0x00477ec8,330,"CFrameWnd::NegotiateBorderSpace(unsigned int,tagRECT*)",winfrm.cpp,match
+0x00478012,39,"CFrameWnd::OnSize(unsigned int,int,int)",winfrm.cpp,match
+0x00478039,33,CFrameWnd::OnEraseBkgnd(CDC*),winfrm.cpp,match
+0x0047805a,113,CFrameWnd::ActivateFrame(int),winfrm.cpp,match
+0x004780cb,87,CFrameWnd::BringToTop(int),winfrm.cpp,match
+0x00478122,69,CFrameWnd::Construct(void*),winfrm.cpp,match
+0x00478168,10,CFrameWnd::GetRuntimeClass() const,winfrm.cpp,match
+0x00478172,10,CView::GetRuntimeClass() const,winfrm.cpp,match
+0x0047817c,10,CControlBar::GetRuntimeClass() const,winfrm.cpp,match
+0x00478186,89,static init of winfrm.cpp,winfrm.cpp,match
+0x00478273,5,CWnd::DoDataExchange(CDataExchange*),winfrm.cpp,match
+0x0047839c,64,CDC::CDC(),wingdi.cpp,match
+0x004783dc,18,CDC::DeleteTempMap(),wingdi.cpp,match
+0x004783ee,36,CDC::FromHandle(HDC__*),wingdi.cpp,match
+0x00478413,95,CDC::Attach(HDC__*),wingdi.cpp,match
+0x00478472,70,CDC::Detach(),wingdi.cpp,match
+0x004784b8,33,CDC::DeleteDC(),wingdi.cpp,match
+0x004784d9,81,CDC::~CDC(),wingdi.cpp,match
+0x0047852a,14,CDC::SetAttribDC(HDC__*),wingdi.cpp,match
+0x00478538,14,CDC::SetOutputDC(HDC__*),wingdi.cpp,match
+0x00478546,13,CDC::ReleaseAttribDC(),wingdi.cpp,match
+0x00478553,13,CDC::ReleaseOutputDC(),wingdi.cpp,match
+0x00478560,43,CDC::StartDocA(const char*),wingdi.cpp,match
+0x0047858b,69,CDC::SaveDC(),wingdi.cpp,match
+0x004785d0,93,CDC::RestoreDC(int),wingdi.cpp,match
+0x0047862d,23,"CDC::SelectGdiObject(HDC__*,void*)",wingdi.cpp,match
+0x00478645,86,CDC::SelectStockObject(int),wingdi.cpp,match
+0x0047869b,100,CDC::SelectObject(CPen*),wingdi.cpp,match
+0x004786ff,100,CDC::SelectObject(CBrush*),wingdi.cpp,match
+0x00478763,100,CDC::SelectObject(CFont*),wingdi.cpp,match
+0x004787c7,95,CDC::SelectObject(CRgn*),wingdi.cpp,match
+0x00478826,42,"CDC::SelectPalette(CPalette*,int)",wingdi.cpp,match
+0x00478850,67,CDC::SetBkColor(unsigned long),wingdi.cpp,match
+0x00478893,67,CDC::SetBkMode(int),wingdi.cpp,match
+0x004788d6,67,CDC::SetPolyFillMode(int),wingdi.cpp,match
+0x00478919,67,CDC::SetROP2(int),wingdi.cpp,match
+0x0047895c,67,CDC::SetStretchBltMode(int),wingdi.cpp,match
+0x0047899f,67,CDC::SetTextColor(unsigned long),wingdi.cpp,match
+0x004789e2,67,CDC::SetMapMode(int),wingdi.cpp,match
+0x00478a25,104,"CDC::SetViewportOrg(int,int)",wingdi.cpp,match
+0x00478a8d,104,"CDC::OffsetViewportOrg(int,int)",wingdi.cpp,match
+0x00478af5,104,"CDC::SetViewportExt(int,int)",wingdi.cpp,match
+0x00478b5d,116,"CDC::ScaleViewportExt(int,int,int,int)",wingdi.cpp,match
+0x00478bd1,104,"CDC::SetWindowOrg(int,int)",wingdi.cpp,match
+0x00478c39,104,"CDC::OffsetWindowOrg(int,int)",wingdi.cpp,match
+0x00478ca1,104,"CDC::SetWindowExt(int,int)",wingdi.cpp,match
+0x00478d09,116,"CDC::ScaleWindowExt(int,int,int,int)",wingdi.cpp,match
+0x00478d7d,19,CDC::GetClipBox(tagRECT*) const,wingdi.cpp,match
+0x00478d90,95,CDC::SelectClipRgn(CRgn*),wingdi.cpp,match
+0x00478def,85,"CDC::ExcludeClipRect(int,int,int,int)",wingdi.cpp,match
+0x00478e44,107,CDC::ExcludeClipRect(const tagRECT*),wingdi.cpp,match
+0x00478eaf,85,"CDC::IntersectClipRect(int,int,int,int)",wingdi.cpp,match
+0x00478f04,107,CDC::IntersectClipRect(const tagRECT*),wingdi.cpp,match
+0x00478f6f,73,"CDC::OffsetClipRgn(int,int)",wingdi.cpp,match
+0x00478fb8,73,CDC::OffsetClipRgn(tagSIZE),wingdi.cpp,match
+0x00479001,104,"CDC::MoveTo(int,int)",wingdi.cpp,match
+0x00479069,64,"CDC::LineTo(int,int)",wingdi.cpp,match
+0x004790a9,64,CDC::SetTextAlign(unsigned int),wingdi.cpp,match
+0x004790e9,73,"CDC::SetTextJustification(int,int)",wingdi.cpp,match
+0x00479132,67,CDC::SetTextCharacterExtra(int),wingdi.cpp,match
+0x00479175,67,CDC::SetMapperFlags(unsigned long),wingdi.cpp,match
+0x004791b8,99,"CDC::ArcTo(int,int,int,int,int,int,int,int)",wingdi.cpp,match
+0x0047921b,67,CDC::SetArcDirection(int),wingdi.cpp,match
+0x0047925e,84,"CDC::PolyDraw(const tagPOINT*,const unsigned char*,int)",wingdi.cpp,match
+0x004792b2,81,"CDC::PolylineTo(const tagPOINT*,int)",wingdi.cpp,match
+0x00479303,67,CDC::SetColorAdjustment(const tagCOLORADJUSTMENT*),wingdi.cpp,match
+0x00479346,81,"CDC::PolyBezierTo(const tagPOINT*,int)",wingdi.cpp,match
+0x00479397,121,CDC::SelectClipPath(int),wingdi.cpp,match
+0x00479410,101,"CDC::SelectClipRgn(CRgn*,int)",wingdi.cpp,match
+0x00479475,797,"AfxEnumMetaFileProc(HDC__*,tagHANDLETABLE*,tagMETARECORD*,int,long)",wingdi.cpp,match
+0x00479793,61,CDC::PlayMetaFile(HMETAFILE__*),wingdi.cpp,match
+0x004797d0,180,CDC::LPtoDP(tagSIZE*) const,wingdi.cpp,match
+0x00479884,180,CDC::DPtoLP(tagSIZE*) const,wingdi.cpp,match
+0x00479938,82,CClientDC::CClientDC(CWnd*),wingdi.cpp,match
+0x0047998a,84,CClientDC::~CClientDC(),wingdi.cpp,match
+0x004799de,82,CWindowDC::CWindowDC(CWnd*),wingdi.cpp,match
+0x00479a30,84,CWindowDC::~CWindowDC(),wingdi.cpp,match
+0x00479a84,79,CPaintDC::CPaintDC(CWnd*),wingdi.cpp,match
+0x00479ad3,90,CPaintDC::~CPaintDC(),wingdi.cpp,match
+0x00479b2d,18,CGdiObject::DeleteTempMap(),wingdi.cpp,match
+0x00479b3f,36,CGdiObject::FromHandle(void*),wingdi.cpp,match
+0x00479b64,75,CGdiObject::Attach(void*),wingdi.cpp,match
+0x00479baf,58,CGdiObject::Detach(),wingdi.cpp,match
+0x00479be9,33,CGdiObject::DeleteObject(),wingdi.cpp,match
+0x00479c0a,99,"CPen::CPen(int,int,unsigned long)",wingdi.cpp,match
+0x00479c6d,105,"CPen::CPen(int,int,const tagLOGBRUSH*,int,const unsigned long*)",wingdi.cpp,match
+0x00479cd6,93,CBrush::CBrush(unsigned long),wingdi.cpp,match
+0x00479d33,96,"CBrush::CBrush(int,unsigned long)",wingdi.cpp,match
+0x00479d93,96,CBrush::CBrush(CBitmap*),wingdi.cpp,match
+0x00479df3,10,CResourceException::GetRuntimeClass() const,wingdi.cpp,match
+0x00479dfd,10,CUserException::GetRuntimeClass() const,wingdi.cpp,match
+0x00479e07,69,CDC::Construct(void*),wingdi.cpp,match
+0x00479e4d,10,CDC::GetRuntimeClass() const,wingdi.cpp,match
+0x00479e57,10,CClientDC::GetRuntimeClass() const,wingdi.cpp,match
+0x00479e61,10,CWindowDC::GetRuntimeClass() const,wingdi.cpp,match
+0x00479e6b,10,CPaintDC::GetRuntimeClass() const,wingdi.cpp,match
+0x00479e75,100,CGdiObject::Construct(void*),wingdi.cpp,match
+0x00479eda,10,CGdiObject::GetRuntimeClass() const,wingdi.cpp,match
+0x00479ee4,10,CPen::GetRuntimeClass() const,wingdi.cpp,match
+0x00479eee,10,CBrush::GetRuntimeClass() const,wingdi.cpp,match
+0x00479ef8,10,CFont::GetRuntimeClass() const,wingdi.cpp,match
+0x00479f02,10,CBitmap::GetRuntimeClass() const,wingdi.cpp,match
+0x00479f0c,10,CPalette::GetRuntimeClass() const,wingdi.cpp,match
+0x00479f16,10,CRgn::GetRuntimeClass() const,wingdi.cpp,match
+0x00479f20,41,AfxThrowResourceException(),wingdi.cpp,match
+0x00479f49,41,AfxThrowUserException(),wingdi.cpp,match
+0x00479f72,333,static init of wingdi.cpp,wingdi.cpp,match
+0x0047a0bf,43,static exit of wingdi.cpp,wingdi.cpp,match
+0x0047a13e,22,CException::operator delete(void*),wingdi.cpp,match
+0x0047a154,57,CException::~CException(),wingdi.cpp,match
+0x0047a229,82,CPen::~CPen(),wingdi.cpp,match
+0x0047a2cb,82,CBrush::~CBrush(),wingdi.cpp,match
+0x0047a419,54,"CDC::GrayStringA(CBrush*,int(*)(HDC__*,long,int),long,int,int,int,int,int)",wingdi.cpp,match
+0x0047a44f,22,"CDC::PtVisible(int,int) const",wingdi.cpp,match
+0x0047a465,19,CDC::RectVisible(const tagRECT*) const,wingdi.cpp,match
+0x0047a4ed,64,CUserException::~CUserException(),wingdi.cpp,match
+0x0047a5d5,64,CResourceException::~CResourceException(),wingdi.cpp,match
+0x0047a615,28,"CDC::TextOutA(int,int,const char*,int)",wingdi.cpp,match
+0x0047a631,37,"CDC::ExtTextOutA(int,int,unsigned int,const tagRECT*,const char*,unsigned int,int*)",wingdi.cpp,match
+0x0047a656,73,"CDC::TabbedTextOutA(int,int,const char*,int,int,int*,int)",wingdi.cpp,match
+0x0047a69f,28,"CDC::DrawTextA(const char*,int,tagRECT*,unsigned int)",wingdi.cpp,match
+0x0047a6bb,28,"CDC::Escape(int,int,const char*,void*)",wingdi.cpp,match
+0x0047a6d8,194,CDC::DPtoHIMETRIC(tagSIZE*) const,wingdix.cpp,match
+0x0047a79a,194,CDC::HIMETRICtoDP(tagSIZE*) const,wingdix.cpp,match
+0x0047a85c,33,CDC::LPtoHIMETRIC(tagSIZE*) const,wingdix.cpp,match
+0x0047a87d,33,CDC::HIMETRICtoLP(tagSIZE*) const,wingdix.cpp,match
+0x0047a89e,153,CDC::GetHalftoneBrush(),wingdix.cpp,match
+0x0047a937,1428,"CDC::DrawDragRect(const tagRECT*,tagSIZE,const tagRECT*,tagSIZE,CBrush*,CBrush*)",wingdix.cpp,match
+0x0047aecb,45,"CDC::FillSolidRect(const tagRECT*,unsigned long)",wingdix.cpp,match
+0x0047aef8,105,"CDC::FillSolidRect(int,int,int,int,unsigned long)",wingdix.cpp,match
+0x0047af61,58,"CDC::Draw3dRect(const tagRECT*,unsigned long,unsigned long)",wingdix.cpp,match
+0x0047af9b,117,"CDC::Draw3dRect(int,int,int,int,unsigned long,unsigned long)",wingdix.cpp,match
+0x0047b010,92,CRect::NormalizeRect(),wingdix.cpp,match
+0x0047b06c,42,static init of wingdix.cpp,wingdix.cpp,match
+0x0047b096,18,static exit of wingdix.cpp,wingdix.cpp,match
+0x0047b0fc,66,CGdiObject::~CGdiObject(),wingdix.cpp,match
+0x0047b18e,82,CRgn::~CRgn(),wingdix.cpp,match
+0x0047b230,43,_AFX_WINGDIX_TERM::~_AFX_WINGDIX_TERM(),wingdix.cpp,match
+0x0047b25c,9,AfxLockTempMaps(),winhand.cpp,match
+0x0047b265,103,AfxUnlockTempMaps(),winhand.cpp,match
+0x0047b2cc,91,"CHandleMap::CHandleMap(CRuntimeClass*,unsigned int,int)",winhand.cpp,match
+0x0047b327,225,CHandleMap::FromHandle(void*),winhand.cpp,match
+0x0047b408,19,CHandleMap::RemoveHandle(void*),winhand.cpp,match
+0x0047b41b,201,CHandleMap::DeleteTemp(),winhand.cpp,match
+0x0047b4fc,16,CMenu::DeleteTempMap(),winmenu.cpp,match
+0x0047b50c,34,CMenu::FromHandle(HMENU__*),winmenu.cpp,match
+0x0047b52f,73,CMenu::Attach(HMENU__*),winmenu.cpp,match
+0x0047b578,54,CMenu::Detach(),winmenu.cpp,match
+0x0047b5ae,33,CMenu::DestroyMenu(),winmenu.cpp,match
+0x0047b5cf,5,CMenu::DrawItem(tagDRAWITEMSTRUCT*),winmenu.cpp,match
+0x0047b5d4,5,CMenu::MeasureItem(tagMEASUREITEMSTRUCT*),winmenu.cpp,match
+0x0047b5d9,100,CMenu::Construct(void*),winmenu.cpp,match
+0x0047b63e,10,CMenu::GetRuntimeClass() const,winmenu.cpp,match
+0x0047b648,19,static init of winmenu.cpp,winmenu.cpp,match
+0x0047b69f,5,CObject::Serialize(CArchive&),winmenu.cpp,match
+0x0047b6a4,5,CObject::AssertValid() const,winmenu.cpp,match
+0x0047b6a9,5,CObject::Dump(CDumpContext&) const,winmenu.cpp,match
+0x0047b6ae,14,CObject::operator delete(void*),winmenu.cpp,match
+0x0047b6bc,50,CObject::~CObject(),winmenu.cpp,match
+0x0047b73e,66,CMenu::~CMenu(),winmenu.cpp,match
+0x0047b794,62,CString::LoadStringA(unsigned int),winstr.cpp,match
+0x0047b7d2,48,"AfxLoadString(unsigned int,char*)",winstr.cpp,match
+0x0047b803,154,"AfxExtractSubString(CString&,const char*,int,char)",winstr.cpp,match
+0x0047b8a0,76,"afx_lstrcpyn(char*,const char*,int)",winutil.cpp,match
+0x0047b8ed,59,"AfxFindResource(HINSTANCE__*,const char*,const char*)",winutil.cpp,match
+0x0047b929,79,"_AfxIsComboBoxControl(HWND__*,unsigned int)",winutil.cpp,match
+0x0047b979,89,"AfxSetWindowText(HWND__*,const char*)",winutil.cpp,match
+0x0047b9d3,31,AfxDeleteObject(void**),winutil.cpp,match
+0x0047b9f3,138,AfxCancelModes(HWND__*),winutil.cpp,match
+0x0047ba7e,56,_AfxTlsAlloc(),winutil.cpp,match
+0x0047bab8,82,AfxOleOnReleaseAllObjects(),olelock.cpp,match
+0x0047bb0a,14,AfxOleCanExitApp(),olelock.cpp,match
+0x0047bb18,7,AfxOleLockApp(),olelock.cpp,match
+0x0047bb1f,14,AfxOleUnlockApp(),olelock.cpp,match
+0x0047bb2d,27,AfxOleSetUserCtrl(int),olelock.cpp,match
+0x0047bb49,6,AfxOleGetUserCtrl(),olelock.cpp,match

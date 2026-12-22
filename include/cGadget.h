@@ -1,0 +1,89 @@
+// cGadget: the base of every gadget. Class name, base classes and size (407) are facts: type record at 0x0045d26b.
+// Virtual functions in the order of the table at 0x00491e58; the number before the address is the place in the table.
+// guess: every field name and method name. A field or method called Unknown... stands at the offset or place in its name.
+#ifndef CGADGET_H
+#define CGADGET_H
+#include "cFrameSet.h"
+
+struct GadgetFile;                                  // guess: a gadget as it stands in a saved file
+
+struct GadgetSettings                               // guess: what the user can set. 264 bytes, copied as one block at 0x0041d282
+{
+    long fUnknown00;                                // 0x000
+    unsigned char fUnknown04[4];                    // 0x004
+    long fUnknown08[4];                             // 0x008
+    char fTexts[4][60];                             // 0x018
+};
+
+class cConnection;
+
+class cGadget
+{
+public:                                             // 0x000 is the pointer to the virtual table
+    long fType;                                     // 0x004 four letters, 'Addr'
+    long fId;                                       // 0x008
+    char fUnknown00c;                               // 0x00c
+    char fUnknown00d;                               // 0x00d
+    cConnection* fConnections;                      // 0x00e
+    unsigned short fConnectionCount;                // 0x012
+    cPoint fPos;                                    // 0x014
+    cRect fBounds;                                  // 0x018
+    cRect fUnknown020;                              // 0x020
+    short fNameId;                                  // 0x028
+    char fSent;                                     // 0x02a
+    long fUnknown02b;                               // 0x02b
+    long fUnknown02f;                               // 0x02f
+    char fUnknown033;                               // 0x033
+    char fUnknown034;                               // 0x034
+    GadgetSettings fSettings;                       // 0x035
+    char fUnknown13d;                               // 0x13d
+    char fState;                                    // 0x13e
+    char fUnknown13f;                               // 0x13f
+    char fError;                                    // 0x140
+    unsigned char fFrame;                           // 0x141
+    long fUnknown142;                               // 0x142
+    double fNumber;                                 // 0x146
+    char* fText;                                    // 0x14e
+    unsigned long fTime;                                // 0x152
+    double fLastInputs[8];                          // 0x156
+    char fUnknown196;                               // 0x196
+
+    cGadget();                                      // 0x0041d076
+    cGadget(GadgetFile* file);                      // 0x0041d166
+
+    virtual ~cGadget();                             //  0 0x0041d2bd
+    virtual void Draw(cGraphicPort* port, cRect* clip) = 0;     //  1 pure
+    virtual void Unknown02();                       //  2 0x0041d4b5 the arguments are not known yet
+    virtual void Redraw();                          //  3 0x0041e359
+    virtual void DrawError(cRect* clip, cGraphicPort* port);    //  4 0x0041ed9d
+    virtual void Unknown05();                       //  5 0x0041db67
+    virtual char Contains(cPoint p);                //  6 0x0041dac5
+    virtual void Reset();                           //  7 0x0041cef4
+    virtual void Unknown08();                       //  8 0x0041e50a
+    virtual char HasState();                        //  9 0x0041db1d
+    virtual char State();                           // 10 0x0041db24
+    virtual char HasNumber();                       // 11 0x0041db32
+    virtual double Number();                        // 12 0x0041db39
+    virtual char HasText();                         // 13 0x0041db47
+    virtual char* Text();                           // 14 0x0041db4e
+    virtual long FileSize();                        // 15 0x0041d4ab
+    virtual void Unknown16(void* p);                // 16 0x0041d396
+    virtual void Update();                          // 17 0x0041db18
+    virtual void Unknown18(void* p);                // 18 0x0041ea4d
+    virtual void Unknown19(void* p);                // 19 0x0041ea2e
+    virtual void Unknown20();                       // 20 0x0041eb73
+
+    void Init();                                    // 0x0041cf8a
+    long Id();                                      // 0x0041db5c
+    cRect* Bounds();                                // 0x0041e4bd
+    void ReadInputs();                              // 0x0041e4c8
+    void ClearSent(int n);                          // 0x0041e697
+    void LoadConnections(short resourceId);         // 0x0041db6c
+    double Input(int n);                            // 0x0041e56e
+    char InputDiffers(int n);                       // 0x0041e62a
+    char Send(int n);                               // 0x0041e6cf
+    char TakeInput(int n);                          // 0x0041e713
+    char TimeOver(unsigned long ticks);             // 0x0041e762
+};
+
+#endif
