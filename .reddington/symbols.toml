@@ -78,6 +78,10 @@ name = "@$xt$p6Record"
 address = "0x00439944"
 
 [[symbol]]
+name = "@$xt$p7Element"
+address = "0x0045df62"
+
+[[symbol]]
 name = "@$xt$p7Failure"
 address = "0x0046101c"
 
@@ -86,8 +90,16 @@ name = "@$xt$p8Failure2"
 address = "0x0046b2d1"
 
 [[symbol]]
+name = "@$xt$p8Fragment"
+address = "0x0046036c"
+
+[[symbol]]
 name = "@$xt$p8Releaser"
 address = "0x0047b4e4"
+
+[[symbol]]
+name = "@Base@$bdtr$qv"
+address = "0x0046ca1d"
 
 [[symbol]]
 name = "@Box@$bctr$qiiii"
@@ -118,6 +130,14 @@ name = "@Handle@$bctr$qi"
 address = "0x00469a42"
 
 [[symbol]]
+name = "@HandleBase@close$qv"
+address = "0x00479be9"
+
+[[symbol]]
+name = "@HandleMid@3"
+address = "0x004a07fc"
+
+[[symbol]]
 name = "@Helper@$bctr$qpxc"
 address = "0x0046c0e5"
 
@@ -142,6 +162,10 @@ name = "@Key@$bdtr$qv"
 address = "0x0043af27"
 
 [[symbol]]
+name = "@List@$bdtr$qv"
+address = "0x0046b412"
+
+[[symbol]]
 name = "@Local@$bctr$qii"
 address = "0x00466afe"
 
@@ -164,6 +188,10 @@ address = "0x00422940"
 [[symbol]]
 name = "@Tab@$bctr$qs"
 address = "0x00422940"
+
+[[symbol]]
+name = "@Window@3"
+address = "0x0049c6e0"
 
 [[symbol]]
 name = "@_ThrowException$qpvt1t1t1uiuiuipuc"
@@ -192,6 +220,14 @@ address = "0x00484895"
 [[symbol]]
 name = "GetMenu"
 address = "0x00484cc7"
+
+[[symbol]]
+name = "GlobalDeleteAtom"
+address = "0x0048485f"
+
+[[symbol]]
+name = "GlobalFree"
+address = "0x00484937"
 
 [[symbol]]
 name = "GlobalLock"
