@@ -16,13 +16,6 @@ gap = 14124
 symbol = "fn_0041f194"
 
 [[function]]
-name = "ww_00430f63"
-source = "src/ww_00430f63.cpp"
-address = "0x00430f63"
-gap = 4806
-symbol = "fn_00430f63"
-
-[[function]]
 name = "ww_00479f20"
 source = "src/ww_00479f20.cpp"
 address = "0x00479f20"
@@ -1990,13 +1983,6 @@ gap = 293
 symbol = "fn_00469c56"
 
 [[function]]
-name = "ww_004371ba"
-source = "src/ww_004371ba.cpp"
-address = "0x004371ba"
-gap = 286
-symbol = "fn_004371ba"
-
-[[function]]
 name = "ww_004608a3"
 source = "src/ww_004608a3.cpp"
 address = "0x004608a3"
@@ -2977,13 +2963,6 @@ gap = 124
 symbol = "fn_00415208"
 
 [[function]]
-name = "ww_00430ee7"
-source = "src/ww_00430ee7.cpp"
-address = "0x00430ee7"
-gap = 124
-symbol = "fn_00430ee7"
-
-[[function]]
 name = "ww_00423dc4"
 source = "src/ww_00423dc4.cpp"
 address = "0x00423dc4"
@@ -3019,41 +2998,6 @@ gap = 120
 symbol = "fn_004199e1"
 
 [[function]]
-name = "ww_00437117"
-source = "src/ww_00437117.cpp"
-address = "0x00437117"
-gap = 120
-symbol = "fn_00437117"
-
-[[function]]
-name = "ww_00424a12"
-source = "src/ww_00424a12.cpp"
-address = "0x00424a12"
-gap = 119
-symbol = "fn_00424a12"
-
-[[function]]
-name = "ww_00430e70"
-source = "src/ww_00430e70.cpp"
-address = "0x00430e70"
-gap = 119
-symbol = "fn_00430e70"
-
-[[function]]
-name = "ww_0041cef4"
-source = "src/ww_0041cef4.cpp"
-address = "0x0041cef4"
-gap = 118
-symbol = "fn_0041cef4"
-
-[[function]]
-name = "ww_0042dd17"
-source = "src/ww_0042dd17.cpp"
-address = "0x0042dd17"
-gap = 117
-symbol = "fn_0042dd17"
-
-[[function]]
 name = "ww_00439ee3"
 source = "src/ww_00439ee3.cpp"
 address = "0x00439ee3"
@@ -3068,13 +3012,6 @@ gap = 116
 symbol = "fn_00415008"
 
 [[function]]
-name = "ww_004116bb"
-source = "src/ww_004116bb.cpp"
-address = "0x004116bb"
-gap = 115
-symbol = "fn_004116bb"
-
-[[function]]
 name = "ww_0042f14d"
 source = "src/ww_0042f14d.cpp"
 address = "0x0042f14d"
@@ -3087,13 +3024,6 @@ source = "src/ww_00466bef.cpp"
 address = "0x00466bef"
 gap = 115
 symbol = "fn_00466bef"
-
-[[function]]
-name = "ww_00419ba9"
-source = "src/ww_00419ba9.cpp"
-address = "0x00419ba9"
-gap = 113
-symbol = "fn_00419ba9"
 
 [[function]]
 name = "ww_0047805a"
@@ -3152,53 +3082,11 @@ gap = 106
 symbol = "fn_0045a30d"
 
 [[function]]
-name = "ww_0043d1a0"
-source = "src/ww_0043d1a0.cpp"
-address = "0x0043d1a0"
-gap = 105
-symbol = "fn_0043d1a0"
-
-[[function]]
-name = "ww_0043c0d4"
-source = "src/ww_0043c0d4.cpp"
-address = "0x0043c0d4"
-gap = 104
-symbol = "fn_0043c0d4"
-
-[[function]]
 name = "ww_0042dcb0"
 source = "src/ww_0042dcb0.cpp"
 address = "0x0042dcb0"
 gap = 103
 symbol = "fn_0042dcb0"
-
-[[function]]
-name = "ww_0043a9d2"
-source = "src/ww_0043a9d2.cpp"
-address = "0x0043a9d2"
-gap = 102
-symbol = "fn_0043a9d2"
-
-[[function]]
-name = "ww_0043a424"
-source = "src/ww_0043a424.cpp"
-address = "0x0043a424"
-gap = 101
-symbol = "fn_0043a424"
-
-[[function]]
-name = "ww_0041e50a"
-source = "src/ww_0041e50a.cpp"
-address = "0x0041e50a"
-gap = 100
-symbol = "fn_0041e50a"
-
-[[function]]
-name = "ww_0043f559"
-source = "src/ww_0043f559.cpp"
-address = "0x0043f559"
-gap = 95
-symbol = "fn_0043f559"
 
 [[function]]
 name = "ww_00434794"
@@ -3208,25 +3096,11 @@ gap = 91
 symbol = "fn_00434794"
 
 [[function]]
-name = "ww_00419a59"
-source = "src/ww_00419a59.cpp"
-address = "0x00419a59"
-gap = 88
-symbol = "fn_00419a59"
-
-[[function]]
 name = "ww_0043469e"
 source = "src/ww_0043469e.cpp"
 address = "0x0043469e"
 gap = 85
 symbol = "fn_0043469e"
-
-[[function]]
-name = "ww_0043e76c"
-source = "src/ww_0043e76c.cpp"
-address = "0x0043e76c"
-gap = 85
-symbol = "fn_0043e76c"
 
 [[function]]
 name = "ww_00469f76"
@@ -3243,25 +3117,11 @@ gap = 80
 symbol = "fn_004606ac"
 
 [[function]]
-name = "ww_00419ecc"
-source = "src/ww_00419ecc.cpp"
-address = "0x00419ecc"
-gap = 77
-symbol = "fn_00419ecc"
-
-[[function]]
 name = "ww_00439e3d"
 source = "src/ww_00439e3d.cpp"
 address = "0x00439e3d"
 gap = 75
 symbol = "fn_00439e3d"
-
-[[function]]
-name = "ww_0042dd8c"
-source = "src/ww_0042dd8c.cpp"
-address = "0x0042dd8c"
-gap = 72
-symbol = "fn_0042dd8c"
 
 [[function]]
 name = "ww_0044083d"

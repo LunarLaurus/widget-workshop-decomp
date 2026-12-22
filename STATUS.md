@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 717, 54,355 bytes of at most 441,168 (12.32 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 737, 56,329 bytes of at most 441,168 (12.77 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -181,6 +181,11 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   `Spl1`, `Spl2`, `Spl3` and `Comp` classes. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 34, and the gate over all 717
   functions gives 2509 resolved references, 0 masked. About 60 candidates under 125 bytes remain, most with floating point, exception frames or
   inline-assembly-like bodies.
+- 20 more functions, including two that had been open since the first week: `0x0041cef4` (118 B) and `0x0041e50a` (100 B). The pair of
+  adjacent zero stores that no source form explained is one `double` member (`xor edx,edx` then two stores, no reload), and in `0x0041e50a` the
+  slots are doubles filled with one constant. `0x00419a59` (a number parser storing a zero or an int converted to a double) fell to the same
+  insight. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 20, and the gate over all 737 functions gives 2581 resolved references,
+  0 masked. `0x0044ae04` is probably the same trick and is next.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
