@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 188, 4,787 bytes of at most 441,168 (1.09 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 219, 6,547 bytes of at most 441,168 (1.48 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -26,6 +26,12 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   Reddington worker image on a fleet host, under Wine: the sources were written with only `flags=-3`, the host's `flags` generator tried the
   switch sets, and `-3 -r-` and `-3 -O1 -r-` both matched each one (the shorter set is recorded). `try_func.py` here prints
   `SAME-SHAPE ... similarity 100.0%` for each under `-3 -r-`, and the gate over all 188 gives 226 resolved references, 0 masked.
+- 31 more (1,760 bytes) were written by a second agent through the same pipeline, from instruction-shape clusters of the remaining open
+  functions: 19 constructors of 75 bytes (`-3 -r-`; plain `-3` gives 65), four 10-byte functions that return the address of a run-time class
+  record, four 35 to 37 byte wrappers around one callee hub, and four callee hubs (a rectangle setter called from 65 places, a destructor,
+  a pointer dereference, a 43-byte function). `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 31, and the gate over all 219
+  gives 340 resolved references, 0 masked. For four wrappers the size counted here (35 or 37) is one more than `try_func.py` reports
+  (34 or 36) because the gate also compares one alignment byte after the `ret`.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -47,7 +53,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 118 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 109 of them still open).
 
 ## Next
 
