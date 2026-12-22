@@ -8,9 +8,12 @@ Matched functions: 130, 2,247 bytes of at most 441,168 (0.51 percent). Each one 
 C++ 4.5, and the lead re-ran all 130 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
-- Switches: 102 build with `-3`, 20 need `-3 -r-` and 8 need `-3 -O1`. Whether one project-wide set explains them is open.
-- 63 of the 130 call a function or use a global. `SAME-SHAPE` does not check those targets; they are named by address in
-  each file's `refs:` comment. The x86 gate in Reddington, run with a symbol map, will check them.
+- Switches: a sweep of six sets over all 130 (`docs/TOOLCHAIN.md`) shows `-3 -r-` reproduces 122 and `-3 -O1 -r-` reproduces 129.
+  No single set reproduces all 130, so the build probably mixes optimisation by module. Each file records the set it was
+  verified with.
+- 63 of the 130 call a function or use a global. `SAME-SHAPE` does not check those targets, but an x86 gate under development
+  does: every extern is named after its address (`fn_0043f799`, `g_00494af4`), and the gate required each reference in all 130
+  to resolve to that address in the original bytes, with no byte masked. All 130 passed (63 with resolved references).
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
