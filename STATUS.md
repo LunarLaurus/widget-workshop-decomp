@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 794, 64,698 bytes of at most 441,168 (14.67 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 803, 66,931 bytes of at most 441,168 (15.17 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -202,6 +202,8 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   local in `ebx` under `-r-`), `0x0043e5ba` (the original ends in the loop `jmp` with no final epilogue), `0x00417092` (a 0x1f-byte area at `-0x23`),
   `0x0043c942` (Point temporary slot order). Skipped for now: `0x0043e88c` (frameless with `esp` addressing), `0x00474fa3` and `0x00416269`
   (exception frames needing a try/catch form).
+- 9 more functions staged after the 22. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 9, and the gate over all 803 functions gives
+  3011 resolved references, 0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
