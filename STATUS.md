@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 463, 32,499 bytes of at most 441,168 (7.37 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 465, 32,774 bytes of at most 441,168 (7.43 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -120,6 +120,12 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   `SAME-SHAPE ... similarity 100.0%` for both. The exception-frame class has 64 solved in all; about 24 remain: nine members (five
   destructors and four constructors) that need the gate to select the object's only code function, one whose frame is one word too large
   (`0x45d56a`), one with stores through a cached register, and eleven large GDI-heavy bodies of 263 to 1,062 bytes.
+- 2 real destructors (275 bytes: `Owner::~Owner()` of 132 bytes and `Holder::~Holder()` of 143 bytes) are the first member functions. The compiler
+  names a destructor `@Owner@$bdtr$qv`, which an address-spelled list symbol cannot match, so the gate (Reddington PR 36) takes the object's only
+  code function when the list symbol is `fn_XXXXXXXX` and absent, and `tools/symbols_list.py` follows the same rule. A free function that imitates a
+  destructor compiles to the right code but fails the exception-table check, because a real destructor's table has a `this` entry. `try_func.py`
+  prints `SAME-SHAPE ... similarity 100.0%` for both (given the mangled names); the gate over all 465 functions with the 51-name map gives
+  1,634 resolved references, 0 masked. Seven member functions remain open.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
