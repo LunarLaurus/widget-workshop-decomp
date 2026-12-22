@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 461, 31,948 bytes of at most 441,168 (7.24 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 463, 32,499 bytes of at most 441,168 (7.37 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -114,6 +114,12 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   with it gives 1,606 resolved references, 0 masked, 77 exception tables compared by content. `try_func.py` prints `SAME-SHAPE ...
   similarity 100.0%` for all 6. The open list carries the gap, so a header must carry the real size, measured to the first `ret`.
   About 28 exception-frame functions stay open, among them members (constructors and destructors) the gate cannot yet select.
+- 2 more (551 bytes): a doubly linked list node removal that deletes when it owns the node (276 B), and a window creation function (275 B:
+  a `GetMenu` import thunk, callee-popping helpers declared `__stdcall`, a class record passed by address). The map is now 48 names; the gate over
+  all 463 functions with it gives 1,621 resolved references, 0 masked, 79 exception tables compared by content. `try_func.py` prints
+  `SAME-SHAPE ... similarity 100.0%` for both. The exception-frame class has 64 solved in all; about 24 remain: nine members (five
+  destructors and four constructors) that need the gate to select the object's only code function, one whose frame is one word too large
+  (`0x45d56a`), one with stores through a cached register, and eleven large GDI-heavy bodies of 263 to 1,062 bytes.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
