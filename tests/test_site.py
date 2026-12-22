@@ -178,8 +178,10 @@ class Report(Case):
 
     def test_history_counts_the_matches_of_each_commit(self):
         def git(*args):
-            subprocess.run(["git", "-C", str(self.d), "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
-                           check=True, capture_output=True)
+            # An empty hook folder: a machine-wide core.hooksPath would otherwise run its hooks in this throwaway repository.
+            no_hooks = self.d / "no-hooks"
+            subprocess.run(["git", "-C", str(self.d), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                            "-c", f"core.hooksPath={no_hooks}", *args], check=True, capture_output=True)
 
         git("init", "-q")
         git("add", "src")
