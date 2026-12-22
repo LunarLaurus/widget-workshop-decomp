@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 426, 25,046 bytes of at most 441,168 (5.68 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 444, 28,511 bytes of at most 441,168 (6.46 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -96,6 +96,13 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   One byte store needed `p->b13e = p->b39 ? 1 : 0`, and one function needed an unused local whose inline constructor clears two shorts.
   `0x44ae04` stays open (the original stores two zeros through one cached register and one `xor edx,edx`; every form reloads). 59
   open functions still begin with an exception-frame prologue.
+- 18 more exception-frame functions: guarded `new Tab(id)` families with registrations, loops, a memset and virtual calls; three functions
+  returning a 12-byte helper by value (an inline `safeLength` wrapper is needed for the temporary); two that `throw new Failure(...)` (a
+  three-class chain Root, ErrorBase, Failure, so the destructor counter drops by 3); and the close function of a stream. The symbol map is
+  now 23 names (array `new`, vtables, a copy constructor, the throw helper, more type descriptors), and the gate over all 444 functions with
+  it gives 1,451 resolved references, 0 masked, 60 exception tables checked by content. A name used for two classes shows up as a conflict in
+  the map tool, so class names in the sources must be unique per class. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 18.
+  Real destructors (a member function whose exception table holds a `this` entry) cannot be selected by the gate yet; they are not done.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
