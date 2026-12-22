@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 444, 28,511 bytes of at most 441,168 (6.46 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 455, 30,873 bytes of at most 441,168 (7.00 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -103,6 +103,11 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   it gives 1,451 resolved references, 0 masked, 60 exception tables checked by content. A name used for two classes shows up as a conflict in
   the map tool, so class names in the sources must be unique per class. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 18.
   Real destructors (a member function whose exception table holds a `this` entry) cannot be selected by the gate yet; they are not done.
+- 11 more exception-frame functions: list remove and clear functions with a key class that has a two-level destructor chain, a channel
+  switch, a `DuplicateHandle` wrapper (three Win32 import thunks declared `extern "C" __stdcall`), and objects with two tables. The map is now
+  36 names and the gate over all 455 functions with it gives 1,573 resolved references, 0 masked, 71 exception tables compared by content.
+  `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 11. About 30 exception-frame functions remain open (272 to 2,673 bytes), two of
+  them real destructors that need the gate to select the object's only code function.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 

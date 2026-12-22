@@ -79,6 +79,13 @@ the bytes.
   the gate takes it with `--symbols` and compares the exception table by content. A class constructor must be declared with the same
   spelling in every source that calls it.
 
+- A local with an inline constructor that sets two shorts reproduces the `mov word [ebp-x],0` pairs. An inline wrapper with
+  `if (p == 0) return 0;` reproduces the temp copy and the inverted branch. `__stdcall` is needed for callees that pop their own
+  argument. Temp slots follow declaration order, so declare the locals at the top of the function in the original order.
+- A class used by `delete` needs the same number of destructible levels as the original (the counter drops by that many), so add base
+  classes. Class names must be unique per class across sources, or the symbol map reports a conflict.
+- Win32 imports in the thunk region are declared `extern "C" __stdcall` in the source.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in

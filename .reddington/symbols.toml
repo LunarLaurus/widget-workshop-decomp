@@ -10,8 +10,16 @@ name = "@$bnwa$qui"
 address = "0x004829b0"
 
 [[symbol]]
+name = "@$xt$5Local"
+address = "0x004709aa"
+
+[[symbol]]
 name = "@$xt$6Helper"
 address = "0x004781df"
+
+[[symbol]]
+name = "@$xt$p3Key"
+address = "0x00427c5f"
 
 [[symbol]]
 name = "@$xt$p3Tab"
@@ -22,8 +30,20 @@ name = "@$xt$p4Node"
 address = "0x0043ca7f"
 
 [[symbol]]
+name = "@$xt$p5Entry"
+address = "0x0047b4e4"
+
+[[symbol]]
+name = "@$xt$p6Handle"
+address = "0x0046a350"
+
+[[symbol]]
 name = "@$xt$p6Helper"
 address = "0x0046c7c1"
+
+[[symbol]]
+name = "@$xt$p6Record"
+address = "0x00439944"
 
 [[symbol]]
 name = "@$xt$p7Failure"
@@ -54,6 +74,10 @@ name = "@Failure@3"
 address = "0x0049ccac"
 
 [[symbol]]
+name = "@Handle@$bctr$qi"
+address = "0x00469a42"
+
+[[symbol]]
 name = "@Helper@$bctr$qrx6Helper"
 address = "0x0046bfec"
 
@@ -70,11 +94,27 @@ name = "@Helper@make$qiiii"
 address = "0x0046c2b7"
 
 [[symbol]]
+name = "@Key@$bdtr$qv"
+address = "0x0043af27"
+
+[[symbol]]
+name = "@Local@$bctr$qii"
+address = "0x00466afe"
+
+[[symbol]]
+name = "@Local@$bdtr$qv"
+address = "0x004668fb"
+
+[[symbol]]
 name = "@Node@$bctr$qi"
 address = "0x00411888"
 
 [[symbol]]
 name = "@Tab@$bctr$qi"
+address = "0x00422940"
+
+[[symbol]]
+name = "@Tab@$bctr$qs"
 address = "0x00422940"
 
 [[symbol]]
@@ -88,6 +128,18 @@ address = "0x0047dbc4"
 [[symbol]]
 name = "@__InitExceptBlock"
 address = "0x0047dacc"
+
+[[symbol]]
+name = "DuplicateHandle"
+address = "0x004848e3"
+
+[[symbol]]
+name = "GetCurrentProcess"
+address = "0x00484931"
+
+[[symbol]]
+name = "GetLastError"
+address = "0x00484895"
 
 [[symbol]]
 name = "__DestructorCountPtr"
