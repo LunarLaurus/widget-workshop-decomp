@@ -26,12 +26,28 @@ name = "@$xt$p3Tab"
 address = "0x0045d20b"
 
 [[symbol]]
+name = "@$xt$p4Copy"
+address = "0x00470b1d"
+
+[[symbol]]
+name = "@$xt$p4Link"
+address = "0x00436484"
+
+[[symbol]]
 name = "@$xt$p4Node"
+address = "0x0043ca7f"
+
+[[symbol]]
+name = "@$xt$p4Slot"
 address = "0x0043ca7f"
 
 [[symbol]]
 name = "@$xt$p5Entry"
 address = "0x0047b4e4"
+
+[[symbol]]
+name = "@$xt$p5Event"
+address = "0x0041cd06"
 
 [[symbol]]
 name = "@$xt$p6Handle"
@@ -62,8 +78,16 @@ name = "@Box@$bctr$qiiii"
 address = "0x0041195a"
 
 [[symbol]]
+name = "@Copy@$bctr$qi"
+address = "0x004672ca"
+
+[[symbol]]
 name = "@ErrorBase@$bctr$qv"
 address = "0x004695bc"
+
+[[symbol]]
+name = "@Event@$bctr$qis"
+address = "0x00417ca0"
 
 [[symbol]]
 name = "@Failure2@3"
@@ -76,6 +100,10 @@ address = "0x0049ccac"
 [[symbol]]
 name = "@Handle@$bctr$qi"
 address = "0x00469a42"
+
+[[symbol]]
+name = "@Helper@$bctr$qpxc"
+address = "0x0046c0e5"
 
 [[symbol]]
 name = "@Helper@$bctr$qrx6Helper"
@@ -107,6 +135,10 @@ address = "0x004668fb"
 
 [[symbol]]
 name = "@Node@$bctr$qi"
+address = "0x00411888"
+
+[[symbol]]
+name = "@Slot@$bctr$qp5Event"
 address = "0x00411888"
 
 [[symbol]]
@@ -142,5 +174,13 @@ name = "GetLastError"
 address = "0x00484895"
 
 [[symbol]]
+name = "GlobalLock"
+address = "0x0048492b"
+
+[[symbol]]
 name = "__DestructorCountPtr"
 address = "0x004a4330"
+
+[[symbol]]
+name = "lstrcmpiA"
+address = "0x00484871"

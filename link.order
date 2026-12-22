@@ -1,6 +1,7 @@
 ## The original's module order: one module per line, in ascending order of the first function address.
 ## Written by tools/derive_link_order.py from the `// 0xVA STATE` headers in src/. Do not edit by hand.
 ww_004109a9.cpp                                          # 0x004109a9
+ww_00410b5b.cpp                                          # 0x00410b5b
 ww_004113dc.cpp                                          # 0x004113dc
 ww_004114da.cpp                                          # 0x004114da
 ww_004114eb.cpp                                          # 0x004114eb
@@ -49,6 +50,7 @@ ww_00417ca0.cpp                                          # 0x00417ca0
 ww_00417dc3.cpp                                          # 0x00417dc3
 ww_00417de0.cpp                                          # 0x00417de0
 ww_00419e18.cpp                                          # 0x00419e18
+ww_00419f19.cpp                                          # 0x00419f19
 ww_0041a0b2.cpp                                          # 0x0041a0b2
 ww_0041a396.cpp                                          # 0x0041a396
 ww_0041a3ec.cpp                                          # 0x0041a3ec
@@ -113,6 +115,7 @@ ww_004338dc.cpp                                          # 0x004338dc
 ww_00435782.cpp                                          # 0x00435782
 ww_0043578c.cpp                                          # 0x0043578c
 ww_00435c93.cpp                                          # 0x00435c93
+ww_0043604e.cpp                                          # 0x0043604e
 ww_004361a2.cpp                                          # 0x004361a2
 ww_00436dd4.cpp                                          # 0x00436dd4
 ww_0043746e.cpp                                          # 0x0043746e
@@ -336,12 +339,15 @@ ww_004667c4.cpp                                          # 0x004667c4
 ww_004668fb.cpp                                          # 0x004668fb
 ww_00466afe.cpp                                          # 0x00466afe
 ww_00466ce0.cpp                                          # 0x00466ce0
+ww_0046730a.cpp                                          # 0x0046730a
+ww_004675d3.cpp                                          # 0x004675d3
 ww_00467807.cpp                                          # 0x00467807
 ww_00468137.cpp                                          # 0x00468137
 ww_00468784.cpp                                          # 0x00468784
 ww_0046908f.cpp                                          # 0x0046908f
 ww_004690a7.cpp                                          # 0x004690a7
 ww_004690b5.cpp                                          # 0x004690b5
+ww_004690c2.cpp                                          # 0x004690c2
 ww_004695bc.cpp                                          # 0x004695bc
 ww_00469753.cpp                                          # 0x00469753
 ww_0046975d.cpp                                          # 0x0046975d
