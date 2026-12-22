@@ -519,11 +519,15 @@ def _object_for(source: Source, args: argparse.Namespace, work: Path) -> bytes:
         except OSError as err:
             raise ToolError(f"no object {path.name}: {err.strerror}") from err
     obj_path = work / f"{source.path.stem}.obj"
-    command = compile_command(args.compiler.as_posix(), source.flags, source.path.as_posix(), obj_path.as_posix(), args.runner)
+    command = compile_command(
+        args.compiler.resolve().as_posix(), source.flags, source.path.resolve().as_posix(), obj_path.as_posix(), args.runner
+    )
     done = subprocess.run(command, capture_output=True, text=True, cwd=work, check=False)
     if done.returncode != 0 or not obj_path.exists():
-        first = (done.stdout + done.stderr).strip().splitlines()[:1]
-        raise ToolError("the compiler failed: " + (first[0] if first else f"status {done.returncode}"))
+        lines = (done.stdout + done.stderr).strip().splitlines()
+        errors = [line for line in lines if line.startswith(("Error", "Fatal"))]
+        shown = (errors or lines[1:2] or lines[:1] or [f"status {done.returncode}"])[0]
+        raise ToolError("the compiler failed: " + shown)
     return obj_path.read_bytes()
 
 
