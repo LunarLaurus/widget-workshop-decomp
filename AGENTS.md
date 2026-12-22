@@ -31,8 +31,11 @@ The Python that runs kit tools needs `capstone`: use `.venv/bin/python -I`.
 
 Needed: address, size, compiler command and switches.
 
-1. Read only that function:
-   `objdump -d -M intel --start-address=ADDR --stop-address=END orig/WIDGET.EXE`
+1. Read only that function, with any one of these tools. They give the same instructions:
+   `python3 -I tools/disasm.py ADDR SIZE` (picks GNU `objdump`, then `llvm-objdump`, then capstone, whichever is installed),
+   GNU: `objdump -d -M intel --start-address=ADDR --stop-address=END orig/WIDGET.EXE`,
+   LLVM: `llvm-objdump -d --x86-asm-syntax=intel --start-address=ADDR --stop-address=END orig/WIDGET.EXE`.
+   Never commit the output.
 2. Search `src/`, `include/` and `STATUS.md` for the addresses, offsets and strings it uses. Reuse known types.
 3. Write plain C++ of the time. No inline assembly, byte arrays, fixed addresses or casts that exist only to force bytes.
 4. Compare:
