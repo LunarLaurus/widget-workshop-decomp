@@ -111,6 +111,12 @@ the bytes.
   `char isEmpty() { if (!(right - left > 0 && bottom - top > 0)) return 1; return 0; }`, and call it directly as `if (r.isEmpty())`.
   The `||` form, a ternary, a named local, `1 - x`, `x ^ 1` and `register char` all give a stack slot or different code.
 
+- A `for` loop whose body has no `break` does come out as `jmp test ... test at the bottom`; the top-tested shape in a loop that has
+  breaks comes from the breaks. An unused declared local keeps its frame slot only when it is initialised (`int unusedLocal = 0;` reproduced
+  an extra `push ecx`). In a predicate returning a double, `x ? 1.0 : 0.0` against `x == 0 ? 0.0 : 1.0` decides the `jne`/`je` layout. A
+  `__stdcall` callee needs the keyword or a spurious `add esp` appears. `out->a = out->b = 0` reproduces a shared `edx` store with an `eax`
+  reload. A frameless `-3 -O1` function also needs `-r-`.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
