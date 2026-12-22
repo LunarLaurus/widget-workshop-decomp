@@ -42,6 +42,10 @@ name = "@$xt$p4Slot"
 address = "0x0043ca7f"
 
 [[symbol]]
+name = "@$xt$p5Chain"
+address = "0x00436484"
+
+[[symbol]]
 name = "@$xt$p5Entry"
 address = "0x0047b4e4"
 
@@ -172,6 +176,10 @@ address = "0x00484931"
 [[symbol]]
 name = "GetLastError"
 address = "0x00484895"
+
+[[symbol]]
+name = "GetMenu"
+address = "0x00484cc7"
 
 [[symbol]]
 name = "GlobalLock"
