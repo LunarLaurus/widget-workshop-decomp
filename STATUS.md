@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 280, 9,597 bytes of at most 441,168 (2.18 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 299, 11,064 bytes of at most 441,168 (2.51 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -44,6 +44,14 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   The 47-byte and 33-byte ones were rewritten from earlier near misses (a `(char)` cast of the comparison; a `__stdcall` second call with an
   early return). `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for each, and the gate over all 280 gives 566 resolved references,
   0 masked. The host run also re-found 26 functions the first agent had written natively, which is independent confirmation.
+- 19 more (1,467 bytes) from the second agent: four constructors of 135 bytes that read a record and struct-copy it, per-thread handle-map
+  attach and detach functions (offsets 0x18, 0x5c, 0xa0, 0xe4 of the record `fn_0045d56a` returns, which look like MFC-style handle maps),
+  and hubs and singles (a list walk with 15 callers, a null check with an error report, a packed table entry flag). Source-form lessons:
+  a callee in the import-thunk region is `__stdcall` (otherwise the compiler adds a `pop ecx` the original lacks); `ret N` means
+  `__stdcall` on the function itself; `-r-` is needed whenever a value sits in a local across a call. `try_func.py` prints
+  `SAME-SHAPE ... similarity 100.0%` for all 19, and the gate over all 299 gives 625 resolved references, 0 masked. Families that use
+  C++ exception frames (about 25 functions that call `new` through `__InitExceptBlockLDTC`) need the real class constructors by name, which
+  the address-named gate cannot resolve; they are not done.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -65,7 +73,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 98 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 91 of them still open).
 
 ## Next
 
