@@ -90,6 +90,10 @@ name = "@$xt$p6Record"
 address = "0x00439944"
 
 [[symbol]]
+name = "@$xt$p6Source"
+address = "0x00470b1d"
+
+[[symbol]]
 name = "@$xt$p7Element"
 address = "0x0045df62"
 
@@ -104,6 +108,14 @@ address = "0x0046b2d1"
 [[symbol]]
 name = "@$xt$p8Fragment"
 address = "0x0046036c"
+
+[[symbol]]
+name = "@$xt$p8PolyItem"
+address = "0x0043cae6"
+
+[[symbol]]
+name = "@$xt$p8PolyNode"
+address = "0x0043ca7f"
 
 [[symbol]]
 name = "@$xt$p8Releaser"
@@ -234,6 +246,14 @@ name = "@Picker@$bdtr$qv"
 address = "0x004668fb"
 
 [[symbol]]
+name = "@PolyItemBase@$bctr$qp5Pointp3Win"
+address = "0x0043cb40"
+
+[[symbol]]
+name = "@PolyNodeBase@$bctr$qp8PolyItem"
+address = "0x00411888"
+
+[[symbol]]
 name = "@Slot@$bctr$qp5Event"
 address = "0x00411888"
 
@@ -270,6 +290,10 @@ name = "CreatePatternBrush"
 address = "0x00484e05"
 
 [[symbol]]
+name = "DeleteDC"
+address = "0x00484de1"
+
+[[symbol]]
 name = "DuplicateHandle"
 address = "0x004848e3"
 
@@ -300,6 +324,10 @@ address = "0x0048492b"
 [[symbol]]
 name = "__DestructorCountPtr"
 address = "0x004a4330"
+
+[[symbol]]
+name = "__ftol"
+address = "0x00480ec4"
 
 [[symbol]]
 name = "lstrcmpiA"

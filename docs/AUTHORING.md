@@ -99,6 +99,14 @@ the bytes.
   direct one, do not override the function in the local's class. A constructor and destructor pair needs the class to declare its
   destructor (`~View();`) or the final `inc [count]` is missing.
 
+- A `new T(args)` followed by `dec [counter]` is an inline derived constructor `struct T : TBase { T(args) : TBase(args) { --*g_004a4330; } };`
+  with the base constructor out of line. An inline constructor spills its pointer parameters unless they are references to lvalues
+  (`Win*& w`); for the function's own pointer parameter that means writing a plain function, not a member.
+- `Point& rp = *f(x); p = rp;` gives the spill and reload of a returned pointer; `Point t = f(x); p = t;` gives the direct struct-return
+  copy. `(short)(double_expr)` calls `__ftol` by itself (do not declare it). Float literals (`2.0f`, `-1.0f`) land as constants after the
+  function and count in the gate's header size, which is why `try_func.py` (it stops at the `ret`) reports a smaller size.
+- Locals declared at their point of use take slots in textual order; reusing an existing local for `item = new ...` matters for the frame.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
