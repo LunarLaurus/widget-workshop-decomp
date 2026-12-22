@@ -1082,6 +1082,37 @@ class SymbolsList(unittest.TestCase):
         )
         self.assertEqual(self.tool.compile_command("/c", "-3", "a.cpp", "a.obj", "wine")[:2], ["wine", "/c/BIN/BCC32.EXE"])
 
+    def test_the_compiler_runs_on_an_absolute_source_and_reports_its_first_error(self):
+        import argparse
+        from unittest import mock
+
+        self.source()
+        source = self.tool.Source(pathlib.Path("src") / "ww_00401000.cpp", 0x401000, "-3", None)  # relative, as --src src gives
+        args = argparse.Namespace(objects=None, compiler=pathlib.Path("C:/BC45"), runner="native")
+        calls = []
+
+        def fake(command, **kwargs):
+            calls.append((command, kwargs))
+            obj = pathlib.Path(next(c[2:] for c in command if c.startswith("-o")))
+            obj.write_bytes(b"obj")
+            return subprocess.CompletedProcess(command, 0, "", "")
+
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(self.tool.subprocess, "run", fake):
+            self.assertEqual(self.tool._object_for(source, args, pathlib.Path(work)), b"obj")
+        command, kwargs = calls[0]
+        self.assertTrue(pathlib.Path(command[-1]).is_absolute(), command)
+        self.assertEqual(command[-1], pathlib.Path("src/ww_00401000.cpp").resolve().as_posix())
+
+        def failing(command, **kwargs):
+            text = "Borland C++ 4.52 for Win32\nError src.cpp 3: Undefined symbol 'x' in function main\n"
+            return subprocess.CompletedProcess(command, 1, text, "")
+
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(self.tool.subprocess, "run", failing):
+            with self.assertRaises(self.tool.ToolError) as raised:
+                self.tool._object_for(source, args, pathlib.Path(work))
+        self.assertIn("Undefined symbol", str(raised.exception))
+        self.assertNotIn("Copyright", str(raised.exception))
+
     def test_arguments_are_checked(self):
         tool = ROOT / "tools" / "symbols_list.py"
         self.assertEqual(run(tool, "--write", "--exe", self.exe, "--src", self.d / "src", "--out", self.out)[0], 2)
