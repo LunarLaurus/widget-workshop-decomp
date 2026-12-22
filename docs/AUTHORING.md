@@ -94,6 +94,11 @@ the bytes.
   by-value `Raw` struct: the by-value argument is copy one, the constructor parameter is copy two.
 - An inline wrapper method adds a parameter temporary; call the import directly if the original has none.
 
+- A local of a class with an inline constructor shows as vptr stores and an `inc [count]` per level; the number of `inc` and `dec`
+  before and after the out-of-line call says which level of an inline chain makes it. To get a virtual call on a local object instead of a
+  direct one, do not override the function in the local's class. A constructor and destructor pair needs the class to declare its
+  destructor (`~View();`) or the final `inc [count]` is missing.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
