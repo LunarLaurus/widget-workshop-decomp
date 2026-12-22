@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 815, 70,504 bytes of at most 441,168 (15.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 815, 70,508 bytes of at most 441,168 (15.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -208,6 +208,10 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   the gate over all 815 functions gives 3090 resolved references, 0 masked. `0x0041d2bd` carries one cast, `(Vt*)(long)g_00491e58`, that exists only to
   force `mov eax,imm; mov edx,[p]; mov [edx],eax`; it breaks the rule against such casts and is to be replaced or marked open. `0x00471877`,
   `0x0043c30a` and the parked ones are in the agents' notes.
+- `0x0043aef3` corrected from 48 to 52 bytes. The exe holds two `xor eax,eax; pop ebp; ret` tails, one for the false branch and one unreachable
+  after it, and our first source had only the first, which still ended in a `ret` and so passed. The source is now
+  `if (...) return ...; else return 0; return 0;`. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` at 52 bytes, and the gate over all
+  815 functions gives 3,090 resolved references, 0 masked. A sweep of all 815 for a dangling epilogue right after the declared end found no other.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 

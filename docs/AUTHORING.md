@@ -153,6 +153,10 @@ the bytes.
   `*p = -8.888e-88;` in `for (p = o->values; o->count > i; i++, p++)`. An int converted to a double through a `double* out` is the number
   parser shape. `#include <stdlib.h>` with `abs(x)` gives the intrinsic `cdq / xor / sub`.
 
+- An unreachable `return 0;` after an `if (...) return ...; else return 0;` makes the compiler emit a second, dead `xor eax,eax / pop ebp / ret`
+  tail, as in `0x0043aef3`. A function can end in a `ret` and still be too short: check what sits right after the declared end. A declared
+  size that stops at a `ret` is not proof that the function stops there.
+
 ## Parked functions and what was already tried
 
 Open and worked on: `0x45e808` (a `!call()` value
