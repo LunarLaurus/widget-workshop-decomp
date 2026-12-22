@@ -129,6 +129,10 @@ the bytes.
   `o->vt->f16(o, a)` family; `return !(a || b || c)` gives a three-way status test; `fn(p->f10 = expr)` reuses `eax`; `f()->field` gives the
   pointer temporary spill (no named local).
 
+- `return a && b;` as a value and `a && b ? 1 : 0` give different joins; use the plain form when the original returns the value. A callee
+  that returns `unsigned short` into an int-returning function gives `movzx eax,ax`. `if (!(o->f14 = call()))` is the assign-and-test form.
+  `return r ? r : 2` gives the conditional with `r` kept. `-3 -O1 -r-` fits frameless `void` helpers.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
