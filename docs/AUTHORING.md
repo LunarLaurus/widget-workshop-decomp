@@ -146,12 +146,18 @@ the bytes.
   members of the class. A struct returned through a hidden pointer, written as a local `Pair p; p.a = ..; p.b = ..; *out = p; return out;`,
   reproduces the copy through the temporary. `void f(int a) {}` is the 5-byte frame-only function.
 
+- Two adjacent dwords that are zeroed with `xor edx,edx` and two stores, with no reload of the pointer, are one `double` member written as
+  `p->f146 = 0;` (this closed `0x41cef4` and `0x41e50a`, parked since the start). A table of such members filled with one constant is
+  `*p = -8.888e-88;` in `for (p = o->values; o->count > i; i++, p++)`. An int converted to a double through a `double* out` is the number
+  parser shape. `#include <stdlib.h>` with `abs(x)` gives the intrinsic `cdq / xor / sub`.
+
 ## Parked functions and what was already tried
 
-Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
-memory but caches `eax` and `edx` across two adjacent stores. Under plain `-3` they compile 27 and 23 bytes too small, under `-3 -r-` 3
-bytes too large. Tried without result: the switches `-Z`, `-O1 -Z`, `-O2 -Z`, `-Oe`, `-Ob`, `-Oc`, `-Oi`, `-Ol`, `-Om`, `-Op`, `-Ov`, `-rd` and
-combinations (without `-r-` they drop the reloads altogether; with `-r-` they change nothing); and the source forms split stores, chained
-stores in either order and of two or three members, a chain with a neighbouring member, an inline `zero()` member, and an inline
-`set(int v)` called with 0. Closest: 119 and 121 bytes against 118. A different idea is needed, for example a different parameter
-type or an additional use of the pointer.
+Open and worked on: `0x44ae04` (stores through one cached register; probably the double-member case above), `0x45e808` (a `!call()` value
+computed with `sbb`/`neg` and then tested; every spelling folds it), `0x4741f3` (needs a register temp for a compare while `p` stays in
+memory), `0x45f605` (an item at `node+8` reached by `add eax,8`, a pointer-to-subobject conversion), `0x432229` (`add ax,0xffe2` as a
+16-bit immediate), `0x45af79` and `0x442e22` (the Size and Point copy chains), `0x43cc9b` (the order of two frame slots: a converted copy
+built before the handle test). The two that were parked longest, `0x41cef4` and `0x41e50a`, fell to the double-member insight; the lesson
+is to question the declared type of adjacent members before trying more switches. Tried without result on the first two before that: `-Z`,
+`-O1 -Z`, `-O2 -Z`, `-Oe`, `-Ob`, `-Oc`, `-Oi`, `-Ol`, `-Om`, `-Op`, `-Ov`, `-rd` and combinations, split and chained stores, an inline
+`zero()` and an inline `set(int v)`.

@@ -114,6 +114,14 @@ flags = "-3 -r-"
 symbol = "fn_004115f6"
 
 [[function]]
+name = "ww_004116bb"
+source = "src/ww_004116bb.cpp"
+address = "0x004116bb"
+size = 115
+flags = "-3 -r-"
+symbol = "fn_004116bb"
+
+[[function]]
 name = "ww_0041172e"
 source = "src/ww_0041172e.cpp"
 address = "0x0041172e"
@@ -570,12 +578,28 @@ flags = "-3 -r-"
 symbol = "fn_0041979d"
 
 [[function]]
+name = "ww_00419a59"
+source = "src/ww_00419a59.cpp"
+address = "0x00419a59"
+size = 88
+flags = "-3 -r-"
+symbol = "fn_00419a59"
+
+[[function]]
 name = "ww_00419ab1"
 source = "src/ww_00419ab1.cpp"
 address = "0x00419ab1"
 size = 39
 flags = "-3 -r-"
 symbol = "fn_00419ab1"
+
+[[function]]
+name = "ww_00419ba9"
+source = "src/ww_00419ba9.cpp"
+address = "0x00419ba9"
+size = 113
+flags = "-3 -r-"
+symbol = "fn_00419ba9"
 
 [[function]]
 name = "ww_00419e18"
@@ -592,6 +616,14 @@ address = "0x00419e43"
 size = 55
 flags = "-3 -r-"
 symbol = "fn_00419e43"
+
+[[function]]
+name = "ww_00419ecc"
+source = "src/ww_00419ecc.cpp"
+address = "0x00419ecc"
+size = 77
+flags = "-3 -r-"
+symbol = "fn_00419ecc"
 
 [[function]]
 name = "ww_00419f19"
@@ -810,6 +842,14 @@ flags = "-3 -r-"
 symbol = "fn_0041caca"
 
 [[function]]
+name = "ww_0041cef4"
+source = "src/ww_0041cef4.cpp"
+address = "0x0041cef4"
+size = 118
+flags = "-3 -r-"
+symbol = "fn_0041cef4"
+
+[[function]]
 name = "ww_0041cf6a"
 source = "src/ww_0041cf6a.cpp"
 address = "0x0041cf6a"
@@ -896,6 +936,14 @@ address = "0x0041e4c8"
 size = 66
 flags = "-3 -r-"
 symbol = "fn_0041e4c8"
+
+[[function]]
+name = "ww_0041e50a"
+source = "src/ww_0041e50a.cpp"
+address = "0x0041e50a"
+size = 100
+flags = "-3 -r-"
+symbol = "fn_0041e50a"
 
 [[function]]
 name = "ww_0041e56e"
@@ -1130,6 +1178,14 @@ flags = "-3 -r-"
 symbol = "fn_004246be"
 
 [[function]]
+name = "ww_00424a12"
+source = "src/ww_00424a12.cpp"
+address = "0x00424a12"
+size = 119
+flags = "-3 -r-"
+symbol = "fn_00424a12"
+
+[[function]]
 name = "ww_00424a89"
 source = "src/ww_00424a89.cpp"
 address = "0x00424a89"
@@ -1306,6 +1362,22 @@ flags = "-3 -r-"
 symbol = "fn_0042dbbb"
 
 [[function]]
+name = "ww_0042dd17"
+source = "src/ww_0042dd17.cpp"
+address = "0x0042dd17"
+size = 117
+flags = "-3 -r-"
+symbol = "fn_0042dd17"
+
+[[function]]
+name = "ww_0042dd8c"
+source = "src/ww_0042dd8c.cpp"
+address = "0x0042dd8c"
+size = 72
+flags = "-3 -r-"
+symbol = "fn_0042dd8c"
+
+[[function]]
 name = "ww_0042e001"
 source = "src/ww_0042e001.cpp"
 address = "0x0042e001"
@@ -1320,6 +1392,30 @@ address = "0x004305c4"
 size = 46
 flags = "-3 -r-"
 symbol = "fn_004305c4"
+
+[[function]]
+name = "ww_00430e70"
+source = "src/ww_00430e70.cpp"
+address = "0x00430e70"
+size = 119
+flags = "-3 -r-"
+symbol = "fn_00430e70"
+
+[[function]]
+name = "ww_00430ee7"
+source = "src/ww_00430ee7.cpp"
+address = "0x00430ee7"
+size = 124
+flags = "-3 -r-"
+symbol = "fn_00430ee7"
+
+[[function]]
+name = "ww_00430f63"
+source = "src/ww_00430f63.cpp"
+address = "0x00430f63"
+size = 79
+flags = "-3 -r-"
+symbol = "fn_00430f63"
 
 [[function]]
 name = "ww_004325e0"
@@ -1498,12 +1594,28 @@ flags = "-3 -r-"
 symbol = "fn_00436fd5"
 
 [[function]]
+name = "ww_00437117"
+source = "src/ww_00437117.cpp"
+address = "0x00437117"
+size = 59
+flags = "-3 -r-"
+symbol = "fn_00437117"
+
+[[function]]
 name = "ww_0043718f"
 source = "src/ww_0043718f.cpp"
 address = "0x0043718f"
 size = 43
 flags = "-3 -r-"
 symbol = "fn_0043718f"
+
+[[function]]
+name = "ww_004371ba"
+source = "src/ww_004371ba.cpp"
+address = "0x004371ba"
+size = 82
+flags = "-3 -r-"
+symbol = "fn_004371ba"
 
 [[function]]
 name = "ww_0043746e"
@@ -1626,12 +1738,28 @@ flags = "-3 -r-"
 symbol = "fn_0043a226"
 
 [[function]]
+name = "ww_0043a424"
+source = "src/ww_0043a424.cpp"
+address = "0x0043a424"
+size = 101
+flags = "-3 -r-"
+symbol = "fn_0043a424"
+
+[[function]]
 name = "ww_0043a976"
 source = "src/ww_0043a976.cpp"
 address = "0x0043a976"
 size = 92
 flags = "-3 -r-"
 symbol = "fn_0043a976"
+
+[[function]]
+name = "ww_0043a9d2"
+source = "src/ww_0043a9d2.cpp"
+address = "0x0043a9d2"
+size = 102
+flags = "-3 -r-"
+symbol = "fn_0043a9d2"
 
 [[function]]
 name = "ww_0043aa38"
@@ -1712,6 +1840,14 @@ address = "0x0043bb96"
 size = 790
 flags = "-3 -r-"
 symbol = "fn_0043bb96"
+
+[[function]]
+name = "ww_0043c0d4"
+source = "src/ww_0043c0d4.cpp"
+address = "0x0043c0d4"
+size = 104
+flags = "-3 -r-"
+symbol = "fn_0043c0d4"
 
 [[function]]
 name = "ww_0043c1e8"
@@ -1922,6 +2058,14 @@ flags = "-3"
 symbol = "fn_0043d0b3"
 
 [[function]]
+name = "ww_0043d1a0"
+source = "src/ww_0043d1a0.cpp"
+address = "0x0043d1a0"
+size = 105
+flags = "-3 -r-"
+symbol = "fn_0043d1a0"
+
+[[function]]
 name = "ww_0043db8c"
 source = "src/ww_0043db8c.cpp"
 address = "0x0043db8c"
@@ -1986,6 +2130,14 @@ flags = "-3"
 symbol = "fn_0043e52b"
 
 [[function]]
+name = "ww_0043e76c"
+source = "src/ww_0043e76c.cpp"
+address = "0x0043e76c"
+size = 85
+flags = "-3 -O1 -r-"
+symbol = "fn_0043e76c"
+
+[[function]]
 name = "ww_0043e7c1"
 source = "src/ww_0043e7c1.cpp"
 address = "0x0043e7c1"
@@ -2016,6 +2168,14 @@ address = "0x0043ed89"
 size = 28
 flags = "-3 -O1 -r-"
 symbol = "fn_0043ed89"
+
+[[function]]
+name = "ww_0043f559"
+source = "src/ww_0043f559.cpp"
+address = "0x0043f559"
+size = 95
+flags = "-3 -r-"
+symbol = "fn_0043f559"
 
 [[function]]
 name = "ww_0043f799"
