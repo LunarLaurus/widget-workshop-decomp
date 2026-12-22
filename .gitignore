@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# The original game. orig/README.md is the only file kept there.
+/orig/*
+!/orig/README.md
+
+# Local settings and private name patterns for tools/public_check.py
+/local.env
+/.public-check-local
+
+# Build output and Borland files
+/build/
+/out/
+try_func_obj/
+try_many_out/
+relink_out/
+*.exe
+*.dll
+*.obj
+*.lib
+*.res
+*.map
+*.tds
+*.il?
+*.csm
+
+# Game data and disc images
+*.wgt
+*.iso
+*.bin
+*.cue
+*.img
+
+# Ghidra
+*.gpr
+*.rep/
+*.gzf
+
+.claude/settings.local.json
