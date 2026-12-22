@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 747, 57,265 bytes of at most 441,168 (12.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 772, 60,615 bytes of at most 441,168 (13.74 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -194,6 +194,9 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
 - `0x0044ae04` (161 B), the last of the stores-through-one-cached-register functions, fell to the double-member insight: `double d19b;` for the
   pair at `+0x19b`, then `p->d19b = 0; p->f1a3 = 0;`. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%`, and the gate over all 747 functions
   gives 2617 resolved references, 0 masked.
+- 25 more functions of 125 to 600 bytes, among them `0x004741f3`, parked until now: it matches with `-3 -r-` and a local `Obj* p` for the accessor
+  result. `0x0047b9f3` needs `__stdcall` on itself and on its callee `0x0047b929`. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 25,
+  and the gate over all 772 functions gives 2786 resolved references, 0 masked. Parked: `0x0043c942` (the Point temporary copy layout, 86.7%).
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
