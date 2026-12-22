@@ -7,8 +7,6 @@ the same bytes as the original program.
 
 ## The target
 
-These values still have to be checked against the exe used by the existing work.
-
 | | |
 |---|---|
 | file | Win95 `WIDGET.EXE`, PE32 i386 |
@@ -55,7 +53,9 @@ No game files, disassembly listings, compilers or libraries are in this reposito
 
 ## Licence
 
-No licence has been chosen yet for this repository's own files. `kit/` has its own: GPL-3.0-or-later for the tools and
-CC BY-SA 4.0 for the documentation.
+Copyright 2026 LunarLaurus. This repository's own work is under the [Apache License 2.0](LICENSE). That covers the project's
+contributions only and gives no rights in *Widget Workshop* itself.
+
+`kit/` has its own licences: GPL-3.0-or-later for the tools and CC BY-SA 4.0 for the documentation.
 
 This is an unofficial reconstruction. It is not the original source and is not connected with Maxis or Electronic Arts.
