@@ -1,4 +1,4 @@
-// 0x0046c1f5 MATCH flags=-3 -r-
+// 0x0046c1f5 MATCH flags=-3 -r- size=30
 struct S { int a; };  // GUESS
 struct Pair { int a; int b; };  // GUESS
 extern void fn_0046c1a0(S*, int, int);

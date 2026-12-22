@@ -1,4 +1,4 @@
-// 0x0041c25b MATCH flags=-3
+// 0x0041c25b MATCH flags=-3 size=32
 struct Sub { char c; };  // GUESS
 struct S { char pad[110]; Sub sub; };  // GUESS
 extern Sub* fn_00411802(Sub*, short);

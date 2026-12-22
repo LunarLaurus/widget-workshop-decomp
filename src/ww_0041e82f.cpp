@@ -1,4 +1,4 @@
-// 0x0041e82f MATCH flags=-3
+// 0x0041e82f MATCH flags=-3 size=12
 struct S { // GUESS
     char pad_00[0x28]; // GUESS
     short m_28; // GUESS

@@ -1,4 +1,4 @@
-// 0x004700af MATCH flags=-3
+// 0x004700af MATCH flags=-3 size=24
 struct S { int a; };  // GUESS
 extern int g_004a3614;
 extern void fn_00466d95(S*);

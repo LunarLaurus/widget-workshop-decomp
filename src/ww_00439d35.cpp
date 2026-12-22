@@ -1,4 +1,4 @@
-// 0x00439d35 MATCH flags=-3
+// 0x00439d35 MATCH flags=-3 size=15
 struct S { int m_00; }; // GUESS
 
 // refs: call 0x00484b1d

@@ -1,4 +1,4 @@
-// 0x00417dc3 MATCH flags=-3 -r-
+// 0x00417dc3 MATCH flags=-3 -r- size=29
 #pragma pack(1)
 struct S { char pad[14]; void (*cb)(int, int); };  // GUESS
 #pragma pack()

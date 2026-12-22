@@ -1,4 +1,4 @@
-// 0x0046bfbc MATCH flags=-3 -r-
+// 0x0046bfbc MATCH flags=-3 -r- size=24
 struct Tab { int a; };  // GUESS
 extern Tab g_0049e734;
 extern void fn_00482860(Tab*);

@@ -1,4 +1,4 @@
-// 0x00448da7 MATCH flags=-3
+// 0x00448da7 MATCH flags=-3 size=31
 extern int g_004a26f8;
 extern int fn_00480bc4(int);
 extern void fn_0041507c(int, int);
