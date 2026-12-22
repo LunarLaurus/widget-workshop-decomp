@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 772, 60,615 bytes of at most 441,168 (13.74 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 794, 64,698 bytes of at most 441,168 (14.67 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -197,6 +197,11 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
 - 25 more functions of 125 to 600 bytes, among them `0x004741f3`, parked until now: it matches with `-3 -r-` and a local `Obj* p` for the accessor
   result. `0x0047b9f3` needs `__stdcall` on itself and on its callee `0x0047b929`. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 25,
   and the gate over all 772 functions gives 2786 resolved references, 0 masked. Parked: `0x0043c942` (the Point temporary copy layout, 86.7%).
+- 22 more functions of 133 to 207 bytes (the range is done up to 207 bytes apart from the parked ones). `try_func.py` prints `SAME-SHAPE ... similarity
+  100.0%` for all 22, and the gate over all 794 functions gives 2945 resolved references, 0 masked. Parked with reasons: `0x00466ce5` (the original keeps a
+  local in `ebx` under `-r-`), `0x0043e5ba` (the original ends in the loop `jmp` with no final epilogue), `0x00417092` (a 0x1f-byte area at `-0x23`),
+  `0x0043c942` (Point temporary slot order). Skipped for now: `0x0043e88c` (frameless with `esp` addressing), `0x00474fa3` and `0x00416269`
+  (exception frames needing a try/catch form).
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
