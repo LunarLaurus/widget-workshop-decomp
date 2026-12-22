@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-22T10:37:24Z",
-  "commit": "3e7c50e",
+  "generated": "2026-12-22T11:00:04Z",
+  "commit": "c21cce4",
   "overall": {
-    "matched": 184,
-    "matched_bytes": 4429,
+    "matched": 188,
+    "matched_bytes": 4787,
     "open": 0,
     "program_functions": 1190,
     "program_bytes": 441168,
-    "matched_pct_bytes": 1.003925942044754,
-    "matched_pct_functions": 15.46218487394958
+    "matched_pct_bytes": 1.0850741667573351,
+    "matched_pct_functions": 15.798319327731093
   },
   "bands": [
     {
@@ -35,9 +35,9 @@
     {
       "label": "65-128",
       "total": 231,
-      "matched": 9,
+      "matched": 13,
       "bytes_total": 21302,
-      "bytes_matched": 490
+      "bytes_matched": 848
     },
     {
       "label": "129-256",
@@ -75,7 +75,7 @@
     },
     {
       "flags": "-3 -r-",
-      "count": 56
+      "count": 60
     },
     {
       "flags": "-3 -O1",
@@ -496,6 +496,14 @@
       6
     ],
     [
+      4462201,
+      92
+    ],
+    [
+      4463826,
+      87
+    ],
+    [
       4467374,
       14
     ],
@@ -516,12 +524,20 @@
       31
     ],
     [
+      4498603,
+      92
+    ],
+    [
       4503421,
       59
     ],
     [
       4506934,
       14
+    ],
+    [
+      4513431,
+      87
     ],
     [
       4516837,
