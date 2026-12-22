@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 476, 37,646 bytes of at most 441,168 (8.53 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 489, 39,362 bytes of at most 441,168 (8.92 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -153,6 +153,10 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   written as one `if` with two returns, called directly as `if (r.isEmpty())`. The forms `return w <= 0 || h <= 0;`, the ternary, a named
   local, `1 - x`, `x ^ 1` and a `register char` (ignored under `-r-`) all miss. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for both,
   and the gate over all 476 functions gives 1823 resolved references, 0 masked.
+- 13 more hubs (1,709 bytes), picked by caller count: `0x0041db6c` (91 callers), `0x0041141f` (23), `0x004154b4` (10), `0x0041e56e` (a function
+  that returns a double predicate, 24 bytes of double constants after its `ret`), a stdcall child-window walk, a switch with virtual calls, list
+  append and prepend, and five smaller ones. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 13, and the gate over all 489 functions
+  gives 1887 resolved references, 0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
