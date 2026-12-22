@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 299, 11,064 bytes of at most 441,168 (2.51 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 307, 11,736 bytes of at most 441,168 (2.66 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -52,6 +52,13 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   `SAME-SHAPE ... similarity 100.0%` for all 19, and the gate over all 299 gives 625 resolved references, 0 masked. Families that use
   C++ exception frames (about 25 functions that call `new` through `__InitExceptBlockLDTC`) need the real class constructors by name, which
   the address-named gate cannot resolve; they are not done.
+- 8 more (672 bytes: 102, 100, 87 and 47 bytes, four pairs) were near misses that compiled to the wrong size, and each missing block
+  turned out to be one source construct: an inline copy constructor running for a by-value class argument (`W(const W& o)`, 47 B); an inline
+  member function whose parameters are the two stack temporaries, with the test written as `if ((w = p->vt->f10(p, a)) != 0)` (87 B); a
+  by-value struct of two shorts and an 8-byte struct built by two nested inline functions and stored by an inline member taking it by value
+  (102 B); an inline helper `if (t == 0) return 0; return t->f4;` and a `__stdcall` last call (100 B). `try_func.py` prints
+  `SAME-SHAPE ... similarity 100.0%` for all 8, and the gate over all 307 gives 639 resolved references, 0 masked. The four 35 to 37 byte
+  `ret 4` wrappers matched earlier by the other agent; one agent's forms for them did not, so the source form is recorded in those files.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -73,7 +80,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 91 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 89 of them still open).
 
 ## Next
 
