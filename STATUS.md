@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 166, 3,419 bytes of at most 441,168 (0.77 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 184, 4,429 bytes of at most 441,168 (1.00 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -17,10 +17,10 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
 - 63 of the 148 call a function or use a global. `SAME-SHAPE` does not check those targets, but an x86 gate under development
   does: every extern is named after its address (`fn_0043f799`, `g_00494af4`), and the gate required each reference in all 148
   to resolve to that address in the original bytes, with no byte masked. All 148 passed (63 with resolved references).
-- 18 more (932 bytes: 13 constructors of 59 bytes and 5 of 33 bytes) were written by an agent through the Reddington pipeline (the first three were `ww_00411587`, `ww_004118af`,
+- 36 more (1,942 bytes: constructors of 59, destructors of 33 and shapes of 43, 49, 50, 55, 66, 67 and 68 bytes) were written by an agent through the Reddington pipeline (the first three were `ww_00411587`, `ww_004118af`,
   `ww_004390b4`): claimed from the open list, gate SAME with real references resolved, confirmed by the trusted verifier, then
-  checked here with `try_func.py` (`-3 -r-`): all 18 print `SAME-SHAPE ... similarity 100.0%` (33 B and 59 B shapes). The gate also
-  resolved their references: 166 functions, 159 resolved references, 0 masked. The 13 constructors of 59 bytes share one shape (a base-class
+  checked here with `try_func.py` (`-3 -r-`): all 36 print `SAME-SHAPE ... similarity 100.0%`. The gate also
+  resolved their references: 184 functions, 208 resolved references, 0 masked. The 13 constructors of 59 bytes share one shape (a base-class
   constructor call, a vtable store, an init call, a virtual call, a counter increment), so they are probably one class family; names and types are guesses.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
@@ -43,7 +43,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 128 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 118 of them still open).
 
 ## Next
 
