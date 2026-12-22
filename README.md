@@ -3,7 +3,7 @@
 A work-in-progress matching decompilation of *Widget Workshop* (Maxis), Win95 build. The goal is C++ source that compiles to
 the same bytes as the original program.
 
-**Status:** the existing work is being moved here from a private repository. See [STATUS.md](STATUS.md).
+**Status:** early. No function is matched yet. The compiler release is the first open question. See [STATUS.md](STATUS.md).
 
 ## The target
 
@@ -12,8 +12,8 @@ the same bytes as the original program.
 | file | Win95 `WIDGET.EXE`, PE32 i386 |
 | size | 688,128 bytes |
 | SHA-256 | `36eaaf6e37bbfe4a2a9400360953cbc24939e555b65ed1ecd4bae07d3c0f2f9c` |
-| compiler | Borland C++ 5.x family, exact release not proven |
-| linker | TLINK32, exact release not proven |
+| compiler | Borland C++, probably 4.5; not proven |
+| linker | TLINK32 2.25 |
 
 [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) says what is known about the toolchain and what is still open.
 
@@ -43,6 +43,19 @@ Compiler set-up is in [kit/GUIDE_BY_HAND.md](kit/GUIDE_BY_HAND.md), step 2.
 | `AGENTS.md` | rules for coding agents working here |
 
 No game files, disassembly listings, compilers or libraries are in this repository. Please do not add any in a pull request.
+
+## Helping
+
+Open a pull request. Before you do:
+
+- Run `python3 -I tools/verify_target.py orig/WIDGET.EXE`. Work done against another build cannot be used here.
+- A function goes into `src/` only when `kit/tools/try_func.py` prints `SAME-SHAPE` for it. Put the tool's line in the pull request.
+  `REGISTERS-ONLY` and `SLOTS-ONLY` are not matches.
+- Write C++ that a programmer of 1996 could have written. No inline assembly, byte arrays, fixed addresses or casts that exist only
+  to force bytes.
+- Do not add the game, a compiler, a library, an object file, a disassembly listing or raw decompiler output. `tools/public_check.py`
+  runs on every commit and on every pull request, and it will refuse them.
+- The most useful help now is the toolchain: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) lists what is open.
 
 ## Credits
 

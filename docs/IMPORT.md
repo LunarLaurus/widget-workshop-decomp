@@ -1,35 +1,33 @@
-# Moving the work here from Gitea
+# What came from the earlier work
 
-The Gitea repository is the source. Do not change it. This repository is public. The import brings in reviewed files as a
-fresh snapshot. The old history stays on Gitea, because deleted files are still readable in a pushed history.
+The earlier work on this target lived inside a larger private repository that holds several x86 targets. It was imported once, on
+2026-12-22, as a fresh snapshot of the commit `78c511cff40e92920449fe5a784be685e93d87c3`. Its history is not published: deleted files
+stay readable in a pushed history, and that history holds private paths and a real name.
 
-1. **Set private patterns.** Create `.public-check-local` with one regular expression per line: internal domain, host names,
-   user names. Git ignores the file. Do not put these names in any committed file.
-2. **Clone the source outside this folder.** Ask the maintainer for the address if it is not in `local.env` as `GITEA_REPO`.
-   ```sh
-   git clone "$GITEA_REPO" ../widget-workshop-gitea
-   git -C ../widget-workshop-gitea rev-parse HEAD
-   ```
-3. **Check it.**
-   ```sh
-   python3 -I tools/public_check.py --dir ../widget-workshop-gitea
-   ```
-4. **Make the list.** Put every top-level path in one of three groups and show the maintainer the list before you copy:
-   - bring: source, headers, scripts, names, notes
-   - leave: the exe, game data, compilers, objects, listings, raw decompiler output, databases, credentials, session logs
-   - ask: anything from someone else, anything with no clear origin or licence
+## Brought
 
-   This repository is Apache-2.0. A file copied or adapted from the kit keeps the kit's licence and cannot be relicensed here.
-   Call the tool in `kit/` instead of bringing a copy.
-5. **Copy the first group.** Source goes in `src/` and `include/`. Keep the old layout inside them where scripts depend on it.
-   If the old project has its own agent rules, status page or matching tools then merge them with the ones here. Where they
-   disagree, the measured one wins. Tell the maintainer about each conflict.
-6. **Prove nothing was lost.** Run the old project's own checks before and after the copy. The set of matched functions must be the
-   same. Compare by address.
-7. **Check again and commit.** Record the Gitea commit hash in `STATUS.md`, not its address.
-   ```sh
-   git add -A
-   python3 -I tools/public_check.py
-   python3 -I tools/public_check.py --history
-   ```
-8. **Read the result as a stranger would.** The checker cannot judge prose. Then ask the maintainer before the first push.
+| what | where | why |
+|---|---|---|
+| 24 short-function files | `tests/leaf-shapes/` | a corpus for telling compiler releases apart; see its README |
+| 1,731 function start addresses | `ghidra_functions.txt` | the denominator for progress counts; addresses only, no bytes, sizes or hashes |
+| the toolchain findings | `docs/TOOLCHAIN.md` | measured again here before they were kept |
+
+## Left behind on purpose
+
+- 931 "byte stub" files. They reproduce bytes with `__asm` and `_emit`. That is not source, so it has no place in a matching
+  decompilation, even when the bytes are identical.
+- The generated call-thunk documents, the per-function hash inventories and the verifier scripts that drive them.
+- The target's own state files and counts. They counted the byte stubs as matches (1,162 "matched" units, of which only 231 were
+  compiled from source; those cover 227 addresses, and only 116 of the addresses are a function start). Do not quote them.
+- Any file naming a private host, a private folder or a person.
+
+## What the earlier results do and do not show
+
+The earlier work compiled with Borland C++ 5.5.1 and compared function hashes through a probe DLL. This repository compares with
+`kit/tools/try_func.py`, which is stricter about what counts, and the compiler is probably Borland C++ 4.5. So none of the earlier
+results counts as a match here. `STATUS.md` has the current count, which starts at zero.
+
+## Adding to `src/` later
+
+A function goes into `src/` when `try_func.py` prints `SAME-SHAPE` for it, with its address above it:
+`// 0x00401234 MATCH`. `tools/derive_link_order.py` then rebuilds `link.order` from those headers.
