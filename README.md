@@ -3,7 +3,10 @@
 A work-in-progress matching decompilation of *Widget Workshop* (Maxis), Win95 build. The goal is C++ source that compiles to
 the same bytes as the original program.
 
-**Status:** early. No function is matched yet. The compiler release is the first open question. See [STATUS.md](STATUS.md).
+**Status:** early. The smallest functions are matching with Borland C++ 4.5, which is probably the compiler but is not proven.
+See [STATUS.md](STATUS.md) for the count and the open questions, and the
+[progress page](https://lunarlaurus.github.io/widget-workshop-decomp/) for the numbers by function size and a map of where the
+matches are.
 
 ## The target
 
