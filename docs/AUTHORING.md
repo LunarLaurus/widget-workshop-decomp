@@ -133,6 +133,10 @@ the bytes.
   that returns `unsigned short` into an int-returning function gives `movzx eax,ax`. `if (!(o->f14 = call()))` is the assign-and-test form.
   `return r ? r : 2` gives the conditional with `r` kept. `-3 -O1 -r-` fits frameless `void` helpers.
 
+- The flag idiom of `isEmpty` carries over to other predicates: an inline `short f(short v) { if (!(v != 0)) return 1; return 0; }` gives
+  `mov ax,1 ... dec eax` for a toggle. `p == 0 ? -1 : p - base` shares the join. Two `char x[260]` locals give `add esp,0xfffffdf8`. A
+  `__stdcall` callee needs the keyword in every caller as well as in its own definition.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
