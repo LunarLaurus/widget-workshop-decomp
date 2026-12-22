@@ -1,0 +1,93 @@
+address,file,why,class_in_exe,class_in_file
+0x00410b5b,src/ww_00410b5b.cpp,class name,CString,Helper
+0x004185e1,src/ww_004185e1.cpp,class name,CWinGDib *,Part *
+0x00418e03,src/ww_00418e03.cpp,class name,CWinGDib *,Part *
+0x00419f19,src/ww_00419f19.cpp,class name,cBoolControl *,Event *
+0x0041c43b,src/ww_0041c43b.cpp,class name,CDialog,Local
+0x0041cf8a,src/ww_0041cf8a.cpp,class name,cFrameSet *,Tab *
+0x0042450c,src/ww_0042450c.cpp,class name,cPtrListNode *,Node *
+0x00424571,src/ww_00424571.cpp,class name,cPtrListNode *,Node *
+0x004245d6,src/ww_004245d6.cpp,class name,cGadget *,Record *
+0x004246be,src/ww_004246be.cpp,class name,cConnection *,Key *
+0x00424b27,src/ww_00424b27.cpp,class name,cGadget *,Record *
+0x0042795e,src/ww_0042795e.cpp,class name,cOffscreenUpdateList *,Item *
+0x0043604e,src/ww_0043604e.cpp,class name,FElement *,Link *
+0x004361cc,src/ww_004361cc.cpp,class name,FElement *,Chain *
+0x0043a226,src/ww_0043a226.cpp,class name,CBitmap,Gdi
+0x0043bb96,src/ww_0043bb96.cpp,class name,CPen,Handle
+0x0043c470,src/ww_0043c470.cpp,class name,cKnot *,PolyItem *
+0x0043db97,src/ww_0043db97.cpp,class name,cFrameSet *,Tab *
+0x0043deda,src/ww_0043deda.cpp,class name,CString,Helper
+0x00440880,src/ww_00440880.cpp,class name,cFrameSet *,Tab *
+0x00440f2c,src/ww_00440f2c.cpp,class name,cFrameSet *,Tab *
+0x00441410,src/ww_00441410.cpp,class name,cFrameSet *,Tab *
+0x00441a8c,src/ww_00441a8c.cpp,class name,cFrameSet *,Tab *
+0x00442190,src/ww_00442190.cpp,class name,cFrameSet *,Tab *
+0x0044281c,src/ww_0044281c.cpp,class name,cFrameSet *,Tab *
+0x00443994,src/ww_00443994.cpp,class name,cFrameSet *,Tab *
+0x00444218,src/ww_00444218.cpp,class name,cFrameSet *,Tab *
+0x00444a08,src/ww_00444a08.cpp,class name,cFrameSet *,Tab *
+0x0044550c,src/ww_0044550c.cpp,class name,cFrameSet *,Tab *
+0x00445b98,src/ww_00445b98.cpp,class name,cFrameSet *,Tab *
+0x00446614,src/ww_00446614.cpp,class name,cFrameSet *,Tab *
+0x00447174,src/ww_00447174.cpp,class name,cFrameSet *,Tab *
+0x00447dcc,src/ww_00447dcc.cpp,class name,cFrameSet *,Tab *
+0x00448844,src/ww_00448844.cpp,class name,cFrameSet *,Tab *
+0x00448fe8,src/ww_00448fe8.cpp,class name,cFrameSet *,Tab *
+0x004494ec,src/ww_004494ec.cpp,class name,cFrameSet *,Tab *
+0x00449b82,src/ww_00449b82.cpp,class name,cFrameSet *,Tab *
+0x0044a24c,src/ww_0044a24c.cpp,class name,cFrameSet *,Tab *
+0x0044a8b0,src/ww_0044a8b0.cpp,class name,cFrameSet *,Tab *
+0x0044ae04,src/ww_0044ae04.cpp,class name,cFrameSet *,Tab *
+0x0044b534,src/ww_0044b534.cpp,class name,cFrameSet *,Tab *
+0x0044c2d4,src/ww_0044c2d4.cpp,class name,cFrameSet *,Tab *
+0x0044c778,src/ww_0044c778.cpp,class name,cFrameSet *,Tab *
+0x0044d0b6,src/ww_0044d0b6.cpp,class name,cFrameSet *,Tab *
+0x0044dc58,src/ww_0044dc58.cpp,class name,cFrameSet *,Tab *
+0x0044e464,src/ww_0044e464.cpp,class name,cFrameSet *,Tab *
+0x0044e944,src/ww_0044e944.cpp,class name,cFrameSet *,Tab *
+0x0044f498,src/ww_0044f498.cpp,class name,cFrameSet *,Tab *
+0x0044feec,src/ww_0044feec.cpp,class name,cFrameSet *,Tab *
+0x004506dc,src/ww_004506dc.cpp,class name,cFrameSet *,Tab *
+0x00450ddc,src/ww_00450ddc.cpp,class name,cFrameSet *,Tab *
+0x00452f24,src/ww_00452f24.cpp,class name,cFrameSet *,Tab *
+0x00453960,src/ww_00453960.cpp,class name,cFrameSet *,Tab *
+0x00453f1c,src/ww_00453f1c.cpp,class name,cFrameSet *,Tab *
+0x00454b80,src/ww_00454b80.cpp,class name,cFrameSet *,Tab *
+0x00454fb8,src/ww_00454fb8.cpp,class name,cFrameSet *,Tab *
+0x004553f0,src/ww_004553f0.cpp,class name,cFrameSet *,Tab *
+0x00455828,src/ww_00455828.cpp,class name,cFrameSet *,Tab *
+0x00455c60,src/ww_00455c60.cpp,class name,cFrameSet *,Tab *
+0x00456098,src/ww_00456098.cpp,class name,cFrameSet *,Tab *
+0x004564d0,src/ww_004564d0.cpp,class name,cFrameSet *,Tab *
+0x00456908,src/ww_00456908.cpp,class name,cFrameSet *,Tab *
+0x00456d40,src/ww_00456d40.cpp,class name,cFrameSet *,Tab *
+0x00457178,src/ww_00457178.cpp,class name,cFrameSet *,Tab *
+0x00457604,src/ww_00457604.cpp,class name,cFrameSet *,Tab *
+0x0045813c,src/ww_0045813c.cpp,class name,cFrameSet *,Tab *
+0x00458b9f,src/ww_00458b9f.cpp,class name,cFrameSet *,Tab *
+0x0045989a,src/ww_0045989a.cpp,class name,cFrameSet *,Tab *
+0x0045a057,src/ww_0045a057.cpp,class name,cFrameSet *,Tab *
+0x0045a801,src/ww_0045a801.cpp,class name,cFrameSet *,Tab *
+0x0045b70a,src/ww_0045b70a.cpp,class name,cFrameSet *,Tab *
+0x0045be1c,src/ww_0045be1c.cpp,class name,cFrameSet *,Tab *
+0x0045c710,src/ww_0045c710.cpp,class name,cFrameSet *,Tab *
+0x0045cd70,src/ww_0045cd70.cpp,class name,cFrameSet *,Tab *
+0x0045dacc,src/ww_0045dacc.cpp,class name,CDocTemplate *,Element *
+0x0045e22f,src/ww_0045e22f.cpp,class name,CNewTypeDlg,Chooser
+0x0045e3c1,src/ww_0045e3c1.cpp,class name,CString,Helper
+0x0045f9c2,src/ww_0045f9c2.cpp,class name,CString,Helper
+0x004609eb,src/ww_004609eb.cpp,class name,CObject *,Releaser *
+0x00460f7c,src/ww_00460f7c.cpp,class name,CArchiveException *,Failure *
+0x0046730a,src/ww_0046730a.cpp,class name,CPrintDialog *,Copy *
+0x004675d3,src/ww_004675d3.cpp,class name,CString *,Helper *
+0x004690c2,src/ww_004690c2.cpp,class name,CString,Helper
+0x00469b78,src/ww_00469b78.cpp,class name,CFile *,Handle *
+0x0046ab9b,src/ww_0046ab9b.cpp,class name,CFileException *,Failure2 *
+0x0046c2ff,src/ww_0046c2ff.cpp,class name,CString,Helper
+0x0046c37f,src/ww_0046c37f.cpp,class name,CString,Helper
+0x0046c410,src/ww_0046c410.cpp,class name,CString,Helper
+0x004708e5,src/ww_004708e5.cpp,class name,CPrintDialog *,Source *
+0x00470f10,src/ww_00470f10.cpp,class name,CWindowDC,Dc
+0x0047643d,src/ww_0047643d.cpp,class name,CString,Helper
+0x0047b41b,src/ww_0047b41b.cpp,class name,CObject *,Entry *
