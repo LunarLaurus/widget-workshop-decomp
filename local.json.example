@@ -1,0 +1,10 @@
+{
+  "release": "4.5",
+  "wine_prefix": "~/.wine-bc4",
+  "compilers": {
+    "4.5": "C:\\BC45",
+    "4.52": "C:\\BC452"
+  },
+  "extra_include": [],
+  "timeout": 120
+}

@@ -8,6 +8,26 @@ Matched functions: 815, 70,508 bytes of at most 441,168 (15.98 percent). Each on
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
+That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before. The parts beside it (`tools/progress.py` prints them, the CI compares them):
+
+| part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
+|---|---|---|---|---|---|
+| All code below the run-time library (main line) | 1,190 | 441,168 | 815, 70,508 bytes (15.98 percent) | 723, 50,344 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 540, 52,332 bytes (17.56 percent) | 472, 37,091 bytes | contributor-claimed |
+| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 64, 6,110 bytes (12.08 percent) | 56, 2,975 bytes | contributor-claimed |
+| Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 290, 20,612 bytes | contributor-claimed |
+| Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
+| Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
+
+- What is counted is the header lines. The column before the last one says how many of them `tools/check.py` passes too. The others are in
+  `tables/check_fail.csv`: 92 files have the right instructions but a class with an invented name, where the exe holds the true one (57 times `Tab` is
+  `cFrameSet`).
+- "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.
+- The 77 functions in `src/gadgets/` (twelve whole files of the original program and a part of `cGadget`) are in the own-code row only. 44 of them stand in
+  `src/ww_*.cpp` too and count once. The other 33 come into the main line when the maintainer's gate can compile them.
+- 308 of the 815 (24,439 bytes) and 104 of the 365 functions in `.reddington/open.toml` are Microsoft's MFC: `docs/MFC.md`.
+- The relink with all files that `check.py` passes gives the original exe, 688,128 bytes (`docs/RELINK.md`).
+
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
 - 18 more (240 bytes) come from the earlier work's shape corpus: for each address that earlier work claimed, a function whose
   bytes equal the original under 4.5 was found, rewritten as plain `fn_<address>` source and verified again. 64 of the earlier
@@ -231,11 +251,17 @@ code only.
 
 - 2026-12-22: 130 functions of 32 bytes or fewer matched with 4.5 and re-verified (see Count).
 
+- 2026-12-22: contributed: map of the exe, MFC range, twelve whole gadget files, whole-file relink, `check.py` and work queue. `docs/START_HERE.md`
+  leads to them, `docs/WORKPLAN.md` proposes an order.
+
 ## Now
 
 Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 3 of them still open).
 
 ## Next
+
+Proposed by the contributor, for the maintainer to take or leave: `tools/next.py` gives one item as a card, the first is `cSticker10.cpp`; `include/cGadget.h`
+needs one owner; the classes named in `tables/check_fail.csv` can get their true names; the tools were not run on native Windows yet.
 
 1. Find the other 4.x releases (4.0, 4.51, 4.52) and run `kit/tools/find_in_exe.py` with each library. The 4.5 library already
    fits (147 of 673 modules, and the start-up code exactly), so a release that does better or equally well is what to look for.
