@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 307, 11,736 bytes of at most 441,168 (2.66 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 315, 12,613 bytes of at most 441,168 (2.86 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -59,6 +59,12 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   (102 B); an inline helper `if (t == 0) return 0; return t->f4;` and a `__stdcall` last call (100 B). `try_func.py` prints
   `SAME-SHAPE ... similarity 100.0%` for all 8, and the gate over all 307 gives 639 resolved references, 0 masked. The four 35 to 37 byte
   `ret 4` wrappers matched earlier by the other agent; one agent's forms for them did not, so the source form is recorded in those files.
+- 8 more (877 bytes) are callee hubs picked by caller count: a doubly linked list unlink (160 B, 6 callers), a rectangle from two by-value
+  points (112 B, 8 callers), a packed table entry (108 B), a release of three owned things (105 B, 14 callers), a function with a
+  `flag ? 4 : 0` argument (134 B, 18 callers), a constructor that clears a sub-record (80 B), a growable string make-room (109 B) and a walk to
+  the root of a chain (69 B). `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 8, and the gate over all 315 gives 669
+  resolved references, 0 masked. Two hubs (`0x42391d`, `0x41cef4`) stay open: the original copies a by-value argument through a temporary
+  in one, and shares one register for two adjacent zero stores in the other.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
