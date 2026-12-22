@@ -3,15 +3,15 @@
 // g_004a32fc the table, g_004a3300 the registry, id 0x414
 
 struct Pair { int a; int b; };  // GUESS
-struct Tab {
+struct cFrameSet {  // name from the target's exception table (cFrameSet *)
     char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
+    cFrameSet(int id);  // 0x00422940 GUESS
+    ~cFrameSet();       // GUESS
 };
-extern Pair* fn_00422a68(Tab*, int);
+extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[4]; };  // GUESS
 extern short g_0049b26c;
-extern Tab* g_004a32fc;
+extern cFrameSet* g_004a32fc;
 extern Reg g_004a3300;
 extern void fn_0041141f(Reg*, int);
 struct Foo;
@@ -30,7 +30,7 @@ void fn_00452f24(Foo* p)
     char* q;
     if (g_0049b26c == 0) {
         fn_0041141f(&g_004a3300, 0x414);
-        g_004a32fc = new Tab(0x414);
+        g_004a32fc = new cFrameSet(0x414);
     }
     g_0049b26c++;
     p->c2a = 1;

@@ -2,14 +2,14 @@
 // refs: 0x00422940 constructor of the table class, g_004a326c guard, g_004a3268 the table, id 0x3fc
 
 struct Pair { int a; int b; };  // GUESS
-struct Tab {
+struct cFrameSet {  // name from the target's exception table (cFrameSet *)
     char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
+    cFrameSet(int id);  // 0x00422940 GUESS
+    ~cFrameSet();       // GUESS
 };
-extern Pair* fn_00422a68(Tab*, int);
+extern Pair* fn_00422a68(cFrameSet*, int);
 extern short g_004a326c;
-extern Tab* g_004a3268;
+extern cFrameSet* g_004a3268;
 struct Reg { char d[4]; };  // GUESS
 extern Reg g_004a326e;
 extern void fn_0041141f(Reg*, int);
@@ -27,7 +27,7 @@ struct Foo {  // GUESS: field names and the unknown bytes
 void fn_0044c778(Foo* p)
 {
     if (g_004a326c == 0) {
-        g_004a3268 = new Tab(0x3fc);
+        g_004a3268 = new cFrameSet(0x3fc);
         fn_0041141f(&g_004a326e, 0x3fc);
         fn_004407eb(0x3fc);
     }
