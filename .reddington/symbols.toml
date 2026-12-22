@@ -14,6 +14,10 @@ name = "@$bnwa$qui"
 address = "0x004829b0"
 
 [[symbol]]
+name = "@$xt$2Dc"
+address = "0x0047a3c5"
+
+[[symbol]]
 name = "@$xt$5Local"
 address = "0x004709aa"
 
@@ -108,6 +112,14 @@ address = "0x0041195a"
 [[symbol]]
 name = "@Copy@$bctr$qi"
 address = "0x004672ca"
+
+[[symbol]]
+name = "@Dc@$bctr$qp3Wnd"
+address = "0x004799de"
+
+[[symbol]]
+name = "@Dc@$bdtr$qv"
+address = "0x00479a30"
 
 [[symbol]]
 name = "@ErrorBase@$bctr$qv"

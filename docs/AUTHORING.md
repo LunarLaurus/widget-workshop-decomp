@@ -86,6 +86,14 @@ the bytes.
   classes. Class names must be unique per class across sources, or the symbol map reports a conflict.
 - Win32 imports in the thunk region are declared `extern "C" __stdcall` in the source.
 
+- A local object with an out-of-line constructor and destructor needs `~Dc();` declared in the class or the destructor is inlined; its
+  scope must end exactly where the original calls the destructor, so put it in an inner block.
+- A virtual call on a local object is devirtualised unless the virtual functions live in a base class (`struct Dc : Handle`); then
+  `(&dc)->s15(v)` gives `mov eax,[dc]; call [eax+0x3c]`.
+- A triple copy (`mov [-0x40]; mov [-0x48]; lea eax,[-0x48]`) is `member = Pt(raw)` with `Pt` a class whose inline constructor takes a
+  by-value `Raw` struct: the by-value argument is copy one, the constructor parameter is copy two.
+- An inline wrapper method adds a parameter temporary; call the import directly if the original has none.
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
