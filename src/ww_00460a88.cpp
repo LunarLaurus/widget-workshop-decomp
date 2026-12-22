@@ -1,4 +1,4 @@
-// 0x00460a88 MATCH flags=-3 -r-
+// 0x00460a88 MATCH flags=-3 -r- size=22
 struct S { int a[6]; int f18; };  // GUESS
 extern void fn_00460d54(S*);
 // refs: call 0x00460d54

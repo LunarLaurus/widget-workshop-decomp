@@ -1,4 +1,4 @@
-// 0x00417c89 MATCH flags=-3
+// 0x00417c89 MATCH flags=-3 size=16
 struct S { int a; int f4; };  // GUESS
 extern int __stdcall fn_00484b35(int);
 // refs: call 0x00484b35

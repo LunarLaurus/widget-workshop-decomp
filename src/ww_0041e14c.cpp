@@ -1,4 +1,4 @@
-// 0x0041e14c MATCH flags=-3
+// 0x0041e14c MATCH flags=-3 size=27
 struct Item { short a[5]; };  // GUESS
 #pragma pack(1)
 struct S { char pad[14]; Item* items; };  // GUESS

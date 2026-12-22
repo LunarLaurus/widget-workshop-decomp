@@ -1,4 +1,4 @@
-// 0x004118f0 MATCH flags=-3
+// 0x004118f0 MATCH flags=-3 size=13
 struct S { // GUESS
     int m_00; // GUESS
 };

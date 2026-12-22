@@ -1,4 +1,4 @@
-// 0x00464ad4 MATCH flags=-3
+// 0x00464ad4 MATCH flags=-3 size=26
 struct Obj {  // GUESS
     virtual void v0();
     virtual void v1();

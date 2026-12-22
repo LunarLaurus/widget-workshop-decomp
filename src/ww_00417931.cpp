@@ -1,4 +1,4 @@
-// 0x00417931 MATCH flags=-3
+// 0x00417931 MATCH flags=-3 size=28
 extern int g_00491488;
 extern char g_004a2725;
 extern void fn_0041783b(int);

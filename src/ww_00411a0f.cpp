@@ -1,4 +1,4 @@
-// 0x00411a0f MATCH flags=-3
+// 0x00411a0f MATCH flags=-3 size=21
 #pragma pack(1)
 struct S {  int a; int b; }; // GUESS
 

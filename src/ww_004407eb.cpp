@@ -1,4 +1,4 @@
-// 0x004407eb MATCH flags=-3
+// 0x004407eb MATCH flags=-3 size=25
 extern char g_00498e08;
 extern void fn_0043e526(short);
 // refs: call 0x0043e526, data 0x00498e08

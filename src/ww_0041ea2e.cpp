@@ -1,4 +1,4 @@
-// 0x0041ea2e MATCH flags=-3
+// 0x0041ea2e MATCH flags=-3 size=31
 extern int g_004a2848;
 extern void fn_0041e851(int, int);
 extern void fn_00425316(int);

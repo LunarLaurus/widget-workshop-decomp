@@ -1,4 +1,4 @@
-// 0x0046c057 MATCH flags=-3 -r-
+// 0x0046c057 MATCH flags=-3 -r- size=25
 struct Tab { int a; };  // GUESS
 struct S { Tab* tab; int f4; int f8; };  // GUESS
 extern void fn_0046bfbc(Tab*);

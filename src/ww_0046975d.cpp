@@ -1,4 +1,4 @@
-// 0x0046975d MATCH flags=-3
+// 0x0046975d MATCH flags=-3 size=10
 extern char g_0049e301[]; // GUESS: type; refs: data 0x0049e301
 
 struct S { // GUESS

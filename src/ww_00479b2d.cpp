@@ -1,4 +1,4 @@
-// 0x00479b2d MATCH flags=-3 -O1
+// 0x00479b2d MATCH flags=-3 -O1 size=18
 struct Sub { int a; };  // GUESS
 struct Obj { char pad[228]; Sub sub; };  // GUESS
 extern Obj* fn_0045d56a();

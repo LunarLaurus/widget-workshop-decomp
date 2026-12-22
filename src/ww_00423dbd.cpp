@@ -1,4 +1,4 @@
-// 0x00423dbd MATCH flags=-3
+// 0x00423dbd MATCH flags=-3 size=7
 struct S { // GUESS
     int fn_00423dbd();
 };
