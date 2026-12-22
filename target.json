@@ -1,0 +1,9 @@
+{
+  "name": "Widget Workshop, Win95 build",
+  "identity_confirmed": false,
+  "size": 688128,
+  "sha256": "36eaaf6e37bbfe4a2a9400360953cbc24939e555b65ed1ecd4bae07d3c0f2f9c",
+  "image_base": "0x400000",
+  "sections": 6,
+  "source": "LunarLaurus's contribution to borland-cpp5-matching-kit, TOOLCHAIN_IDENTIFICATION.md section 8. That text says a 1996 Maxis Win32 title and does not name it."
+}

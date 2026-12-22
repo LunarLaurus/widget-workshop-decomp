@@ -1,0 +1,3 @@
+[submodule "kit"]
+	path = kit
+	url = https://github.com/spicily-mild/borland-cpp5-matching-kit
