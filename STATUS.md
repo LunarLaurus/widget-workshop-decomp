@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 184, 4,429 bytes of at most 441,168 (1.00 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 188, 4,787 bytes of at most 441,168 (1.09 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
@@ -22,6 +22,10 @@ Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-r
   checked here with `try_func.py` (`-3 -r-`): all 36 print `SAME-SHAPE ... similarity 100.0%`. The gate also
   resolved their references: 184 functions, 208 resolved references, 0 masked. The 13 constructors of 59 bytes share one shape (a base-class
   constructor call, a vtable store, an init call, a virtual call, a counter increment), so they are probably one class family; names and types are guesses.
+- 4 more (358 bytes: constructor variants of 92 and 87 bytes, `ww_00441679`, `ww_0044a4ab`, `ww_00441cd2`, `ww_0044de97`) were found by the
+  Reddington worker image on a fleet host, under Wine: the sources were written with only `flags=-3`, the host's `flags` generator tried the
+  switch sets, and `-3 -r-` and `-3 -O1 -r-` both matched each one (the shorter set is recorded). `try_func.py` here prints
+  `SAME-SHAPE ... similarity 100.0%` for each under `-3 -r-`, and the gate over all 188 gives 226 resolved references, 0 masked.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
