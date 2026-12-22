@@ -155,7 +155,7 @@ the bytes.
 
 ## Parked functions and what was already tried
 
-Open and worked on: `0x44ae04` (stores through one cached register; probably the double-member case above), `0x45e808` (a `!call()` value
+Open and worked on: `0x45e808` (a `!call()` value
 computed with `sbb`/`neg` and then tested; every spelling folds it), `0x4741f3` (needs a register temp for a compare while `p` stays in
 memory), `0x45f605` (an item at `node+8` reached by `add eax,8`, a pointer-to-subobject conversion), `0x432229` (`add ax,0xffe2` as a
 16-bit immediate), `0x45af79` and `0x442e22` (the Size and Point copy chains), `0x43cc9b` (the order of two frame slots: a converted copy
