@@ -1,0 +1,10 @@
+// 0x0041c1d9 MATCH flags=-3
+struct Sub { char c; };  // GUESS
+struct S { char pad[90]; Sub sub; };  // GUESS
+extern Sub* fn_00411802(Sub*, short);
+extern int fn_004118e5(Sub*);
+// refs: call 0x00411802, call 0x004118e5
+int fn_0041c1d9(S* p, short i)
+{
+    return fn_004118e5(fn_00411802(&p->sub, i));
+}
