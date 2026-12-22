@@ -261,6 +261,9 @@ def parse_object(raw: bytes) -> ObjectFile:
                 if method == 2:
                     name = externs[datum] if datum < len(externs) and externs[datum] else f"?ext{datum}"
                     obj.fixups.append(Fixup(key, site, relative, "ext", name, addend))
+                elif method == 0 and seg_key(datum) in obj.communals:
+                    # a segment fixup to a communal (virtual) segment: the gate sees it as the symbol of that name
+                    obj.fixups.append(Fixup(key, site, relative, "ext", seg_key(datum), addend))
                 elif method == 0:
                     obj.fixups.append(Fixup(key, site, relative, "seg", seg_key(datum), addend))
                 else:
