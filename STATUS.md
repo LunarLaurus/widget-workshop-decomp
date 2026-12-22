@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 507, 41,245 bytes of at most 441,168 (9.35 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 545, 43,708 bytes of at most 441,168 (9.91 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -160,6 +160,10 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
 - 18 more hubs and small functions (41 to 182 bytes): a stdcall path split, a destructor, an unsigned divide and modulo, a combobox test, and a
   dozen small helpers in the 0x472 to 0x475 range. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 18, and the gate over all 507
   functions gives 1954 resolved references, 0 masked.
+- 38 more small and medium functions, mostly in the `0x0041` to `0x0047` ranges: neighbours of the hubs already matched, found by working
+  down the open list by size. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 38, and the gate over all 545 functions gives 2019
+  resolved references, 0 masked. About 210 open functions under 110 bytes remain. `0x0045e808` (87.8%) is parked: the original computes a
+  `!call()` value with `sbb`/`neg` and then tests it, and every spelling folds it.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
@@ -181,7 +185,7 @@ code only.
 
 ## Now
 
-Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 69 of them still open).
+Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 56 of them still open).
 
 ## Next
 
