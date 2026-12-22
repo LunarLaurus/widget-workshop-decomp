@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 473, 36,110 bytes of at most 441,168 (8.19 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 474, 36,751 bytes of at most 441,168 (8.33 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -141,6 +141,12 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
   with float constants after its `ret`, inline derived constructors and a `__ftol`). `try_func.py` stops at the `ret` and prints `SAME-SHAPE ...
   similarity 100.0%` at 1,072 bytes; the gate also compares the three constants, so the header says 1,076. The map is 83 names and the gate
   over all 473 functions gives 1763 resolved references, 0 masked.
+- `0x0043deda` (641 bytes), a wave file import (file open, read and byte reads, three message temporaries). Two forms in its source exist only to
+  reproduce the original bytes and are marked as such in the file: the sample loop is written with a jump to its test (the compiler's own
+  loops put a first test at the top and come out 10 bytes longer), and a small `unusedLiterals` function stands for code before it in the
+  original module (the function at `0x0043dd54`), whose string literals come first in the module's data, which the gate compares. Both
+  forms should go when that earlier function is written. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%`, and the gate over all 474
+  functions gives 1787 resolved references, 0 masked, 244 data-table bytes checked for it.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
