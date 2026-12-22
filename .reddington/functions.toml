@@ -2866,6 +2866,14 @@ flags = "-3 -r-"
 symbol = "fn_0044ab7f"
 
 [[function]]
+name = "ww_0044ae04"
+source = "src/ww_0044ae04.cpp"
+address = "0x0044ae04"
+size = 161
+flags = "-3 -r-"
+symbol = "fn_0044ae04"
+
+[[function]]
 name = "ww_0044b534"
 source = "src/ww_0044b534.cpp"
 address = "0x0044b534"
