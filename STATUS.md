@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 468, 33,954 bytes of at most 441,168 (7.70 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 471, 34,842 bytes of at most 441,168 (7.90 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -131,6 +131,11 @@ The source-form lessons from all of this are in `docs/AUTHORING.md`.
 - `0x00470f10` (516 bytes), the largest function matched so far, is an exception-frame function with a 0x14-byte local device-context-like object
   whose out-of-line constructor and destructor bracket an inner block. The map is 63 names; the gate over all 468 functions gives 1,679 resolved
   references, 0 masked, with 36 data-table bytes checked for it. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%`.
+- 3 more (888 bytes): the first real constructor, `Pattern::Pattern(colour, w, h)` (348 bytes: inlined base constructors, a local GDI handle
+  object, an inline `CreateBitmap` wrapper, an `operator int()` written `if (this == 0) return 0; return info;`), selected by the same
+  only-code-function rule as the destructors; and two large non-members, a stream writer (272 B) and a function with a local `Chooser :
+  Picker` whose virtual call goes through the base slot only when `Chooser` does not override `run()` (268 B). The map is 76 names and the gate
+  over all 471 functions gives 1726 resolved references, 0 masked. `try_func.py` prints `SAME-SHAPE ... similarity 100.0%` for all 3.
 - Names are addresses (`fn_0043e526`) and guessed types are marked `// GUESS`. Many of the 0-argument functions only match as
   members of a guessed struct, so the real class structure is still unknown.
 
