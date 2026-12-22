@@ -1,0 +1,18 @@
+// 0x0043b7ab MATCH flags=-3 -r-
+struct Obj {  // GUESS
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9(short);
+};
+struct Holder { Obj* obj; int a; short w; };  // GUESS
+void fn_0043b7ab(Holder* p)
+{
+    p->obj->v9(p->w);
+}
