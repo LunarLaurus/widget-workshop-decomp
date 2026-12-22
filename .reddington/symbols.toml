@@ -2,6 +2,10 @@
 # Names and addresses only: no bytes.
 
 [[symbol]]
+name = "@$bdele$qpv"
+address = "0x00482850"
+
+[[symbol]]
 name = "@$bnew$qui"
 address = "0x004828e0"
 
@@ -30,12 +34,20 @@ name = "@$xt$p4Copy"
 address = "0x00470b1d"
 
 [[symbol]]
+name = "@$xt$p4Item"
+address = "0x0042827f"
+
+[[symbol]]
 name = "@$xt$p4Link"
 address = "0x00436484"
 
 [[symbol]]
 name = "@$xt$p4Node"
 address = "0x0043ca7f"
+
+[[symbol]]
+name = "@$xt$p4Part"
+address = "0x0043766f"
 
 [[symbol]]
 name = "@$xt$p4Slot"
