@@ -122,6 +122,13 @@ the bytes.
   compare folds to `cmp word ptr`. `v %= m` against `v = v % m` changes how the divisor is loaded. A declared local `WinRect* rp = &r;`
   reproduces a pointer spill before a call.
 
+- Loop shape rule: the compiler puts the first test of a `for` or `while` at the top (and repeats it at the bottom) when the condition only
+  touches locals and parameters; when the condition reads memory through a pointer or a call (`i < t->count`, `s->count > n`) it emits
+  the bottom-test form `jmp test; body; test: cmp; jcc body`. So a loop that came out one way when written with a local bound will come out
+  the other way when written with a member. `if (c = vcall(...))` (an assignment in the condition) gives the `test eax,eax` layout for the whole
+  `o->vt->f16(o, a)` family; `return !(a || b || c)` gives a three-way status test; `fn(p->f10 = expr)` reuses `eax`; `f()->field` gives the
+  pointer temporary spill (no named local).
+
 ## Parked functions and what was already tried
 
 Four functions stay open (`0x41cef4`, `0x41e50a`, `0x4236ed`, `0x44ae04`). In the first two the original keeps the pointer parameter in
