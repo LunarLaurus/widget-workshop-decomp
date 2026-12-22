@@ -2,23 +2,44 @@
 
 Keep this to one page.
 
+## Count
+
+Matched functions: 0. Nothing is in `src/` yet. Count a function only when `try_func.py` prints `SAME-SHAPE` for it.
+
+Denominator: `ghidra_functions.txt` lists 1,731 starts. 240 lie in the Borland run-time library (0x47bb50 to 0x484793, found with
+`find_in_exe.py`) and 301 after it are import thunks, so the program's own code is at most 1,190 functions, all below 0x47bb50.
+It is an upper bound: library modules the scan did not find may still sit in that range. AGENTS.md says to count the program's own
+code only.
+
 ## Done
 
 - 2026-12-22: repository scaffold, target check, public content check, kit submodule pinned at `ee2f8d2`.
+- 2026-12-22: target confirmed. `verify_target.py` prints `TARGET OK` for the Win95 `WIDGET.EXE` in `target.json`.
+- 2026-12-22: toolchain measured (`docs/TOOLCHAIN.md`): linker 2.25 and a 1994 run-time library banner. Borland C++ 4.5 carries
+  that banner and reproduces the first two bodies tried with plain `-3`. The earlier work used 5.5.1, so it is set aside.
+- 2026-12-22: earlier work imported as a fresh snapshot (`docs/IMPORT.md`): a corpus of short shapes in `tests/leaf-shapes/` and
+  the 1,731 function starts in `ghidra_functions.txt`.
 
 ## Now
 
-Import the existing work from Gitea: `docs/IMPORT.md`.
+Settle the compiler release before matching real functions. 4.5 is the best fit, and it is not proven.
 
 ## Next
 
-1. Run `tools/verify_target.py` on the exe the Gitea project uses. Lauren confirmed that the hash in `target.json` belongs to
-   Widget Workshop. If the check fails, the Gitea work targets another build: stop and tell her.
-2. Import from Gitea and record the source commit and matched-function count here.
-3. Close the open rows in `docs/TOOLCHAIN.md`.
+1. Find the other 4.x releases (4.0, 4.51, 4.52) and run `kit/tools/find_in_exe.py` with each library. The 4.5 library already
+   fits (147 of 673 modules, and the start-up code exactly), so a release that does better or equally well is what to look for.
+2. Link a build with the 4.5 `TLINK32` and compare. `kit/tools/relink.py` drives ILINK32 and does not apply.
+3. Match the first real functions by address with `try_func.py --flags "-3"`, below 0x47bb50. Take small ones first, and record
+   each `SAME-SHAPE` line.
+4. No module names are recoverable from the exe's strings. Lay `src/` out in runs of functions in address order and rebuild
+   `link.order` with `tools/derive_link_order.py`. Rename a file when a source of names turns up.
+5. The 5.01 archive on archive.org has not been read yet; its start-up object was not found by name.
 
 ## Decisions
 
 - 2026-12-22: the target is the Widget Workshop exe in `target.json`.
-- 2026-12-22: import one fresh snapshot. The Gitea history is not published.
+- 2026-12-22: import one fresh snapshot. The earlier history is not published.
 - 2026-12-22: Apache License 2.0 for this repository's own work.
+- 2026-12-22: the earlier "matched" figures are not quoted. They counted byte stubs and bodies of 5 to 8 bytes at addresses inside
+  larger functions, and they were checked with a different compiler.
+- 2026-12-22: outside help comes as pull requests only.
