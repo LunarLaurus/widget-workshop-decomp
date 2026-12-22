@@ -9,6 +9,7 @@ __pycache__/
 
 # Local settings and private name patterns for tools/public_check.py
 /local.env
+/local.json
 /.public-check-local
 
 # Build output and Borland files
