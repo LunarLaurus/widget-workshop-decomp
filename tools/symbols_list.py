@@ -26,6 +26,10 @@ A source counts only when its function equals the original outside the bytes the
 at two addresses is reported and left out; it is never guessed. Names the gate resolves itself (`fn_XXXXXXXX`, `g_XXXXXXXX`)
 and names the object defines are not listed.
 
+The function of a source is the one whose name holds `fn_` and its address. A member function (a destructor, a constructor) cannot
+be named that way; then, as in the gate, the object's only code function is the function. An object with two or more code functions
+and none named for the address gives nothing.
+
   --write          write the map (the exit status is 1 when a source was skipped or a name was left out; the file is
                    written anyway, with what is certain)
   --verify-format  check an existing file: names unique and sorted, addresses spelled `0x` and one to eight hex digits, not
@@ -365,9 +369,12 @@ def compile_command(compiler_dir: str, flags: str, src: str, obj: str, runner: s
 def _function_extent(obj: ObjectFile, va: int) -> Tuple[str, int, int, str]:
     """(segment, start, end, name) of the function `fn_<va>` in the object."""
     token = f"fn_{va:08x}"
-    found = [(n, s, o) for n, (s, o) in obj.publics.items() if token in n.lower() and obj.seg_class.get(s, "").upper() == "CODE"]
+    code = [(n, s, o) for n, (s, o) in obj.publics.items() if obj.seg_class.get(s, "").upper() == "CODE"]
+    found = [c for c in code if token in c[0].lower()]
+    if not found and len(code) == 1:
+        found = code  # a member function cannot carry the address in its name: the gate takes the object's only code function
     if len(found) != 1:
-        raise ToolError(f"the object has {len(found)} functions named like {token}")
+        raise ToolError(f"the object defines {len(code)} code functions and {len(found)} of them are named like {token}")
     name, seg, start = found[0]
     later = sorted(o for n, (s, o) in obj.publics.items() if s == seg and o > start)
     end = later[0] if later else len(obj.data.get(seg, b""))

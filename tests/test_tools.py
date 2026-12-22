@@ -1096,6 +1096,25 @@ class SymbolsList(unittest.TestCase):
         self.assertEqual(code, 0, text)
         self.assertEqual(self.symbols()["@Inline$qv"], HELPER)
 
+    def test_a_member_function_is_the_function_when_it_is_the_objects_only_code_function(self):
+        # A destructor cannot carry fn_XXXXXXXX in its name; the gate then takes the object's only code function, and so does the tool.
+        self.source()
+        self.object(function="@Owner@$bdtr$qv")
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols()["@Helper$qv"], HELPER)
+        # With two code functions and none named for the address the tool cannot tell which one is meant and gives nothing.
+        self.object(function="@Owner@$bdtr$qv", extra_publics=("@Owner@other$qv",))
+        code, text = self.write()
+        self.assertEqual(code, 1, text)
+        self.assertIn("2 code functions", text)
+        self.assertEqual(self.symbols(), {})
+        # The function named for the address wins over another one.
+        self.object(function="@fn_00401000$qv", extra_publics=("@Owner@other$qv",))
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols()["@Helper$qv"], HELPER)
+
     def test_the_compile_command_is_the_gates(self):
         self.assertEqual(
             self.tool.compile_command("C:/BC45/", "-3 -r-", "src/ww_00401000.cpp", "out.obj"),
