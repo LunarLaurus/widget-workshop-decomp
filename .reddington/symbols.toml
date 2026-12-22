@@ -26,6 +26,10 @@ name = "@$xt$5Local"
 address = "0x004709aa"
 
 [[symbol]]
+name = "@$xt$6Handle"
+address = "0x0047a1d9"
+
+[[symbol]]
 name = "@$xt$6Helper"
 address = "0x004781df"
 
