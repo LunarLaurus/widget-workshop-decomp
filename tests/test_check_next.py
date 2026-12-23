@@ -273,7 +273,9 @@ class Claims(unittest.TestCase):
         self.assertEqual(quiet(queue.set_claim, self.a, "claimed", "ann", None)[0], 0)
         q = queue.load_queue()
         self.assertNotIn(self.item["address"], [r["address"] for r in queue.free(q)])
-        other = next((r for r in q if r["file"] == self.item["file"] and r is not self.item and r["address"] != self.item["address"]), None)
+        # Another item of the same file that is still open: a matched one is not given out, so it says nothing about the order.
+        other = next((r for r in q if r["file"] == self.item["file"] and r is not self.item and r["address"] != self.item["address"]
+                      and int(r["address"], 16) not in queue.done()), None)
         if other:
             self.assertEqual(quiet(queue.set_claim, int(other["address"], 16), "claimed", "bob", None)[0], 1)
             self.assertNotIn(other["address"], [r["address"] for r in queue.free(q, "bob")])
