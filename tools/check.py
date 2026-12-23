@@ -520,8 +520,8 @@ def pair(text, heads, funcs):
 def startup_pairs(heads, o):
     """For a file whose object defines no public function, a file of static objects: each header with a size and the one start-up or
     exit function of that size, as the gate picks it. address -> (name, offset, length)"""
-    import relink
-    out, found = {}, relink.startups(o)
+    from startups import startups  # not through relink.py: that one needs the kit, and this needs only the object
+    out, found = {}, startups(o)
     for at, state, flags, size, pos in heads:
         hit = [f for f in found if size and f[2] - f[1] == size]
         if len(hit) == 1:

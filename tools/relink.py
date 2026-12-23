@@ -30,6 +30,7 @@ try:
 except ImportError:
     print('SETUP the folder kit/ is empty.\n  Do: git submodule update --init'); sys.exit(2)
 import bcc
+from startups import startups
 
 # The exe's own layout, measured (docs/RELINK.md). [start, end) of what the linker got from objects; the rest is made by the linker.
 #        kind    segment   class       start     end
@@ -132,25 +133,6 @@ def area(a):
 
 
 # ---------------------------------------------------------------- source files
-
-STARTUP_SEGMENTS = ('_INIT_', '_EXIT_')
-
-
-def startups(o):
-    """The functions the start-up and exit records of an object point at: [(name, start, end)] in _TEXT, named as the gate names them
-    (_INIT_, then _INIT_2 and so on, and the same for _EXIT_). Borland writes them for a file's static objects, with no public name.
-    Each runs to the next public or record in _TEXT, or to its end."""
-    starts = []
-    for kind in STARTUP_SEGMENTS:
-        n = 0
-        for seg, site, rel, how, tgt, add in o.fixups:
-            if seg.split('#')[0] == kind and how == 'seg' and not rel and tgt == '_TEXT':
-                n += 1
-                starts.append((kind if n == 1 else '%s%d' % (kind, n), add))
-    ends = sorted({off for s, off in o.publics.values() if s == '_TEXT'} | {a for _, a in starts})
-    size = len(o.data.get('_TEXT', b''))
-    return [(name, a, next((e for e in ends if e > a), size)) for name, a in starts]
-
 
 class Source:
     """One compiled source file: which functions it claims, and where every part of it stands in the exe."""
