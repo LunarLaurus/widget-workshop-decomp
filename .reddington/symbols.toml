@@ -14,6 +14,10 @@ name = "@$bnwa$qui"
 address = "0x004829b0"
 
 [[symbol]]
+name = "@$xt$10HandleBase"
+address = "0x0047b65b"
+
+[[symbol]]
 name = "@$xt$2Dc"
 address = "0x0047a3c5"
 
@@ -30,7 +34,11 @@ name = "@$xt$6Handle"
 address = "0x0047a1d9"
 
 [[symbol]]
-name = "@$xt$6Helper"
+name = "@$xt$6Window"
+address = "0x0045df0a"
+
+[[symbol]]
+name = "@$xt$7CString"
 address = "0x004781df"
 
 [[symbol]]
@@ -38,12 +46,24 @@ name = "@$xt$7Chooser"
 address = "0x0045e733"
 
 [[symbol]]
-name = "@$xt$p3Key"
-address = "0x00427c5f"
+name = "@$xt$7Failure"
+address = "0x0046103c"
 
 [[symbol]]
-name = "@$xt$p3Tab"
-address = "0x0045d20b"
+name = "@$xt$8Failure2"
+address = "0x0046b2ee"
+
+[[symbol]]
+name = "@$xt$9HandleMid"
+address = "0x0047b0a8"
+
+[[symbol]]
+name = "@$xt$9cFrameSet"
+address = "0x0045d223"
+
+[[symbol]]
+name = "@$xt$p3Key"
+address = "0x00427c5f"
 
 [[symbol]]
 name = "@$xt$p4Copy"
@@ -98,6 +118,10 @@ name = "@$xt$p6Source"
 address = "0x00470b1d"
 
 [[symbol]]
+name = "@$xt$p7CString"
+address = "0x0046c7c1"
+
+[[symbol]]
 name = "@$xt$p7Element"
 address = "0x0045df62"
 
@@ -126,16 +150,32 @@ name = "@$xt$p8Releaser"
 address = "0x0047b4e4"
 
 [[symbol]]
+name = "@$xt$p9cFrameSet"
+address = "0x0045d20b"
+
+[[symbol]]
 name = "@Base@$bdtr$qv"
 address = "0x0046ca1d"
 
 [[symbol]]
-name = "@Box@$bctr$qiiii"
-address = "0x0041195a"
-
-[[symbol]]
 name = "@BrushBase@3"
 address = "0x004a0504"
+
+[[symbol]]
+name = "@CString@$bctr$qrx7CString"
+address = "0x0046bfec"
+
+[[symbol]]
+name = "@CString@$bctr$qv"
+address = "0x0046bfd4"
+
+[[symbol]]
+name = "@CString@$bdtr$qv"
+address = "0x0046c070"
+
+[[symbol]]
+name = "@CString@make$qiiii"
+address = "0x0046c2b7"
 
 [[symbol]]
 name = "@Chooser@3"
@@ -162,12 +202,28 @@ name = "@Event@$bctr$qis"
 address = "0x00417ca0"
 
 [[symbol]]
+name = "@Failure2@$bdtr$qv"
+address = "0x0046b2b4"
+
+[[symbol]]
 name = "@Failure2@3"
 address = "0x0049e630"
 
 [[symbol]]
+name = "@Failure2@describe$qv"
+address = "0x0046b346"
+
+[[symbol]]
+name = "@Failure@$bdtr$qv"
+address = "0x00460fff"
+
+[[symbol]]
 name = "@Failure@3"
 address = "0x0049ccac"
+
+[[symbol]]
+name = "@Failure@describe$qv"
+address = "0x00461098"
 
 [[symbol]]
 name = "@Gdi@3"
@@ -206,16 +262,8 @@ name = "@Helper@$bctr$qrx6Helper"
 address = "0x0046bfec"
 
 [[symbol]]
-name = "@Helper@$bctr$qv"
-address = "0x0046bfd4"
-
-[[symbol]]
 name = "@Helper@$bdtr$qv"
 address = "0x0046c070"
-
-[[symbol]]
-name = "@Helper@make$qiiii"
-address = "0x0046c2b7"
 
 [[symbol]]
 name = "@Key@$bdtr$qv"
@@ -250,6 +298,122 @@ name = "@Picker@$bdtr$qv"
 address = "0x004668fb"
 
 [[symbol]]
+name = "@Picker@run$qv"
+address = "0x00466bef"
+
+[[symbol]]
+name = "@Picker@s0$qv"
+address = "0x00466e26"
+
+[[symbol]]
+name = "@Picker@s1$qv"
+address = "0x0045e787"
+
+[[symbol]]
+name = "@Picker@s10$qv"
+address = "0x00464b9a"
+
+[[symbol]]
+name = "@Picker@s11$qv"
+address = "0x00464ba4"
+
+[[symbol]]
+name = "@Picker@s12$qv"
+address = "0x00472d44"
+
+[[symbol]]
+name = "@Picker@s13$qv"
+address = "0x00472eda"
+
+[[symbol]]
+name = "@Picker@s14$qv"
+address = "0x00472d27"
+
+[[symbol]]
+name = "@Picker@s15$qv"
+address = "0x00474939"
+
+[[symbol]]
+name = "@Picker@s16$qv"
+address = "0x00474434"
+
+[[symbol]]
+name = "@Picker@s17$qv"
+address = "0x004733b1"
+
+[[symbol]]
+name = "@Picker@s18$qv"
+address = "0x00473f7a"
+
+[[symbol]]
+name = "@Picker@s19$qv"
+address = "0x0047404c"
+
+[[symbol]]
+name = "@Picker@s2$qv"
+address = "0x0047b69f"
+
+[[symbol]]
+name = "@Picker@s20$qv"
+address = "0x00472faa"
+
+[[symbol]]
+name = "@Picker@s21$qv"
+address = "0x00478273"
+
+[[symbol]]
+name = "@Picker@s22$qv"
+address = "0x004667ce"
+
+[[symbol]]
+name = "@Picker@s23$qv"
+address = "0x004734a4"
+
+[[symbol]]
+name = "@Picker@s24$qv"
+address = "0x00472f3a"
+
+[[symbol]]
+name = "@Picker@s25$qv"
+address = "0x00472ead"
+
+[[symbol]]
+name = "@Picker@s26$qv"
+address = "0x00474d44"
+
+[[symbol]]
+name = "@Picker@s27$qv"
+address = "0x00475518"
+
+[[symbol]]
+name = "@Picker@s3$qv"
+address = "0x0047b6a4"
+
+[[symbol]]
+name = "@Picker@s4$qv"
+address = "0x0047b6a9"
+
+[[symbol]]
+name = "@Picker@s5$qv"
+address = "0x00466803"
+
+[[symbol]]
+name = "@Picker@s6$qv"
+address = "0x00472eb2"
+
+[[symbol]]
+name = "@Picker@s7$qv"
+address = "0x0045e004"
+
+[[symbol]]
+name = "@Picker@s8$qv"
+address = "0x00464b2c"
+
+[[symbol]]
+name = "@Picker@s9$qv"
+address = "0x00464b36"
+
+[[symbol]]
 name = "@PolyItemBase@$bctr$qp5Pointp3Win"
 address = "0x0043cb40"
 
@@ -260,14 +424,6 @@ address = "0x00411888"
 [[symbol]]
 name = "@Slot@$bctr$qp5Event"
 address = "0x00411888"
-
-[[symbol]]
-name = "@Tab@$bctr$qi"
-address = "0x00422940"
-
-[[symbol]]
-name = "@Tab@$bctr$qs"
-address = "0x00422940"
 
 [[symbol]]
 name = "@Window@3"
@@ -284,6 +440,18 @@ address = "0x0047dbc4"
 [[symbol]]
 name = "@__InitExceptBlock"
 address = "0x0047dacc"
+
+[[symbol]]
+name = "@cFrameSet@$bctr$qs"
+address = "0x00422940"
+
+[[symbol]]
+name = "@cFrameSet@$bdtr$qv"
+address = "0x00422a47"
+
+[[symbol]]
+name = "@cRect@Set$qssss"
+address = "0x0041195a"
 
 [[symbol]]
 name = "CreateBitmap"

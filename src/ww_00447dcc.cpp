@@ -3,11 +3,7 @@
 // table, g_004a31f8 the registry, g_004a3200 an array of six words cleared before the guard is raised, id 0x41a
 
 struct Pair { int a; int b; };  // GUESS
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(int id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[8]; };  // GUESS
 extern short g_00499adc;

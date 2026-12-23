@@ -6,11 +6,7 @@ struct Cell {
     short x, y;
     Cell() { y = 0; x = 0; }
 };  // GUESS
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(int id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern Pair* fn_00422a68(cFrameSet*, int);
 extern short g_004a33d0;
 extern cFrameSet* g_004a33d4;

@@ -3,11 +3,7 @@
 // finishes the object, g_004a3274 guard, g_004a3278 the table, g_004a327c and g_004a3282 the registries, id 0x403
 
 struct Pair { int a; int b; };  // GUESS
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(int id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[6]; };  // GUESS
 struct Reg2 { char d[8]; };  // GUESS

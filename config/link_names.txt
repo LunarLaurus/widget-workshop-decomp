@@ -30,4 +30,8 @@
 0x004402cc @PlaySound$qsi
 0x004407eb @LoadSound$qs
 0x00440804 @UnloadSound$qs
+0x0046bfd4 @CString@$bctr$qv
+0x0046bfec @CString@$bctr$qrx7CString
+0x0046c070 @CString@$bdtr$qv
+0x0046c2b7 @CString@make$qiiii
 0x004a2848 _gUnknown4a2848

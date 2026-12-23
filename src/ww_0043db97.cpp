@@ -2,11 +2,7 @@
 // refs: 0x00422940 constructor of the table class, 0x00422a47 releases a table (flags 3), 0x0043dc4a refreshes the channel,
 // 0x00414dcc and g_004a26ec the global that is told about it
 
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(short id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern void fn_00422a47(cFrameSet* tab, int flags);
 struct Channel;
 extern void fn_0043dc4a(Channel*);

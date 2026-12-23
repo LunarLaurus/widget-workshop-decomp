@@ -3,11 +3,7 @@
 // g_004a31c4 the registry, ids 0x3f5 and 0x64
 
 struct Pair { int a; int b; };  // GUESS
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(int id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[4]; };  // GUESS
 extern short g_00499728;

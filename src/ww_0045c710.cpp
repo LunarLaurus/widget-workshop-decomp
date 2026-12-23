@@ -2,11 +2,7 @@
 // refs: 0x00422940 constructor of the table class, g_0049c3ec guard, g_004a33e0 the table, id 0x3f0
 
 struct Pair { int a; int b; };  // GUESS
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(int id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern Pair* fn_00422a68(cFrameSet*, int);
 extern short g_0049c3ec;
 extern cFrameSet* g_004a33e0;

@@ -2,11 +2,7 @@
 // refs: 0x00422940 constructor of the table class, 0x00411e4b initialises an embedded object, 0x0041e4c8 finishes the object,
 // 0x0041eb78 a callback, g_00491df4 guard, g_004a273c the table, id 0x320
 
-struct cFrameSet {  // name from the target's exception table (cFrameSet *)
-    char d[16];
-    cFrameSet(int id);  // 0x00422940 GUESS
-    ~cFrameSet();       // GUESS
-};
+#include "cFrameSet.h"
 extern int g_00491df4;
 extern cFrameSet* g_004a273c;
 struct Embedded {
