@@ -18,6 +18,10 @@ name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
+name = "@$xt$11cConnection"
+address = "0x00427c79"
+
+[[symbol]]
 name = "@$xt$12cPtrListNode"
 address = "0x0043ca9a"
 
@@ -62,6 +66,10 @@ name = "@$xt$8Failure2"
 address = "0x0046b2ee"
 
 [[symbol]]
+name = "@$xt$8cPtrList"
+address = "0x00434c81"
+
+[[symbol]]
 name = "@$xt$9HandleMid"
 address = "0x0047b0a8"
 
@@ -70,12 +78,12 @@ name = "@$xt$9cFrameSet"
 address = "0x0045d223"
 
 [[symbol]]
-name = "@$xt$p12cPtrListNode"
-address = "0x0043ca7f"
+name = "@$xt$p11cConnection"
+address = "0x00427c5f"
 
 [[symbol]]
-name = "@$xt$p3Key"
-address = "0x00427c5f"
+name = "@$xt$p12cPtrListNode"
+address = "0x0043ca7f"
 
 [[symbol]]
 name = "@$xt$p4Copy"
@@ -274,10 +282,6 @@ name = "@Helper@$bdtr$qv"
 address = "0x0046c070"
 
 [[symbol]]
-name = "@Key@$bdtr$qv"
-address = "0x0043af27"
-
-[[symbol]]
 name = "@List@$bdtr$qv"
 address = "0x0046b412"
 
@@ -446,6 +450,10 @@ name = "@__InitExceptBlock"
 address = "0x0047dacc"
 
 [[symbol]]
+name = "@cConnection@$bdtr$qv"
+address = "0x0043af27"
+
+[[symbol]]
 name = "@cFrameSet@$bctr$qs"
 address = "0x00422940"
 
@@ -456,6 +464,10 @@ address = "0x00422a47"
 [[symbol]]
 name = "@cGadget@$bdtr$qv"
 address = "0x0041d2bd"
+
+[[symbol]]
+name = "@cPtrList@$bdtr$qv"
+address = "0x00411587"
 
 [[symbol]]
 name = "@cPtrListNode@$bctr$qi"

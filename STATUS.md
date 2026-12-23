@@ -20,7 +20,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 
 - What is counted is the header lines. The column before the last one says how many of them `tools/check.py` passes too. The others are in
-  `tables/check_fail.csv`: 22 files have the right instructions but a class with an invented name, where the exe holds the true one. The 57
+  `tables/check_fail.csv`: 21 files have the right instructions but a class with an invented name, where the exe holds the true one, and
+  `ww_004246be.cpp` has `cConnection` from its type record (43 bytes, a `cPtrList` at 0x11) but stops at its inline destructor
+  (0x0043af27, 233 bytes, see its `OPEN:` note). The 57
   `Tab` files now use `include/cFrameSet.h`, the 9 `Helper` files are `CString`, two list functions use `include/cGadget.h` and two
   name their node `cPtrListNode`, whose constructor and destructor are named in `config/link_names.txt`.
 - "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.

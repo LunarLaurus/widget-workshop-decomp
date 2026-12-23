@@ -5,6 +5,7 @@
 0x0041141f @cPointSet@Load$qs
 0x004114da @cPointSet@$bsubs$qi
 0x004114eb @cPointSet@Unload$qv
+0x00411587 @cPtrList@$bdtr$qv
 0x00411888 @cPtrListNode@$bctr$qi
 0x004118af @cPtrListNode@$bdtr$qv
 0x0041195a @cRect@Set$qssss
