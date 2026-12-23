@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 815, 70,508 bytes of at most 441,168 (15.98 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 957, 74,427 bytes of at most 441,168 (16.87 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,9 +12,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 815, 70,508 bytes (15.98 percent) | 794, 64,392 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 541, 52,565 bytes (17.64 percent) | 530, 48,689 bytes | contributor-claimed |
-| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 65, 6,343 bytes (12.54 percent) | 62, 4,244 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 957, 74,427 bytes (16.87 percent) | 936, 68,311 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 683, 56,484 bytes (18.95 percent) | 672, 52,608 bytes | contributor-claimed |
+| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 107, 7,258 bytes (14.35 percent) | 104, 5,159 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -38,6 +38,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 - 308 of the 815 (24,439 bytes) and 104 of the 365 functions in `.reddington/open.toml` are Microsoft's MFC: `docs/MFC.md`.
 - The relink with all files that `check.py` passes gives the original exe, 688,128 bytes (`docs/RELINK.md`).
 
+- 142 (3,919 bytes) come from `reddington-x86gate twins`: each has the same code as a function matched before, apart from
+  the addresses it refers to, and is that function's source with the address names changed. The gate printed `SAME`
+  with 0 masked for all 142. Their names and types are the placeholders of the source they were made from.
 - 130 are the smallest functions, matched fresh: 67 of 16 bytes or fewer and 63 of 17 to 32 bytes.
 - 18 more (240 bytes) come from the earlier work's shape corpus: for each address that earlier work claimed, a function whose
   bytes equal the original under 4.5 was found, rewritten as plain `fn_<address>` source and verified again. 64 of the earlier
