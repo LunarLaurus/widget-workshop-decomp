@@ -13,7 +13,7 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
 | All code below the run-time library (main line) | 2,638 | 441,168 | 984, 74,751 bytes (16.94 percent) | 963, 68,635 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 710, 56,808 bytes (19.06 percent) | 699, 52,932 bytes | contributor-claimed |
+| The program's own code | 1,640 | 298,042 | 728, 62,595 bytes (21.00 percent) | 717, 58,719 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 116, 7,369 bytes (14.57 percent) | 113, 5,270 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -42,6 +42,11 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
   header's place, as the gate picks it. The symbol map grows from 134 to 221 names, none removed or moved, and the gate gives
   `1017 functions: 979 SAME, 38 DIFFERENT` (6 more than before, none lost). With Reddington PR #82, which checks Borland's
   `_BSS` statics against the zero-filled tail of `DATA`, it gives 984.
+- The sticker classes cSticker2 to cSticker10 are whole files in the form of cSticker1 (`src/gadgets/cStickerN.cpp`,
+  `include/cStickerN.h`): Init, the two constructors, the destructor and Draw, with each class's frame set (1053 to 1061),
+  type tag and statics. 18 of their 45 functions are new (the point constructor and Draw); the other 27 already matched as
+  `src/ww_*.cpp` twins, which stay, as for the other whole files, and count once. With Reddington PR #83 the gate gives
+  `1035 functions: 1012 SAME, 23 DIFFERENT`, no function lost by address; `check.py --all` passes 1014.
 - 27 (324 bytes) come from `reddington-x86gate seeds`: field getters, setters, stores of a constant and functions that
   return one, written from their instructions alone; the members of `S` are named by their offsets. Three of them load
   an `int` field onto the FPU stack and return a `double`; one is a `__stdcall` member returning 0. The gate printed
