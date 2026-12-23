@@ -5023,28 +5023,39 @@ flags = "-3"
 symbol = "fn_00454b7a"
 
 [[function]]
-name = "ww_00454b80"
-source = "src/ww_00454b80.cpp"
+name = "cSticker10_00454b80"
+source = "src/gadgets/cSticker10.cpp"
 address = "0x00454b80"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00454b80"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00454db7"
-source = "src/ww_00454db7.cpp"
+name = "cSticker10_00454c3f"
+source = "src/gadgets/cSticker10.cpp"
+address = "0x00454c3f"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker10_00454db7"
+source = "src/gadgets/cSticker10.cpp"
 address = "0x00454db7"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00454db7"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00454df2"
-source = "src/ww_00454df2.cpp"
+name = "cSticker10_00454df2"
+source = "src/gadgets/cSticker10.cpp"
 address = "0x00454df2"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00454df2"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker10_00454e58"
+source = "src/gadgets/cSticker10.cpp"
+address = "0x00454e58"
+size = 267
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00454fb8"
@@ -5085,196 +5096,284 @@ size = 267
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004553f0"
-source = "src/ww_004553f0.cpp"
+name = "cSticker2_004553f0"
+source = "src/gadgets/cSticker2.cpp"
 address = "0x004553f0"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_004553f0"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455627"
-source = "src/ww_00455627.cpp"
+name = "cSticker2_004554af"
+source = "src/gadgets/cSticker2.cpp"
+address = "0x004554af"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker2_00455627"
+source = "src/gadgets/cSticker2.cpp"
 address = "0x00455627"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00455627"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455662"
-source = "src/ww_00455662.cpp"
+name = "cSticker2_00455662"
+source = "src/gadgets/cSticker2.cpp"
 address = "0x00455662"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00455662"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455828"
-source = "src/ww_00455828.cpp"
+name = "cSticker2_004556c8"
+source = "src/gadgets/cSticker2.cpp"
+address = "0x004556c8"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker3_00455828"
+source = "src/gadgets/cSticker3.cpp"
 address = "0x00455828"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00455828"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455a5f"
-source = "src/ww_00455a5f.cpp"
+name = "cSticker3_004558e7"
+source = "src/gadgets/cSticker3.cpp"
+address = "0x004558e7"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker3_00455a5f"
+source = "src/gadgets/cSticker3.cpp"
 address = "0x00455a5f"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00455a5f"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455a9a"
-source = "src/ww_00455a9a.cpp"
+name = "cSticker3_00455a9a"
+source = "src/gadgets/cSticker3.cpp"
 address = "0x00455a9a"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00455a9a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455c60"
-source = "src/ww_00455c60.cpp"
+name = "cSticker3_00455b00"
+source = "src/gadgets/cSticker3.cpp"
+address = "0x00455b00"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker4_00455c60"
+source = "src/gadgets/cSticker4.cpp"
 address = "0x00455c60"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00455c60"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455e97"
-source = "src/ww_00455e97.cpp"
+name = "cSticker4_00455d1f"
+source = "src/gadgets/cSticker4.cpp"
+address = "0x00455d1f"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker4_00455e97"
+source = "src/gadgets/cSticker4.cpp"
 address = "0x00455e97"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00455e97"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00455ed2"
-source = "src/ww_00455ed2.cpp"
+name = "cSticker4_00455ed2"
+source = "src/gadgets/cSticker4.cpp"
 address = "0x00455ed2"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00455ed2"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456098"
-source = "src/ww_00456098.cpp"
+name = "cSticker4_00455f38"
+source = "src/gadgets/cSticker4.cpp"
+address = "0x00455f38"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker5_00456098"
+source = "src/gadgets/cSticker5.cpp"
 address = "0x00456098"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00456098"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004562cf"
-source = "src/ww_004562cf.cpp"
+name = "cSticker5_00456157"
+source = "src/gadgets/cSticker5.cpp"
+address = "0x00456157"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker5_004562cf"
+source = "src/gadgets/cSticker5.cpp"
 address = "0x004562cf"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_004562cf"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045630a"
-source = "src/ww_0045630a.cpp"
+name = "cSticker5_0045630a"
+source = "src/gadgets/cSticker5.cpp"
 address = "0x0045630a"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_0045630a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004564d0"
-source = "src/ww_004564d0.cpp"
+name = "cSticker5_00456370"
+source = "src/gadgets/cSticker5.cpp"
+address = "0x00456370"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker6_004564d0"
+source = "src/gadgets/cSticker6.cpp"
 address = "0x004564d0"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_004564d0"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456707"
-source = "src/ww_00456707.cpp"
+name = "cSticker6_0045658f"
+source = "src/gadgets/cSticker6.cpp"
+address = "0x0045658f"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker6_00456707"
+source = "src/gadgets/cSticker6.cpp"
 address = "0x00456707"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00456707"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456742"
-source = "src/ww_00456742.cpp"
+name = "cSticker6_00456742"
+source = "src/gadgets/cSticker6.cpp"
 address = "0x00456742"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00456742"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456908"
-source = "src/ww_00456908.cpp"
+name = "cSticker6_004567a8"
+source = "src/gadgets/cSticker6.cpp"
+address = "0x004567a8"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker7_00456908"
+source = "src/gadgets/cSticker7.cpp"
 address = "0x00456908"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00456908"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456b3f"
-source = "src/ww_00456b3f.cpp"
+name = "cSticker7_004569c7"
+source = "src/gadgets/cSticker7.cpp"
+address = "0x004569c7"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker7_00456b3f"
+source = "src/gadgets/cSticker7.cpp"
 address = "0x00456b3f"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00456b3f"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456b7a"
-source = "src/ww_00456b7a.cpp"
+name = "cSticker7_00456b7a"
+source = "src/gadgets/cSticker7.cpp"
 address = "0x00456b7a"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00456b7a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456d40"
-source = "src/ww_00456d40.cpp"
+name = "cSticker7_00456be0"
+source = "src/gadgets/cSticker7.cpp"
+address = "0x00456be0"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker8_00456d40"
+source = "src/gadgets/cSticker8.cpp"
 address = "0x00456d40"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00456d40"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456f77"
-source = "src/ww_00456f77.cpp"
+name = "cSticker8_00456dff"
+source = "src/gadgets/cSticker8.cpp"
+address = "0x00456dff"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker8_00456f77"
+source = "src/gadgets/cSticker8.cpp"
 address = "0x00456f77"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00456f77"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00456fb2"
-source = "src/ww_00456fb2.cpp"
+name = "cSticker8_00456fb2"
+source = "src/gadgets/cSticker8.cpp"
 address = "0x00456fb2"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00456fb2"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00457178"
-source = "src/ww_00457178.cpp"
+name = "cSticker8_00457018"
+source = "src/gadgets/cSticker8.cpp"
+address = "0x00457018"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker9_00457178"
+source = "src/gadgets/cSticker9.cpp"
 address = "0x00457178"
 size = 191
-flags = "-3 -r-"
-symbol = "fn_00457178"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004573af"
-source = "src/ww_004573af.cpp"
+name = "cSticker9_00457237"
+source = "src/gadgets/cSticker9.cpp"
+address = "0x00457237"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker9_004573af"
+source = "src/gadgets/cSticker9.cpp"
 address = "0x004573af"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_004573af"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004573ea"
-source = "src/ww_004573ea.cpp"
+name = "cSticker9_004573ea"
+source = "src/gadgets/cSticker9.cpp"
 address = "0x004573ea"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_004573ea"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSticker9_00457450"
+source = "src/gadgets/cSticker9.cpp"
+address = "0x00457450"
+size = 267
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00457604"

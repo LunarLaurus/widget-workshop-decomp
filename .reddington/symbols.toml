@@ -22,6 +22,10 @@ name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
+name = "@$xt$10cSticker10"
+address = "0x00454f63"
+
+[[symbol]]
 name = "@$xt$11cComparison"
 address = "0x00442d70"
 
@@ -132,6 +136,38 @@ address = "0x0045c6c7"
 [[symbol]]
 name = "@$xt$9cSticker1"
 address = "0x0045539b"
+
+[[symbol]]
+name = "@$xt$9cSticker2"
+address = "0x004557d3"
+
+[[symbol]]
+name = "@$xt$9cSticker3"
+address = "0x00455c0b"
+
+[[symbol]]
+name = "@$xt$9cSticker4"
+address = "0x00456043"
+
+[[symbol]]
+name = "@$xt$9cSticker5"
+address = "0x0045647b"
+
+[[symbol]]
+name = "@$xt$9cSticker6"
+address = "0x004568b3"
+
+[[symbol]]
+name = "@$xt$9cSticker7"
+address = "0x00456ceb"
+
+[[symbol]]
+name = "@$xt$9cSticker8"
+address = "0x00457123"
+
+[[symbol]]
+name = "@$xt$9cSticker9"
+address = "0x0045755b"
 
 [[symbol]]
 name = "@$xt$p11cConnection"
@@ -790,8 +826,44 @@ name = "@cRect@Set$qssss"
 address = "0x0041195a"
 
 [[symbol]]
+name = "@cSticker10@3"
+address = "0x0049b628"
+
+[[symbol]]
 name = "@cSticker1@3"
 address = "0x0049b6b8"
+
+[[symbol]]
+name = "@cSticker2@3"
+address = "0x0049b748"
+
+[[symbol]]
+name = "@cSticker3@3"
+address = "0x0049b7d8"
+
+[[symbol]]
+name = "@cSticker4@3"
+address = "0x0049b868"
+
+[[symbol]]
+name = "@cSticker5@3"
+address = "0x0049b8f8"
+
+[[symbol]]
+name = "@cSticker6@3"
+address = "0x0049b988"
+
+[[symbol]]
+name = "@cSticker7@3"
+address = "0x0049ba18"
+
+[[symbol]]
+name = "@cSticker8@3"
+address = "0x0049baa8"
+
+[[symbol]]
+name = "@cSticker9@3"
+address = "0x0049bb38"
 
 [[symbol]]
 name = "@cSticker@$bctr$q6cPoint"
