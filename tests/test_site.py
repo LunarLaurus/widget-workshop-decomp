@@ -94,6 +94,21 @@ class Denominator(Case):
         self.assertIn("library code", text)
         self.assertIn("size=31, tables/functions.csv says 32", text)
 
+    def test_the_main_line_takes_the_tables_trusted_starts_too(self):
+        # 0x00410030 is a trusted function of the table (found by a direct call) that Ghidra's list does not hold. Matched,
+        # it counts on the main line as it does on the program's own row, and the line's total holds it.
+        self.write("tables/functions.csv", FUNCTIONS.replace(
+            "0x00410040,", "0x00410030,0x00410038,8,game,,,fn_00410030,cAlert.cpp\n0x00410040,", 1))
+        self.write("src/ww_00410030.cpp", "// 0x00410030 MATCH flags=-3 size=8\nint g();\n")
+        code = self.tool.load_tables(self.d / "tables")
+        ghidra = self.tool.load_ghidra(self.d / "ghidra_functions.txt")
+        _, line = self.tool.main_line(self.tool.scan(self.d / "src"), ghidra, 0x47BB50, code)
+        self.assertEqual(line.problems, [])
+        self.assertEqual((line.matched, line.matched_bytes), (2, 24))
+        self.assertEqual(line.program_functions, 6)  # Ghidra's five below the library, and 0x00410030
+        _, without = self.tool.main_line(self.tool.scan(self.d / "src"), ghidra, 0x47BB50)
+        self.assertIn("not a function start in the Ghidra list", "\n".join(without.problems))
+
     def test_without_the_tables_the_old_count_stands(self):
         (self.d / "tables" / "functions.csv").unlink()
         s = self.summary()

@@ -12,7 +12,7 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 1,190 | 441,168 | 815, 70,508 bytes (15.98 percent) | 794, 64,392 bytes | reproduced |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 815, 70,508 bytes (15.98 percent) | 794, 64,392 bytes | reproduced |
 | The program's own code | 1,640 | 298,042 | 541, 52,565 bytes (17.64 percent) | 530, 48,689 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 65, 6,343 bytes (12.54 percent) | 62, 4,244 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
@@ -29,6 +29,10 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
   `Tab` files now use `include/cFrameSet.h`, the 9 `Helper` files are `CString`, two list functions use `include/cGadget.h` and two
   name their node `cPtrListNode`, whose constructor and destructor are named in `config/link_names.txt`.
 - "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.
+- The main line's function starts are Ghidra's list and the trusted functions of `tables/functions.csv` together (2,638;
+  Ghidra's list alone has 1,190 below the run-time library). A function the table proves by a direct call is a function
+  of the line, so a match there counts on both rows. The bytes of the line, the code below the run-time library, are
+  unchanged.
 - The 77 functions in `src/gadgets/` (twelve whole files of the original program and a part of `cGadget`) are in the own-code row only. 44 of them stand in
   `src/ww_*.cpp` too and count once. The other 33 come into the main line when the maintainer's gate can compile them.
 - 308 of the 815 (24,439 bytes) and 104 of the 365 functions in `.reddington/open.toml` are Microsoft's MFC: `docs/MFC.md`.
