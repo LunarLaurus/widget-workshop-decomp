@@ -110,6 +110,20 @@ class HeaderLines(unittest.TestCase):
         got = check.pair(text, check.headers(text), funcs)
         self.assertEqual({a: v[0] for a, v in got.items()}, {0x440E20: funcs[0][0], 0x440E30: funcs[1][0], 0x440E40: funcs[2][0], 0x440E50: funcs[3][0]})
 
+    def test_a_file_of_static_objects_pairs_its_start_up_and_exit_functions_by_size(self):
+        # No public function: the start-up function (46 bytes at _TEXT:0) and the exit function (16 after it) are named only
+        # by their _INIT_ and _EXIT_ records, and each header takes the one of its size, as the gate does.
+        text = ("// 0x00410394 MATCH flags=-3 -O1 size=46\n// 0x004103c2 MATCH flags=-3 -O1 size=16\n\n"
+                "struct C { C(); ~C(); };\n\nC g_004a2558;\n")
+
+        class O:
+            fixups = [("_INIT_", 2, False, "seg", "_TEXT", 0), ("_EXIT_", 2, False, "seg", "_TEXT", 46)]
+            publics = {"_g_004a2558": ("_BSS", 0)}
+            data = {"_TEXT": bytes(62)}
+
+        self.assertEqual(check.startup_pairs(check.headers(text), O), {0x410394: ("_INIT_", 0, 46), 0x4103C2: ("_EXIT_", 46, 16)})
+        self.assertEqual(check.startup_pairs(check.headers("// 0x00410394 MATCH flags=-3 -O1 size=30\n"), O), {})
+
 
 class Longer(unittest.TestCase):
     """What a compiled symbol may have behind the function: filling, or the exe's own static init code. No compiler is needed."""

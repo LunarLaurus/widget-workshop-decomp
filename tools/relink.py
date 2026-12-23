@@ -133,6 +133,25 @@ def area(a):
 
 # ---------------------------------------------------------------- source files
 
+STARTUP_SEGMENTS = ('_INIT_', '_EXIT_')
+
+
+def startups(o):
+    """The functions the start-up and exit records of an object point at: [(name, start, end)] in _TEXT, named as the gate names them
+    (_INIT_, then _INIT_2 and so on, and the same for _EXIT_). Borland writes them for a file's static objects, with no public name.
+    Each runs to the next public or record in _TEXT, or to its end."""
+    starts = []
+    for kind in STARTUP_SEGMENTS:
+        n = 0
+        for seg, site, rel, how, tgt, add in o.fixups:
+            if seg.split('#')[0] == kind and how == 'seg' and not rel and tgt == '_TEXT':
+                n += 1
+                starts.append((kind if n == 1 else '%s%d' % (kind, n), add))
+    ends = sorted({off for s, off in o.publics.values() if s == '_TEXT'} | {a for _, a in starts})
+    size = len(o.data.get('_TEXT', b''))
+    return [(name, a, next((e for e in ends if e > a), size)) for name, a in starts]
+
+
 class Source:
     """One compiled source file: which functions it claims, and where every part of it stands in the exe."""
     def __init__(self, path, exe):
@@ -160,6 +179,7 @@ class Source:
         for f in self.o.fixups:
             self.fix.setdefault(f[0], []).append(f)
         self.funcs = self.o.functions()                        # publics of _TEXT: (name, start, end)
+        self.startups = startups(self.o)                       # the start-up and exit functions of static objects, which have no public
         used = [f[5] for f in self.o.fixups if f[3] == 'seg']  # offsets that something points to
         self.cuts = {}
         for seg in set(self.o.seglen) | set(self.o.data):
@@ -190,12 +210,12 @@ class Source:
         chosen (tools/check.py): address -> (name, offset, size) when the caller already knows which function is meant."""
         o, exe, left = self.o, self.exe, []
         todo = []
-        free = {f[0]: f for f in self.funcs}
+        free = {f[0]: f for f in self.funcs + self.startups}
         for at, size in self.claims:
             if area(at) != 'code':
                 raise Refused('%s: 0x%08x is not an address of program code' % (self.name, at))
             hits = []
-            for name, a, b in [] if chosen else self.funcs:
+            for name, a, b in [] if chosen else self.funcs + self.startups:
                 n = size or b - a
                 if name in free and a + n <= len(o.data.get('_TEXT', b'')) and self.bytes_differ('_TEXT', a, n, at)[0] is None:
                     hits.append((name, a, n))

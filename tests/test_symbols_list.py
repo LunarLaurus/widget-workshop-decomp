@@ -30,12 +30,14 @@ def _omf_fixup(offset, kind, target, relative):
 
 
 def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), externs=(), lidata_before_fixups=False,
-                     extra_publics=(), communals=(), communal_data=None, public_offsets=None):
+                     extra_publics=(), communals=(), communal_data=None, public_offsets=None, startups=()):
     """A tiny Borland-style OMF object: _TEXT (SEGDEF 1) holding `code` and one public, optionally _DATA (SEGDEF 2).
 
     A fixup is (offset, "ext" | "seg", name or segment number, relative). The compiler's addend is in the bytes.
     `communal_data` maps a communal's name to (its bytes, their fixups): the record bcc32 emits for an inline type record.
-    `public_offsets` maps a public's name to its offset in _TEXT (default 0).
+    `public_offsets` maps a public's name to its offset in _TEXT (default 0). `function` None defines no public.
+    `startups` lists ("_INIT_" or "_EXIT_", offset in _TEXT): the start-up and exit records Borland writes for a file's
+    static objects, each a 6-byte record whose fixup points at its function.
     """
     index = {name: i + 1 for i, name in enumerate((*externs, *communals))}  # the externals and the communals share the numbering
 
@@ -45,13 +47,17 @@ def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), exte
         )
 
     out = _omf_record(0x80, _omf_name("t.cpp"))
-    out += _omf_record(0x96, b"".join(_omf_name(n) for n in ("", "_TEXT", "CODE", "_DATA", "DATA")))
+    out += _omf_record(0x96, b"".join(_omf_name(n) for n in ("", "_TEXT", "CODE", "_DATA", "DATA", "_INIT_", "INITDATA",
+                                                                "_EXIT_", "EXITDATA")))
     out += _omf_record(0x98, bytes([0x48]) + struct.pack("<H", len(code)) + bytes([2, 3, 1]))
     out += _omf_record(0x98, bytes([0x48]) + struct.pack("<H", len(data)) + bytes([4, 5, 1]))
+    for i, (name, _) in enumerate(startups):  # SEGDEF 3 on: one segment per record
+        names = {"_INIT_": 6, "_EXIT_": 8}[name]
+        out += _omf_record(0x98, bytes([0x48]) + struct.pack("<H", 6) + bytes([names, names + 1, 1]))
     out += _omf_record(0x8C, b"".join(_omf_name(n) + b"\x00" for n in externs))
     if communals:  # Borland COMDEF: name, type index, data type, length
         out += _omf_record(0xB0, b"".join(_omf_name(n) + b"\x00\x62\x10" for n in communals))
-    for public in (function, *extra_publics):
+    for public in ((function,) if function else ()) + tuple(extra_publics):
         at = (public_offsets or {}).get(public, 0)
         out += _omf_record(0x90, bytes([0, 1]) + _omf_name(public) + struct.pack("<H", at) + b"\x00")
     if data:
@@ -68,6 +74,9 @@ def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), exte
         out += _omf_record(0xA2, bytes([1]) + struct.pack("<H", 0) + struct.pack("<HHB", 1, 0, 1) + b"\x00")
     if code_fixups:
         out += _omf_record(0x9C, fixups(code_fixups))
+    for i, (_, at) in enumerate(startups):
+        out += _omf_record(0xA0, bytes([3 + i]) + struct.pack("<H", 0) + b"\x00\x20" + le32(at))
+        out += _omf_record(0x9C, fixups([(2, "seg", 1, False)]))
     return out + _omf_record(0x8A, b"\x00")
 
 
@@ -420,6 +429,21 @@ class SymbolsList(unittest.TestCase):
         code, text = self.write()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.symbols()["@Helper$qv"], HELPER)
+
+    def test_the_startup_function_of_a_file_of_static_objects_is_the_one_of_the_headers_size(self):
+        # A file that only defines a static object has no public code symbol: its start-up function (here the usual 16
+        # bytes at _TEXT:0) and its exit function (4 bytes after it) are named only by their _INIT_ and _EXIT_ records.
+        # The gate takes the one whose size is the header's, and so does the tool.
+        self.source()
+        self.object(function=None, code=FUNCTION_CODE + b"\xc3" * 4, startups=(("_INIT_", 0), ("_EXIT_", 16)))
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols(), {"@Helper$qv": HELPER, "__Ptr": PTR, "@$xt$T": DESCRIPTOR})
+        # A header size neither function has: the tool cannot tell which is meant and gives nothing.
+        self.source(header="// 0x00401000 OPEN flags=-3 size=10")
+        code, text = self.write()
+        self.assertEqual(code, 1, text)
+        self.assertEqual(self.symbols(), {})
 
     def test_each_function_of_a_whole_file_module_is_read_by_its_place_among_the_headers(self):
         # A class file holds one header per function in address order, and the compiler writes the functions in that order.

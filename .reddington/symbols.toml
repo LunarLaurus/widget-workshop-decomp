@@ -22,6 +22,10 @@ name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
+name = "@$xt$10PowTabInit"
+address = "0x0043fca5"
+
+[[symbol]]
 name = "@$xt$10cSticker10"
 address = "0x00454f63"
 
@@ -44,6 +48,10 @@ address = "0x004597a4"
 [[symbol]]
 name = "@$xt$12cPtrListNode"
 address = "0x0043ca9a"
+
+[[symbol]]
+name = "@$xt$15CWHInstanceInit"
+address = "0x004103d2"
 
 [[symbol]]
 name = "@$xt$15cNumberCruncher"
@@ -98,8 +106,16 @@ name = "@$xt$7cOrGate"
 address = "0x0044e8f3"
 
 [[symbol]]
+name = "@$xt$8CWCursor"
+address = "0x00439db1"
+
+[[symbol]]
 name = "@$xt$8Failure2"
 address = "0x0046b2ee"
+
+[[symbol]]
+name = "@$xt$8HWaveOut"
+address = "0x0043f98c"
 
 [[symbol]]
 name = "@$xt$8cAndGate"
@@ -112,6 +128,10 @@ address = "0x00446590"
 [[symbol]]
 name = "@$xt$8cPtrList"
 address = "0x00434c81"
+
+[[symbol]]
+name = "@$xt$8cRectSet"
+address = "0x0044dc0d"
 
 [[symbol]]
 name = "@$xt$8cSticker"
@@ -286,6 +306,22 @@ name = "@CString@make$qiiii"
 address = "0x0046c2b7"
 
 [[symbol]]
+name = "@CWCursor@$bctr$qv"
+address = "0x00439c53"
+
+[[symbol]]
+name = "@CWCursor@$bdtr$qv"
+address = "0x00439c73"
+
+[[symbol]]
+name = "@CWHInstanceInit@$bctr$qv"
+address = "0x004102bb"
+
+[[symbol]]
+name = "@CWHInstanceInit@$bdtr$qv"
+address = "0x0041036e"
+
+[[symbol]]
 name = "@Chooser@3"
 address = "0x0049c8a4"
 
@@ -336,6 +372,14 @@ address = "0x00461098"
 [[symbol]]
 name = "@Gdi@3"
 address = "0x004965e0"
+
+[[symbol]]
+name = "@HWaveOut@$bctr$qv"
+address = "0x0043edce"
+
+[[symbol]]
+name = "@HWaveOut@$bdtr$qv"
+address = "0x0043f163"
 
 [[symbol]]
 name = "@Handle@$bctr$qi"
@@ -524,6 +568,14 @@ address = "0x0043cb40"
 [[symbol]]
 name = "@PolyNodeBase@$bctr$qp8PolyItem"
 address = "0x00411888"
+
+[[symbol]]
+name = "@PowTabInit@$bctr$qv"
+address = "0x0043fb9d"
+
+[[symbol]]
+name = "@PowTabInit@$bdtr$qv"
+address = "0x0043fced"
 
 [[symbol]]
 name = "@Slot@$bctr$qp5Event"
@@ -786,6 +838,10 @@ name = "@cOrGate@3"
 address = "0x0049aa40"
 
 [[symbol]]
+name = "@cPointSet@$bctr$qv"
+address = "0x0041153f"
+
+[[symbol]]
 name = "@cPointSet@$bdtr$qv"
 address = "0x00411515"
 
@@ -824,6 +880,14 @@ address = "0x00411a0f"
 [[symbol]]
 name = "@cRect@Set$qssss"
 address = "0x0041195a"
+
+[[symbol]]
+name = "@cRectSet@$bctr$qv"
+address = "0x00411f4c"
+
+[[symbol]]
+name = "@cRectSet@$bdtr$qv"
+address = "0x00412043"
 
 [[symbol]]
 name = "@cSticker10@3"
