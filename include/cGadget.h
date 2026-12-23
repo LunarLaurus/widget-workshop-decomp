@@ -15,7 +15,7 @@ struct GadgetSettings                               // guess: what the user can 
     char fTexts[4][60];                             // 0x018
 };
 
-class cConnection;
+class cGadgetPort;
 
 class cGadget
 {
@@ -24,8 +24,8 @@ public:                                             // 0x000 is the pointer to t
     long fId;                                       // 0x008
     char fUnknown00c;                               // 0x00c
     char fUnknown00d;                               // 0x00d
-    cConnection* fConnections;                      // 0x00e
-    unsigned short fConnectionCount;                // 0x012
+    cGadgetPort* fPorts;                            // 0x00e
+    unsigned short fPortCount;                      // 0x012
     cPoint fPos;                                    // 0x014
     cRect fBounds;                                  // 0x018
     cRect fUnknown020;                              // 0x020
