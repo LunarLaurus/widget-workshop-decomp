@@ -6,17 +6,15 @@ struct Node;
 struct List {
     char d[4];  // GUESS
 };
-struct Record {  // GUESS: a class with a virtual destructor
-    virtual ~Record();
-};
+#include "cGadget.h"
 struct Owner;
-extern int fn_0041e824(Record*);
+extern int fn_0041e824(cGadget*);
 extern int fn_00435c93(int);
 extern void fn_00432867(int channel, int value);
 extern int g_004a2864;
 extern void fn_004253c8(Owner*);
 extern Node* fn_004117ce(List*);
-extern Record* fn_004118e5(Node*);
+extern cGadget* fn_004118e5(Node*);
 extern Node* fn_004118d0(Node*);
 extern void fn_0041172e(List*, Node*);
 extern void fn_004118af(Node*, int);
@@ -26,11 +24,11 @@ struct Owner {  // GUESS: field names and the unknown bytes
     char pad[0x10];
     List list;
     char pad2[0x3b - 0x14];
-    Record* current;
+    cGadget* current;
 };
 #pragma pack()
 
-void fn_004245d6(Owner* self, Record* key)
+void fn_004245d6(Owner* self, cGadget* key)
 {
     Node* n;
     fn_00432867(g_004a2864, fn_00435c93(fn_0041e824(key)));
