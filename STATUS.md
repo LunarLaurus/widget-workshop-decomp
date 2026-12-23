@@ -12,16 +12,17 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 1,190 | 441,168 | 815, 70,508 bytes (15.98 percent) | 788, 63,367 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 540, 52,332 bytes (17.56 percent) | 524, 47,664 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 1,190 | 441,168 | 815, 70,508 bytes (15.98 percent) | 793, 64,206 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 540, 52,332 bytes (17.56 percent) | 529, 48,503 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 64, 6,110 bytes (12.08 percent) | 62, 4,244 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 
 - What is counted is the header lines. The column before the last one says how many of them `tools/check.py` passes too. The others are in
-  `tables/check_fail.csv`: 26 files have the right instructions but a class with an invented name, where the exe holds the true one. The 57
-  `Tab` files now use `include/cFrameSet.h`, and the 9 `Helper` files are `CString`.
+  `tables/check_fail.csv`: 22 files have the right instructions but a class with an invented name, where the exe holds the true one. The 57
+  `Tab` files now use `include/cFrameSet.h`, the 9 `Helper` files are `CString`, two list functions use `include/cGadget.h` and two
+  name their node `cPtrListNode`, whose constructor and destructor are named in `config/link_names.txt`.
 - "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.
 - The 77 functions in `src/gadgets/` (twelve whole files of the original program and a part of `cGadget`) are in the own-code row only. 44 of them stand in
   `src/ww_*.cpp` too and count once. The other 33 come into the main line when the maintainer's gate can compile them.

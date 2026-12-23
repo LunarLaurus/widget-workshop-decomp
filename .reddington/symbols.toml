@@ -18,6 +18,10 @@ name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
+name = "@$xt$12cPtrListNode"
+address = "0x0043ca9a"
+
+[[symbol]]
 name = "@$xt$2Dc"
 address = "0x0047a3c5"
 
@@ -50,6 +54,10 @@ name = "@$xt$7Failure"
 address = "0x0046103c"
 
 [[symbol]]
+name = "@$xt$7cGadget"
+address = "0x0045d26b"
+
+[[symbol]]
 name = "@$xt$8Failure2"
 address = "0x0046b2ee"
 
@@ -60,6 +68,10 @@ address = "0x0047b0a8"
 [[symbol]]
 name = "@$xt$9cFrameSet"
 address = "0x0045d223"
+
+[[symbol]]
+name = "@$xt$p12cPtrListNode"
+address = "0x0043ca7f"
 
 [[symbol]]
 name = "@$xt$p3Key"
@@ -76,10 +88,6 @@ address = "0x0042827f"
 [[symbol]]
 name = "@$xt$p4Link"
 address = "0x00436484"
-
-[[symbol]]
-name = "@$xt$p4Node"
-address = "0x0043ca7f"
 
 [[symbol]]
 name = "@$xt$p4Part"
@@ -110,10 +118,6 @@ name = "@$xt$p6Helper"
 address = "0x0046c7c1"
 
 [[symbol]]
-name = "@$xt$p6Record"
-address = "0x00439944"
-
-[[symbol]]
 name = "@$xt$p6Source"
 address = "0x00470b1d"
 
@@ -128,6 +132,10 @@ address = "0x0045df62"
 [[symbol]]
 name = "@$xt$p7Failure"
 address = "0x0046101c"
+
+[[symbol]]
+name = "@$xt$p7cGadget"
+address = "0x00439944"
 
 [[symbol]]
 name = "@$xt$p8Failure2"
@@ -280,10 +288,6 @@ address = "0x00466afe"
 [[symbol]]
 name = "@Local@$bdtr$qv"
 address = "0x004668fb"
-
-[[symbol]]
-name = "@Node@$bctr$qi"
-address = "0x00411888"
 
 [[symbol]]
 name = "@Pattern@3"
@@ -448,6 +452,18 @@ address = "0x00422940"
 [[symbol]]
 name = "@cFrameSet@$bdtr$qv"
 address = "0x00422a47"
+
+[[symbol]]
+name = "@cGadget@$bdtr$qv"
+address = "0x0041d2bd"
+
+[[symbol]]
+name = "@cPtrListNode@$bctr$qi"
+address = "0x00411888"
+
+[[symbol]]
+name = "@cPtrListNode@$bdtr$qv"
+address = "0x004118af"
 
 [[symbol]]
 name = "@cRect@Set$qssss"
