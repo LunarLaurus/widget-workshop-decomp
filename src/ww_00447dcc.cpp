@@ -3,15 +3,11 @@
 // table, g_004a31f8 the registry, g_004a3200 an array of six words cleared before the guard is raised, id 0x41a
 
 struct Pair { int a; int b; };  // GUESS
-struct Tab {
-    char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
-};
-extern Pair* fn_00422a68(Tab*, int);
+#include "cFrameSet.h"
+extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[8]; };  // GUESS
 extern short g_00499adc;
-extern Tab* g_004a31f4;
+extern cFrameSet* g_004a31f4;
 extern Reg g_004a31f8;
 extern int g_004a3200[6];
 extern void fn_00411f9a(Reg*, int);
@@ -25,7 +21,7 @@ void fn_00447dcc(Foo* p)
     Pair* r1;
     int* q;
     if (g_00499adc == 0) {
-        g_004a31f4 = new Tab(0x41a);
+        g_004a31f4 = new cFrameSet(0x41a);
         fn_00411f9a(&g_004a31f8, 0x41a);
         for (i = 0, q = g_004a3200; i < 6; i++, q++)
             *q = 0;

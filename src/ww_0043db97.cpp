@@ -2,12 +2,8 @@
 // refs: 0x00422940 constructor of the table class, 0x00422a47 releases a table (flags 3), 0x0043dc4a refreshes the channel,
 // 0x00414dcc and g_004a26ec the global that is told about it
 
-struct Tab {
-    char d[16];
-    Tab(short id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
-};
-extern void fn_00422a47(Tab* tab, int flags);
+#include "cFrameSet.h"
+extern void fn_00422a47(cFrameSet* tab, int flags);
 struct Channel;
 extern void fn_0043dc4a(Channel*);
 extern void fn_00414dcc(int global);
@@ -17,7 +13,7 @@ extern int* g_004a4330;
 struct Channel {  // GUESS: field names and the unknown bytes
     unsigned short id;
     char pad[0x0a - 2];
-    Tab* tab;
+    cFrameSet* tab;
 };
 #pragma pack()
 
@@ -30,7 +26,7 @@ void fn_0043db97(Channel* c, unsigned short id)
         }
         c->id = id;
         if (id != 0)
-            c->tab = new Tab(id);
+            c->tab = new cFrameSet(id);
         fn_0043dc4a(c);
         fn_00414dcc(g_004a26ec);
     }

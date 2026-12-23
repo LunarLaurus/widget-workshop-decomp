@@ -15,9 +15,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: python3 tests/test_tools.py
-      - run: python3 tests/test_site.py
-      - run: python3 tests/test_check_next.py
+      - run: python3 -I -m unittest discover -s tests
       - run: python3 -I tools/check.py --lint
       - run: python3 -I tools/next.py --check
       - run: python3 -I tools/public_check.py --history

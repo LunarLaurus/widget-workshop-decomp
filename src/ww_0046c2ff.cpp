@@ -3,17 +3,17 @@
 // object; the function returns one by value
 
 struct Pair { int a; int b; };  // GUESS
-struct Helper {
+struct CString {  // name from the target's exception table (CString); layout GUESS
     int first, second, third;                 // GUESS
-    Helper();                                 // 0x0046bfd4
-    Helper(const Helper& other);              // 0x0046bfec
-    ~Helper();                                // 0x0046c070
+    CString();                                 // 0x0046bfd4
+    CString(const CString& other);              // 0x0046bfec
+    ~CString();                                // 0x0046c070
     void make(int w, int x, int y, int z);    // 0x0046c2b7 GUESS: name and meaning of the arguments
 };
 
-Helper __stdcall fn_0046c2ff(Pair* a, Pair* b)
+CString __stdcall fn_0046c2ff(Pair* a, Pair* b)
 {
-    Helper h;
+    CString h;
     h.make(a->b, a->a, b->b, b->a);
     return h;
 }

@@ -3,10 +3,10 @@
 // character in a string (the library strchr), 0x00484871 lstrcmpiA (import thunk); looks an item up by key through a source object
 // with virtual functions in slots 12, 13 and 16, and returns 5 (found), 4 (the extension matches), or 3
 
-struct Helper {
+struct CString {  // name from the target's exception table (CString); layout GUESS
     int first, second, third;  // GUESS
-    Helper();                  // 0x0046bfd4
-    ~Helper();                 // 0x0046c070
+    CString();                  // 0x0046bfd4
+    ~CString();                 // 0x0046c070
 };
 struct Item {  // GUESS
     char pad[0x28];
@@ -19,7 +19,7 @@ struct Source {  // GUESS: slots 0 to 11 are placeholders for the virtual functi
     virtual Item* next(int* cursor);
     virtual void s14();
     virtual void s15();
-    virtual int fill(Helper* h, int what);
+    virtual int fill(CString* h, int what);
 };
 extern int __stdcall fn_0046a212(int a, int b);
 extern char* fn_0047be58(const char* text, int ch);  // GUESS: the library strchr
@@ -41,7 +41,7 @@ int fn_004690c2(Source* s, const char* key, Item** out)
             }
         } while (cursor != 0);
     }
-    Helper h;
+    CString h;
     if (s->fill(&h, 4) && h.second != 0) {
         dot = fn_0047be58(key, 0x2e);
         if (dot != 0 && lstrcmpiA(dot, (const char*)h.first) == 0)

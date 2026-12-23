@@ -3,15 +3,11 @@
 // array, 0x0047bbe0 fills memory (the library memset), g_00499f4c guard, g_004a33b8 the table, g_004a33bc the registry, id 0x40d
 
 struct Pair { int a; int b; };  // GUESS
-struct Tab {
-    char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
-};
-extern Pair* fn_00422a68(Tab*, int);
+#include "cFrameSet.h"
+extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[4]; };  // GUESS
 extern short g_0049bf4c;
-extern Tab* g_004a33b8;
+extern cFrameSet* g_004a33b8;
 extern Reg g_004a33bc;
 extern void fn_0041141f(Reg*, int);
 extern void fn_00459db3();
@@ -34,7 +30,7 @@ void fn_0045a057(Foo* p)
 {
     Pair* r1;
     if (g_0049bf4c == 0) {
-        g_004a33b8 = new Tab(0x40d);
+        g_004a33b8 = new cFrameSet(0x40d);
         fn_0041141f(&g_004a33bc, 0x40d);
     }
     g_0049bf4c++;

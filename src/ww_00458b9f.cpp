@@ -6,14 +6,10 @@ struct Cell {
     short x, y;
     Cell() { y = 0; x = 0; }
 };  // GUESS
-struct Tab {
-    char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
-};
-extern Pair* fn_00422a68(Tab*, int);
+#include "cFrameSet.h"
+extern Pair* fn_00422a68(cFrameSet*, int);
 extern short g_004a33a0;
-extern Tab* g_004a33a4;
+extern cFrameSet* g_004a33a4;
 struct Reg { char d[4]; };  // GUESS
 extern Reg g_004a33a8;
 extern void fn_0041141f(Reg*, int);
@@ -29,7 +25,7 @@ void fn_00458b9f(Foo* p)
 {
     if (g_004a33a0 == 0) {
         Cell cell;  // GUESS: an unused local whose inline constructor clears two shorts
-        g_004a33a4 = new Tab(0x419);
+        g_004a33a4 = new cFrameSet(0x419);
         fn_0041141f(&g_004a33a8, 0x419);
     }
     g_004a33a0++;

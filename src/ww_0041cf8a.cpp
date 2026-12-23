@@ -2,13 +2,9 @@
 // refs: 0x00422940 constructor of the table class, 0x00411e4b initialises an embedded object, 0x0041e4c8 finishes the object,
 // 0x0041eb78 a callback, g_00491df4 guard, g_004a273c the table, id 0x320
 
-struct Tab {
-    char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
-};
+#include "cFrameSet.h"
 extern int g_00491df4;
-extern Tab* g_004a273c;
+extern cFrameSet* g_004a273c;
 struct Embedded {
     char d[4];  // GUESS
 };
@@ -44,7 +40,7 @@ struct Foo {  // GUESS: field names and the unknown bytes
 void fn_0041cf8a(Foo* p)
 {
     if (g_00491df4 == 0) {
-        g_004a273c = new Tab(0x320);
+        g_004a273c = new cFrameSet(0x320);
     }
     g_00491df4++;
     p->b0c = 0;

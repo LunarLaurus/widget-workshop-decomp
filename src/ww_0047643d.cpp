@@ -3,12 +3,12 @@
 // stores its text, 0x004763b4 and 0x004761c1 create the window, 0x00484cc7 GetMenu (import thunk), 0x004759e6 and 0x0047438c finish
 // it, g_0049fb70 a class record; creates a window for an id and returns whether it worked
 
-struct Helper {
+struct CString {  // name from the target's exception table (CString); layout GUESS
     int first, second, third;  // GUESS
-    Helper();                  // 0x0046bfd4
-    ~Helper();                 // 0x0046c070
+    CString();                  // 0x0046bfd4
+    ~CString();                 // 0x0046c070
 };
-extern int fn_0047b794(Helper*, int);
+extern int fn_0047b794(CString*, int);
 struct Window;
 struct Holder {
     char d[4];  // GUESS
@@ -36,7 +36,7 @@ struct Window {  // GUESS: field names and the unknown bytes
 int fn_0047643d(Window* p, int id, int a3, int a4, int a5)
 {
     p->f88 = id;
-    Helper h;
+    CString h;
     if (fn_0047b794(&h, id))
         fn_0047b803(&p->holder, h.first, 0, 10);
     if (!fn_004761c1(p, fn_004763b4(p, a3, id), *(int*)&p->holder, a3, g_0049fb70, a4, (unsigned short)id, 0, a5))

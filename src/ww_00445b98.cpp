@@ -3,16 +3,12 @@
 // g_004a31c4 the registry, ids 0x3f5 and 0x64
 
 struct Pair { int a; int b; };  // GUESS
-struct Tab {
-    char d[16];
-    Tab(int id);  // 0x00422940 GUESS
-    ~Tab();       // GUESS
-};
-extern Pair* fn_00422a68(Tab*, int);
+#include "cFrameSet.h"
+extern Pair* fn_00422a68(cFrameSet*, int);
 struct Reg { char d[4]; };  // GUESS
 extern short g_00499728;
-extern Tab* g_004a31bc;
-extern Tab* g_004a31c0;
+extern cFrameSet* g_004a31bc;
+extern cFrameSet* g_004a31c0;
 extern Reg g_004a31c4;
 extern void fn_0041141f(Reg*, int);
 struct Foo {  // GUESS: field names and the unknown bytes
@@ -23,8 +19,8 @@ struct Foo {  // GUESS: field names and the unknown bytes
 void fn_00445b98(Foo* p)
 {
     if (g_00499728 == 0) {
-        g_004a31bc = new Tab(0x3f5);
-        g_004a31c0 = new Tab(0x64);
+        g_004a31bc = new cFrameSet(0x3f5);
+        g_004a31c0 = new cFrameSet(0x64);
         fn_0041141f(&g_004a31c4, 0x3f5);
     }
     g_00499728++;
