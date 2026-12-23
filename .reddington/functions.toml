@@ -3712,6 +3712,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0043f97c"
 
 [[function]]
+name = "ww_00440109"
+source = "src/ww_00440109.cpp"
+address = "0x00440109"
+size = 25
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_00440109"
+
+[[function]]
 name = "ww_0044028e"
 source = "src/ww_0044028e.cpp"
 address = "0x0044028e"
