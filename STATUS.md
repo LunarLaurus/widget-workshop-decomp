@@ -40,14 +40,14 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 - `tools/symbols_list.py` reads the whole-file class modules (`src/gadgets/`) too: one source per header, the function at the
   header's place, as the gate picks it. The symbol map grows from 134 to 221 names, none removed or moved, and the gate gives
-  `1017 functions: 979 SAME, 38 DIFFERENT` (6 more than before, none lost). With Reddington PR #82, which checks Borland's
+  `1017 functions: 979 SAME, 38 DIFFERENT` (6 more than before, none lost). With Reddington v0.31.2, which checks Borland's
   `_BSS` statics against the zero-filled tail of `DATA`, it gives 984.
 - The sticker classes cSticker2 to cSticker10 are whole files in the form of cSticker1 (`src/gadgets/cStickerN.cpp`,
   `include/cStickerN.h`): Init, the two constructors, the destructor and Draw, with each class's frame set (1053 to 1061),
   type tag and statics. 18 of their 45 functions are new (the point constructor and Draw); the other 27 already matched as
-  `src/ww_*.cpp` twins, which stay, as for the other whole files, and count once. With Reddington PR #83 the gate gives
+  `src/ww_*.cpp` twins, which stay, as for the other whole files, and count once. With Reddington v0.31.3 the gate gives
   `1035 functions: 1012 SAME, 23 DIFFERENT`, no function lost by address; `check.py --all` passes 1014.
-- 62 (1,044 bytes) are wrappers written by `reddington-x86gate seeds` (the `call` kind, Reddington PR #85) from their
+- 62 (1,044 bytes) are wrappers written by `reddington-x86gate seeds` (the `call` kind, Reddington v0.33.0) from their
   instructions alone: pushes of constants, of a global's value or address and of their own parameters, one call, and
   nothing, the call's value or a constant returned. The call target and each global are named by address, so the gate
   checks every one; it printed `SAME` with 0 masked for all 62.
@@ -171,7 +171,7 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
   destructors and four constructors) that need the gate to select the object's only code function, one whose frame is one word too large
   (`0x45d56a`), one with stores through a cached register, and eleven large GDI-heavy bodies of 263 to 1,062 bytes.
 - 2 real destructors (275 bytes: `Owner::~Owner()` of 132 bytes and `Holder::~Holder()` of 143 bytes) are the first member functions. The compiler
-  names a destructor `@Owner@$bdtr$qv`, which an address-spelled list symbol cannot match, so the gate (Reddington PR 36) takes the object's only
+  names a destructor `@Owner@$bdtr$qv`, which an address-spelled list symbol cannot match, so the gate (Reddington v0.6.0) takes the object's only
   code function when the list symbol is `fn_XXXXXXXX` and absent, and `tools/symbols_list.py` follows the same rule. A free function that imitates a
   destructor compiles to the right code but fails the exception-table check, because a real destructor's table has a `this` entry. `try_func.py`
   prints `SAME-SHAPE ... similarity 100.0%` for both (given the mangled names); the gate over all 465 functions with the 51-name map gives
