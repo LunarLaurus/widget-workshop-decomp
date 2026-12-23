@@ -466,6 +466,10 @@ name = "@cGadget@$bdtr$qv"
 address = "0x0041d2bd"
 
 [[symbol]]
+name = "@cKnot@$bdtr$qv"
+address = "0x0043ceb9"
+
+[[symbol]]
 name = "@cPtrList@$bdtr$qv"
 address = "0x00411587"
 
