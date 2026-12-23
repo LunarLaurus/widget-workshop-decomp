@@ -422,7 +422,8 @@ class SymbolsList(unittest.TestCase):
         work = self.d / "work"
         work.mkdir()
         source = self.tool.collect_sources(self.d / "src")[0]
-        args = type("Args", (), {"objects": None, "compiler": pathlib.Path("C:/none"), "runner": "native",
+        compiler = self.d / "compiler"  # absolute on every system; C:/none is a relative path on Linux
+        args = type("Args", (), {"objects": None, "compiler": compiler, "runner": "native",
                                     "src": self.d / "src"})()
         seen = []
         real_run = self.tool.subprocess.run
@@ -432,7 +433,7 @@ class SymbolsList(unittest.TestCase):
                 self.tool._object_for(source, args, work)  # no compiler here: only the command is looked at
         finally:
             self.tool.subprocess.run = real_run
-        self.assertIn(f"-IC:/none/INCLUDE;{(self.d / 'include').resolve().as_posix()}", seen[0])
+        self.assertIn(f"-I{compiler.resolve().as_posix()}/INCLUDE;{(self.d / 'include').resolve().as_posix()}", seen[0])
 
     def test_the_compiler_runs_on_an_absolute_source_and_reports_its_first_error(self):
         import argparse
