@@ -5,6 +5,7 @@ Run all tests with: python3 -I -m unittest discover -s tests
 import pathlib
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -404,7 +405,34 @@ class SymbolsList(unittest.TestCase):
             self.tool.compile_command("C:/BC45/", "-3 -r-", "src/ww_00401000.cpp", "out.obj"),
             ["C:/BC45/BIN/BCC32.EXE", "-c", "-3", "-r-", "-IC:/BC45/INCLUDE", "-oout.obj", "src/ww_00401000.cpp"],
         )
+        # The project's headers come after the compiler's, as the gate's --include-dir gives them.
+        self.assertEqual(
+            self.tool.compile_command("C:/BC45", "-3", "a.cpp", "a.obj", include_dir="G:/repo/include")[3],
+            "-IC:/BC45/INCLUDE;G:/repo/include",
+        )
         self.assertEqual(self.tool.compile_command("/c", "-3", "a.cpp", "a.obj", "wine")[:2], ["wine", "/c/BIN/BCC32.EXE"])
+
+    def test_a_source_that_includes_a_project_header_compiles(self):
+        # A source may include a header of include/ (the class of a whole file, say). The tool must find it beside src/.
+        (self.d / "include").mkdir()
+        (self.d / "include" / "thing.h").write_text("struct Thing { int a; };\n")
+        self.source(header="// 0x00401000 OPEN flags=-3 size=16")
+        (self.d / "src" / "ww_00401000.cpp").write_text(
+            "// 0x00401000 OPEN flags=-3 size=16\n#include \"thing.h\"\nint f(Thing* t) { return t->a; }\n")
+        work = self.d / "work"
+        work.mkdir()
+        source = self.tool.collect_sources(self.d / "src")[0]
+        args = type("Args", (), {"objects": None, "compiler": pathlib.Path("C:/none"), "runner": "native",
+                                    "src": self.d / "src"})()
+        seen = []
+        real_run = self.tool.subprocess.run
+        self.tool.subprocess.run = lambda command, **kw: seen.append(command) or real_run([sys.executable, "-c", ""], **kw)
+        try:
+            with self.assertRaises(self.tool.ToolError):
+                self.tool._object_for(source, args, work)  # no compiler here: only the command is looked at
+        finally:
+            self.tool.subprocess.run = real_run
+        self.assertIn(f"-IC:/none/INCLUDE;{(self.d / 'include').resolve().as_posix()}", seen[0])
 
     def test_the_compiler_runs_on_an_absolute_source_and_reports_its_first_error(self):
         import argparse
@@ -412,7 +440,7 @@ class SymbolsList(unittest.TestCase):
 
         self.source()
         source = self.tool.Source(pathlib.Path("src") / "ww_00401000.cpp", 0x401000, "-3", None)  # relative, as --src src gives
-        args = argparse.Namespace(objects=None, compiler=pathlib.Path("C:/BC45"), runner="native")
+        args = argparse.Namespace(objects=None, compiler=pathlib.Path("C:/BC45"), runner="native", src=self.d / "src")
         calls = []
 
         def fake(command, **kwargs):

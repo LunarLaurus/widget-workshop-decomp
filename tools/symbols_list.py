@@ -359,10 +359,13 @@ def collect_sources(src_dir: Path) -> List[Source]:
     return out
 
 
-def compile_command(compiler_dir: str, flags: str, src: str, obj: str, runner: str = "native") -> List[str]:
-    """The command that compiles one source the way the gate does: `-c`, the header's switches, the include folder, the output."""
+def compile_command(compiler_dir: str, flags: str, src: str, obj: str, runner: str = "native",
+                    include_dir: Optional[str] = None) -> List[str]:
+    """The command that compiles one source the way the gate does: `-c`, the header's switches, the include folders (the
+    compiler's, then the project's headers when given), the output."""
     exe = f"{compiler_dir.rstrip('/')}/BIN/BCC32.EXE"
-    command = [exe, "-c", *flags.split(), f"-I{compiler_dir.rstrip('/')}/INCLUDE", f"-o{obj}", src]
+    includes = f"{compiler_dir.rstrip('/')}/INCLUDE" + (f";{include_dir}" if include_dir else "")
+    command = [exe, "-c", *flags.split(), f"-I{includes}", f"-o{obj}", src]
     return (["wine"] + command) if runner == "wine" else command
 
 
@@ -555,8 +558,10 @@ def _object_for(source: Source, args: argparse.Namespace, work: Path) -> bytes:
         except OSError as err:
             raise ToolError(f"no object {path.name}: {err.strerror}") from err
     obj_path = work / f"{source.path.stem}.obj"
+    project_headers = Path(args.src).resolve().parent / "include"  # include/ beside the src/ that is read
     command = compile_command(
-        args.compiler.resolve().as_posix(), source.flags, source.path.resolve().as_posix(), obj_path.as_posix(), args.runner
+        args.compiler.resolve().as_posix(), source.flags, source.path.resolve().as_posix(), obj_path.as_posix(), args.runner,
+        project_headers.as_posix() if project_headers.is_dir() else None,
     )
     done = subprocess.run(command, capture_output=True, text=True, cwd=work, check=False)
     if done.returncode != 0 or not obj_path.exists():
