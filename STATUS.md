@@ -38,6 +38,10 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 - 308 of the 815 (24,439 bytes) and 104 of the 365 functions in `.reddington/open.toml` are Microsoft's MFC: `docs/MFC.md`.
 - The relink with all files that `check.py` passes gives the original exe, 688,128 bytes (`docs/RELINK.md`).
 
+- `tools/symbols_list.py` reads the whole-file class modules (`src/gadgets/`) too: one source per header, the function at the
+  header's place, as the gate picks it. The symbol map grows from 134 to 221 names, none removed or moved, and the gate gives
+  `1017 functions: 979 SAME, 38 DIFFERENT` (6 more than before, none lost). With Reddington PR #82, which checks Borland's
+  `_BSS` statics against the zero-filled tail of `DATA`, it gives 984.
 - 27 (324 bytes) come from `reddington-x86gate seeds`: field getters, setters, stores of a constant and functions that
   return one, written from their instructions alone; the members of `S` are named by their offsets. Three of them load
   an `int` field onto the FPU stack and return a `double`; one is a `__stdcall` member returning 0. The gate printed

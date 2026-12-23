@@ -27,8 +27,10 @@ at two addresses is reported and left out; it is never guessed. Names the gate r
 and names the object defines are not listed.
 
 The function of a source is the one whose name holds `fn_` and its address. A member function (a destructor, a constructor) cannot
-be named that way; then, as in the gate, the object's only code function is the function. An object with two or more code functions
-and none named for the address gives nothing.
+be named that way; then, as in the gate, the object's only code function is the function. A whole-file module (a class file with
+one header per function, in address order) gives one source per header, and, as in the gate, the function at the header's place
+among the object's code functions; when the counts of headers and code functions differ the file gives nothing. Any other object
+with two or more code functions and none named for the address gives nothing.
 
   --write          write the map (the exit status is 1 when a source was skipped or a name was left out; the file is
                    written anyway, with what is certain)
@@ -324,6 +326,8 @@ class Source(NamedTuple):
     va: int
     flags: str
     size: Optional[int]
+    ordinal: int = 1  # the header's place among the file's headers, from 1
+    total: int = 1  # how many headers the file holds
 
 
 def is_address_name(name: str) -> bool:
@@ -346,16 +350,15 @@ def parse_header(line: str) -> Optional[Tuple[int, str, str, Optional[int]]]:
 
 
 def collect_sources(src_dir: Path) -> List[Source]:
-    """Every src/ww_*.cpp with a header that names its switches."""
+    """One entry for every header that names its switches, in every .cpp under src_dir: a file of one function gives one,
+    a whole-file module (a class file with one header per function, in address order) one per function."""
     out: List[Source] = []
-    for path in sorted(src_dir.glob("ww_*.cpp")):
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:8]:
-            header = parse_header(line)
-            if header:
-                va, _state, flags, size = header
-                if flags:
-                    out.append(Source(path, va, flags, size))
-                break
+    for path in sorted(src_dir.rglob("*.cpp")):
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        headers = [h for h in (parse_header(line) for line in lines) if h]
+        for ordinal, (va, _state, flags, size) in enumerate(headers, start=1):
+            if flags:
+                out.append(Source(path, va, flags, size, ordinal, len(headers)))
     return out
 
 
@@ -369,13 +372,23 @@ def compile_command(compiler_dir: str, flags: str, src: str, obj: str, runner: s
     return (["wine"] + command) if runner == "wine" else command
 
 
-def _function_extent(obj: ObjectFile, va: int) -> Tuple[str, int, int, str]:
-    """(segment, start, end, name) of the function `fn_<va>` in the object."""
-    token = f"fn_{va:08x}"
-    code = [(n, s, o) for n, (s, o) in obj.publics.items() if obj.seg_class.get(s, "").upper() == "CODE"]
+def _function_extent(obj: ObjectFile, source: Source) -> Tuple[str, int, int, str]:
+    """(segment, start, end, name) of the source's function in the object: the one named `fn_<va>`, else the object's only
+    code function, else, in a whole-file module, the code function at the header's place, as the gate picks it."""
+    token = f"fn_{source.va:08x}"
+    order = list(obj.seg_class)  # the segments in the order the object defines them
+    code = [(n, s, o) for n, (s, o) in obj.publics.items()
+            if obj.seg_class.get(s, "").upper() == "CODE" and s not in obj.communals]
     found = [c for c in code if token in c[0].lower()]
     if not found and len(code) == 1:
         found = code  # a member function cannot carry the address in its name: the gate takes the object's only code function
+    if not found and source.total > 1:
+        # A whole-file module: the compiler writes the functions in the order of their headers. Only when the counts agree;
+        # a file whose headers and object disagree is never guessed at.
+        if len(code) != source.total:
+            raise ToolError(f"the source has {source.total} function headers but the object defines {len(code)} code "
+                            "functions")
+        found = [sorted(code, key=lambda c: (order.index(c[1]) if c[1] in order else len(order), c[2]))[source.ordinal - 1]]
     if len(found) != 1:
         raise ToolError(f"the object defines {len(code)} code functions and {len(found)} of them are named like {token}")
     name, seg, start = found[0]
@@ -396,7 +409,7 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
     Raises ToolError when the function is not the original outside its linker-filled bytes (then its fixup sites would not be
     the original's), or when the original cannot be read where the object says a reference is.
     """
-    seg, start, end, _name = _function_extent(obj, source.va)
+    seg, start, end, _name = _function_extent(obj, source)
     body = bytes(obj.data[seg][start:end])
     if source.size is not None and len(body) != source.size:
         raise ToolError(f"the compiled function is {len(body)} bytes, the header says {source.size}")
