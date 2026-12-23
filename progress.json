@@ -1,6 +1,6 @@
 {
-"generated": "2026-12-23T00:35:28Z",
-"commit": "7b85de1",
+"generated": "2026-12-23T04:09:48Z",
+"commit": "4c97bc4",
 "overall": {"matched":815,"matched_bytes":70508,"open":0,"program_functions":1190,"program_bytes":441168,"matched_pct_bytes":15.982120190040982,"matched_pct_functions":68.4873949579832,"basis":"reproduced"},
 "bands": [
 {"label":"1-16","total":67,"matched":67,"bytes_total":719,"bytes_matched":709},
@@ -838,7 +838,7 @@
 ],
 "regions": {"program":{"start":4259840,"end":4701008,"functions":1190},"library":{"start":4701008,"end":4736915,"functions":240},"thunks":{"start":4736921,"functions":301}},
 "parts": [
-{"key":"program","label":"The program's own code","basis":"contributor-claimed","functions":1640,"bytes":298042,"matched":540,"matched_bytes":52332,"passed":524,"passed_bytes":47664},
+{"key":"program","label":"The program's own code","basis":"contributor-claimed","functions":1640,"bytes":298042,"matched":540,"matched_bytes":52332,"passed":529,"passed_bytes":48503},
 {"key":"mfc","label":"Microsoft's MFC library","basis":"contributor-claimed","functions":996,"bytes":119182,"matched":308,"matched_bytes":24439,"passed":297,"passed_bytes":21966},
 {"key":"runtime","label":"Borland run-time library","basis":"contributor-claimed","functions":338,"bytes":34842,"matched":0,"matched_bytes":0,"passed":0,"passed_bytes":0},
 {"key":"imports","label":"Import thunks","basis":"contributor-claimed","functions":385,"bytes":2310,"matched":0,"matched_bytes":0,"passed":0,"passed_bytes":0}
