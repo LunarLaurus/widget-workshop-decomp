@@ -517,6 +517,18 @@ def pair(text, heads, funcs):
     return out
 
 
+def startup_pairs(heads, o):
+    """For a file whose object defines no public function, a file of static objects: each header with a size and the one start-up or
+    exit function of that size, as the gate picks it. address -> (name, offset, length)"""
+    from startups import startups  # not through relink.py: that one needs the kit, and this needs only the object
+    out, found = {}, startups(o)
+    for at, state, flags, size, pos in heads:
+        hit = [f for f in found if size and f[2] - f[1] == size]
+        if len(hit) == 1:
+            out[at] = (hit[0][0], hit[0][1], size)
+    return out
+
+
 class Judge:
     def __init__(self, release=None):
         self.cs, self.R = tools()
@@ -544,7 +556,7 @@ class Judge:
                 e = [x for x in log.splitlines() if x.startswith(('Error', 'Fatal'))]
                 self.cache[key] = 'it does not compile with %s:\n' % flags + '\n'.join('  ' + x for x in e[:6] or [log.strip()[:300]])
             else:
-                s.read_object(obj); s.pairs = pair(s.text, headers(s.text), s.funcs)
+                s.read_object(obj); s.pairs = pair(s.text, headers(s.text), s.funcs) or ({} if s.funcs else startup_pairs(headers(s.text), s.o))
                 s.at = {v[0]: a for a, v in s.pairs.items()}; s.files = {functions()[a]['file'] for a in s.pairs if a in functions()}; self.cache[key] = s
         return self.cache[key]
 

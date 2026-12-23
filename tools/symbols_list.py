@@ -372,14 +372,45 @@ def compile_command(compiler_dir: str, flags: str, src: str, obj: str, runner: s
     return (["wine"] + command) if runner == "wine" else command
 
 
+_STARTUP_SEGMENTS = ("_INIT_", "_EXIT_")
+
+
+def _startups(obj: ObjectFile) -> List[Tuple[str, str, int, int]]:
+    """(name, code segment, start, end) of each function a start-up or exit record points at, named as the gate names them
+    ("_INIT_", then "_INIT_2" and so on, and the same for "_EXIT_"). Borland writes them, with no symbol, for a file's
+    static objects. Each runs to the next public symbol or record in its segment, or to the segment's end."""
+    starts: List[Tuple[str, str, int]] = []
+    for kind in _STARTUP_SEGMENTS:
+        n = 0
+        for f in obj.fixups:
+            if f.seg.split("#")[0] != kind or f.kind != "seg" or f.relative:
+                continue
+            if obj.seg_class.get(f.target, "").upper() != "CODE" or f.target in obj.communals:
+                continue
+            n += 1
+            starts.append((kind if n == 1 else f"{kind}{n}", f.target, f.addend))
+    out = []
+    for name, seg, start in starts:
+        ends = [o for s, o in obj.publics.values() if s == seg and o > start]
+        ends += [o for _, s, o in starts if s == seg and o > start]
+        out.append((name, seg, start, min(ends) if ends else len(obj.data.get(seg, b""))))
+    return out
+
+
 def _function_extent(obj: ObjectFile, source: Source) -> Tuple[str, int, int, str]:
     """(segment, start, end, name) of the source's function in the object: the one named `fn_<va>`, else the object's only
-    code function, else, in a whole-file module, the code function at the header's place, as the gate picks it."""
+    code function, else, in a whole-file module, the code function at the header's place, as the gate picks it. An object
+    with no code function at all is a file of static objects: its start-up or exit function whose size is the header's."""
     token = f"fn_{source.va:08x}"
     order = list(obj.seg_class)  # the segments in the order the object defines them
     code = [(n, s, o) for n, (s, o) in obj.publics.items()
             if obj.seg_class.get(s, "").upper() == "CODE" and s not in obj.communals]
     found = [c for c in code if token in c[0].lower()]
+    if not code and source.size:
+        sized = [(name, seg, start, end) for name, seg, start, end in _startups(obj) if end - start == source.size]
+        if len(sized) == 1:
+            name, seg, start, end = sized[0]
+            return seg, start, end, name
     if not found and len(code) == 1:
         found = code  # a member function cannot carry the address in its name: the gate takes the object's only code function
     if not found and source.total > 1:

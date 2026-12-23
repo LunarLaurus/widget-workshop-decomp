@@ -2,9 +2,13 @@
 # One line each:  0xADDRESS name-as-the-compiler-writes-it.  tools/check.py prints the line when one is missing.
 # Most names are guesses of this project. The line is their definition: this name means this address, everywhere.
 # So one address has one name, and a name never moves. A function that is written and marked MATCH in src/ needs no line.
+0x004102bb @CWHInstanceInit@$bctr$qv
+0x0041036e @CWHInstanceInit@$bdtr$qv
 0x0041141f @cPointSet@Load$qs
 0x004114da @cPointSet@$bsubs$qi
 0x004114eb @cPointSet@Unload$qv
+0x00411515 @cPointSet@$bdtr$qv
+0x0041153f @cPointSet@$bctr$qv
 0x00411587 @cPtrList@$bdtr$qv
 0x00411888 @cPtrListNode@$bctr$qi
 0x004118af @cPtrListNode@$bdtr$qv
@@ -12,6 +16,8 @@
 0x00411a0f @cRect@Set$qrx4Rect
 0x00411c6f @$band$qrx5cRectt1
 0x00411e03 @cRect@Contains$xqrx6cPoint
+0x00411f4c @cRectSet@$bctr$qv
+0x00412043 @cRectSet@$bdtr$qv
 0x0041cf8a @cGadget@Init$qv
 0x0041d166 @cGadget@$bctr$qp10GadgetFile
 0x0041d2bd @cGadget@$bdtr$qv
@@ -29,8 +35,12 @@
 0x00422a68 @cFrameSet@Bounds$qus
 0x00422d32 @cFrameSet@Draw$qus6cPoint5cRectp12cGraphicPort
 0x00424a89 @Ticks$qp14cUnknown4a2848
+0x00439c53 @CWCursor@$bctr$qv
+0x00439c73 @CWCursor@$bdtr$qv
 0x0043ceb9 @cKnot@$bdtr$qv
 0x0043d0a9 @cGadgetPort@Source$qv
+0x0043edce @HWaveOut@$bctr$qv
+0x0043f163 @HWaveOut@$bdtr$qv
 0x004402cc @PlaySound$qsi
 0x004407eb @LoadSound$qs
 0x00440804 @UnloadSound$qs

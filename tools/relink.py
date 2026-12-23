@@ -30,6 +30,7 @@ try:
 except ImportError:
     print('SETUP the folder kit/ is empty.\n  Do: git submodule update --init'); sys.exit(2)
 import bcc
+from startups import startups
 
 # The exe's own layout, measured (docs/RELINK.md). [start, end) of what the linker got from objects; the rest is made by the linker.
 #        kind    segment   class       start     end
@@ -160,6 +161,7 @@ class Source:
         for f in self.o.fixups:
             self.fix.setdefault(f[0], []).append(f)
         self.funcs = self.o.functions()                        # publics of _TEXT: (name, start, end)
+        self.startups = startups(self.o)                       # the start-up and exit functions of static objects, which have no public
         used = [f[5] for f in self.o.fixups if f[3] == 'seg']  # offsets that something points to
         self.cuts = {}
         for seg in set(self.o.seglen) | set(self.o.data):
@@ -190,12 +192,12 @@ class Source:
         chosen (tools/check.py): address -> (name, offset, size) when the caller already knows which function is meant."""
         o, exe, left = self.o, self.exe, []
         todo = []
-        free = {f[0]: f for f in self.funcs}
+        free = {f[0]: f for f in self.funcs + self.startups}
         for at, size in self.claims:
             if area(at) != 'code':
                 raise Refused('%s: 0x%08x is not an address of program code' % (self.name, at))
             hits = []
-            for name, a, b in [] if chosen else self.funcs:
+            for name, a, b in [] if chosen else self.funcs + self.startups:
                 n = size or b - a
                 if name in free and a + n <= len(o.data.get('_TEXT', b'')) and self.bytes_differ('_TEXT', a, n, at)[0] is None:
                     hits.append((name, a, n))
