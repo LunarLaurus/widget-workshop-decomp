@@ -117,6 +117,13 @@ python3 -I tools/progress.py --check    # for the CI: PASS or FAIL
 ```
 `FAIL` with a note about `STATUS.md`: copy the lines that it names into STATUS.md, "Count". The CI compares it on every push.
 
+The parts also count the inline functions the gate proves: `tables/inline.csv`, which the gate's regress writes beside its
+usual lines (Reddington 0.27 or later). A function there counts once, when no MATCH line holds it and none of its bytes was
+masked; the type records in the table are data and do not count. Write it again after a regress that changes what is SAME:
+```sh
+reddington-x86gate regress ... --inline-csv tables/inline.csv   # the maintainer's regress command, with this flag added
+```
+
 ## bcc.py
 Runs the compiler. The other tools call it for you. `python3 -I tools/bcc.py --selftest` must say `OK the compiler works`. When it says `SETUP`,
 the text says what is missing. `python3 -I tools/bcc.py src/FILE.cpp` compiles one file and shows the messages.

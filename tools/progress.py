@@ -17,6 +17,9 @@ upper bound which still holds MFC and the data between functions.
 Beside it, with `tables/functions.csv` (written by tools/build_map.py), stand the parts of the exe with the exact sizes of
 their functions: the program's own code, MFC, run-time library, imports. Here files with several functions count too, and
 tables/check_fail.csv (written by tools/check.py --all --write-fails) says how many of the MATCH lines check.py does not pass.
+The parts also count the inline functions in tables/inline.csv (written by `reddington-x86gate regress --inline-csv`): an
+inline function the compiler wrote for a file whose function the gate found SAME, compared whole with the exe and with no
+masked byte. It counts once, when no MATCH line holds it; check.py does not check it, so it is not in that column.
 
 Exit code 0 when every file is sound and, with --status, the numbers in STATUS.md agree; 1 otherwise; 2 when --check
 found no function to check.
@@ -115,6 +118,7 @@ class CodeMap(NamedTuple):
     functions: List[Function]
     modules: Dict[str, Module]
     fails: Optional[set] = None  # (address, file name) of the MATCH lines that tools/check.py does not pass
+    inline: Optional[Dict[int, int]] = None  # address -> size of the inline functions the gate proves, none masked
 
 
 PARTS = {
@@ -212,7 +216,9 @@ def load_tables(tables: Path, library_start: int = LIBRARY_START, library_end: i
                                   row.get("detail", "").startswith("static ") or "made by the compiler" in row.get("detail", "")))
     fails = tables / "check_fail.csv"
     failed = {(int(r["address"], 16), Path(r["file"]).name) for r in _rows(fails) if r.get("address")} if fails.is_file() else None
-    return CodeMap(sorted(functions), modules, failed)
+    proved = {int(r["address"], 16): int(r["size"]) for r in _rows(tables / "inline.csv")
+              if r.get("address") and r.get("size") and r.get("masked") == "0"}
+    return CodeMap(sorted(functions), modules, failed, proved or None)
 
 
 def _part_of_kind(kind: str) -> str:
@@ -299,9 +305,18 @@ def summarise(entries: List[Entry], ghidra: List[int], library_start: int = LIBR
                     failed.add(header.va)
         else:
             open_count += own
+    unchecked = set()  # inline functions the gate proves: check.py does not check them
+    for va, size in sorted((code.inline or {}).items()) if code else ():
+        function = known.get(va)
+        if va in done or not function or function.part != "program" or size != function.size:
+            continue
+        done[va] = size
+        unchecked.add(va)
+        matched += 1
+        matched_bytes += size
     percent = 100.0 * matched_bytes / program_bytes if program_bytes else 0.0
     return Summary(matched, matched_bytes, open_count, len(program), program_bytes, len(library), len(thunks),
-                   percent, problems, _parts(code, done, failed) if code else None)
+                   percent, problems, _parts(code, done, failed | unchecked) if code else None)
 
 
 def _part(members: List[Function], done: Dict[int, int], failed: Optional[set]) -> Part:
@@ -333,7 +348,24 @@ def own_code(entries: List[Entry], ghidra: List[int], library_start: int, code: 
     entries, old = drop_superseded(entries)
     entries, notes = open_short(entries, code)
     notes = [f"{e.path.name} is not counted here, because a file with several functions holds 0x{e.header.va:08x} too" for e in old] + notes
-    return entries, summarise(entries, ghidra, library_start, code=code), notes
+    return entries, summarise(entries, ghidra, library_start, code=code), notes + inline_notes(code)
+
+
+def inline_notes(code: CodeMap) -> List[str]:
+    """Why a function of tables/inline.csv is not counted, for each that is not. The table also holds the type records the
+    compiler wrote (@$xt$...), which the gate compares the same way; they are data, not function starts, and need no note."""
+    known = {f.va: f for f in code.functions}
+    notes = []
+    for va, size in sorted((code.inline or {}).items()):
+        function = known.get(va)
+        if not function:
+            continue
+        if function.part != "program":
+            notes.append(f"tables/inline.csv: 0x{va:08x} is not the program's own code, so it is not counted")
+        elif size != function.size:
+            notes.append(f"tables/inline.csv: 0x{va:08x} was proved over {size} bytes, the function has {function.size}, "
+                         "so it is not counted")
+    return notes
 
 
 def table_rows(top: Summary, top_entries: List[Entry], own: Summary, code: CodeMap) -> List[str]:
@@ -342,7 +374,8 @@ def table_rows(top: Summary, top_entries: List[Entry], own: Summary, code: CodeM
     good = None if code.fails is None else [e for e in lines if (e.header.va, e.path.name) not in code.fails]
     first = Part(top.program_functions, top.program_bytes, top.matched, top.matched_bytes,
                  None if good is None else len(good), None if good is None else sum(e.header.size or 0 for e in good))
-    out = ["| part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |", "|---|---|---|---|---|---|"]
+    out = ["| part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |",
+           "|---|---|---|---|---|---|"]
     for key, label, p in [("main", MAIN, first), ("program", PARTS["program"], own.parts["program"]), ("made", MADE, own.parts["made"]),
                           *((k, PARTS[k], own.parts[k]) for k in PARTS if k != "program")]:
         share = f" ({100 * p.matched_bytes / p.bytes:.2f} percent)" if p.bytes and p.matched else ""

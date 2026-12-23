@@ -100,6 +100,25 @@ class Denominator(Case):
         self.assertIsNone(s.parts)
         self.assertEqual((s.program_functions, s.program_bytes), (5, 0x47BB50 - 0x410000))
 
+    def test_an_inline_function_the_gate_proves_counts_once_and_not_as_passing_check(self):
+        self.write("tables/check_fail.csv", "address,file\n")
+        self.write("tables/inline.csv", "# reddington-x86gate regress, ...\naddress,size,masked,name,via\n"
+                   "0x00410040,8,0,@cBox@$bdtr$qv,ww_00410000\n"   # a function of the program: counted
+                   "0x00410000,16,0,@x$qv,ww_00410000\n"            # already a MATCH line: counted once
+                   "0x00410010,32,4,@y$qv,ww_00410000\n"            # masked bytes: not counted
+                   "0x00499000,24,0,@$xt$4cBox,ww_00410000\n")      # a type record, not a function: not counted
+        s = self.summary()
+        self.assertEqual((s.matched, s.matched_bytes, s.problems), (2, 24, []))
+        program = s.parts["program"]
+        self.assertEqual((program.matched, program.matched_bytes, program.passed, program.passed_bytes), (2, 24, 1, 16))
+
+    def test_an_inline_function_proved_over_another_size_is_not_counted_and_says_so(self):
+        self.write("tables/inline.csv", "address,size,masked,name,via\n0x00410040,6,0,@cBox@$bdtr$qv,ww_00410000\n")
+        self.assertEqual(self.summary().matched_bytes, 16)
+        code, text = self.run_tool()
+        self.assertEqual(code, 0, text)
+        self.assertIn("0x00410040 was proved over 6 bytes, the function has 8", text)
+
     def test_a_file_may_hold_several_functions(self):
         self.write("src/cBox.cpp", "// 0x00410010 MATCH flags=-3 size=32\nint a();\n\n// 0x00410040 OPEN\nint b();\n")
         s = self.summary()
