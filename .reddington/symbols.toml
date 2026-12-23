@@ -22,10 +22,6 @@ name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
-name = "@$xt$10PowTabInit"
-address = "0x0043fca5"
-
-[[symbol]]
 name = "@$xt$10cSticker10"
 address = "0x00454f63"
 
@@ -568,14 +564,6 @@ address = "0x0043cb40"
 [[symbol]]
 name = "@PolyNodeBase@$bctr$qp8PolyItem"
 address = "0x00411888"
-
-[[symbol]]
-name = "@PowTabInit@$bctr$qv"
-address = "0x0043fb9d"
-
-[[symbol]]
-name = "@PowTabInit@$bdtr$qv"
-address = "0x0043fced"
 
 [[symbol]]
 name = "@Slot@$bctr$qp5Event"

@@ -1,5 +1,4 @@
-// 0x0044e3c8 MATCH flags=-3 -O1 size=46
-// 0x0044e3f6 MATCH flags=-3 -O1 size=16
+// 0x0044e3c8 MATCH flags=-3 -r- -O1 -Ov size=46
 
 struct cPointSet {
     cPointSet();

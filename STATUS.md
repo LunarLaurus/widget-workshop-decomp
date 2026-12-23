@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1116, 78,262 bytes of at most 441,168 (17.74 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 1090, 77,846 bytes of at most 441,168 (17.65 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,7 +12,7 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 1,116, 78,262 bytes (17.74 percent) | 1,095, 72,146 bytes | reproduced |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 1,090, 77,846 bytes (17.65 percent) | 1,069, 71,730 bytes | reproduced |
 | The program's own code | 1,640 | 298,042 | 834, 65,690 bytes (22.04 percent) | 823, 61,814 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 212, 10,293 bytes (20.35 percent) | 209, 8,194 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
@@ -39,11 +39,12 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 - 17 destructors that take their delete flags (830 bytes) were written by `reddington-x86gate seeds`, the `dtor` kind
   (Reddington v0.43.0), in the plain-function form of `docs/AUTHORING.md`: 11 release `this` directly, 6 through a local.
   All 17 `SAME` at 0 masked under `-3 -r-`.
-- 26 files of static objects (1,612 bytes) hold the start-up function that constructs each object and the exit function
-  that destroys it, written by `reddington-x86gate seeds` (the `startup` kind, Reddington v0.44.0) with the class name
-  that the exe's type record gives. All 52 functions are `SAME` at 0 masked under `-3 -O1`. `tools/check.py` and
+- 26 start-up functions of static objects (1,196 bytes), each the constructor of one object in an exception frame, were
+  written by `reddington-x86gate seeds` (the `startup` kind, Reddington v0.44.0) with the class name that the exe's type
+  record gives. All 26 `SAME` at 0 masked under `-3 -r- -O1 -Ov`, the switch set of the exit functions of the same
+  objects, which were already matched as files of their own. `tools/check.py`, `tools/relink.py` and
   `tools/symbols_list.py` now find these functions, which have no public name, by their `_INIT_` and `_EXIT_` records,
-  and the constructors and destructors they call are named in `config/link_names.txt`. `PowTabInit` and `CWidgetApp`
+  and the constructors and destructors they use are named in `config/link_names.txt`. `PowTabInit` and `CWidgetApp`
   are left out: the compiler writes the first one's destructor itself, and the second's type record holds more than a
   constructor and a destructor.
 - The relink with all files that `check.py` passes gives the original exe, 688,128 bytes (`docs/RELINK.md`).

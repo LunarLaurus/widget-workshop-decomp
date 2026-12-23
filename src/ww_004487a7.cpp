@@ -1,5 +1,4 @@
-// 0x004487a7 MATCH flags=-3 -O1 size=46
-// 0x004487d5 MATCH flags=-3 -O1 size=16
+// 0x004487a7 MATCH flags=-3 -r- -O1 -Ov size=46
 
 struct cRectSet {
     cRectSet();
