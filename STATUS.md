@@ -21,10 +21,10 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 - What is counted is the header lines. The column before the last one says how many of them `tools/check.py` passes too. The others are in
   `tables/check_fail.csv`: 21 files have the right instructions but a class with an invented name, where the exe holds the true one.
-  `ww_004246be.cpp` now passes: its `cConnection` (43 bytes, a `cPtrList` of `cKnot` at 0x11, from the type record) carries
-  the inline destructor 0x0043af27 (233 bytes, `try_func.py` `SAME-SHAPE ... similarity 100.0%`), which is not counted yet.
-  `include/cConnection.h` still gives the name `cConnection` to a different, 10-byte class (a guess, with
-  `0x0043d0a9 @cConnection@Source$qv` in `config/link_names.txt`). The 57
+  `include/cConnection.h` now holds the exe's `cConnection` (43 bytes, a `cPtrList` of `cKnot` at 0x11, from the type
+  record) with its inline destructor 0x0043af27 (233 bytes), which `ww_004246be.cpp` makes the compiler write and the gate
+  finds equal; it is not counted yet. The 10-byte class that header used to guess at is now `cGadgetPort` (a guess,
+  `include/cGadgetPort.h`). The 57
   `Tab` files now use `include/cFrameSet.h`, the 9 `Helper` files are `CString`, two list functions use `include/cGadget.h` and two
   name their node `cPtrListNode`, whose constructor and destructor are named in `config/link_names.txt`.
 - "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.
