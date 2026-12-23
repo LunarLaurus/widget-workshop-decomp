@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1046, 75,795 bytes of at most 441,168 (17.18 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 1047, 75,820 bytes of at most 441,168 (17.19 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,9 +12,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 1,046, 75,795 bytes (17.18 percent) | 1,025, 69,679 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 790, 63,639 bytes (21.35 percent) | 779, 59,763 bytes | contributor-claimed |
-| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 168, 8,242 bytes (16.30 percent) | 165, 6,143 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 1,047, 75,820 bytes (17.19 percent) | 1,026, 69,704 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 791, 63,664 bytes (21.36 percent) | 780, 59,788 bytes | contributor-claimed |
+| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 169, 8,267 bytes (16.35 percent) | 166, 6,168 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -47,6 +47,8 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
   type tag and statics. 18 of their 45 functions are new (the point constructor and Draw); the other 27 already matched as
   `src/ww_*.cpp` twins, which stay, as for the other whole files, and count once. With Reddington v0.31.3 the gate gives
   `1035 functions: 1012 SAME, 23 DIFFERENT`, no function lost by address; `check.py --all` passes 1014.
+- 0x00440109 (25 bytes) is a wrapper that passes a function by its address, here the element constructor of an array
+  constructed through `fn_00482acc` (Reddington v0.38.0).
 - 62 (1,044 bytes) are wrappers written by `reddington-x86gate seeds` (the `call` kind, Reddington v0.33.0) from their
   instructions alone: pushes of constants, of a global's value or address and of their own parameters, one call, and
   nothing, the call's value or a constant returned. The call target and each global are named by address, so the gate
