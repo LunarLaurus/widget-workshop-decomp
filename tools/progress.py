@@ -337,9 +337,12 @@ def _parts(code: CodeMap, done: Dict[int, int], failed: set) -> Dict[str, Part]:
 
 def main_line(entries: List[Entry], ghidra: List[int], library_start: int = LIBRARY_START,
               code: Optional[CodeMap] = None) -> Tuple[List[Entry], Summary]:
-    """The entries and the counts of the main line. Without the tables every file counts."""
+    """The entries and the counts of the main line. Without the tables every file counts. With them, the line's function
+    starts are Ghidra's and the table's trusted ones together: a function the table proves by a direct call but Ghidra's
+    list misses is a function of the line, matched or not."""
     if code:
         entries = [e for e in entries if e.path.match(GATED)]
+        ghidra = sorted(set(ghidra) | {f.va for f in code.functions})
     return entries, summarise(entries, ghidra, library_start)
 
 
