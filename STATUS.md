@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1090, 77,846 bytes of at most 441,168 (17.65 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 1098, 77,966 bytes of at most 441,168 (17.67 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,9 +12,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 1,090, 77,846 bytes (17.65 percent) | 1,069, 71,730 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 834, 65,690 bytes (22.04 percent) | 823, 61,814 bytes | contributor-claimed |
-| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 212, 10,293 bytes (20.35 percent) | 209, 8,194 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 1,098, 77,966 bytes (17.67 percent) | 1,077, 71,850 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 842, 65,810 bytes (22.08 percent) | 831, 61,934 bytes | contributor-claimed |
+| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 213, 10,308 bytes (20.38 percent) | 210, 8,209 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -39,6 +39,8 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 - 17 destructors that take their delete flags (830 bytes) were written by `reddington-x86gate seeds`, the `dtor` kind
   (Reddington v0.43.0), in the plain-function form of `docs/AUTHORING.md`: 11 release `this` directly, 6 through a local.
   All 17 `SAME` at 0 masked under `-3 -r-`.
+- 8 constructors that only count the object (120 bytes), `++*g_004a4330; return p;` in the form of `docs/AUTHORING.md`, were
+  written by `reddington-x86gate seeds` (the `ctor` kind, Reddington v0.46.0). All 8 `SAME` at 0 masked under `-3 -r-`.
 - 26 start-up functions of static objects (1,196 bytes), each the constructor of one object in an exception frame, were
   written by `reddington-x86gate seeds` (the `startup` kind, Reddington v0.44.0) with the class name that the exe's type
   record gives. All 26 `SAME` at 0 masked under `-3 -r- -O1 -Ov`, the switch set of the exit functions of the same
