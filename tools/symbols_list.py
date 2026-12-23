@@ -451,13 +451,20 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
             raise ToolError(f"the references at 0x{via:08x} place the data {data_seg} at two addresses")
         length = len(obj.data[data_seg])
         for fx in obj.fixups:
-            if fx.seg != data_seg or fx.site < offset or fx.site + 4 > length or fx.relative:
+            if fx.seg != data_seg or fx.site < offset or fx.site + 4 > length:
+                continue
+            # A relative reference is a call or jump. In the code of an inline function the object carries (a communal) it
+            # counts from the inline function's own place in the original, like a call of the function itself; in a data
+            # table it is not read.
+            if fx.relative and (fx.kind != "ext" or data_seg not in obj.communals):
                 continue
             at = (base + fx.site) & MASK32
             value = image.u32(at)
             if value is None:
                 raise ToolError(f"the original has no bytes at 0x{at:08x}, in the data table the function loads")
-            if fx.kind == "ext":
+            if fx.relative:
+                reached(fx.target, value - fx.addend + at + 4, via)
+            elif fx.kind == "ext":
                 reached(fx.target, value - fx.addend, via)
             elif fx.kind == "seg" and fx.target == data_seg and depth < MAX_DATA_DEPTH and fx.addend < length:
                 walk(data_seg, fx.addend, (base + fx.addend) & MASK32, depth + 1, via)

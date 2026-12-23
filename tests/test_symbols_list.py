@@ -381,6 +381,25 @@ class SymbolsList(unittest.TestCase):
         self.assertEqual(code, 0, text)
         self.assertEqual(self.symbols(), {"@Helper$qv": HELPER, "__Ptr": PTR, "@$xt$pT": record_at})
 
+    def test_what_an_inline_function_the_object_carries_calls_is_named_too(self):
+        # The function calls an inline function the compiler wrote into the object (a communal with code, like a destructor
+        # defined in its class). The gate compares that code with the original at the inline function's address, so what
+        # it calls must be mapped as well: the call is relative, from the inline function's own place in the original.
+        inline_at, callee = 0x401100, 0x401180
+        inline_code = b"\xe8" + le32(0) + b"\xc3"
+        original_inline = b"\xe8" + le32(callee - (inline_at + 5)) + b"\xc3"
+        text = original_text(helper=inline_at).ljust(inline_at - 0x401000, b"\0") + original_inline
+        self.exe.write_bytes(synthetic_exe(text, original_data()))
+        self.source()
+        fixups = [(1, "comm", "@Inline$qv", True), (6, "seg", 2, False), (11, "ext", "__Ptr", False)]
+        inline = (inline_code, [(1, "ext", "@Callee$qv", True)])
+        self.object(externs=("__Ptr", "@$xt$T", "@Callee$qv"), communals=("@Inline$qv",), code_fixups=fixups,
+                    communal_data={"@Inline$qv": inline})
+        code, text = self.write()
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.symbols()["@Inline$qv"], inline_at)
+        self.assertEqual(self.symbols()["@Callee$qv"], callee)
+
     def test_a_member_function_is_the_function_when_it_is_the_objects_only_code_function(self):
         # A destructor cannot carry fn_XXXXXXXX in its name; the gate then takes the object's only code function, and so does the tool.
         self.source()
