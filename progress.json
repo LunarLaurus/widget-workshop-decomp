@@ -1,6 +1,6 @@
 {
-"generated": "2026-12-23T14:44:06Z",
-"commit": "a2d9780",
+"generated": "2026-12-23T15:01:39Z",
+"commit": "d91d472",
 "overall": {"matched":815,"matched_bytes":70508,"open":0,"program_functions":1190,"program_bytes":441168,"matched_pct_bytes":15.982120190040982,"matched_pct_functions":68.4873949579832,"basis":"reproduced"},
 "bands": [
 {"label":"1-16","total":67,"matched":67,"bytes_total":719,"bytes_matched":709},
@@ -838,12 +838,12 @@
 ],
 "regions": {"program":{"start":4259840,"end":4701008,"functions":1190},"library":{"start":4701008,"end":4736915,"functions":240},"thunks":{"start":4736921,"functions":301}},
 "parts": [
-{"key":"program","label":"The program's own code","basis":"contributor-claimed","functions":1640,"bytes":298042,"matched":540,"matched_bytes":52332,"passed":530,"passed_bytes":48689},
+{"key":"program","label":"The program's own code","basis":"contributor-claimed","functions":1640,"bytes":298042,"matched":541,"matched_bytes":52565,"passed":530,"passed_bytes":48689},
 {"key":"mfc","label":"Microsoft's MFC library","basis":"contributor-claimed","functions":996,"bytes":119182,"matched":308,"matched_bytes":24439,"passed":297,"passed_bytes":21966},
 {"key":"runtime","label":"Borland run-time library","basis":"contributor-claimed","functions":338,"bytes":34842,"matched":0,"matched_bytes":0,"passed":0,"passed_bytes":0},
 {"key":"imports","label":"Import thunks","basis":"contributor-claimed","functions":385,"bytes":2310,"matched":0,"matched_bytes":0,"passed":0,"passed_bytes":0}
 ],
-"made": {"label":"of the program's own code: inline functions and those that the compiler writes","basis":"contributor-claimed","functions":443,"bytes":50572,"matched":64,"matched_bytes":6110,"passed":62,"passed_bytes":4244},
+"made": {"label":"of the program's own code: inline functions and those that the compiler writes","basis":"contributor-claimed","functions":443,"bytes":50572,"matched":65,"matched_bytes":6343,"passed":62,"passed_bytes":4244},
 "modules": [
 {"name":"unit_00410074.cpp","part":"program","sure":true,"start":4259956,"bytes":443,"count":6,"matched":3,"matched_bytes":262,"functions":[[4259956,45,0,"fn_00410074","",""],[4260001,69,2,"fn_004100a1","","src/ww_004100a1.cpp"],[4260070,53,0,"fn_004100e6","",""],[4260123,109,2,"fn_0041011b","","src/ww_0041011b.cpp"],[4260232,84,2,"fn_00410188","","src/ww_00410188.cpp"],[4260316,83,0,"static_init_004101dc","",""]]},
 {"name":"CWHInstanceInit.cpp","part":"program","sure":true,"start":4260400,"bytes":418,"count":6,"matched":0,"matched_bytes":0,"functions":[[4260400,94,0,"fn_00410230","",""],[4260494,45,0,"fn_0041028e","",""],[4260539,179,0,"fn_004102bb","",""],[4260718,38,0,"CWHInstanceInit::~CWHInstanceInit","CWHInstanceInit",""],[4260756,46,0,"static_init_00410394","",""],[4260802,16,0,"static_exit_004103c2","",""]]},
