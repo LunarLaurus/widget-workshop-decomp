@@ -1,50 +1,68 @@
 // 0x004246be MATCH flags=-3 -r- size=186
 // refs: 0x004253c8 prepares the owner, 0x004117ce the first node of a list, 0x004118e5 the item of a node, 0x004118d0 the next node,
-// 0x0041172e unlinks a node, 0x004118af destroys a node (flags 3), 0x0043af27 the destructor of cConnection
+// 0x0041172e unlinks a node, 0x004117ef tells whether a list is empty, 0x004118af the destructor of cPtrListNode,
+// 0x0043af27 the destructor of cConnection, 0x0043ceb9 the destructor of cKnot
 
-struct Node;
-struct List {
-    char d[4];  // GUESS
+struct cPtrListNode {  // the name is the exe's type record
+    char d[12];
+    ~cPtrListNode();   // 0x004118af
 };
 struct cPtrList {  // the name, the size and the destructor (0x00411587) are the exe's type record
     char d[10];
     cPtrList();
     ~cPtrList();
 };
+struct cKnot {  // the name, the size and the destructor (0x0043ceb9) are the exe's type record
+    char d[9];
+    ~cKnot();
+};
+struct cConnection;
+extern char fn_004117ef(cPtrList*);
+extern cPtrListNode* fn_004117ce(cPtrList*);
+extern void* fn_004118e5(cPtrListNode*);
+extern cPtrListNode* fn_004118d0(cPtrListNode*);
+extern void fn_0041172e(cPtrList*, cPtrListNode*);
+extern void fn_0043b780(cConnection*);
+extern void fn_0041e14c(void*, short);
 #pragma pack(1)
 struct cConnection {  // the name, the size (43), no base and a cPtrList at 0x11 are the exe's type record
-    char fUnknown0[0x11];
-    cPtrList fList;     // GUESS: the name
+    void* fFirst;       // 0x00 GUESS: the names of the fields
+    void* fSecond;      // 0x04
+    short fFirstId;     // 0x08
+    short fSecondId;    // 0x0a
+    char fUnknown0[0x11 - 0x0c];
+    cPtrList fKnots;    // 0x11 its items are cKnot
     char fUnknown1[0x10];
     cConnection();
-    ~cConnection();     // 0x0043af27
+    ~cConnection()      // 0x0043af27: inline in the header, emitted in CDitheredBrush.cpp
+    {
+        fn_0043b780(this);
+        if (fFirst)
+            fn_0041e14c(fFirst, fFirstId);
+        if (fSecond)
+            fn_0041e14c(fSecond, fSecondId);
+        while (!fn_004117ef(&fKnots)) {
+            cPtrListNode* node = fn_004117ce(&fKnots);
+            cKnot* knot = (cKnot*)fn_004118e5(node);
+            fn_0041172e(&fKnots, node);
+            delete node;
+            delete knot;
+        }
+    }
 };
-// OPEN: check.py stops at ~cConnection. functions.csv has 0x0043af27 (233 bytes) as "destructor, inline or made by the
-// compiler", emitted in CDitheredBrush.cpp, so the original header defined it inline with a body the compiler would not
-// expand. Declared here it gives the exe's call (push 3; push this; call 0x0043af27), but check.py refuses a declared
-// destructor of that kind; left out, the compiler expands its own small one (calls ~cPtrList at +0x86 instead). Next:
-// write the inline body of 0x0043af27 in the class.
-#pragma pack()
 struct Owner;
 extern void fn_004253c8(Owner*);
-extern Node* fn_004117ce(List*);
-extern cConnection* fn_004118e5(Node*);
-extern Node* fn_004118d0(Node*);
-extern void fn_0041172e(List*, Node*);
-extern void fn_004118af(Node*, int);
-extern int* g_004a4330;
-#pragma pack(1)
 struct Owner {  // GUESS: field names and the unknown bytes
     char pad[0x1a];
-    List list;
-    char pad2[0x35 - 0x1e];
+    cPtrList list;
+    char pad2[0x35 - 0x24];
     cConnection* current;
 };
 #pragma pack()
 
 void fn_004246be(Owner* self, cConnection* connection)
 {
-    Node* n;
+    cPtrListNode* n;
     if (connection == self->current)
         fn_004253c8(self);
     n = fn_004117ce(&self->list);
@@ -57,6 +75,5 @@ void fn_004246be(Owner* self, cConnection* connection)
     }
     fn_0041172e(&self->list, n);
     delete connection;
-    ++*g_004a4330;
-    fn_004118af(n, 3);
+    delete n;
 }

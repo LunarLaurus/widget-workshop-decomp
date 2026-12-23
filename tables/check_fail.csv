@@ -3,7 +3,6 @@ address,file,why,class_in_exe,class_in_file
 0x00418e03,src/ww_00418e03.cpp,class name,CWinGDib *,Part *
 0x00419f19,src/ww_00419f19.cpp,class name,cBoolControl *,Event *
 0x0041c43b,src/ww_0041c43b.cpp,class name,CDialog,Local
-0x004246be,src/ww_004246be.cpp,other,,
 0x0042795e,src/ww_0042795e.cpp,class name,cOffscreenUpdateList *,Item *
 0x0043604e,src/ww_0043604e.cpp,class name,FElement *,Link *
 0x004361cc,src/ww_004361cc.cpp,class name,FElement *,Chain *

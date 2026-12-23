@@ -12,17 +12,19 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 1,190 | 441,168 | 815, 70,508 bytes (15.98 percent) | 793, 64,206 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 540, 52,332 bytes (17.56 percent) | 529, 48,503 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 1,190 | 441,168 | 815, 70,508 bytes (15.98 percent) | 794, 64,392 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 540, 52,332 bytes (17.56 percent) | 530, 48,689 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 64, 6,110 bytes (12.08 percent) | 62, 4,244 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 
 - What is counted is the header lines. The column before the last one says how many of them `tools/check.py` passes too. The others are in
-  `tables/check_fail.csv`: 21 files have the right instructions but a class with an invented name, where the exe holds the true one, and
-  `ww_004246be.cpp` has `cConnection` from its type record (43 bytes, a `cPtrList` at 0x11) but stops at its inline destructor
-  (0x0043af27, 233 bytes, see its `OPEN:` note). The 57
+  `tables/check_fail.csv`: 21 files have the right instructions but a class with an invented name, where the exe holds the true one.
+  `ww_004246be.cpp` now passes: its `cConnection` (43 bytes, a `cPtrList` of `cKnot` at 0x11, from the type record) carries
+  the inline destructor 0x0043af27 (233 bytes, `try_func.py` `SAME-SHAPE ... similarity 100.0%`), which is not counted yet.
+  `include/cConnection.h` still gives the name `cConnection` to a different, 10-byte class (a guess, with
+  `0x0043d0a9 @cConnection@Source$qv` in `config/link_names.txt`). The 57
   `Tab` files now use `include/cFrameSet.h`, the 9 `Helper` files are `CString`, two list functions use `include/cGadget.h` and two
   name their node `cPtrListNode`, whose constructor and destructor are named in `config/link_names.txt`.
 - "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.
@@ -264,7 +266,9 @@ Settle the compiler release (4.5 is the best fit, not proven) while matching the
 ## Next
 
 Proposed by the contributor, for the maintainer to take or leave: `tools/next.py` gives one item as a card, the first is `cSticker10.cpp`; `include/cGadget.h`
-needs one owner; the classes named in `tables/check_fail.csv` can get their true names; the tools were not run on native Windows yet.
+needs one owner; the classes named in `tables/check_fail.csv` can get their true names; the tools were not run on native Windows yet;
+the 10-byte class of `include/cConnection.h` needs a name of its own, so that the exe's 43-byte `cConnection` and its destructor
+(0x0043af27) can move into that header and be counted.
 
 1. Find the other 4.x releases (4.0, 4.51, 4.52) and run `kit/tools/find_in_exe.py` with each library. The 4.5 library already
    fits (147 of 673 modules, and the start-up code exactly), so a release that does better or equally well is what to look for.
