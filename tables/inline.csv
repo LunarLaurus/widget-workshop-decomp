@@ -1,0 +1,14 @@
+# reddington-x86gate regress, 2026-12-23 14:46 UTC, 848 functions: 804 SAME, 44 DIFFERENT, 0 refused, 0 compile failed, 3125 resolved references, 340 masked; 12 inline functions proved
+address,size,masked,name,via
+0x00427c5f,26,0,@$xt$p11cConnection,ww_004246be
+0x00427c79,80,0,@$xt$11cConnection,ww_004246be
+0x00434c81,72,0,@$xt$8cPtrList,ww_004246be
+0x00439944,22,0,@$xt$p7cGadget,ww_004245d6
+0x0043af27,233,0,@cConnection@$bdtr$qv,ww_004246be
+0x0043ca7f,27,0,@$xt$p12cPtrListNode,ww_0042450c
+0x0043ca9a,76,0,@$xt$12cPtrListNode,ww_0042450c
+0x0045d20b,24,0,@$xt$p9cFrameSet,ww_0041cf8a
+0x0045d223,72,0,@$xt$9cFrameSet,ww_0041cf8a
+0x0045d26b,68,0,@$xt$7cGadget,ww_004245d6
+0x0046c7c1,22,0,@$xt$p7CString,ww_0046c2ff
+0x004781df,68,0,@$xt$7CString,ww_00410b5b
