@@ -2,6 +2,10 @@
 # Names and addresses only: no bytes.
 
 [[symbol]]
+name = "@$band$qrx5cRectt1"
+address = "0x00411c6f"
+
+[[symbol]]
 name = "@$bdele$qpv"
 address = "0x00482850"
 
@@ -18,12 +22,28 @@ name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
+name = "@$xt$11cComparison"
+address = "0x00442d70"
+
+[[symbol]]
 name = "@$xt$11cConnection"
 address = "0x00427c79"
 
 [[symbol]]
+name = "@$xt$11cMultiplier"
+address = "0x0044bc8c"
+
+[[symbol]]
+name = "@$xt$11cSubtracter"
+address = "0x004597a4"
+
+[[symbol]]
 name = "@$xt$12cPtrListNode"
 address = "0x0043ca9a"
+
+[[symbol]]
+name = "@$xt$15cNumberCruncher"
+address = "0x004597f8"
 
 [[symbol]]
 name = "@$xt$2Dc"
@@ -38,12 +58,20 @@ name = "@$xt$5Local"
 address = "0x004709aa"
 
 [[symbol]]
+name = "@$xt$5cGate"
+address = "0x0045d303"
+
+[[symbol]]
 name = "@$xt$6Handle"
 address = "0x0047a1d9"
 
 [[symbol]]
 name = "@$xt$6Window"
 address = "0x0045df0a"
+
+[[symbol]]
+name = "@$xt$6cAdder"
+address = "0x00440eac"
 
 [[symbol]]
 name = "@$xt$7CString"
@@ -62,12 +90,32 @@ name = "@$xt$7cGadget"
 address = "0x0045d26b"
 
 [[symbol]]
+name = "@$xt$7cOrGate"
+address = "0x0044e8f3"
+
+[[symbol]]
 name = "@$xt$8Failure2"
 address = "0x0046b2ee"
 
 [[symbol]]
+name = "@$xt$8cAndGate"
+address = "0x004413bb"
+
+[[symbol]]
+name = "@$xt$8cDivider"
+address = "0x00446590"
+
+[[symbol]]
 name = "@$xt$8cPtrList"
 address = "0x00434c81"
+
+[[symbol]]
+name = "@$xt$8cSticker"
+address = "0x004575af"
+
+[[symbol]]
+name = "@$xt$8cXorGate"
+address = "0x0045d2af"
 
 [[symbol]]
 name = "@$xt$9HandleMid"
@@ -76,6 +124,14 @@ address = "0x0047b0a8"
 [[symbol]]
 name = "@$xt$9cFrameSet"
 address = "0x0045d223"
+
+[[symbol]]
+name = "@$xt$9cPointSet"
+address = "0x0045c6c7"
+
+[[symbol]]
+name = "@$xt$9cSticker1"
+address = "0x0045539b"
 
 [[symbol]]
 name = "@$xt$p11cConnection"
@@ -286,6 +342,10 @@ name = "@List@$bdtr$qv"
 address = "0x0046b412"
 
 [[symbol]]
+name = "@LoadSound$qs"
+address = "0x004407eb"
+
+[[symbol]]
 name = "@Local@$bctr$qii"
 address = "0x00466afe"
 
@@ -434,6 +494,14 @@ name = "@Slot@$bctr$qp5Event"
 address = "0x00411888"
 
 [[symbol]]
+name = "@Ticks$qp14cUnknown4a2848"
+address = "0x00424a89"
+
+[[symbol]]
+name = "@UnloadSound$qs"
+address = "0x00440804"
+
+[[symbol]]
 name = "@Window@3"
 address = "0x0049c6e0"
 
@@ -450,8 +518,32 @@ name = "@__InitExceptBlock"
 address = "0x0047dacc"
 
 [[symbol]]
+name = "@cAdder@$bdtr$qv"
+address = "0x00440efc"
+
+[[symbol]]
+name = "@cAdder@3"
+address = "0x00498fe4"
+
+[[symbol]]
+name = "@cAndGate@3"
+address = "0x00499074"
+
+[[symbol]]
+name = "@cComparison@3"
+address = "0x0049930e"
+
+[[symbol]]
 name = "@cConnection@$bdtr$qv"
 address = "0x0043af27"
+
+[[symbol]]
+name = "@cDivider@$bdtr$qv"
+address = "0x004465e4"
+
+[[symbol]]
+name = "@cDivider@3"
+address = "0x00499808"
 
 [[symbol]]
 name = "@cFrameSet@$bctr$qs"
@@ -462,12 +554,216 @@ name = "@cFrameSet@$bdtr$qv"
 address = "0x00422a47"
 
 [[symbol]]
+name = "@cFrameSet@Bounds$qus"
+address = "0x00422a68"
+
+[[symbol]]
+name = "@cFrameSet@Draw$qus6cPoint5cRectp12cGraphicPort"
+address = "0x00422d32"
+
+[[symbol]]
+name = "@cGadget@$bctr$qp10GadgetFile"
+address = "0x0041d166"
+
+[[symbol]]
+name = "@cGadget@$bctr$qv"
+address = "0x0041d076"
+
+[[symbol]]
 name = "@cGadget@$bdtr$qv"
 address = "0x0041d2bd"
 
 [[symbol]]
+name = "@cGadget@3"
+address = "0x00491e4c"
+
+[[symbol]]
+name = "@cGadget@Contains$q6cPoint"
+address = "0x0041dac5"
+
+[[symbol]]
+name = "@cGadget@DrawError$qp5cRectp12cGraphicPort"
+address = "0x0041ed9d"
+
+[[symbol]]
+name = "@cGadget@FileSize$qv"
+address = "0x0041d4ab"
+
+[[symbol]]
+name = "@cGadget@HasNumber$qv"
+address = "0x0041db32"
+
+[[symbol]]
+name = "@cGadget@HasState$qv"
+address = "0x0041db1d"
+
+[[symbol]]
+name = "@cGadget@HasText$qv"
+address = "0x0041db47"
+
+[[symbol]]
+name = "@cGadget@Init$qv"
+address = "0x0041cf8a"
+
+[[symbol]]
+name = "@cGadget@Input$qi"
+address = "0x0041e56e"
+
+[[symbol]]
+name = "@cGadget@LoadConnections$qs"
+address = "0x0041db6c"
+
+[[symbol]]
+name = "@cGadget@Number$qv"
+address = "0x0041db39"
+
+[[symbol]]
+name = "@cGadget@Redraw$qv"
+address = "0x0041e359"
+
+[[symbol]]
+name = "@cGadget@Reset$qv"
+address = "0x0041cef4"
+
+[[symbol]]
+name = "@cGadget@Send$qi"
+address = "0x0041e6cf"
+
+[[symbol]]
+name = "@cGadget@State$qv"
+address = "0x0041db24"
+
+[[symbol]]
+name = "@cGadget@TakeInput$qi"
+address = "0x0041e713"
+
+[[symbol]]
+name = "@cGadget@Text$qv"
+address = "0x0041db4e"
+
+[[symbol]]
+name = "@cGadget@Unknown02$qv"
+address = "0x0041d4b5"
+
+[[symbol]]
+name = "@cGadget@Unknown05$qv"
+address = "0x0041db67"
+
+[[symbol]]
+name = "@cGadget@Unknown08$qv"
+address = "0x0041e50a"
+
+[[symbol]]
+name = "@cGadget@Unknown16$qpv"
+address = "0x0041d396"
+
+[[symbol]]
+name = "@cGadget@Unknown18$qpv"
+address = "0x0041ea4d"
+
+[[symbol]]
+name = "@cGadget@Unknown19$qpv"
+address = "0x0041ea2e"
+
+[[symbol]]
+name = "@cGadget@Unknown20$qv"
+address = "0x0041eb73"
+
+[[symbol]]
+name = "@cGadget@Update$qv"
+address = "0x0041db18"
+
+[[symbol]]
+name = "@cGadgetPort@Source$qv"
+address = "0x0043d0a9"
+
+[[symbol]]
+name = "@cGate@$bctr$q6cPoint"
+address = "0x00447d38"
+
+[[symbol]]
+name = "@cGate@$bctr$qp10GadgetFile"
+address = "0x00447d67"
+
+[[symbol]]
+name = "@cGate@$bdtr$qv"
+address = "0x00447d94"
+
+[[symbol]]
+name = "@cGate@3"
+address = "0x00499a7c"
+
+[[symbol]]
+name = "@cGate@HasState$qv"
+address = "0x00447d8d"
+
+[[symbol]]
+name = "@cGate@State$qv"
+address = "0x00447d59"
+
+[[symbol]]
 name = "@cKnot@$bdtr$qv"
 address = "0x0043ceb9"
+
+[[symbol]]
+name = "@cMultiplier@$bdtr$qv"
+address = "0x0044bce0"
+
+[[symbol]]
+name = "@cMultiplier@3"
+address = "0x0049a0d4"
+
+[[symbol]]
+name = "@cNumberCruncher@$bctr$q6cPoint"
+address = "0x0044c85c"
+
+[[symbol]]
+name = "@cNumberCruncher@$bctr$qp10GadgetFile"
+address = "0x0044c9c8"
+
+[[symbol]]
+name = "@cNumberCruncher@$bdtr$qv"
+address = "0x0044cc09"
+
+[[symbol]]
+name = "@cNumberCruncher@3"
+address = "0x0049a2d4"
+
+[[symbol]]
+name = "@cNumberCruncher@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044ca43"
+
+[[symbol]]
+name = "@cNumberCruncher@HasNumber$qv"
+address = "0x0044ca13"
+
+[[symbol]]
+name = "@cNumberCruncher@Reset$qv"
+address = "0x0044ca1a"
+
+[[symbol]]
+name = "@cNumberCruncher@Update$qv"
+address = "0x0044cc85"
+
+[[symbol]]
+name = "@cOrGate@3"
+address = "0x0049aa40"
+
+[[symbol]]
+name = "@cPointSet@$bdtr$qv"
+address = "0x00411515"
+
+[[symbol]]
+name = "@cPointSet@$bsubs$qi"
+address = "0x004114da"
+
+[[symbol]]
+name = "@cPointSet@Load$qs"
+address = "0x0041141f"
+
+[[symbol]]
+name = "@cPointSet@Unload$qv"
+address = "0x004114eb"
 
 [[symbol]]
 name = "@cPtrList@$bdtr$qv"
@@ -482,8 +778,52 @@ name = "@cPtrListNode@$bdtr$qv"
 address = "0x004118af"
 
 [[symbol]]
+name = "@cRect@Contains$xqrx6cPoint"
+address = "0x00411e03"
+
+[[symbol]]
+name = "@cRect@Set$qrx4Rect"
+address = "0x00411a0f"
+
+[[symbol]]
 name = "@cRect@Set$qssss"
 address = "0x0041195a"
+
+[[symbol]]
+name = "@cSticker1@3"
+address = "0x0049b6b8"
+
+[[symbol]]
+name = "@cSticker@$bctr$q6cPoint"
+address = "0x00454adc"
+
+[[symbol]]
+name = "@cSticker@$bctr$qp10GadgetFile"
+address = "0x00454b0d"
+
+[[symbol]]
+name = "@cSticker@$bdtr$qv"
+address = "0x00454b43"
+
+[[symbol]]
+name = "@cSticker@3"
+address = "0x0049b598"
+
+[[symbol]]
+name = "@cSticker@Update$qv"
+address = "0x00454b7a"
+
+[[symbol]]
+name = "@cSubtracter@$bdtr$qv"
+address = "0x00459850"
+
+[[symbol]]
+name = "@cSubtracter@3"
+address = "0x0049be58"
+
+[[symbol]]
+name = "@cXorGate@3"
+address = "0x0049c518"
 
 [[symbol]]
 name = "CreateBitmap"
@@ -532,6 +872,14 @@ address = "0x004a4330"
 [[symbol]]
 name = "__ftol"
 address = "0x00480ec4"
+
+[[symbol]]
+name = "__pure_error_"
+address = "0x00482cb8"
+
+[[symbol]]
+name = "_gUnknown4a2848"
+address = "0x004a2848"
 
 [[symbol]]
 name = "lstrcmpiA"

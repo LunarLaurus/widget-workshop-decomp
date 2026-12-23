@@ -30,11 +30,12 @@ def _omf_fixup(offset, kind, target, relative):
 
 
 def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), externs=(), lidata_before_fixups=False,
-                     extra_publics=(), communals=(), communal_data=None):
+                     extra_publics=(), communals=(), communal_data=None, public_offsets=None):
     """A tiny Borland-style OMF object: _TEXT (SEGDEF 1) holding `code` and one public, optionally _DATA (SEGDEF 2).
 
     A fixup is (offset, "ext" | "seg", name or segment number, relative). The compiler's addend is in the bytes.
     `communal_data` maps a communal's name to (its bytes, their fixups): the record bcc32 emits for an inline type record.
+    `public_offsets` maps a public's name to its offset in _TEXT (default 0).
     """
     index = {name: i + 1 for i, name in enumerate((*externs, *communals))}  # the externals and the communals share the numbering
 
@@ -51,7 +52,8 @@ def synthetic_object(function, code, code_fixups, data=b"", data_fixups=(), exte
     if communals:  # Borland COMDEF: name, type index, data type, length
         out += _omf_record(0xB0, b"".join(_omf_name(n) + b"\x00\x62\x10" for n in communals))
     for public in (function, *extra_publics):
-        out += _omf_record(0x90, bytes([0, 1]) + _omf_name(public) + struct.pack("<H", 0) + b"\x00")
+        at = (public_offsets or {}).get(public, 0)
+        out += _omf_record(0x90, bytes([0, 1]) + _omf_name(public) + struct.pack("<H", at) + b"\x00")
     if data:
         out += _omf_record(0xA0, bytes([2]) + struct.pack("<H", 0) + data)
         if data_fixups:
@@ -418,6 +420,35 @@ class SymbolsList(unittest.TestCase):
         code, text = self.write()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.symbols()["@Helper$qv"], HELPER)
+
+    def test_each_function_of_a_whole_file_module_is_read_by_its_place_among_the_headers(self):
+        # A class file holds one header per function in address order, and the compiler writes the functions in that order.
+        # Here a 1-byte function at 0x401000 comes first and the usual function follows it at 0x401001.
+        text = b"\xc3\xe8" + le32(HELPER - 0x401006) + b"\xb8" + le32(TABLE_BASE + 0x10) + b"\xa1" + le32(PTR) + b"\xc3"
+        self.exe.write_bytes(synthetic_exe(text, original_data()))
+        (self.d / "src" / "gadgets").mkdir()
+        (self.d / "src" / "gadgets" / "cOwner.cpp").write_text(
+            "// cOwner.cpp: the whole module.\n\n// 0x00401000 MATCH flags=-3 size=1\nvoid cOwner::First() {}\n\n"
+            "// 0x00401001 MATCH flags=-3 size=16\nvoid cOwner::Second() {}\n"
+        )
+        shifted = [(off + 1, kind, target, rel) for off, kind, target, rel in FUNCTION_FIXUPS]
+        two = dict(function="@cOwner@First$qv", code=b"\xc3" + FUNCTION_CODE, code_fixups=shifted, data=TABLE,
+                   data_fixups=TABLE_FIXUPS, externs=EXTERNS, extra_publics=("@cOwner@Second$qv",),
+                   public_offsets={"@cOwner@Second$qv": 1})
+        (self.d / "objects" / "cOwner.obj").write_bytes(synthetic_object(**two))
+        code, text_out = self.write()
+        self.assertEqual(code, 0, text_out)
+        self.assertEqual(self.symbols(), {"@Helper$qv": HELPER, "__Ptr": PTR, "@$xt$T": DESCRIPTOR})
+        self.assertIn("from 2 of 2 sources", text_out)
+        # A third code function the headers do not account for: the place among the headers no longer says which one is
+        # meant, so the file gives nothing.
+        three = dict(two, extra_publics=("@cOwner@Second$qv", "@cOwner@Third$qv"),
+                     public_offsets={"@cOwner@Second$qv": 1, "@cOwner@Third$qv": 17})
+        (self.d / "objects" / "cOwner.obj").write_bytes(synthetic_object(**three))
+        code, text_out = self.write()
+        self.assertEqual(code, 1, text_out)
+        self.assertIn("2 function headers but the object defines 3 code functions", text_out)
+        self.assertEqual(self.symbols(), {})
 
     def test_the_compile_command_is_the_gates(self):
         self.assertEqual(
