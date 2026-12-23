@@ -1,7 +1,7 @@
 // cGadget.cpp: the base of every gadget. NOT COMPLETE: only the functions below are done; the file goes on to about 0x0041ef40.
 // guess: every name that is not a class with a type record.
 #include "cGadget.h"
-#include "cConnection.h"
+#include "cGadgetPort.h"
 
 class cUnknown4a2848;                               // guess: the open worksheet; the class is not identified
 extern cUnknown4a2848* gUnknown4a2848;              // 0x004a2848
@@ -115,7 +115,7 @@ cRect* cGadget::Bounds()
 // 0x0041e4c8 MATCH flags=-3 -r- -O1 -Ov size=66
 void cGadget::ReadInputs()
 {
-    for (int i = 0; i < fConnectionCount; i++)
+    for (int i = 0; i < fPortCount; i++)
         fLastInputs[i] = Input(i);
 }
 
@@ -124,7 +124,7 @@ void cGadget::Unknown08()
 {
     if (fUnknown13d)
     {
-        for (int i = 0; i < fConnectionCount; i++)
+        for (int i = 0; i < fPortCount; i++)
         {
             fLastInputs[i] = -8.888e-88;
             ClearSent(i);
@@ -142,7 +142,7 @@ char cGadget::InputDiffers(int n)
     if (fLastInputs[n] != input)
     {
         fLastInputs[n] = input;
-        if (!fConnections[n].Source())
+        if (!fPorts[n].Source())
             return 0;
         return 1;
     }
@@ -152,9 +152,9 @@ char cGadget::InputDiffers(int n)
 // 0x0041e697 MATCH flags=-3 -r- -O1 -Ov size=56
 void cGadget::ClearSent(int n)
 {
-    if (fConnectionCount > n)
+    if (fPortCount > n)
     {
-        cGadget* source = fConnections[n].Source();
+        cGadget* source = fPorts[n].Source();
         if (source)
             source->fSent = 0;
     }
@@ -163,9 +163,9 @@ void cGadget::ClearSent(int n)
 // 0x0041e6cf MATCH flags=-3 -r- -O1 -Ov size=68
 char cGadget::Send(int n)
 {
-    if (fConnectionCount <= n)
+    if (fPortCount <= n)
         return 0;
-    cGadget* other = fConnections[n].Source();
+    cGadget* other = fPorts[n].Source();
     if (!other)
         return 0;
     other->fSent = 1;
@@ -175,9 +175,9 @@ char cGadget::Send(int n)
 // 0x0041e713 MATCH flags=-3 -r- -O1 -Ov size=79
 char cGadget::TakeInput(int n)
 {
-    if (fConnectionCount <= n)
+    if (fPortCount <= n)
         return 0;
-    cGadget* source = fConnections[n].Source();
+    cGadget* source = fPorts[n].Source();
     if (!source)
         return 0;
     char sent = source->fSent;

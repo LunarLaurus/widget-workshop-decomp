@@ -30,7 +30,7 @@
 0x00422d32 @cFrameSet@Draw$qus6cPoint5cRectp12cGraphicPort
 0x00424a89 @Ticks$qp14cUnknown4a2848
 0x0043ceb9 @cKnot@$bdtr$qv
-0x0043d0a9 @cConnection@Source$qv
+0x0043d0a9 @cGadgetPort@Source$qv
 0x004402cc @PlaySound$qsi
 0x004407eb @LoadSound$qs
 0x00440804 @UnloadSound$qs
