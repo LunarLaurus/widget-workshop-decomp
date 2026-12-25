@@ -45,7 +45,23 @@ or a table, and small functions that nothing calls.
 | `vtables.csv` | a slot of a vtable | `first_defined_in`: the first class up the first bases with the same function in this slot. `part` above 0: vtable of a further base |
 | `globals.csv` | a data address that code or data uses | `size_guess`: distance to the next used address, too big if a part is never used. `widest_access`: the widest direct read or write. `name`: of a vtable's class or of library data. `text_length`: characters of a text; the text itself stays in the exe |
 | `code_other.csv` | code bytes that are no instructions | type records, constants, jump tables, fill. `UNEXPLAINED` would be the kind of bytes nobody can place |
-| `rtl_symbols.csv` | a name of Borland's library | an input. Made once with the 4.5 library (`--make-rtl`) |
+| `rtl_symbols.csv` | a name of Borland's library | an input. Made once with the 4.5 library (`--make-rtl`). `reddington-x86gate libmatch` finds the same functions from the library's own objects (see below) |
+
+### A second way to find the library's functions: `reddington-x86gate libmatch`
+
+Reddington's `libmatch` compares every function of Borland's library with the exe, outside the bytes a fixup fills, and
+writes the functions that fit one place and are at least 8 bytes long. It reads the same files as `--make-rtl`:
+
+```sh
+reddington-x86gate libmatch --target orig/WIDGET.EXE --table tables/functions.csv --write libmatch.csv C0W32.OBJ CW32.LIB
+.venv/bin/python -I tools/check_libmatch.py libmatch.csv
+```
+
+`tools/check_libmatch.py` prints `OK` when every row is a `function` row of `tables/rtl_symbols.csv` at the same address with
+the same name. Run with Borland C++ 4.5's `C0W32.OBJ` and `CW32.LIB`: 211 functions, all in the table (223 with `--callees`,
+all in the table too), while the table holds 650 function rows. The table has more because `--make-rtl` places whole
+library objects, which also gives the functions below 8 bytes and those that fit several places. `libmatch` is the check that
+the table's names do not depend on that tool alone; `build_map.py` stays, as it also builds the class, vtable and global tables.
 
 ### Where a function name comes from (`name_from`)
 
