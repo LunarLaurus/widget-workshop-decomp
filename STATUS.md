@@ -28,6 +28,8 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
   guess at is now `cGadgetPort` (a guess, `include/cGadgetPort.h`). The 57
   `Tab` files now use `include/cFrameSet.h`, the 9 `Helper` files are `CString`, two list functions use `include/cGadget.h` and two
   name their node `cPtrListNode`, whose constructor and destructor are named in `config/link_names.txt`.
+- The Borland run-time library's rows can be checked against the library's own objects: `reddington-x86gate libmatch` on `C0W32.OBJ` and
+  `CW32.LIB` finds 211 functions, all in `tables/rtl_symbols.csv` (`tools/check_libmatch.py`, `docs/MAP.md`).
 - "reproduced": the maintainer's own figure. It stands for the first row, without its `check.py` column. "contributor-claimed": not repeated by the maintainer yet.
 - The main line's function starts are Ghidra's list and the trusted functions of `tables/functions.csv` together (2,638;
   Ghidra's list alone has 1,190 below the run-time library). A function the table proves by a direct call is a function
