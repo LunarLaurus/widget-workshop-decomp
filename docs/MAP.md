@@ -50,16 +50,22 @@ or a table, and small functions that nothing calls.
 ### A second way to find the library's functions: `reddington-x86gate libmatch`
 
 Reddington's `libmatch` compares every function of Borland's library with the exe, outside the bytes a fixup fills, and
-writes the functions that fit one place and are at least 8 bytes long. It reads the same files as `--make-rtl`:
+writes the functions that fit one place and are at least 8 bytes long. It reads the same files as `--make-rtl`, and `--check`
+compares what it finds with the project's table:
 
 ```sh
-reddington-x86gate libmatch --target orig/WIDGET.EXE --table tables/functions.csv --write libmatch.csv C0W32.OBJ CW32.LIB
-.venv/bin/python -I tools/check_libmatch.py libmatch.csv
+reddington-x86gate libmatch --target orig/WIDGET.EXE --table tables/functions.csv     --check tables/rtl_symbols.csv --check-kind function C0W32.OBJ CW32.LIB
 ```
 
-`tools/check_libmatch.py` prints `OK` when every row is a `function` row of `tables/rtl_symbols.csv` at the same address with
-the same name. Run with Borland C++ 4.5's `C0W32.OBJ` and `CW32.LIB`: 211 functions, all in the table (223 with `--callees`,
-all in the table too), while the table holds 650 function rows. The table has more because `--make-rtl` places whole
+It prints `OK` (exit 0) when every row is a `function` row of `tables/rtl_symbols.csv` at the same address with the same
+name, and `DIFFERENT` with the rows that differ (exit 1) otherwise. With Borland C++ 4.5's `C0W32.OBJ` and `CW32.LIB` the output is
+
+```
+OK
+211 rows found, 211 of them in the table, 439 rows only the table has
+```
+
+and 223 rows with `--callees`, all in the table too, while the table holds 650 function rows. The table has more because `--make-rtl` places whole
 library objects, which also gives the functions below 8 bytes and those that fit several places. `libmatch` is the check that
 the table's names do not depend on that tool alone; `build_map.py` stays, as it also builds the class, vtable and global tables.
 
