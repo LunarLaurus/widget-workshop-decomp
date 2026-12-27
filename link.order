@@ -494,8 +494,7 @@ ww_00440823.cpp                                          # 0x00440823
 ww_00440837.cpp                                          # 0x00440837
 ww_0044083d.cpp                                          # 0x0044083d
 ww_00440843.cpp                                          # 0x00440843
-ww_00440880.cpp                                          # 0x00440880
-ww_00440ab3.cpp                                          # 0x00440ab3
+gadgets/cHeart.cpp                                       # 0x00440880
 gadgets/cAdder.cpp                                       # 0x00440e20
 ww_00440e20.cpp                                          # 0x00440e20
 ww_00440e69.cpp                                          # 0x00440e69

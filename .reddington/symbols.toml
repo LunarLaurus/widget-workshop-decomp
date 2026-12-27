@@ -222,6 +222,10 @@ name = "@$xt$6cAdder"
 address = "0x00440eac"
 
 [[symbol]]
+name = "@$xt$6cHeart"
+address = "0x00440dce"
+
+[[symbol]]
 name = "@$xt$7CBitmap"
 address = "0x0043a382"
 
@@ -1156,6 +1160,10 @@ address = "0x00499b68"
 [[symbol]]
 name = "@cGraphicProjector@sPlaces"
 address = "0x004a31f8"
+
+[[symbol]]
+name = "@cHeart@3"
+address = "0x00498f82"
 
 [[symbol]]
 name = "@cKnot@$bctr$qp5Pointp3Win"

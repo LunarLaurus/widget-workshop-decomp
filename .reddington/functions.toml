@@ -4016,20 +4016,60 @@ flags = "-3 -O1"
 symbol = "fn_00440843"
 
 [[function]]
-name = "ww_00440880"
-source = "src/ww_00440880.cpp"
+name = "cHeart_00440880"
+source = "src/gadgets/cHeart.cpp"
 address = "0x00440880"
 size = 175
-flags = "-3 -r-"
-symbol = "fn_00440880"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00440ab3"
-source = "src/ww_00440ab3.cpp"
+name = "cHeart_0044092f"
+source = "src/gadgets/cHeart.cpp"
+address = "0x0044092f"
+size = 388
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cHeart_00440ab3"
+source = "src/gadgets/cHeart.cpp"
 address = "0x00440ab3"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00440ab3"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cHeart_00440afe"
+source = "src/gadgets/cHeart.cpp"
+address = "0x00440afe"
+size = 283
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cHeart_00440c19"
+source = "src/gadgets/cHeart.cpp"
+address = "0x00440c19"
+size = 113
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cHeart_00440c8a"
+source = "src/gadgets/cHeart.cpp"
+address = "0x00440c8a"
+size = 288
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cHeart_00440daa"
+source = "src/gadgets/cHeart.cpp"
+address = "0x00440daa"
+size = 18
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cHeart_00440dbc"
+source = "src/gadgets/cHeart.cpp"
+address = "0x00440dbc"
+size = 18
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00440e20"
