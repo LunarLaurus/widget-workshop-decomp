@@ -7170,36 +7170,74 @@ size = 393
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045c710"
-source = "src/ww_0045c710.cpp"
+name = "cTuningFork_0045c710"
+source = "src/gadgets/cTuningFork.cpp"
 address = "0x0045c710"
 size = 139
-flags = "-3 -r-"
-symbol = "fn_0045c710"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045cb34"
-source = "src/ww_0045cb34.cpp"
+name = "cTuningFork_0045c79b"
+source = "src/gadgets/cTuningFork.cpp"
+address = "0x0045c79b"
+size = 439
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTuningFork_0045c952"
+source = "src/gadgets/cTuningFork.cpp"
+address = "0x0045c952"
+size = 277
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTuningFork_0045ca67"
+source = "src/gadgets/cTuningFork.cpp"
+address = "0x0045ca67"
+size = 92
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTuningFork_0045cac3"
+source = "src/gadgets/cTuningFork.cpp"
+address = "0x0045cac3"
+size = 113
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTuningFork_0045cb34"
+source = "src/gadgets/cTuningFork.cpp"
 address = "0x0045cb34"
 size = 135
-flags = "-3 -r-"
-symbol = "fn_0045cb34"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045cbbb"
-source = "src/ww_0045cbbb.cpp"
+name = "cTuningFork_0045cbbb"
+source = "src/gadgets/cTuningFork.cpp"
 address = "0x0045cbbb"
 size = 7
-flags = "-3"
-symbol = "fn_0045cbbb"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045cbc2"
-source = "src/ww_0045cbc2.cpp"
+name = "cTuningFork_0045cbc2"
+source = "src/gadgets/cTuningFork.cpp"
 address = "0x0045cbc2"
 size = 7
-flags = "-3"
-symbol = "fn_0045cbc2"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTuningFork_0045cbc9"
+source = "src/gadgets/cTuningFork.cpp"
+address = "0x0045cbc9"
+size = 224
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTuningFork_0045cca9"
+source = "src/gadgets/cTuningFork.cpp"
+address = "0x0045cca9"
+size = 113
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0045cd70"

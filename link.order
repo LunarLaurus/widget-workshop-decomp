@@ -800,10 +800,7 @@ ww_0045b70a.cpp                                          # 0x0045b70a
 ww_0045b9a5.cpp                                          # 0x0045b9a5
 ww_0045bcf1.cpp                                          # 0x0045bcf1
 gadgets/cTotaler.cpp                                     # 0x0045be1c
-ww_0045c710.cpp                                          # 0x0045c710
-ww_0045cb34.cpp                                          # 0x0045cb34
-ww_0045cbbb.cpp                                          # 0x0045cbbb
-ww_0045cbc2.cpp                                          # 0x0045cbc2
+gadgets/cTuningFork.cpp                                  # 0x0045c710
 gadgets/cXorGate.cpp                                     # 0x0045cd70
 ww_0045cd70.cpp                                          # 0x0045cd70
 ww_0045cfa3.cpp                                          # 0x0045cfa3

@@ -106,6 +106,10 @@ name = "@$xt$11cSubtracter"
 address = "0x004597a4"
 
 [[symbol]]
+name = "@$xt$11cTuningFork"
+address = "0x0045cd1a"
+
+[[symbol]]
 name = "@$xt$12CDocTemplate"
 address = "0x00469559"
 
@@ -1482,6 +1486,10 @@ name = "@cTotaler@sPoints"
 address = "0x004a33d8"
 
 [[symbol]]
+name = "@cTuningFork@3"
+address = "0x0049c488"
+
+[[symbol]]
 name = "@cXorGate@3"
 address = "0x0049c518"
 
@@ -1552,6 +1560,10 @@ address = "0x00480e90"
 [[symbol]]
 name = "_gUnknown493dde"
 address = "0x00493dde"
+
+[[symbol]]
+name = "_gUnknown4a2676"
+address = "0x004a2676"
 
 [[symbol]]
 name = "_gUnknown4a2848"
