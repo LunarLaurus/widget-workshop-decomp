@@ -29,6 +29,14 @@ int fn_0043aef3(cGadget* gadget);
 void fn_0041e851(void* dialog, cGadget* gadget);
 void fn_0041eb78(void* dialog, cGadget* gadget);
 
+void fn_0041c2ec(void* dialog, unsigned short item, short value);     // the helpers that fill a settings dialog
+void fn_0041c91e(void* dialog, unsigned short item, short value);
+void fn_0041c0d4(void* dialog, unsigned short item, char value);
+void fn_0041c728(void* dialog, unsigned short item, const char* value);
+void fn_0041ca72(void* dialog, unsigned short item, void (*action)(void* dialog));
+void fn_0041c660(void* dialog);
+
+extern cFrameSet* g_004a2694;                       // the pictures of the error sign
 extern int g_00491df4;                              // how many gadgets use the pictures
 extern cFrameSet* g_004a273c;                       // the pictures every gadget shares
 
@@ -393,6 +401,27 @@ void cGadget::Unknown19(void* p)
     fn_00425316(gUnknown4a2848);
 }
 
+// 0x0041ea4d MATCH flags=-3 -r- -O1 -Ov size=283
+void cGadget::Unknown18(void* p)
+{
+    short i;
+    for (i = 0; i < 4; i++)
+        fn_0041c2ec(p, i, fSettings.fUnknown04[i]);
+    for (i = 0; i < 4; i++)
+        fn_0041c91e(p, i, fSettings.fUnknown08[i]);
+    for (i = 0; i < 32; i++)
+        fn_0041c0d4(p, i, (fSettings.fUnknown00 & (1L << i)) ? 1 : 0);
+    if (fUnknown034)
+        fn_0041c728(p, 0, fSettings.fTexts[0]);
+    else
+    {
+        for (i = 0; i < 4; i++)
+            fn_0041c728(p, i, fSettings.fTexts[i]);
+    }
+    if (fDialog)
+        fn_0041ca72(p, fUnknown033, fDialog);
+}
+
 // 0x0041eb68 MATCH flags=-3 -r- -O1 -Ov size=11
 void (*cGadget::UsualDialog())(void*, cGadget*)
 {
@@ -402,6 +431,16 @@ void (*cGadget::UsualDialog())(void*, cGadget*)
 // 0x0041eb73 MATCH flags=-3 -r- -O1 -Ov size=5
 void cGadget::Unknown20(int unknown)
 {
+}
+
+// 0x0041eb78 MATCH flags=-3 -r- -O1 -Ov size=95
+void fn_0041eb78(void* dialog, cGadget* gadget)
+{
+    GadgetSettings was = gadget->fSettings;
+    fn_0041e851(dialog, gadget);
+    gadget->Unknown20((int)dialog);
+    fn_0041c660(dialog);
+    gadget->fSettings = was;
 }
 
 // 0x0041ebd7 MATCH flags=-3 -r- -O1 -Ov size=417
@@ -451,6 +490,28 @@ void cGadget::Set00c(char value)
 {
     fUnknown00c = value;
     Redraw();
+}
+
+inline short ShortWidth(const Rect& r)     { return r.right - r.left; }    // as on the Macintosh: 16 bits
+inline short ShortHeight(const Rect& r)    { return r.bottom - r.top; }
+
+// 0x0041ed9d MATCH flags=-3 -r- -O1 -Ov size=394
+void cGadget::DrawError(cRect* clip, cGraphicPort* port)
+{
+    int width = ShortWidth(fBounds);
+    int height = ShortHeight(fBounds);
+    cRect picture = g_004a2694->Bounds(1);
+    int pictureWidth = ShortWidth(picture);
+    int pictureHeight = ShortHeight(picture);
+    int frame = 1;
+    if (pictureWidth > width || pictureHeight > height)
+    {
+        picture = g_004a2694->Bounds(2);
+        pictureWidth = ShortWidth(picture);
+        pictureHeight = ShortHeight(picture);
+        frame = 2;
+    }
+    g_004a2694->Draw(frame, fPos + cPoint(width - pictureWidth, height - pictureHeight) / 2, *clip, port);
 }
 
 // 0x0041ef27 MATCH flags=-3 -r- -O1 -Ov size=13

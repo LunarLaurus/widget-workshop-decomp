@@ -33,7 +33,7 @@ public:                                             // 0x000 is the pointer to t
     char fSent;                                     // 0x02a
     void (*fUnknown02b)(void* dialog, cGadget* gadget);        // 0x02b guess: the usual settings dialog
     void (*fDialog)(void* dialog);                  // 0x02f guess: opens the settings of the gadget
-    char fUnknown033;                               // 0x033
+    unsigned char fUnknown033;                               // 0x033
     char fUnknown034;                               // 0x034
     GadgetSettings fSettings;                       // 0x035
     char fUnknown13d;                               // 0x13d
