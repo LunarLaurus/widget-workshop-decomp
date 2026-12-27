@@ -62,6 +62,10 @@ name = "@$xt$11CNewTypeDlg"
 address = "0x0045e733"
 
 [[symbol]]
+name = "@$xt$11cAreaVolume"
+address = "0x0044213b"
+
+[[symbol]]
 name = "@$xt$11cComparison"
 address = "0x00442d70"
 
@@ -860,6 +864,14 @@ address = "0x00498fe4"
 [[symbol]]
 name = "@cAndGate@3"
 address = "0x00499074"
+
+[[symbol]]
+name = "@cAreaVolume@3"
+address = "0x004991c0"
+
+[[symbol]]
+name = "@cAreaVolume@sPoints"
+address = "0x004a3100"
 
 [[symbol]]
 name = "@cBoolControl@$bctr$qis"

@@ -4156,6 +4156,13 @@ flags = "-3 -r-"
 symbol = "fn_00441a8c"
 
 [[function]]
+name = "cAreaVolume_00441b53"
+source = "src/gadgets/cAreaVolume.cpp"
+address = "0x00441b53"
+size = 383
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00441cd2"
 source = "src/ww_00441cd2.cpp"
 address = "0x00441cd2"
@@ -4170,6 +4177,20 @@ address = "0x00441d29"
 size = 7
 flags = "-3"
 symbol = "fn_00441d29"
+
+[[function]]
+name = "cAreaVolume_00441d30"
+source = "src/gadgets/cAreaVolume.cpp"
+address = "0x00441d30"
+size = 412
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cAreaVolume_00441ecc"
+source = "src/gadgets/cAreaVolume.cpp"
+address = "0x00441ecc"
+size = 448
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044208c"
