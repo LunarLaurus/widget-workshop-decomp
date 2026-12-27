@@ -28,7 +28,7 @@
 0x0041e56e @cGadget@Input$qi
 0x0041ea2e @cGadget@Unknown19$qpv
 0x0041ea4d @cGadget@Unknown18$qpv
-0x0041eb73 @cGadget@Unknown20$qv
+0x0041eb73 @cGadget@Unknown20$qi
 0x0041ed9d @cGadget@DrawError$qp5cRectp12cGraphicPort
 0x00422940 @cFrameSet@$bctr$qs
 0x00422a47 @cFrameSet@$bdtr$qv

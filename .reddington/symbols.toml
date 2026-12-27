@@ -126,6 +126,10 @@ name = "@$xt$13cDigitalClock"
 address = "0x004454b2"
 
 [[symbol]]
+name = "@$xt$13cMiniConstant"
+address = "0x0044a1f2"
+
+[[symbol]]
 name = "@$xt$14CDitheredBrush"
 address = "0x00451617"
 
@@ -1070,7 +1074,7 @@ name = "@cGadget@Unknown19$qpv"
 address = "0x0041ea2e"
 
 [[symbol]]
-name = "@cGadget@Unknown20$qv"
+name = "@cGadget@Unknown20$qi"
 address = "0x0041eb73"
 
 [[symbol]]
@@ -1120,6 +1124,14 @@ address = "0x0043cb40"
 [[symbol]]
 name = "@cKnot@$bdtr$qv"
 address = "0x0043ceb9"
+
+[[symbol]]
+name = "@cMiniConstant@3"
+address = "0x00499e1c"
+
+[[symbol]]
+name = "@cMiniConstant@sPoints"
+address = "0x004a3238"
 
 [[symbol]]
 name = "@cMiscSound@3"
@@ -1476,6 +1488,10 @@ address = "0x004a2848"
 [[symbol]]
 name = "_localtime"
 address = "0x00484308"
+
+[[symbol]]
+name = "_sscanf"
+address = "0x0047f514"
 
 [[symbol]]
 name = "_time"

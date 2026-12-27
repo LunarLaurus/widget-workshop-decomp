@@ -6,7 +6,7 @@ short cSwitch::sCount = 0;
 cFrameSet* cSwitch::sFrames;
 
 // 0x00459880 MATCH flags=-3 -r- -O1 -Ov size=26
-void cSwitch::Unknown20()
+void cSwitch::Unknown20(int unknown)
 {
     fState = fSettings.fUnknown04[0] ? 1 : 0;
 }

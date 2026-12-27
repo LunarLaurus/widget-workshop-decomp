@@ -5056,6 +5056,13 @@ flags = "-3"
 symbol = "fn_00449823"
 
 [[function]]
+name = "cMiniConstant_00449b24"
+source = "src/gadgets/cMiniConstant.cpp"
+address = "0x00449b24"
+size = 94
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00449b82"
 source = "src/ww_00449b82.cpp"
 address = "0x00449b82"
@@ -5064,12 +5071,33 @@ flags = "-3 -r-"
 symbol = "fn_00449b82"
 
 [[function]]
+name = "cMiniConstant_00449c4c"
+source = "src/gadgets/cMiniConstant.cpp"
+address = "0x00449c4c"
+size = 364
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00449db8"
 source = "src/ww_00449db8.cpp"
 address = "0x00449db8"
 size = 91
 flags = "-3 -r-"
 symbol = "fn_00449db8"
+
+[[function]]
+name = "cMiniConstant_00449e13"
+source = "src/gadgets/cMiniConstant.cpp"
+address = "0x00449e13"
+size = 726
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMiniConstant_0044a0e9"
+source = "src/gadgets/cMiniConstant.cpp"
+address = "0x0044a0e9"
+size = 30
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044a107"
@@ -5094,6 +5122,13 @@ address = "0x0044a186"
 size = 7
 flags = "-3"
 symbol = "fn_0044a186"
+
+[[function]]
+name = "cMiniConstant_0044a18d"
+source = "src/gadgets/cMiniConstant.cpp"
+address = "0x0044a18d"
+size = 39
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044a1b4"

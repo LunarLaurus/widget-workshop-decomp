@@ -71,7 +71,7 @@ public:                                             // 0x000 is the pointer to t
     virtual void Update();                          // 17 0x0041db18
     virtual void Unknown18(void* p);                // 18 0x0041ea4d
     virtual void Unknown19(void* p);                // 19 0x0041ea2e
-    virtual void Unknown20();                       // 20 0x0041eb73
+    virtual void Unknown20(int unknown);            // 20 0x0041eb73
 
     void Init();                                    // 0x0041cf8a
     long Id();                                      // 0x0041db5c

@@ -19,7 +19,7 @@ public:
     virtual void Reset();                           //  7 0x00459cb5
     virtual void Unknown08();                       //  8 0x00459c8e
     virtual char HasState();                        //  9 0x00459d3e
-    virtual void Unknown20();                       // 20 0x00459880
+    virtual void Unknown20(int unknown);            // 20 0x00459880
 };
 
 #endif
