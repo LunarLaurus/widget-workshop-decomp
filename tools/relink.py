@@ -265,10 +265,14 @@ class Source:
         for p in self.items:                                   # the file's own function used as an address
             for i, (x, rel, t) in enumerate(p.fix):
                 if isinstance(t, tuple):
-                    f = next((f[0] for f in self.funcs if f[1] == t[1]), None)
+                    # the start of a function, or a place inside one: an exception table names its handler
+                    f = next((f for f in self.funcs if f[1] <= t[1] < f[2]), None)
                     if not f:
-                        raise Refused('%s: an address inside its code that is not the start of a function' % self.name)
-                    p.fix[i] = (x, rel, f); self.unproven.setdefault(f, (t[2], p.start))
+                        raise Refused('%s: an address inside its code that is in no function' % self.name)
+                    into = t[1] - f[1]
+                    if into:
+                        struct.pack_into('<I', p.data, x, (struct.unpack_from('<I', p.data, x)[0] + into) & 0xffffffff)
+                    p.fix[i] = (x, rel, f[0]); self.unproven.setdefault(f[0], ((t[2] - into) & 0xffffffff, p.start))
 
     def kind_of(self, seg):
         s = self.o.communal_seg.get(seg, seg).split('#')[0]
