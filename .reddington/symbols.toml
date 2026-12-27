@@ -102,6 +102,10 @@ name = "@$xt$13CCommonDialog"
 address = "0x004709fa"
 
 [[symbol]]
+name = "@$xt$13cDigitalClock"
+address = "0x004454b2"
+
+[[symbol]]
 name = "@$xt$14CDitheredBrush"
 address = "0x00451617"
 
@@ -878,6 +882,14 @@ name = "@cDialogControl@$bdtr$qv"
 address = "0x00417c18"
 
 [[symbol]]
+name = "@cDigitalClock@3"
+address = "0x004995e8"
+
+[[symbol]]
+name = "@cDigitalClock@sPoints"
+address = "0x004a3180"
+
+[[symbol]]
 name = "@cDivider@$bdtr$qv"
 address = "0x004465e4"
 
@@ -1400,6 +1412,14 @@ address = "0x00493dde"
 [[symbol]]
 name = "_gUnknown4a2848"
 address = "0x004a2848"
+
+[[symbol]]
+name = "_localtime"
+address = "0x00484308"
+
+[[symbol]]
+name = "_time"
+address = "0x00484748"
 
 [[symbol]]
 name = "lstrcmpiA"

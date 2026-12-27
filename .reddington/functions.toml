@@ -4455,12 +4455,26 @@ flags = "-3 -r-"
 symbol = "fn_00444a08"
 
 [[function]]
+name = "cDigitalClock_00444ac5"
+source = "src/gadgets/cDigitalClock.cpp"
+address = "0x00444ac5"
+size = 388
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00444c49"
 source = "src/ww_00444c49.cpp"
 address = "0x00444c49"
 size = 99
 flags = "-3 -r-"
 symbol = "fn_00444c49"
+
+[[function]]
+name = "cDigitalClock_00444cac"
+source = "src/gadgets/cDigitalClock.cpp"
+address = "0x00444cac"
+size = 1636
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00445310"
@@ -4477,6 +4491,20 @@ address = "0x00445381"
 size = 7
 flags = "-3"
 symbol = "fn_00445381"
+
+[[function]]
+name = "cDigitalClock_00445388"
+source = "src/gadgets/cDigitalClock.cpp"
+address = "0x00445388"
+size = 39
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDigitalClock_004453af"
+source = "src/gadgets/cDigitalClock.cpp"
+address = "0x004453af"
+size = 197
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00445474"
