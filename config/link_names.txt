@@ -121,3 +121,5 @@
   0x004903ec _gGravities
   0x004790a9 @CDC@SetTextAlign$qi
   0x00484fa3 GetTextExtentPoint32A
+  0x004372d8 @cGraphicPort@Bounds$qv
+  0x00411d3e @cRect@$brand$qrx5cRect

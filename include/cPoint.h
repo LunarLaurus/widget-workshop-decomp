@@ -41,11 +41,13 @@ public:
 
     void Set(short l, short t, short r, short b);   // 0x0041195a
     void Set(const Rect& r);                        // 0x00411a0f
+    cRect& operator&=(const cRect& r);              // 0x00411d3e intersection in place
 
     char Contains(const cPoint& p) const;           // 0x00411e03
 
     int Width() const                               { return right - left; }
     int Height() const                              { return bottom - top; }
+    int operator==(const cRect& r) const            { return left == r.left && top == r.top && right == r.right && bottom == r.bottom; }
     char IsEmpty() const                            { return (Width() <= 0 || Height() <= 0) ? 1 : 0; }
     cPoint TopLeft() const                          { return cPoint(left, top); }
     cPoint BottomRight() const                      { return cPoint(right, bottom); }
@@ -56,6 +58,13 @@ inline cRect operator+(const cRect& a, const cPoint& p)
 {
     cRect r(a);
     r.Set(r.left + p.h, r.top + p.v, r.right + p.h, r.bottom + p.v);
+    return r;
+}
+
+inline cRect operator-(const cRect& a, const cPoint& p)
+{
+    cRect r(a);
+    r.Set(r.left - p.h, r.top - p.v, r.right - p.h, r.bottom - p.v);
     return r;
 }
 

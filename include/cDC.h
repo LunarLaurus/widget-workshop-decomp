@@ -2,6 +2,7 @@
 // measured from the calls; the names are MFC's and are a guess from what each call is given.
 #ifndef CDC_H
 #define CDC_H
+#include "cPoint.h"
 
 class CFont;
 struct CPen;
@@ -85,10 +86,30 @@ public:
 };
 
 #pragma pack(push, 1)
-class cGraphicPort
+class cGraphicPort                                  // guess: the names; only the slots and offsets are measured
 {
 public:
-    char fUnknown000[0x438];
+    virtual cPoint Size();                          //  0
+    virtual void Slot01();                          //  1 to 14: not known yet
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual short RowBytes();                       // 15
+    virtual unsigned char* Bits();                  // 16
+
+    cRect Bounds();                                 // 0x004372d8
+
+    char fUnknown004[0x434];
     CDC fDC;                                        // 0x438
 };
 #pragma pack(pop)

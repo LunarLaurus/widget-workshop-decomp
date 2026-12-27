@@ -1714,6 +1714,10 @@ name = "@cGate@State$qus"
 address = "0x00447d59"
 
 [[symbol]]
+name = "@cGraphicPort@Bounds$qv"
+address = "0x004372d8"
+
+[[symbol]]
 name = "@cGraphicProjector@$bdtr$qv"
 address = "0x0044806a"
 
@@ -2416,6 +2420,10 @@ address = "0x00450aff"
 [[symbol]]
 name = "@cRect@$bctr$qv"
 address = "0x00443977"
+
+[[symbol]]
+name = "@cRect@$brand$qrx5cRect"
+address = "0x00411d3e"
 
 [[symbol]]
 name = "@cRect@Contains$xqrx6cPoint"
