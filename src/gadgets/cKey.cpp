@@ -59,6 +59,8 @@ cKey::cKey(GadgetFile* file) : cGadget(file)
 
 // OPEN: the exe keeps the pointer that Bounds() gives in the slot before r ([ebp-4], r at [ebp-0xc]); here r comes first. A named
 // pointer and `r.Set(*bounds)` gives the exe's order, but then r has a default constructor call that the exe does not have.
+// Gate line: DIFFERENT byte 34 (address 0x00448af2) differs;
+// DISTANCE order=0 size=0 slots=10 regs_local=0 regs_eval=0 bytes=9
 // 0x00448ad0 OPEN flags=-3 -r- -O1 -Ov size=391
 void cKey::DrawLetter(cGraphicPort* port, char letter, cPoint at)
 {

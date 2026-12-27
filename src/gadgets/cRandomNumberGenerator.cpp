@@ -78,6 +78,8 @@ char cRandomNumberGenerator::HasNumber(unsigned short output)
 // OPEN: bcc452-r turns the division into a product with a long double that is not the exe's: it writes f1 3f 80 ... (full
 // precision) where the exe has the reciprocal rounded to a double, and pads the ten bytes with 0c 00 where the exe has 4f 00.
 // Every instruction is the same. See reddington/GAPS.md.
+// Gate line: DIFFERENT byte 456 (address 0x00450cc7) differs;
+// DISTANCE order=7 size=0 slots=0 regs_local=1 regs_eval=1 bytes=2
 // 0x00450aff OPEN flags=-3 -r- -O1 -Ov size=476
 void cRandomNumberGenerator::Update()
 {

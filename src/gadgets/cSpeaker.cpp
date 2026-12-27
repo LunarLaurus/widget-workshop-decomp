@@ -20,6 +20,8 @@ long cSpeaker::sOwners[4];
 long cSpeaker::sVoices[4];
 
 // OPEN: the code is the same. The long double 1.0 / 220 in the data differs: see reddington/GAPS.md, 0x00450aff.
+// Gate line: DIFFERENT byte 300 (address 0x00453948) differs;
+// DISTANCE order=9 size=0 slots=0 regs_local=1 regs_eval=0 bytes=3
 // 0x0045381c OPEN flags=-3 -r- -O1 -Ov size=324
 void cSpeaker::Tone(double frequency)
 {

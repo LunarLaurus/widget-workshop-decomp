@@ -132,6 +132,8 @@ cDropChamber::~cDropChamber()
 }
 
 // OPEN: the code is the same. The long double 1.0 / 60 in the data differs: see reddington/GAPS.md, 0x00450aff.
+// Gate line: DIFFERENT byte 636 (address 0x0044705c) differs;
+// DISTANCE order=29 size=0 slots=1 regs_local=0 regs_eval=0 bytes=2
 // 0x00446de0 OPEN flags=-3 -r- -O1 -Ov size=652
 void cDropChamber::Update()
 {

@@ -91,6 +91,8 @@ char cMouseMove::HasNumber(unsigned short output)
 static double sSpeed = 0;                           // 0x00499fd8
 
 // OPEN: the code is the same. The long double 1.0 / 72 in the data differs: see reddington/GAPS.md, 0x00450aff.
+// Gate line: DIFFERENT byte 488 (address 0x0044b4c4) differs;
+// DISTANCE order=5 size=0 slots=0 regs_local=0 regs_eval=0 bytes=3
 // 0x0044b2dc OPEN flags=-3 -r- -O1 -Ov size=516
 void cMouseMove::Update()
 {
