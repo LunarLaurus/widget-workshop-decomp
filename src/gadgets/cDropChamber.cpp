@@ -21,8 +21,8 @@ static short sDropPixels[3] = { 79, 77, 94 };       // 0x00499868 how far the bo
 static short sFrameBase[3] = { 4, 10, 16 };         // 0x0049986e
 static short sPointBase[3] = { 1, 7, 13 };          // 0x00499874
 
-short cDropChamber::sCount;
 cFrameSet* cDropChamber::sFrames;
+short cDropChamber::sCount;
 cPointSet cDropChamber::sPoints;
 
 // 0x00446614 MATCH flags=-3 -r- -O1 -Ov size=211
