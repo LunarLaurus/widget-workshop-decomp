@@ -24,7 +24,7 @@ inline unsigned long ResourceSize(cResource r)               { return SizeofReso
 struct cSoundData                                   // the sound itself, after the 44 bytes of a WAV header
 {
     long fLength;                                   // 0x0
-    short fRate;                                    // 0x4
+    unsigned short fRate;                           // 0x4
     char* fSamples;                                 // 0x6
 };
 

@@ -640,10 +640,7 @@ ww_0045318b.cpp                                          # 0x0045318b
 ww_00453467.cpp                                          # 0x00453467
 ww_0045377f.cpp                                          # 0x0045377f
 ww_004537ad.cpp                                          # 0x004537ad
-ww_00453960.cpp                                          # 0x00453960
-ww_00453c9f.cpp                                          # 0x00453c9f
-ww_00453d05.cpp                                          # 0x00453d05
-ww_00453d8c.cpp                                          # 0x00453d8c
+gadgets/cSpeaker.cpp                                     # 0x0045381c
 gadgets/cSplitter.cpp                                    # 0x00453f1c
 ww_00453f1c.cpp                                          # 0x00453f1c
 ww_00453fa7.cpp                                          # 0x00453fa7

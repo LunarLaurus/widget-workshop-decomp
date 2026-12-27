@@ -6311,36 +6311,53 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_004537ad"
 
 [[function]]
-name = "ww_00453960"
-source = "src/ww_00453960.cpp"
+name = "cSpeaker_00453960"
+source = "src/gadgets/cSpeaker.cpp"
 address = "0x00453960"
 size = 125
-flags = "-3 -r-"
-symbol = "fn_00453960"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00453c9f"
-source = "src/ww_00453c9f.cpp"
+name = "cSpeaker_004539dd"
+source = "src/gadgets/cSpeaker.cpp"
+address = "0x004539dd"
+size = 439
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSpeaker_00453b94"
+source = "src/gadgets/cSpeaker.cpp"
+address = "0x00453b94"
+size = 267
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSpeaker_00453c9f"
+source = "src/gadgets/cSpeaker.cpp"
 address = "0x00453c9f"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00453c9f"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00453d05"
-source = "src/ww_00453d05.cpp"
+name = "cSpeaker_00453d05"
+source = "src/gadgets/cSpeaker.cpp"
 address = "0x00453d05"
 size = 135
-flags = "-3 -r-"
-symbol = "fn_00453d05"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00453d8c"
-source = "src/ww_00453d8c.cpp"
+name = "cSpeaker_00453d8c"
+source = "src/gadgets/cSpeaker.cpp"
 address = "0x00453d8c"
 size = 51
-flags = "-3 -r-"
-symbol = "fn_00453d8c"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSpeaker_00453dbf"
+source = "src/gadgets/cSpeaker.cpp"
+address = "0x00453dbf"
+size = 263
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00453f1c"

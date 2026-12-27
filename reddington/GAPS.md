@@ -29,6 +29,7 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Measured: the 14 other `fld tbyte` constants in the code section looked at all end in `4f 00`.
 - Guess: the padding is memory left over in the compiler, so only the original compiler writes these two bytes.
 - Also 0x0044b2dc, `cMouseMove::Update`: `distance / 72.0`, the constant at 0x0044b4c4.
+- Also 0x0045381c, `cSpeaker::Tone`: `frequency / 220.0`, the constant at 0x00453948.
 - Gate: Reddington 0.92.0 from kit. Patch: none. Every function with such a constant waits for the original compiler.
 
 ## 0x0045a801: the address of another function of the same file is masked

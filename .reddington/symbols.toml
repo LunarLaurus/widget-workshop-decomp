@@ -354,6 +354,10 @@ name = "@$xt$8cRectSet"
 address = "0x0044dc0d"
 
 [[symbol]]
+name = "@$xt$8cSpeaker"
+address = "0x00453ec6"
+
+[[symbol]]
 name = "@$xt$8cSticker"
 address = "0x004575af"
 
@@ -2074,6 +2078,26 @@ name = "@cSoundSwitch@sPoints"
 address = "0x004a32ec"
 
 [[symbol]]
+name = "@cSpeaker@$bdtr$qv"
+address = "0x00453c9f"
+
+[[symbol]]
+name = "@cSpeaker@3"
+address = "0x0049b386"
+
+[[symbol]]
+name = "@cSpeaker@Draw$qp12cGraphicPortp5cRect"
+address = "0x00453b94"
+
+[[symbol]]
+name = "@cSpeaker@Reset$qv"
+address = "0x00453d8c"
+
+[[symbol]]
+name = "@cSpeaker@Update$qv"
+address = "0x00453dbf"
+
+[[symbol]]
 name = "@cSplitter2@$bdtr$qv"
 address = "0x00454510"
 
@@ -2508,6 +2532,10 @@ address = "0x00480ec4"
 [[symbol]]
 name = "__pure_error_"
 address = "0x00482cb8"
+
+[[symbol]]
+name = "_fabs"
+address = "0x00480e80"
 
 [[symbol]]
 name = "_floor"

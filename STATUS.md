@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1001, 71,509 bytes of at most 441,168 (16.21 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 997, 71,096 bytes of at most 441,168 (16.12 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,8 +12,8 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 1,001, 71,509 bytes (16.21 percent) | 981, 65,630 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 971, 100,054 bytes (33.57 percent) | 961, 96,415 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 997, 71,096 bytes (16.12 percent) | 977, 65,217 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 974, 101,023 bytes (33.90 percent) | 964, 97,384 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 230, 14,903 bytes (29.47 percent) | 227, 12,804 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -333,7 +333,7 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
   `check.py` passes it, both with `bcc452-r`; `relink.py` was not run.
 - Checked without Wine, with the recompiled `bcc452-r` and not the original compiler: 3 static-object start-up functions from
   `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
-  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,278
-  listed functions: `1275 SAME, 3 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
+  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,281
+  listed functions: `1278 SAME, 3 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
   `NOT PASS: 16. PASS: 1137 functions, 87264 bytes`. `tables/check_fail.csv` is not rewritten: repeat it with the original compiler.
   Most of the 16 declare a destructor that the compiler makes in the exe, so those class models are not finished.
