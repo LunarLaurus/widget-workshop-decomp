@@ -31,6 +31,16 @@ The Python that runs kit tools needs `capstone`: use `.venv/bin/python -I`.
 - Do not copy files from the Starsiege repositories. Neither had a licence file on 2026-12-22. Read them, then write your own.
 - Do not edit `kit/`. It is spicily-mild's project. Propose fixes to the maintainer as an upstream pull request.
 
+## Branches
+
+- Cloud agents work on one branch named `agent/<topic>`, and commit and push it regularly.
+- They open no pull request until the operator asks for one, never push to `main`, and never merge.
+- The gate, the compiler and the exe come from the maintainer's cloud kit, which is not the `kit/` submodule. Unpack it
+  outside the repository, never inside it, and follow its `README.md`. `docs/TOOLCHAIN.md` names the kit and gives its gate
+  command.
+- When the gate itself is wrong, log the gap in `reddington/GAPS.md` and put any patch in `reddington/patches/`, as the
+  cloud kit's `REDDINGTON-PATCHES.md` says.
+
 ## Matching one function
 
 Needed: address, size, compiler command and switches.

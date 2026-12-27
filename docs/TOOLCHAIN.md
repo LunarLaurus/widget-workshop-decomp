@@ -36,6 +36,27 @@ The kit was made for an optimised program linked with ILINK32. This target is ne
 - **`relink.py` drives ILINK32.** It cannot prove a whole-file match for a TLINK32 target. Until there is a TLINK32 link step the
   proof available is the strict compare of each function plus a check of every address it refers to.
 
+## Running the gate with the cloud kit
+
+The maintainer supplies the cloud kit `cloud-ww-bcc452-r`, which is not the `kit/` submodule. It holds `WIDGET.EXE`,
+`reddington-x86gate` (Reddington's gate for Linux x64) and `bcc452-r`, Anachron-R's recompilation of the same
+`BCC32.EXE` that prints `Borland C++ 4.52 for Win32`. It runs natively on Linux x64, with the 4.5 CD's `INCLUDE` and `LIB`
+beside it. Unpack it outside the repository, at `$KIT`, and copy the exe into `orig/`. Run the gate from the repository
+root, on a writable tree. `--strict-paths` wants the pinned lists outside the tree, so copy them out first:
+
+```sh
+L=$(mktemp -d)
+cp .reddington/functions.toml .reddington/symbols.toml "$L/"
+"$KIT/reddington-x86gate" regress --target orig/WIDGET.EXE \
+  --functions "$L/functions.toml" --functions-sha256 "$(sha256sum "$L/functions.toml" | cut -d' ' -f1)" \
+  --symbols "$L/symbols.toml" --symbols-sha256 "$(sha256sum "$L/symbols.toml" | cut -d' ' -f1)" --symbols-from-names \
+  --compiler borland-4.52 --compiler-dir "$KIT/bcc452-r" --compiler-program "$KIT/bcc452-r/BIN/bcc452-r" \
+  --runner native --strict-paths --max-masked 0 --include-dir include
+```
+
+For one function, put `--function ww_XXXXXXXX` in place of `regress`. `--include-dir include` is needed: without it each
+source that includes a class header fails to compile. The kit's `README.md` gives the setup and the measured result.
+
 ## Next measurements
 
 1. Larger functions. Ten or more byte-equal functions with one switch set, of a size where 4.0, 4.5, 4.51 and 4.52 would differ (the tool used reports 4.52).

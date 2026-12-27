@@ -19,8 +19,15 @@ try_func_obj/
 try_many_out/
 relink_out/
 *.exe
+*.EXE
 *.dll
+*.DLL
 *.obj
+# The maintainer's cloud kit, its archive, the gate binary and the gate's scratch folders
+cloud-ww-bcc452-r/
+*.tar.xz
+reddington-x86gate
+.x86gate-*/
 *.lib
 *.res
 *.map
