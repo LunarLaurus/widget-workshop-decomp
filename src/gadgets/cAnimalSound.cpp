@@ -4,6 +4,8 @@
 short cAnimalSound::sCount = 0;
 cFrameSet* cAnimalSound::sFrames;
 
+static unsigned char sAnimalFrames[4] = { 2, 1, 4, 3 };
+
 // 0x00441410 MATCH flags=-3 -r- -O1 -Ov size=209
 void cAnimalSound::Init()
 {
@@ -50,8 +52,6 @@ cAnimalSound::~cAnimalSound()
 // 0x00441744 MATCH flags=-3 -r- -O1 -Ov size=311
 void cAnimalSound::Draw(cGraphicPort* port, cRect* clip)
 {
-    static unsigned char sAnimalFrames[4] = { 2, 1, 4, 3 };
-
     cRect r;
     r = *clip & (fBounds + fPos);
     if (!r.IsEmpty())

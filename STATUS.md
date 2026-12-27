@@ -334,6 +334,6 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
 - Checked without Wine, with the recompiled `bcc452-r` and not the original compiler: 3 static-object start-up functions from
   `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
   the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,195
-  listed functions: `1130 SAME, 65 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
+  listed functions: `1193 SAME, 2 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
   `NOT PASS: 16. PASS: 1137 functions, 87264 bytes`. `tables/check_fail.csv` is not rewritten: repeat it with the original compiler.
   Most of the 16 declare a destructor that the compiler makes in the exe, so those class models are not finished.

@@ -410,6 +410,10 @@ name = "@$xt$p8FElement"
 address = "0x00436484"
 
 [[symbol]]
+name = "@$xt$p9cFrameSet"
+address = "0x0045d20b"
+
+[[symbol]]
 name = "@%FTList$t23cOffscreenUpdateElement%@$bdtr$qv"
 address = "0x00428edf"
 
