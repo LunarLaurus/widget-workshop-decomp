@@ -672,9 +672,7 @@ ww_0044feec.cpp                                          # 0x0044feec
 ww_00450117.cpp                                          # 0x00450117
 ww_004504e6.cpp                                          # 0x004504e6
 ww_0045054c.cpp                                          # 0x0045054c
-ww_004506dc.cpp                                          # 0x004506dc
-ww_0045091b.cpp                                          # 0x0045091b
-ww_00450af8.cpp                                          # 0x00450af8
+gadgets/cRandomNumberGenerator.cpp                       # 0x004506dc
 ww_00450ddc.cpp                                          # 0x00450ddc
 ww_00451019.cpp                                          # 0x00451019
 ww_0045155d.cpp                                          # 0x0045155d

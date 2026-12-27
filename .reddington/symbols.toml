@@ -178,6 +178,10 @@ name = "@$xt$20cOffscreenUpdateList"
 address = "0x00428095"
 
 [[symbol]]
+name = "@$xt$22cRandomNumberGenerator"
+address = "0x00450d7b"
+
+[[symbol]]
 name = "@$xt$24CWReadOnlyUnpackedSprite"
 address = "0x00438f10"
 
@@ -1284,6 +1288,10 @@ address = "0x00411888"
 [[symbol]]
 name = "@cPtrListNode@$bdtr$qv"
 address = "0x004118af"
+
+[[symbol]]
+name = "@cRandomNumberGenerator@3"
+address = "0x0049afac"
 
 [[symbol]]
 name = "@cRect@Contains$xqrx6cPoint"

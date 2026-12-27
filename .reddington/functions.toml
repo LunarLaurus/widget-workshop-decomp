@@ -5928,28 +5928,53 @@ flags = "-3"
 symbol = "fn_0045054c"
 
 [[function]]
-name = "ww_004506dc"
-source = "src/ww_004506dc.cpp"
+name = "cRandomNumberGenerator_004506dc"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
 address = "0x004506dc"
 size = 182
-flags = "-3 -r-"
-symbol = "fn_004506dc"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045091b"
-source = "src/ww_0045091b.cpp"
+name = "cRandomNumberGenerator_00450792"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
+address = "0x00450792"
+size = 393
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRandomNumberGenerator_0045091b"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
 address = "0x0045091b"
 size = 87
-flags = "-3 -r-"
-symbol = "fn_0045091b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00450af8"
-source = "src/ww_00450af8.cpp"
+name = "cRandomNumberGenerator_00450972"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
+address = "0x00450972"
+size = 277
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRandomNumberGenerator_00450a87"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
+address = "0x00450a87"
+size = 113
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRandomNumberGenerator_00450af8"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
 address = "0x00450af8"
 size = 7
-flags = "-3"
-symbol = "fn_00450af8"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRandomNumberGenerator_00450cdb"
+source = "src/gadgets/cRandomNumberGenerator.cpp"
+address = "0x00450cdb"
+size = 160
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00450ddc"
