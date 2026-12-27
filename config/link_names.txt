@@ -126,3 +126,4 @@
   0x0043d020 @cGadgetPort@Where$qv
   0x0043d014 @cGadgetPort@Number$qv
 0x0041ef34 @FileSettings@$o14GadgetSettings$xqv
+0x0041ef27 @SavedId$qpx7cGadget

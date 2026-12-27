@@ -99,4 +99,7 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Cause (measured): the compiler writes a call to a function of the same file without a fixup, so the displacement is that of
   the object's own layout. The gate compares those four bytes as they are. They are right only when every function between
   caller and callee is in the file.
-- Patch: none yet.
+- Patch: `reddington/patches/0006-gate-check-a-direct-call-to-another-function-of-the-.patch` (applies after 0005 with
+  `git am`). With it, and the callees' names in the symbol map, a patched build says SAME for 0x0041d396 and gets past the
+  call in 0x0041d166, which then stops at the virtual table: its entries point into this file's own code, whose layout is
+  not the target's until the module is complete.
