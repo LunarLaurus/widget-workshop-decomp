@@ -125,3 +125,14 @@ Cause (measured): no reader turns such a destructor back into the class that mak
 Patch: `reddington/patches/0008-ctors-read-a-borland-destructor-as-its-class.patch`. With it one `rounds` run wrote 30
 candidates that the gate called SAME. Still to do in the patch: take the class names from the function table's type records,
 and follow this project's rule that writes no function and no link name for a destructor the compiler makes.
+
+## 0x00440853: a lifted test against zero is written with casts
+
+Gate line: none; the gate called the draft SAME, and the project's source rules do not allow such a cast.
+
+Gate: Reddington v0.95.0 with patches 0001 to 0008.
+
+Cause (measured): the lifter compares through casts, `(char)g != (char)0`, where `g` is already a char.
+
+Patch: `reddington/patches/0009-lift-write-plain-tests-against-zero.patch`. Still open: loops come out as gotos, and a
+constructor or destructor inside a lifted body writes the object counter by hand.
