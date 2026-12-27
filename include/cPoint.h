@@ -74,5 +74,7 @@ inline cRect Offset(const cPoint& by, const cRect& rect)    { return rect + by; 
 inline cRect Offset(const cRect& rect, const cPoint& by)    { return by + rect; }
 
 cRect operator&(const cRect& a, const cRect& b);    // 0x00411c6f intersection
+cRect PtToRect(cPoint a, cPoint b);                 // 0x0041198a guess: the name
+inline cRect RectFrom(cPoint a, cPoint b)           { return PtToRect(a, b); }   // guess: the exe copies both points once more
 
 #endif

@@ -418,6 +418,10 @@ name = "@$xt$9cCoinToss"
 address = "0x004427c6"
 
 [[symbol]]
+name = "@$xt$9cConstant"
+address = "0x00443923"
+
+[[symbol]]
 name = "@$xt$9cFrameSet"
 address = "0x0045d223"
 
@@ -990,6 +994,10 @@ name = "@PowTabInit@$bdtr$qv"
 address = "0x0043fced"
 
 [[symbol]]
+name = "@PtToRect$q6cPointt1"
+address = "0x0041198a"
+
+[[symbol]]
 name = "@Ticks$qp14cUnknown4a2848"
 address = "0x00424a89"
 
@@ -1012,6 +1020,10 @@ address = "0x0047dbc4"
 [[symbol]]
 name = "@__InitExceptBlock"
 address = "0x0047dacc"
+
+[[symbol]]
+name = "@_vector_new_$qpvuiuiuit1"
+address = "0x00482acc"
 
 [[symbol]]
 name = "@cAdder@$bdtr$qv"
@@ -1176,6 +1188,50 @@ address = "0x00442ac3"
 [[symbol]]
 name = "@cConnection@$bdtr$qv"
 address = "0x0043af27"
+
+[[symbol]]
+name = "@cConstant@$bdtr$qv"
+address = "0x00443615"
+
+[[symbol]]
+name = "@cConstant@3"
+address = "0x004993c8"
+
+[[symbol]]
+name = "@cConstant@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044326f"
+
+[[symbol]]
+name = "@cConstant@HasNumber$qus"
+address = "0x00443694"
+
+[[symbol]]
+name = "@cConstant@Number$qus"
+address = "0x00443686"
+
+[[symbol]]
+name = "@cConstant@Reset$qv"
+address = "0x004435ed"
+
+[[symbol]]
+name = "@cConstant@Unknown05$q6cPoint"
+address = "0x0044369b"
+
+[[symbol]]
+name = "@cConstant@Unknown08$qv"
+address = "0x0044385e"
+
+[[symbol]]
+name = "@cConstant@Unknown20$qi"
+address = "0x00442dc4"
+
+[[symbol]]
+name = "@cConstant@Update$qv"
+address = "0x00443885"
+
+[[symbol]]
+name = "@cConstant@sPoints"
+address = "0x004a3124"
 
 [[symbol]]
 name = "@cCounter@$bdtr$qv"
@@ -2168,6 +2224,10 @@ address = "0x00450cdb"
 [[symbol]]
 name = "@cRandomNumberGenerator@Update$qv"
 address = "0x00450aff"
+
+[[symbol]]
+name = "@cRect@$bctr$qv"
+address = "0x00443977"
 
 [[symbol]]
 name = "@cRect@Contains$xqrx6cPoint"
