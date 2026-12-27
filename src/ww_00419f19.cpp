@@ -2,9 +2,11 @@
 // refs: 0x00417ca0 constructor of a 14-byte event object (two levels of base classes), 0x00411888 constructor of a list node holding
 // the event, 0x004115f6 appends a node to a list; posts a new event to an owner's list and starts it
 
-struct EventBase { virtual ~EventBase(); };
-struct cBoolControl : EventBase {
-    char pad[0x0e - 4];
+struct cDialogControl {  // 0x0e bytes, from the type record
+    char pad04[0x0e - 4];
+    virtual ~cDialogControl();
+};
+struct cBoolControl : cDialogControl {
     cBoolControl(int a, short b);  // 0x00417ca0 GUESS
     virtual ~cBoolControl();
     virtual void s1();
@@ -16,15 +18,15 @@ struct cBoolControl : EventBase {
     virtual void s7();
     virtual void run(int again);      // slot 8
 };
-struct Slot {
-    char d[12];          // GUESS
-    Slot(cBoolControl* event);  // 0x00411888 GUESS
-    ~Slot();             // GUESS
+struct cPtrListNode {
+    char d[0x0c];          // GUESS
+    cPtrListNode(cBoolControl* event);  // 0x00411888 GUESS
+    ~cPtrListNode();             // GUESS
 };
 struct ListHead {
     char d[4];  // GUESS
 };
-extern void fn_004115f6(ListHead*, Slot*);
+extern void fn_004115f6(ListHead*, cPtrListNode*);
 #pragma pack(1)
 struct Owner {  // GUESS: field names and the unknown bytes
     char pad[0x0e];
@@ -36,10 +38,10 @@ struct Owner {  // GUESS: field names and the unknown bytes
 
 void fn_00419f19(Owner* self, int a, unsigned short b)
 {
-    Slot* n;
+    cPtrListNode* n;
     cBoolControl* e;
     e = new cBoolControl(a, b);
-    n = new Slot(e);
+    n = new cPtrListNode(e);
     fn_004115f6(&self->list, n);
     e->start();
     if (self->w19 == 0xffff) {

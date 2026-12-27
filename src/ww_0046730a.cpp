@@ -3,13 +3,6 @@
 // source object with one field set
 
 #include "mfcrecords.h"
-#pragma pack(1)
-struct CPrintDialog : CCommonDialog {  // 0x8a bytes
-    char pad44[0x8a - 0x44];
-    CPrintDialog(int arg);  // 0x004672ca GUESS
-    virtual ~CPrintDialog();
-};
-#pragma pack()
 struct Source {  // GUESS
     char pad[0x3c];
     int f3c;

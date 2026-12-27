@@ -2,33 +2,33 @@
 // refs: 0x00422a47 releases a table (flags 3), 0x00479be9 closes the handle of one of the three embedded handle objects at +0x56,
 // +0x5e and +0x66 (their inline destructor closes them); the destructor of a class that owns a table and a polymorphic part
 
-struct CWinGDib {  // GUESS: a class with a virtual function before its virtual destructor
-    virtual void first();
+#include "mfcrecords.h"
+struct CWSprite {  // the chain, sizes and the CDC member are from the type record
+    virtual void first();  // GUESS
+    virtual ~CWSprite();
+};
+struct CWReadOnlyUnpackedSprite : CWSprite { virtual ~CWReadOnlyUnpackedSprite(); };
+struct CWUnpackedSprite : CWReadOnlyUnpackedSprite { virtual ~CWUnpackedSprite(); };
+struct CWinGDib : CWUnpackedSprite {  // 0x44c bytes
+    char pad004[0x438 - 4];
+    CDC dc;  // +0x438
+    char pad448[0x44c - 0x448];
     virtual ~CWinGDib();
 };
 extern void fn_00422a47(int* handle, int flags);
 extern int* g_004a4330;
-struct HandleBase {  // GUESS: a class with a virtual function, an out-of-line close and an inline destructor
-    int info;
-    virtual void show();
-    int close();  // 0x00479be9
-    ~HandleBase() {}
-};
-struct HandleMid : HandleBase {
-    ~HandleMid() { close(); }
-};
-struct Handle : HandleMid {  // GUESS: the class the holder has three of
-    ~Handle() {}
-};
+inline CObject::~CObject() {}
+inline CGdiObject::~CGdiObject() { DeleteObject(); }
+inline CBrush::~CBrush() {}
 struct Holder {  // GUESS
     char pad[0x2e];
     CWinGDib* part;
     char pad2[0x4a - 0x32];
     int* handle;
     char pad3[0x56 - 0x4e];
-    Handle a;
-    Handle b;
-    Handle c;
+    CBrush a;
+    CBrush b;
+    CBrush c;
     ~Holder();
 };
 

@@ -6,15 +6,10 @@ struct Helper {
     int first, second, third;  // GUESS
     ~Helper();                 // 0x0046c070
 };
+#include "mfcrecords.h"
 struct Channel {  // GUESS
     char pad[0x10];
     void* handle;
-};
-struct CPrintDialog {  // GUESS: a class with a virtual function before its virtual destructor
-    virtual void first();
-    virtual ~CPrintDialog();
-    char pad[0x44 - 4];
-    Channel* channel;
 };
 extern "C" int __stdcall DeleteDC(void* handle);
 struct Reader {  // GUESS
@@ -26,9 +21,9 @@ struct Reader {  // GUESS
 
 Reader::~Reader()
 {
-    if (source != 0 && source->channel->handle != 0) {
-        DeleteDC(source->channel->handle);
-        source->channel->handle = 0;
+    if (source != 0 && ((Channel*)source->f44)->handle != 0) {
+        DeleteDC(((Channel*)source->f44)->handle);
+        ((Channel*)source->f44)->handle = 0;
     }
     delete source;
 }

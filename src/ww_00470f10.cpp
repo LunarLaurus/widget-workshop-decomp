@@ -13,23 +13,9 @@ struct Pt {  // GUESS: the same pair as a class, built from a Raw
 };
 extern "C" int __stdcall fn_00484f73(int hdc, Pt* p, int n);  // GUESS: LPtoDP
 extern "C" int __stdcall fn_00484c2b(int hwnd, int a, int b);  // GUESS: InvalidateRect
+#include "mfcrecords.h"
 struct Wnd;
-struct Handle {  // GUESS: the base class that holds a handle
-    virtual ~Handle();
-    virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12();
-    virtual void s13(); virtual void s14();
-    virtual void s15(int v);
-    int f4;
-};
-struct CWindowDC : Handle {  // GUESS: a device-context wrapper
-    int hdc;
-    int fc;
-    int f10;
-    CWindowDC(Wnd* w);
-    ~CWindowDC();
-    void toDevice(Pt* p, int n) { fn_00484f73(hdc, p, n); }
-};
+inline void CDC::toDevice(Pt* p, int n) { fn_00484f73(hdc, p, n); }
 struct Obj {  // GUESS
     char pad_00[0x1c];
     int f1c;

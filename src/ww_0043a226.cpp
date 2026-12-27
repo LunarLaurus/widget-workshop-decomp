@@ -3,31 +3,21 @@
 // library operator new[], 0x00482850 the library operator delete, 0x00484e35 CreateBitmap and 0x00484e05 CreatePatternBrush (import
 // thunks); the constructor of a pattern brush made from a solid colour bitmap of the given size
 
-struct HandleBase {  // GUESS: the root of the handle classes
-    int info;
-    virtual void show();
-    ~HandleBase() {}
-};
-struct HandleMid : HandleBase {
-    HandleMid() { info = 0; }
-    int close();  // 0x00479be9
-    int attach(int handle);  // 0x00479b64 GUESS
-    ~HandleMid() { close(); }
-};
-struct CBitmap : HandleMid {  // GUESS: the local handle object the constructor uses
-    virtual void gdi();
-    ~CBitmap() {}
-    operator int()
-    {
-        if (this == 0)
-            return 0;
-        return info;
-    }
-};
-struct BrushBase : HandleMid {  // GUESS: the class between the handle class and the brush
-    virtual void brush();
-    ~BrushBase() {}
-};
+#include "mfcrecords.h"
+inline CObject::CObject() {}
+inline CObject::~CObject() {}
+inline CGdiObject::CGdiObject() { handle = 0; }
+inline CGdiObject::~CGdiObject() { DeleteObject(); }
+inline CBitmap::CBitmap() {}
+inline CBitmap::~CBitmap() {}
+inline CBrush::CBrush() {}
+inline CBrush::~CBrush() {}
+inline int CGdiObject::GetSafeHandle()
+{
+    if (this == 0)
+        return 0;
+    return handle;
+}
 struct Colour {  // GUESS: the three bytes of a colour, in the order the function stores them
     unsigned char r, g, b, pad;
 };
@@ -39,12 +29,12 @@ inline int makeBitmap(int w, int h, const void* bits)
 {
     return CreateBitmap(w, h, 1, 8, bits);
 }
-struct Pattern : BrushBase {  // GUESS
-    Pattern(unsigned colour, int w, int h);
-    virtual void pattern();
+struct CDitheredBrush : CBrush {  // name from the type record
+    CDitheredBrush(unsigned colour, int w, int h);
+    virtual void first();
 };
 
-Pattern::Pattern(unsigned colour, int w, int h)
+CDitheredBrush::CDitheredBrush(unsigned colour, int w, int h)
 {
     CBitmap bitmap;
     int size = w * h;
@@ -54,7 +44,7 @@ Pattern::Pattern(unsigned colour, int w, int h)
     c.r = (unsigned char)(colour >> 16);
     char* buffer = (char*)operator new[](size);
     fn_00439f8a(c, size, buffer);
-    bitmap.attach(makeBitmap(w, h, buffer));
+    bitmap.Attach(makeBitmap(w, h, buffer));
     delete buffer;
-    attach(CreatePatternBrush((int)bitmap));
+    Attach(CreatePatternBrush(bitmap.GetSafeHandle()));
 }

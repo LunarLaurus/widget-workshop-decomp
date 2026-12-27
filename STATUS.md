@@ -332,4 +332,4 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
 - Gate only, not yet run through `try_func.py` or `check.py` (no Wine on this host): 3 static-object start-up functions from
   `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
   the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. 0x00437631 is still
-  `DIFFERENT` (see `reddington/GAPS.md`). The kit's gate over all 1,152 listed functions: `1136 SAME, 16 DIFFERENT`.
+  `DIFFERENT` (see `reddington/GAPS.md`). The kit's gate over all 1,152 listed functions: `1148 SAME, 4 DIFFERENT`.

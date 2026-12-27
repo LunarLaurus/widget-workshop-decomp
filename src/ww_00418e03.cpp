@@ -2,8 +2,17 @@
 // refs: 0x00422a47 releases the first word of the object, 0x00482850 the library operator delete; the destructor of a class that
 // owns one polymorphic object at +0xc
 
-struct CWinGDib {  // GUESS: a class with a virtual function before its virtual destructor
-    virtual void first();
+#include "mfcrecords.h"
+struct CWSprite {  // the chain, sizes and the CDC member are from the type record
+    virtual void first();  // GUESS
+    virtual ~CWSprite();
+};
+struct CWReadOnlyUnpackedSprite : CWSprite { virtual ~CWReadOnlyUnpackedSprite(); };
+struct CWUnpackedSprite : CWReadOnlyUnpackedSprite { virtual ~CWUnpackedSprite(); };
+struct CWinGDib : CWUnpackedSprite {  // 0x44c bytes
+    char pad004[0x438 - 4];
+    CDC dc;  // +0x438
+    char pad448[0x44c - 0x448];
     virtual ~CWinGDib();
 };
 extern void fn_00422a47(int* handle, int flags);
