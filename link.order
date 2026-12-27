@@ -579,10 +579,7 @@ ww_004487a7.cpp                                          # 0x004487a7
 ww_004487d5.cpp                                          # 0x004487d5
 gadgets/cKey.cpp                                         # 0x00448844
 gadgets/cLightBulb.cpp                                   # 0x00448fe8
-ww_004494ec.cpp                                          # 0x004494ec
-ww_00449722.cpp                                          # 0x00449722
-ww_0044976d.cpp                                          # 0x0044976d
-ww_00449823.cpp                                          # 0x00449823
+gadgets/cMetronome.cpp                                   # 0x004494ec
 gadgets/cMiniConstant.cpp                                # 0x00449b24
 ww_00449b82.cpp                                          # 0x00449b82
 ww_00449db8.cpp                                          # 0x00449db8

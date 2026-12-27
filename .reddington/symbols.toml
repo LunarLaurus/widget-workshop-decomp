@@ -54,6 +54,10 @@ name = "@$xt$10cLightBulb"
 address = "0x00449496"
 
 [[symbol]]
+name = "@$xt$10cMetronome"
+address = "0x00449acf"
+
+[[symbol]]
 name = "@$xt$10cMiscSound"
 address = "0x0044a859"
 
@@ -1508,6 +1512,30 @@ address = "0x0044941e"
 [[symbol]]
 name = "@cLightBulb@Update$qv"
 address = "0x00449436"
+
+[[symbol]]
+name = "@cMetronome@$bdtr$qv"
+address = "0x0044976d"
+
+[[symbol]]
+name = "@cMetronome@3"
+address = "0x00499d64"
+
+[[symbol]]
+name = "@cMetronome@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044982a"
+
+[[symbol]]
+name = "@cMetronome@HasState$qus"
+address = "0x00449823"
+
+[[symbol]]
+name = "@cMetronome@Unknown08$qv"
+address = "0x004497de"
+
+[[symbol]]
+name = "@cMetronome@Update$qv"
+address = "0x00449945"
 
 [[symbol]]
 name = "@cMiniConstant@$bdtr$qv"

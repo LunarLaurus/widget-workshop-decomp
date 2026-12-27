@@ -5148,36 +5148,60 @@ size = 96
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004494ec"
-source = "src/ww_004494ec.cpp"
+name = "cMetronome_004494ec"
+source = "src/gadgets/cMetronome.cpp"
 address = "0x004494ec"
 size = 192
-flags = "-3 -r-"
-symbol = "fn_004494ec"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00449722"
-source = "src/ww_00449722.cpp"
+name = "cMetronome_004495ac"
+source = "src/gadgets/cMetronome.cpp"
+address = "0x004495ac"
+size = 374
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMetronome_00449722"
+source = "src/gadgets/cMetronome.cpp"
 address = "0x00449722"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00449722"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044976d"
-source = "src/ww_0044976d.cpp"
+name = "cMetronome_0044976d"
+source = "src/gadgets/cMetronome.cpp"
 address = "0x0044976d"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_0044976d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00449823"
-source = "src/ww_00449823.cpp"
+name = "cMetronome_004497de"
+source = "src/gadgets/cMetronome.cpp"
+address = "0x004497de"
+size = 69
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMetronome_00449823"
+source = "src/gadgets/cMetronome.cpp"
 address = "0x00449823"
 size = 7
-flags = "-3"
-symbol = "fn_00449823"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMetronome_0044982a"
+source = "src/gadgets/cMetronome.cpp"
+address = "0x0044982a"
+size = 283
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMetronome_00449945"
+source = "src/gadgets/cMetronome.cpp"
+address = "0x00449945"
+size = 394
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cMiniConstant_00449b24"
