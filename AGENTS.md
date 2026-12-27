@@ -47,10 +47,24 @@ Needed: address, size, compiler command and switches.
    .venv/bin/python -I kit/tools/try_func.py src/FILE.cpp 'SYMBOL' orig/WIDGET.EXE ADDR SIZE \
        --bcc kit/tools/wine/bcc32 --flags "-3"
    ```
-5. Only `SAME-SHAPE` counts. The tool hides addresses. Also check that each call and global is the right one.
+5. Only `SAME-SHAPE` is a match. The tool hides addresses. Also check that each call and global is the right one.
    `REGISTERS-ONLY` and `SLOTS-ONLY` are not matches.
 6. Work on the first difference only. Look it up in `kit/BORLAND_CODEGEN_QUIRKS.md`, "Find it by symptom".
 7. After two rounds that do not move the first difference, stop. Leave an `OPEN:` comment with that difference and what was tried.
+
+## Score gains
+
+A function that does not match may still be committed as `OPEN`, and it counts as progress when it came closer. The gate ends
+each `DIFFERENT` verdict line with `DISTANCE order=N size=N slots=N regs_local=N regs_eval=N bytes=N`. Lower is closer, the
+fields rank in that order, and all zero is a match. The line holds counts only.
+
+- Commit an `OPEN` function when its `DISTANCE` is lower than the one committed before (compared field by field in that order),
+  or when the function is new.
+- Copy the gate's `DISTANCE ...` line, as printed, into the `OPEN:` comment beside the first difference. Do not put it in the
+  `// 0xVA OPEN flags=... size=N` header line: `tools/progress.py` and `tools/function_list.py` read that line with a strict pattern.
+- Never commit a change that raises a committed distance, or one that drops the `DISTANCE` line.
+- Matched bytes (`SAME`, `SAME-SHAPE`) stay the headline count. `STATUS.md` keeps a short list of score gains: the function, the
+  old distance and the new one.
 
 Above each function write its address and state, for example `// 0x00401234 MATCH`. Identify functions by address and not by
 their bytes: the same 5-byte body sits at 61 places in this exe.

@@ -54,7 +54,9 @@ Open a pull request. Before you do:
 
 - Run `python3 -I tools/verify_target.py orig/WIDGET.EXE`. Work done against another build cannot be used here.
 - A function goes into `src/` only when `kit/tools/try_func.py` prints `SAME-SHAPE` for it. Put the tool's line in the pull request.
-  `REGISTERS-ONLY` and `SLOTS-ONLY` are not matches.
+  `REGISTERS-ONLY` and `SLOTS-ONLY` are not matches. A function that is not a match yet may go in as `OPEN` when the gate's
+  `DISTANCE` for it is lower than the committed one (or it is new); put that `DISTANCE ...` line in its `OPEN:` comment
+  (`AGENTS.md`, "Score gains").
 - Write C++ that a programmer of 1996 could have written. No inline assembly, byte arrays, fixed addresses or casts that exist only
   to force bytes.
 - Do not add the game, a compiler, a library, an object file, a disassembly listing or raw decompiler output. `tools/public_check.py`

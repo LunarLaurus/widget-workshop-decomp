@@ -287,6 +287,13 @@ Denominator: `ghidra_functions.txt` lists 1,731 starts. 240 lie in the Borland r
 It is an upper bound: library modules the scan did not find may still sit in that range. AGENTS.md says to count the program's own
 code only.
 
+## Score gains
+
+`OPEN` functions that came closer (`AGENTS.md`, "Score gains"). One line each: function, old `DISTANCE`, new `DISTANCE`. Matched bytes above
+stay the headline.
+
+None yet.
+
 ## Done
 
 - 2026-12-22: repository scaffold, target check, public content check, kit submodule pinned at `ee2f8d2`.

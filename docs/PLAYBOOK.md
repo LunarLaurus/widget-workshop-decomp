@@ -77,7 +77,10 @@ function. Then go on to the next one:
 // first difference: +0x1c, exe `movsx eax, word ptr [ebp+8]`, ours `mov eax, [ebp+8]`
 // tried: round 1 argument types (short, unsigned short); round 2 local copy, cast at the use
 // not tried: is the caller's prototype known? needs: the header of cGadget
+// OPEN: DISTANCE order=0 size=0 slots=0 regs_local=2 regs_eval=0 bytes=14
 ```
+The `DISTANCE` line is the gate's own, copied as printed, and it goes in the comment and never in the header line. A parked function
+may be committed when its distance is lower than the committed one or it is new (`AGENTS.md`, "Score gains").
 **Reopen only for a new fact:** a header changed, a twin or a caller matched, the file became whole, a new entry in the quirk
 list, or a stronger model that has not seen it. "Try again" is not a reason. A second search with the old ideas brought 0 bytes
 for 0.93 million tokens. Agents told to list what was tried and use only other ideas solved 5 of 41. The strong model, on 47 files
