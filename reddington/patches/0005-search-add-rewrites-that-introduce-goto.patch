@@ -1,0 +1,167 @@
+From fb7b31532f1e2ae12a0e0a8fc6bbcf074fa31961 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 21:42:22 +0000
+Subject: [PATCH 5/5] search: add rewrites that introduce goto
+
+if-to-goto writes an if as jumps to labels, and cross-jump makes two places that end alike share one ending. The search
+could remove a goto but not add one, apart from a shared return.
+---
+ docs/GENERATORS.md                |   2 +
+ internal/permute/jumps.go         | 104 ++++++++++++++++++++++++++++++
+ internal/permute/rewrites_test.go |   2 +
+ internal/permute/table.go         |   2 +
+ 4 files changed, 110 insertions(+)
+ create mode 100644 internal/permute/jumps.go
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index 13d76f4..6930dd8 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -84,6 +84,8 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `name-value` | a value gets a variable |
+ | `copy-tail` | the code a `goto` leads to stands in its place |
+ | `goto-to-if` | `if (a) goto L; x; L:` -> `if (!a) { x; }` |
++| `if-to-goto` | `if (a) { x; }` -> `if (!a) goto L; x; L:` |
++| `cross-jump` | two places that end alike -> one of them jumps to the other |
+ | `join-conditions` | two `if` with one outcome -> `\|\|` or `&&` |
+ | `split-condition` | the other way round |
+ | `flip-if` | an `if` with its arms exchanged |
+diff --git a/internal/permute/jumps.go b/internal/permute/jumps.go
+new file mode 100644
+index 0000000..2a25cf6
+--- /dev/null
++++ b/internal/permute/jumps.go
+@@ -0,0 +1,104 @@
++package permute
++
++import (
++	"strconv"
++
++	"reddington/internal/csrc"
++)
++
++// freshLabel is a label that the function does not use yet.
++func (c *change) freshLabel() string {
++	used := map[string]bool{}
++	for _, p := range c.places() {
++		if s := p.stmt(); s.Kind == csrc.Label || s.Kind == csrc.Goto {
++			used[s.Label] = true
++		}
++	}
++	name := "L"
++	for i := 1; used[name]; i++ {
++		name = "L" + strconv.Itoa(i)
++	}
++	return name
++}
++
++// ifToGoto is gotoToIf the other way round: "if (c) { x; } y;" becomes "if (!c) goto L; x; L: y;", and with an else
++// "if (!c) goto L; x; goto M; L: z; M: y;". A compiler lays the blocks of the two out differently.
++func ifToGoto(c *change) bool {
++	p, ok := c.pick(c.places(), func(p place) bool {
++		s := p.stmt()
++		return s.Kind == csrc.If && len(s.Body) > 0 && !(len(s.Body) == 1 && s.Body[0].Kind == csrc.Goto && len(s.Else) == 0)
++	})
++	if !ok {
++		return false
++	}
++	s := p.stmt()
++	to := c.freshLabel()
++	out := []*csrc.Stmt{{Kind: csrc.If, E: not(s.E), Body: []*csrc.Stmt{{Kind: csrc.Goto, Label: to}}}}
++	out = append(out, s.Body...)
++	end := ""
++	if len(s.Else) > 0 {
++		if !leaves(last(s.Body)) {
++			for end = c.freshLabel(); end == to; end += "e" {
++			}
++			out = append(out, &csrc.Stmt{Kind: csrc.Goto, Label: end})
++		}
++		out = append(out, &csrc.Stmt{Kind: csrc.Label, Label: to})
++		out = append(out, s.Else...)
++		to = end
++	}
++	if to != "" {
++		out = append(out, &csrc.Stmt{Kind: csrc.Label, Label: to})
++		if p.at == len(*p.list)-1 { // a label needs a statement behind it
++			out = append(out, &csrc.Stmt{Kind: csrc.Empty})
++		}
++	}
++	p.replace(1, out...)
++	return true
++}
++
++// crossJump: two places that end alike, with a statement that leaves, share the ending: one of them jumps to the other.
++func crossJump(c *change) bool {
++	type pair struct {
++		from, to place
++		n        int
++	}
++	var ends []place // the statements that leave and close their list
++	for _, p := range c.places() {
++		if p.at == len(*p.list)-1 && (p.stmt().Kind == csrc.Return || p.stmt().Kind == csrc.Goto) {
++			ends = append(ends, p)
++		}
++	}
++	var all []pair
++	for i, a := range ends {
++		for j, b := range ends {
++			if i == j || a.list == b.list {
++				continue
++			}
++			x, y := *a.list, *b.list
++			for n := 1; n <= len(x) && n <= len(y); n++ {
++				s, t := x[len(x)-n], y[len(y)-n]
++				if s.Kind == csrc.Decl || s.Kind == csrc.Label || !sameStmt(s, t) {
++					break
++				}
++				if n > 1 || s.Kind == csrc.Return && s.E != nil {
++					all = append(all, pair{place{a.list, len(x) - n}, place{b.list, len(y) - n}, n})
++				}
++			}
++		}
++	}
++	if len(all) == 0 {
++		return false
++	}
++	f := all[c.r.Intn(len(all))]
++	name := c.freshLabel()
++	if f.to.at > 0 && (*f.to.list)[f.to.at-1].Kind == csrc.Label {
++		name = (*f.to.list)[f.to.at-1].Label
++	}
++	labelled := f.to.at > 0 && (*f.to.list)[f.to.at-1].Kind == csrc.Label
++	// The jump first: the label moves the statements behind it, and the two lists differ.
++	f.from.replace(f.n, &csrc.Stmt{Kind: csrc.Goto, Label: name})
++	if !labelled {
++		f.to.replace(1, &csrc.Stmt{Kind: csrc.Label, Label: name}, f.to.stmt())
++	}
++	return true
++}
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index 85d8bc3..897241f 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -38,6 +38,8 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"reorder-decls":     {"int v0; char v1; v0 = 1; v1 = 2; return v0 + v1;", "char v1; int v0; v0 = 1; v1 = 2; return v0 + v1;"},
+ 		"copy-tail":         {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (a) { return 5; } fn_00402000(1); return 5;"},
+ 		"goto-to-if":        {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (!a) { fn_00402000(1); } return 5;"},
++		"if-to-goto":        {"if (!a) { fn_00402000(1); } return 5;", "if (a) { goto L; } fn_00402000(1); L: return 5;"},
++		"cross-jump":        {"if (a) { p->f4 = 1; return 0; } p->f4 = 2; if (p) { p->f4 = 1; return 0; } return 3;", "if (a) { L: p->f4 = 1; return 0; } p->f4 = 2; if (p) { goto L; } return 3;"},
+ 		"join-conditions":   {"if (a) { return 1; } if (p) { return 1; } return 0;", "if (a || p) { return 1; } return 0;"},
+ 		"split-condition":   {"if (a && p) { return 1; } return 0;", "if (a) { if (p) { return 1; } } return 0;"},
+ 		"flip-if":           {"if (a) { return 1; } return 0;", "if (!a) { return 0; } return 1;"},
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index 84c5d75..fae3893 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -51,6 +51,8 @@ var table = []rewrite{
+ 	{name: "name-value", tree: nameValue, weight: 5},
+ 	{name: "copy-tail", tree: copyTail, weight: 4},
+ 	{name: "goto-to-if", tree: gotoToIf, weight: 5},
++	{name: "if-to-goto", tree: ifToGoto, weight: 3},
++	{name: "cross-jump", tree: crossJump, weight: 3},
+ 	{name: "join-conditions", tree: joinConditions, weight: 3},
+ 	{name: "split-condition", tree: splitCondition, weight: 2},
+ 	{name: "flip-if", tree: flipIf, weight: 3},
+-- 
+2.43.0
+

@@ -1,0 +1,466 @@
+From aa63d48e5429a258bc4a4d3742ac4ab3ccfba67f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 21:42:05 +0000
+Subject: [PATCH 4/5] search: take a source that includes the project's headers
+
+The search refused --include-dir. It now copies the include directories into its working folder, gives the parser the type
+names they define, and reads static locals, constructor arguments, new, delete, exponent numbers, inline helpers and
+local structures with methods.
+---
+ cmd/reddington-x86gate/headers.go      |  63 ++++++++++++++
+ cmd/reddington-x86gate/headers_test.go |  39 +++++++++
+ cmd/reddington-x86gate/search.go       |  19 +++--
+ internal/csrc/csrc.go                  |   4 +-
+ internal/csrc/csrc_test.go             |  26 +++++-
+ internal/csrc/parse.go                 | 109 +++++++++++++++++++++++--
+ internal/permute/merge.go              |   6 +-
+ 7 files changed, 252 insertions(+), 14 deletions(-)
+ create mode 100644 cmd/reddington-x86gate/headers.go
+ create mode 100644 cmd/reddington-x86gate/headers_test.go
+
+diff --git a/cmd/reddington-x86gate/headers.go b/cmd/reddington-x86gate/headers.go
+new file mode 100644
+index 0000000..daa9f27
+--- /dev/null
++++ b/cmd/reddington-x86gate/headers.go
+@@ -0,0 +1,63 @@
++package main
++
++import (
++	"fmt"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"regexp"
++	"strings"
++)
++
++// declaredType matches the name a header gives a type: a class, structure, union or enumeration, or a typedef.
++var declaredType = regexp.MustCompile(`\b(?:class|struct|union|enum)\s+(\w+)\s*[:{;]|\btypedef\b[^;{()]*?\b(\w+)\s*;`)
++
++// projectHeaders is what a search needs from the include directories: the files, to compile with them in its own working
++// directory, and the type names, to read a source that uses them.
++type projectHeaders struct {
++	files map[string][]byte
++	types []string
++}
++
++// readHeaders reads the include directories. They are relative to the directory the run starts in, as the gate wants them.
++func readHeaders(dirs []string) (projectHeaders, error) {
++	h := projectHeaders{files: map[string][]byte{}}
++	for _, dir := range dirs {
++		if !filepath.IsLocal(filepath.FromSlash(dir)) {
++			return h, fmt.Errorf("include directory %q is not inside the tree", dir)
++		}
++		err := filepath.WalkDir(filepath.FromSlash(dir), func(path string, d fs.DirEntry, err error) error {
++			if err != nil || !d.Type().IsRegular() {
++				return err
++			}
++			raw, err := os.ReadFile(path) //nolint:gosec // G304: a regular file below an include directory of the tree
++			if err != nil {
++				return err
++			}
++			h.files[path] = raw
++			if ext := strings.ToLower(filepath.Ext(path)); ext == ".h" || ext == ".hpp" {
++				for _, m := range declaredType.FindAllStringSubmatch(string(raw), -1) {
++					h.types = append(h.types, m[1]+m[2])
++				}
++			}
++			return nil
++		})
++		if err != nil {
++			return h, fmt.Errorf("include directory %q: %w", dir, err)
++		}
++	}
++	return h, nil
++}
++
++// copyHere writes the headers below the current directory, at the paths they had.
++func (h projectHeaders) copyHere() error {
++	for path, raw := range h.files {
++		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
++			return err
++		}
++		if err := os.WriteFile(path, raw, 0o600); err != nil {
++			return err
++		}
++	}
++	return nil
++}
+diff --git a/cmd/reddington-x86gate/headers_test.go b/cmd/reddington-x86gate/headers_test.go
+new file mode 100644
+index 0000000..f43b630
+--- /dev/null
++++ b/cmd/reddington-x86gate/headers_test.go
+@@ -0,0 +1,39 @@
++package main
++
++import (
++	"os"
++	"path/filepath"
++	"slices"
++	"testing"
++)
++
++func TestASearchTakesTheHeadersAlong(t *testing.T) {
++	t.Chdir(t.TempDir())
++	if err := os.MkdirAll("include/sub", 0o750); err != nil {
++		t.Fatal(err)
++	}
++	const src = "class Port;\nstruct Box : public Base { int a; };\ntypedef unsigned long Colour;\n"
++	if err := os.WriteFile("include/sub/a.h", []byte(src), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	h, err := readHeaders([]string{"include"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, want := range []string{"Port", "Box", "Colour"} {
++		if !slices.Contains(h.types, want) {
++			t.Errorf("type %s is missing from %v", want, h.types)
++		}
++	}
++	work := t.TempDir()
++	t.Chdir(work)
++	if err := h.copyHere(); err != nil {
++		t.Fatal(err)
++	}
++	if got, err := os.ReadFile(filepath.Join(work, "include", "sub", "a.h")); err != nil || string(got) != src {
++		t.Errorf("the copy is %q, %v", got, err)
++	}
++	if _, err := readHeaders([]string{"../elsewhere"}); err == nil {
++		t.Error("a directory outside the tree was taken")
++	}
++}
+diff --git a/cmd/reddington-x86gate/search.go b/cmd/reddington-x86gate/search.go
+index ac1789d..830841f 100644
+--- a/cmd/reddington-x86gate/search.go
++++ b/cmd/reddington-x86gate/search.go
+@@ -51,8 +51,6 @@ func runSearch(args []string, stdout, stderr io.Writer, runner gate.Runner) int
+ 	switch {
+ 	case err != nil:
+ 		return fail(err)
+-	case len(*c.includeDirs) > 0:
+-		return fail(fmt.Errorf("a source that includes the project's headers is not supported"))
+ 	case *c.maxMasked != 0:
+ 		return fail(fmt.Errorf("only --max-masked 0 is searched for"))
+ 	case *tries < 1 || *furthest < 0:
+@@ -67,13 +65,23 @@ func runSearch(args []string, stdout, stderr io.Writer, runner gate.Runner) int
+ 	if err != nil {
+ 		return fail(err)
+ 	}
+-	// The sources are read before the working directory changes.
++	// The sources and headers are read before the working directory changes.
+ 	work := draftsOf(fns)
++	headers, err := readHeaders(*c.includeDirs)
++	if err != nil {
++		return fail(err)
++	}
++	for _, w := range work {
++		w.known = headers.types
++	}
+ 	back, err := enterWork(&cfg, *out, "accepted", "nearest")
+ 	if err != nil {
+ 		return fail(err)
+ 	}
+ 	defer back()
++	if err := headers.copyHere(); err != nil {
++		return fail(err)
++	}
+ 	v, err := gate.NewVariants(cfg, runner)
+ 	if err != nil {
+ 		return fail(err)
+@@ -164,13 +172,14 @@ type drafts struct {
+ 	fn     gate.Function
+ 	texts  []string
+ 	faults []string
++	known  []string // the type names of the project's headers
+ }
+ 
+ // files reads the drafts of one function, when its turn comes: a list can hold tens of thousands of them.
+ func (w *drafts) files() []*csrc.File {
+ 	var out []*csrc.File
+ 	for _, t := range w.texts {
+-		f, err := csrc.Parse(t)
++		f, err := csrc.ParseWith(t, w.known)
+ 		if err != nil {
+ 			w.faults = append(w.faults, err.Error())
+ 			continue
+@@ -311,7 +320,7 @@ func searchOne(cfg gate.Config, v *gate.Variants, w *drafts, starts map[uint32]b
+ 	}
+ 	text := res.Source
+ 	if res.Found {
+-		f, err := csrc.Parse(text)
++		f, err := csrc.ParseWith(text, w.known)
+ 		if err != nil {
+ 			return searched{}, err
+ 		}
+diff --git a/internal/csrc/csrc.go b/internal/csrc/csrc.go
+index b2b0662..c5f3cdb 100644
+--- a/internal/csrc/csrc.go
++++ b/internal/csrc/csrc.go
+@@ -115,6 +115,8 @@ type File struct {
+ 	// Words is set by a reader of machine code that saw a register's low half stepped with "inc cx". Visual C++ does that to a
+ 	// field of a local structure, never to a plain short.
+ 	Words bool
++	// Known are the type names of the headers that the source includes, as ParseWith was given them.
++	Known []string
+ }
+ 
+ // N, Num, Bin and Un make the common expressions.
+@@ -191,7 +193,7 @@ func CloneList(l []*Stmt) []*Stmt {
+ 
+ // Clone copies a file.
+ func (f *File) Clone() *File {
+-	c := &File{Lead: append([]string(nil), f.Lead...), Words: f.Words}
++	c := &File{Lead: append([]string(nil), f.Lead...), Words: f.Words, Known: f.Known}
+ 	for _, it := range f.Items {
+ 		n := *it
+ 		n.Members = append([]Var(nil), it.Members...)
+diff --git a/internal/csrc/csrc_test.go b/internal/csrc/csrc_test.go
+index f6052d0..e27133b 100644
+--- a/internal/csrc/csrc_test.go
++++ b/internal/csrc/csrc_test.go
+@@ -124,7 +124,8 @@ func TestWhatIsNotUnderstoodIsRefused(t *testing.T) {
+ 		"preprocessor":     "int f(void) {\n#if 1\nreturn 1;\n#endif\n}\n",
+ 		"no end":           "int f(void) { return 1;\n",
+ 		"a stray sign":     "int f(void) { return 1 @ 2; }\n",
+-		"new":              "int f(void) { return (int)new int; }\n",
++		"throw":            "void f(void) { x = throw 1; }\n",
++		"new without end":  "void f(void) { x = new T(1; }\n",
+ 	} {
+ 		if _, err := Parse(src); err == nil || !strings.Contains(err.Error(), "line ") {
+ 			t.Errorf("%s: error %v, want one that names the line", name, err)
+@@ -132,6 +133,29 @@ func TestWhatIsNotUnderstoodIsRefused(t *testing.T) {
+ 	}
+ }
+ 
++// A method of a class from a header: a static local, an object built with arguments, new, delete and a number in exponent
++// form are read and written back as they stand.
++func TestAMethodThatUsesItsHeaders(t *testing.T) {
++	const src = "struct Pair : public Base\n{\n    Pair(int a) { first = a; }\n};\ninline int twice(int n) { return n + n; }\nvoid K::draw(Port* port, char c)\n{\n    static char text[] = \" \";\n    Box r(*bounds());\n" +
++		"    delete old;\n    old = new Frames(7);\n    if (c < 1e-100)\n        r.set(port, text);\n}\n"
++	f, err := ParseWith(src, []string{"Port", "Box"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	got := f.String()
++	for _, want := range []string{"static char text[] = \" \";", "Box r(*bounds());", "delete old;", "new Frames(7)", "1e-100",
++		"inline int twice(int n) { return n + n; }",
++		"Pair(int a) { first = a; }"} {
++		if !strings.Contains(got, want) {
++			t.Errorf("%q is missing from:\n%s", want, got)
++		}
++	}
++	again, err := ParseWith(got, []string{"Port", "Box"})
++	if err != nil || again.String() != got {
++		t.Errorf("reading what was written: %v", err)
++	}
++}
++
+ // TestSourcesOfAProject reads every source below CSRC_SOURCES, when it is set, and checks that writing it is stable.
+ func TestSourcesOfAProject(t *testing.T) {
+ 	root := os.Getenv("CSRC_SOURCES")
+diff --git a/internal/csrc/parse.go b/internal/csrc/parse.go
+index 8633092..d0d7fe7 100644
+--- a/internal/csrc/parse.go
++++ b/internal/csrc/parse.go
+@@ -12,7 +12,7 @@ type token struct {
+ 	kind       byte // 'n' a name, '0' a literal, 'p' punctuation, 0 the end
+ }
+ 
+-var tokenRE = regexp.MustCompile(`^(?:([A-Za-z_]\w*)|(0[xX][0-9a-fA-F]+[uUlL]*|\d+\.\d*(?:[eE][-+]?\d+)?[fFlL]?|\.\d+[fFlL]?|\d+[uUlL]*|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(<<=|>>=|->\*|\.\.\.|->|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^]=|::|[-+*/%&|^~!<>=?:;,.(){}\[\]]))`)
++var tokenRE = regexp.MustCompile(`^(?:([A-Za-z_]\w*)|(0[xX][0-9a-fA-F]+[uUlL]*|\d+\.\d*(?:[eE][-+]?\d+)?[fFlL]?|\.\d+[fFlL]?|\d+[eE][-+]?\d+[fFlL]?|\d+[uUlL]*|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(<<=|>>=|->\*|\.\.\.|->|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^]=|::|[-+*/%&|^~!<>=?:;,.(){}\[\]]))`)
+ 
+ // types are the words a type can start with. A file adds the names it declares.
+ var types = map[string]bool{"void": true, "char": true, "short": true, "int": true, "long": true, "float": true, "double": true,
+@@ -40,7 +40,10 @@ func (p *parser) fail(format string, args ...any) {
+ }
+ 
+ // Parse reads a source file that holds exactly one function.
+-func Parse(src string) (f *File, err error) {
++func Parse(src string) (*File, error) { return ParseWith(src, nil) }
++
++// ParseWith is Parse for a source that includes headers: known are the type names those headers define.
++func ParseWith(src string, known []string) (f *File, err error) {
+ 	defer func() {
+ 		if r := recover(); r != nil {
+ 			f = nil
+@@ -56,7 +59,10 @@ func Parse(src string) (f *File, err error) {
+ 	for k := range types {
+ 		p.types[k] = true
+ 	}
+-	f = &File{}
++	for _, k := range known {
++		p.types[k] = true
++	}
++	f = &File{Known: known}
+ 	f.Lead = p.lex()
+ 	p.headerTypes()
+ 	for p.cur().kind != 0 {
+@@ -223,6 +229,9 @@ func (p *parser) item(f *File) {
+ 		p.fail("a declaration without an end")
+ 	}
+ 	switch first := p.cur().text; {
++	case body > 0 && p.toks[body-1].text == ")" && p.helper(end):
++		// an inline function that stands in front of the one asked for is kept as written
++		f.Items = append(f.Items, &Item{Kind: Raw, Text: p.src[p.toks[start].start:p.toks[end].end]})
+ 	case body > 0 && p.toks[body-1].text == ")":
+ 		if f.Func != nil {
+ 			p.fail("a second function")
+@@ -232,7 +241,11 @@ func (p *parser) item(f *File) {
+ 	case (first == "struct" || first == "class" || first == "union") && body >= 0 && p.toks[end-1].text == "}":
+ 		p.at++
+ 		p.types[p.cur().text] = true
+-		f.Items = append(f.Items, p.structure(start, body, end))
++		if p.methods(body, end) { // its members are not data alone: kept as written
++			f.Items = append(f.Items, &Item{Kind: Raw, Text: p.src[p.toks[start].start:p.toks[end].end]})
++		} else {
++			f.Items = append(f.Items, p.structure(start, body, end))
++		}
+ 	case (first == "struct" || first == "class" || first == "union") && end == p.at+2:
+ 		p.types[p.toks[end-1].text] = true
+ 		f.Items = append(f.Items, &Item{Kind: Raw, Text: p.src[p.toks[start].start:p.toks[end].end]})
+@@ -245,6 +258,33 @@ func (p *parser) item(f *File) {
+ 	p.at = end + 1
+ }
+ 
++// helper says whether the function that begins here and ends at end is an inline one with another function body behind it.
++func (p *parser) helper(end int) bool {
++	inline := false
++	for i := p.at; storage[p.toks[i].text]; i++ {
++		inline = inline || p.toks[i].text == "inline" || p.toks[i].text == "__inline"
++	}
++	if !inline {
++		return false
++	}
++	for i := end + 1; i+1 < len(p.toks); i++ {
++		if p.toks[i].text == ")" && p.toks[i+1].text == "{" {
++			return true
++		}
++	}
++	return false
++}
++
++// methods says whether the structure between body and end holds a function with its body.
++func (p *parser) methods(body, end int) bool {
++	for i := body + 1; i+1 < end; i++ {
++		if p.toks[i].text == ")" && p.toks[i+1].text == "{" {
++			return true
++		}
++	}
++	return false
++}
++
+ // plain is a global or a prototype; whatever does not have that shape is kept as written.
+ func (p *parser) plain(start, end int) *Item {
+ 	raw := &Item{Kind: Raw, Text: p.src[p.toks[start].start:p.toks[end].end]}
+@@ -567,7 +607,17 @@ func (p *parser) statement() []*Stmt {
+ 				return one(&Stmt{Kind: Break})
+ 			}
+ 			return one(&Stmt{Kind: Continue})
+-		case "static", "extern", "register", "try", "throw", "class", "typedef", "__asm", "_asm", "asm":
++		case "static":
++			if p.isType(p.peek(1)) {
++				p.at++
++				out := p.declaration()
++				for _, d := range out {
++					d.Type = "static " + d.Type
++				}
++				return out
++			}
++			p.fail("%q inside the function", t.text)
++		case "extern", "register", "try", "throw", "class", "typedef", "__asm", "_asm", "asm":
+ 			p.fail("%q inside the function", t.text)
+ 		}
+ 		if p.isType(t) && p.peek(1).text != "::" && p.peek(1).text != "(" {
+@@ -640,6 +690,21 @@ func (p *parser) declaration() []*Stmt {
+ 			}
+ 			s.Suffix = p.src[p.toks[from].start:p.toks[p.at-1].end]
+ 		}
++		if p.is("(") { // T x(a, b): the arguments of a constructor, kept as written
++			from := p.at
++			p.at++
++			for depth := 1; depth > 0; p.at++ {
++				switch {
++				case p.cur().kind == 0:
++					p.fail("a declaration without an end")
++				case p.is("("):
++					depth++
++				case p.is(")"):
++					depth--
++				}
++			}
++			s.Suffix += p.src[p.toks[from].start:p.toks[p.at-1].end]
++		}
+ 		if p.accept("=") {
+ 			if p.is("{") {
+ 				p.fail("an initialiser list")
+@@ -730,7 +795,39 @@ func (p *parser) postfix() *Expr {
+ 		}
+ 		e = &Expr{Op: Sizeof, Text: p.src[p.toks[from].start:p.toks[p.at-1].end]}
+ 		p.at++
+-	case t.text == "new" || t.text == "delete" || t.text == "operator" || t.text == "throw":
++	case t.text == "new":
++		// new T, new T(a) and new T[n] are kept as written: no rewrite looks inside one
++		p.at++
++		if p.isType(p.cur()) {
++			p.typeName(false)
++		} else {
++			p.name() // a class that only a header declares
++		}
++		for p.is("(") || p.is("[") {
++			for depth := 0; ; {
++				switch {
++				case p.cur().kind == 0:
++					p.fail("a new expression without an end")
++				case p.is("(") || p.is("["):
++					depth++
++				case p.is(")") || p.is("]"):
++					depth--
++				}
++				p.at++
++				if depth == 0 {
++					break
++				}
++			}
++		}
++		e = N(p.src[t.start:p.toks[p.at-1].end])
++	case t.text == "delete":
++		p.at++
++		if p.accept("[") {
++			p.want("]")
++		}
++		p.unary()
++		e = N(p.src[t.start:p.toks[p.at-1].end])
++	case t.text == "operator" || t.text == "throw":
+ 		p.fail("%q in an expression", t.text)
+ 	case t.kind == 'n':
+ 		e = N(p.name())
+diff --git a/internal/permute/merge.go b/internal/permute/merge.go
+index 83b6258..067b135 100644
+--- a/internal/permute/merge.go
++++ b/internal/permute/merge.go
+@@ -97,6 +97,10 @@ func merge(base, a, b string) (string, bool) {
+ func together(nearest entry, better []entry) []entry {
+ 	var out []entry
+ 	now := nearest.text
++	var known []string
++	if nearest.file != nil {
++		known = nearest.file.Known
++	}
+ 	for _, e := range better {
+ 		if e.text == nearest.text || e.from == "" {
+ 			continue
+@@ -105,7 +109,7 @@ func together(nearest entry, better []entry) []entry {
+ 		if !ok || t == now {
+ 			continue
+ 		}
+-		f, err := csrc.Parse(t)
++		f, err := csrc.ParseWith(t, known)
+ 		if err != nil {
+ 			continue
+ 		}
+-- 
+2.43.0
+

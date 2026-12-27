@@ -59,3 +59,19 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Also 0x00450152, 0x004504e6 and 0x00450553 of the same module.
 - Patch: `reddington/patches/0003-data-table-cap.patch` (applies after 0001 with `git am`).
 - With patches 0001 to 0003 (a patched gate, not the kit's): `1336 functions: 1336 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 4682 resolved references, 0 masked`. Measured before the four functions were marked OPEN.
+
+## search: a source that includes the project's headers is refused
+
+- Not a gate verdict: this limits `reddington-x86gate search`, so no function's result changes with it.
+- Line (kit, 0.92.0): `ERROR search: a source that includes the project's headers is not supported`
+- Cause (measured): `search` refuses `--include-dir`, and its parser stops at a header's type name, a static local,
+  constructor arguments, `new`, `delete`, a number such as `1e-100` and a local structure with a constructor.
+- Patch: `reddington/patches/0004-search-take-a-source-that-includes-the-project-s-hea.patch` (applies to v0.92.0 with `git am`).
+  With it the search runs on drafts of the class methods. A draft holds one function, after its includes, externs,
+  local types and inline helpers.
+
+## search: it removes a goto but hardly ever adds one
+
+- Cause (read in the source): only `return-shared` writes a `goto`.
+- Patch: `reddington/patches/0005-search-add-rewrites-that-introduce-goto.patch` (applies after 0004 with `git am`): `if-to-goto`
+  and `cross-jump`. No function has come to `SAME` with them so far.
