@@ -198,6 +198,10 @@ name = "@$xt$7cOrGate"
 address = "0x0044e8f3"
 
 [[symbol]]
+name = "@$xt$7cSwitch"
+address = "0x00459d45"
+
+[[symbol]]
 name = "@$xt$8CPtrList"
 address = "0x004782cc"
 
@@ -1208,6 +1212,10 @@ address = "0x00459850"
 [[symbol]]
 name = "@cSubtracter@3"
 address = "0x0049be58"
+
+[[symbol]]
+name = "@cSwitch@3"
+address = "0x0049beea"
 
 [[symbol]]
 name = "@cXorGate@3"

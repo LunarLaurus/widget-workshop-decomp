@@ -6444,6 +6444,13 @@ flags = "-3 -r-"
 symbol = "fn_00459850"
 
 [[function]]
+name = "cSwitch_00459880"
+source = "src/gadgets/cSwitch.cpp"
+address = "0x00459880"
+size = 26
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0045989a"
 source = "src/ww_0045989a.cpp"
 address = "0x0045989a"
@@ -6452,12 +6459,47 @@ flags = "-3 -r-"
 symbol = "fn_0045989a"
 
 [[function]]
+name = "cSwitch_0045995a"
+source = "src/gadgets/cSwitch.cpp"
+address = "0x0045995a"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00459ad7"
 source = "src/ww_00459ad7.cpp"
 address = "0x00459ad7"
 size = 75
 flags = "-3 -r-"
 symbol = "fn_00459ad7"
+
+[[function]]
+name = "cSwitch_00459b22"
+source = "src/gadgets/cSwitch.cpp"
+address = "0x00459b22"
+size = 283
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSwitch_00459c3d"
+source = "src/gadgets/cSwitch.cpp"
+address = "0x00459c3d"
+size = 81
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSwitch_00459c8e"
+source = "src/gadgets/cSwitch.cpp"
+address = "0x00459c8e"
+size = 39
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSwitch_00459cb5"
+source = "src/gadgets/cSwitch.cpp"
+address = "0x00459cb5"
+size = 35
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00459cd8"
