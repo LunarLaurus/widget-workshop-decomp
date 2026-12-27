@@ -78,6 +78,10 @@ name = "@$xt$11cConnection"
 address = "0x00427c79"
 
 [[symbol]]
+name = "@$xt$11cMouseClick"
+address = "0x0044adb0"
+
+[[symbol]]
 name = "@$xt$11cMultiplier"
 address = "0x0044bc8c"
 
@@ -1108,6 +1112,10 @@ address = "0x0043ceb9"
 [[symbol]]
 name = "@cMiscSound@3"
 address = "0x00499eae"
+
+[[symbol]]
+name = "@cMouseClick@3"
+address = "0x00499f42"
 
 [[symbol]]
 name = "@cMultiplier@$bdtr$qv"

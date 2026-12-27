@@ -37,7 +37,7 @@ public:                                             // 0x000 is the pointer to t
     char fUnknown034;                               // 0x034
     GadgetSettings fSettings;                       // 0x035
     char fUnknown13d;                               // 0x13d
-    char fState;                                    // 0x13e
+    unsigned char fState;                           // 0x13e
     char fUnknown13f;                               // 0x13f
     char fError;                                    // 0x140
     unsigned char fFrame;                           // 0x141

@@ -5175,6 +5175,13 @@ flags = "-3 -r-"
 symbol = "fn_0044a8b0"
 
 [[function]]
+name = "cMouseClick_0044a92d"
+source = "src/gadgets/cMouseClick.cpp"
+address = "0x0044a92d"
+size = 449
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0044aaee"
 source = "src/ww_0044aaee.cpp"
 address = "0x0044aaee"
@@ -5191,6 +5198,13 @@ flags = "-3 -r-"
 symbol = "fn_0044ab7f"
 
 [[function]]
+name = "cMouseClick_0044ab97"
+source = "src/gadgets/cMouseClick.cpp"
+address = "0x0044ab97"
+size = 283
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0044acb2"
 source = "src/ww_0044acb2.cpp"
 address = "0x0044acb2"
@@ -5205,6 +5219,20 @@ address = "0x0044ad18"
 size = 7
 flags = "-3"
 symbol = "fn_0044ad18"
+
+[[function]]
+name = "cMouseClick_0044ad1f"
+source = "src/gadgets/cMouseClick.cpp"
+address = "0x0044ad1f"
+size = 39
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMouseClick_0044ad46"
+source = "src/gadgets/cMouseClick.cpp"
+address = "0x0044ad46"
+size = 106
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044ae04"
