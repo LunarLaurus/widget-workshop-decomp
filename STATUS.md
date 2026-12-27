@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1101, 78,104 bytes of at most 441,168 (17.70 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 1095, 77,634 bytes of at most 441,168 (17.60 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
