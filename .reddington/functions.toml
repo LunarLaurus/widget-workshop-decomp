@@ -4580,6 +4580,13 @@ flags = "-3 -r-"
 symbol = "fn_0044550c"
 
 [[function]]
+name = "cDisplay10_00445613"
+source = "src/gadgets/cDisplay10.cpp"
+address = "0x00445613"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00445790"
 source = "src/ww_00445790.cpp"
 address = "0x00445790"
@@ -4594,6 +4601,20 @@ address = "0x004457db"
 size = 143
 flags = "-3 -r-"
 symbol = "fn_004457db"
+
+[[function]]
+name = "cDisplay10_0044586a"
+source = "src/gadgets/cDisplay10.cpp"
+address = "0x0044586a"
+size = 612
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDisplay10_00445ace"
+source = "src/gadgets/cDisplay10.cpp"
+address = "0x00445ace"
+size = 56
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00445b06"

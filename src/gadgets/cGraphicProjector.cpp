@@ -67,7 +67,7 @@ cGraphicProjector::~cGraphicProjector()
 void cGraphicProjector::Draw(cGraphicPort* port, cRect* clip)
 {
     cRect r;
-    r = *clip & (fPos + fBounds);
+    r = *clip & Offset(fPos, fBounds);
     if (!r.IsEmpty())
     {
         switch (fSettings.fUnknown08[0])

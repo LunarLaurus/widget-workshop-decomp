@@ -57,8 +57,16 @@ inline cRect operator+(const cRect& a, const cPoint& p)
     return r;
 }
 
-// The same with the point first. The argument written first is then worked out last.
-inline cRect operator+(const cPoint& p, const cRect& a)     { return a + p; }
+// The same with the point first. The argument written first is then worked out last, and the sums are taken the other way round.
+inline cRect operator+(const cPoint& p, const cRect& a)
+{
+    cRect r(a);
+    r.Set(p.h + r.left, p.v + r.top, p.h + r.right, p.v + r.bottom);
+    return r;
+}
+
+// A third form, seen in one place: the rectangle is worked out first, the sums are taken as in a + p. guess: the name.
+inline cRect Offset(const cPoint& by, const cRect& rect)    { return rect + by; }
 
 cRect operator&(const cRect& a, const cRect& b);    // 0x00411c6f intersection
 

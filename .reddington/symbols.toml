@@ -42,6 +42,10 @@ name = "@$xt$10PowTabInit"
 address = "0x0043fca5"
 
 [[symbol]]
+name = "@$xt$10cDisplay10"
+address = "0x00445b44"
+
+[[symbol]]
 name = "@$xt$10cMiscSound"
 address = "0x0044a859"
 
@@ -918,6 +922,14 @@ name = "@cDigitalClock@sPoints"
 address = "0x004a3180"
 
 [[symbol]]
+name = "@cDisplay10@3"
+address = "0x004996c6"
+
+[[symbol]]
+name = "@cDisplay10@sPoints"
+address = "0x004a31b4"
+
+[[symbol]]
 name = "@cDivider@$bdtr$qv"
 address = "0x004465e4"
 
@@ -1436,6 +1448,10 @@ address = "0x00484883"
 [[symbol]]
 name = "__DestructorCountPtr"
 address = "0x004a4330"
+
+[[symbol]]
+name = "__ctype"
+address = "0x004a1750"
 
 [[symbol]]
 name = "__ftol"
