@@ -465,10 +465,7 @@ ww_0044212b.cpp                                          # 0x0044212b
 gadgets/cCoinToss.cpp                                    # 0x00442190
 gadgets/cComparison.cpp                                  # 0x0044281c
 gadgets/cConstant.cpp                                    # 0x00442dc4
-ww_00443994.cpp                                          # 0x00443994
-ww_00443bdd.cpp                                          # 0x00443bdd
-ww_00443c34.cpp                                          # 0x00443c34
-ww_00444112.cpp                                          # 0x00444112
+gadgets/cConversion.cpp                                  # 0x00443994
 ww_00444183.cpp                                          # 0x00444183
 ww_004441b1.cpp                                          # 0x004441b1
 gadgets/cCounter.cpp                                     # 0x00444218

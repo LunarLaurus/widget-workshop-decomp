@@ -4484,36 +4484,46 @@ size = 48
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00443994"
-source = "src/ww_00443994.cpp"
+name = "cConversion_00443994"
+source = "src/gadgets/cConversion.cpp"
 address = "0x00443994"
 size = 199
-flags = "-3 -r-"
-symbol = "fn_00443994"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00443bdd"
-source = "src/ww_00443bdd.cpp"
+name = "cConversion_00443a5b"
+source = "src/gadgets/cConversion.cpp"
+address = "0x00443a5b"
+size = 386
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cConversion_00443bdd"
+source = "src/gadgets/cConversion.cpp"
 address = "0x00443bdd"
 size = 87
-flags = "-3 -r-"
-symbol = "fn_00443bdd"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00443c34"
-source = "src/ww_00443c34.cpp"
+name = "cConversion_00443c34"
+source = "src/gadgets/cConversion.cpp"
 address = "0x00443c34"
 size = 7
-flags = "-3"
-symbol = "fn_00443c34"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00444112"
-source = "src/ww_00444112.cpp"
+name = "cConversion_00443e93"
+source = "src/gadgets/cConversion.cpp"
+address = "0x00443e93"
+size = 639
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cConversion_00444112"
+source = "src/gadgets/cConversion.cpp"
 address = "0x00444112"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_00444112"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00444183"

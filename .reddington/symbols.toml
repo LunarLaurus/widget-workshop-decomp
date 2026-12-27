@@ -102,6 +102,10 @@ name = "@$xt$11cConnection"
 address = "0x00427c79"
 
 [[symbol]]
+name = "@$xt$11cConversion"
+address = "0x004441c1"
+
+[[symbol]]
 name = "@$xt$11cIntControl"
 address = "0x0041ccb2"
 
@@ -1256,6 +1260,30 @@ address = "0x00443885"
 [[symbol]]
 name = "@cConstant@sPoints"
 address = "0x004a3124"
+
+[[symbol]]
+name = "@cConversion@$bdtr$qv"
+address = "0x00444112"
+
+[[symbol]]
+name = "@cConversion@3"
+address = "0x0049947c"
+
+[[symbol]]
+name = "@cConversion@Draw$qp12cGraphicPortp5cRect"
+address = "0x00443e93"
+
+[[symbol]]
+name = "@cConversion@HasNumber$qus"
+address = "0x00443c34"
+
+[[symbol]]
+name = "@cConversion@Update$qv"
+address = "0x00443c3b"
+
+[[symbol]]
+name = "@cConversion@sPoints"
+address = "0x004a3164"
 
 [[symbol]]
 name = "@cCounter@$bdtr$qv"
