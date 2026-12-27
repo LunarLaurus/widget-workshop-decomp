@@ -29,3 +29,14 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Measured: the 14 other `fld tbyte` constants in the code section looked at all end in `4f 00`.
 - Guess: the padding is memory left over in the compiler, so only the original compiler writes these two bytes.
 - Gate: Reddington 0.92.0 from kit. Patch: none. Every function with such a constant waits for the original compiler.
+
+## 0x0045a801: the address of another function of the same file is masked
+
+- Gate line: `DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x0045a8bc into the module's segment _TEXT`
+- Gate: Reddington 0.92.0 from kit `cloud-ww-bcc452-r`.
+- Cause (read in the gate's source): an absolute reference into the function's own code segment, outside the function,
+  is never checked, although the symbol map places the function it points at. `cTextBox::Init` stores the address of
+  the dialog function of its own file.
+- Patch: `reddington/patches/0002-same-segment-function-address.patch` (applies to v0.92.0 with `git am`).
+- With the patched gate, not the kit's, so not a score: all 12 functions of the module are SAME.
+- try_func.py says SAME-SHAPE and check.py PASS with the address right.

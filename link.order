@@ -778,12 +778,7 @@ ww_0045a057.cpp                                          # 0x0045a057
 ww_0045a628.cpp                                          # 0x0045a628
 ww_0045a753.cpp                                          # 0x0045a753
 ww_0045a781.cpp                                          # 0x0045a781
-ww_0045a801.cpp                                          # 0x0045a801
-ww_0045ab08.cpp                                          # 0x0045ab08
-ww_0045ab9b.cpp                                          # 0x0045ab9b
-ww_0045abe3.cpp                                          # 0x0045abe3
-ww_0045ae1b.cpp                                          # 0x0045ae1b
-ww_0045af0a.cpp                                          # 0x0045af0a
+gadgets/cTextBox.cpp                                     # 0x0045a7e8
 ww_0045af74.cpp                                          # 0x0045af74
 ww_0045b0fd.cpp                                          # 0x0045b0fd
 ww_0045b2d3.cpp                                          # 0x0045b2d3

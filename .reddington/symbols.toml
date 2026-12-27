@@ -326,6 +326,10 @@ name = "@$xt$8cSticker"
 address = "0x004575af"
 
 [[symbol]]
+name = "@$xt$8cTextBox"
+address = "0x0045af1d"
+
+[[symbol]]
 name = "@$xt$8cTotaler"
 address = "0x0045c673"
 
@@ -516,6 +520,10 @@ address = "0x00470a52"
 [[symbol]]
 name = "@CDC@$bdtr$qv"
 address = "0x004784d9"
+
+[[symbol]]
+name = "@CDC@SetBkMode$qi"
+address = "0x00478893"
 
 [[symbol]]
 name = "@CDialog@$bctr$qii"
@@ -1490,6 +1498,10 @@ name = "@cSwitch@3"
 address = "0x0049beea"
 
 [[symbol]]
+name = "@cTextBox@3"
+address = "0x0049c180"
+
+[[symbol]]
 name = "@cTotaler@3"
 address = "0x0049c38c"
 
@@ -1582,6 +1594,10 @@ name = "_gUnknown4a26f8"
 address = "0x004a26f8"
 
 [[symbol]]
+name = "_gUnknown4a2714"
+address = "0x004a2714"
+
+[[symbol]]
 name = "_gUnknown4a2848"
 address = "0x004a2848"
 
@@ -1592,6 +1608,14 @@ address = "0x00484308"
 [[symbol]]
 name = "_sscanf"
 address = "0x0047f514"
+
+[[symbol]]
+name = "_strcpy"
+address = "0x0047bca0"
+
+[[symbol]]
+name = "_strlen"
+address = "0x0047bcd0"
 
 [[symbol]]
 name = "_time"

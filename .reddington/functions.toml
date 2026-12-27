@@ -7001,52 +7001,91 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045a781"
 
 [[function]]
-name = "ww_0045a801"
-source = "src/ww_0045a801.cpp"
-address = "0x0045a801"
-size = 211
-flags = "-3 -r-"
-symbol = "fn_0045a801"
+name = "cTextBox_0045a7e8"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045a7e8"
+size = 25
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0045a7e8"
 
 [[function]]
-name = "ww_0045ab08"
-source = "src/ww_0045ab08.cpp"
+name = "cTextBox_0045a801"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045a801"
+size = 211
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTextBox_0045a8d4"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045a8d4"
+size = 385
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTextBox_0045aa55"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045aa55"
+size = 179
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0045aa55"
+
+[[function]]
+name = "cTextBox_0045ab08"
+source = "src/gadgets/cTextBox.cpp"
 address = "0x0045ab08"
 size = 147
-flags = "-3 -r-"
+flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045ab08"
 
 [[function]]
-name = "ww_0045ab9b"
-source = "src/ww_0045ab9b.cpp"
+name = "cTextBox_0045ab9b"
+source = "src/gadgets/cTextBox.cpp"
 address = "0x0045ab9b"
 size = 72
-flags = "-3 -r-"
-symbol = "fn_0045ab9b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045abe3"
-source = "src/ww_0045abe3.cpp"
+name = "cTextBox_0045abe3"
+source = "src/gadgets/cTextBox.cpp"
 address = "0x0045abe3"
 size = 242
-flags = "-3 -r-"
-symbol = "fn_0045abe3"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045ae1b"
-source = "src/ww_0045ae1b.cpp"
+name = "cTextBox_0045acd5"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045acd5"
+size = 326
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTextBox_0045ae1b"
+source = "src/gadgets/cTextBox.cpp"
 address = "0x0045ae1b"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_0045ae1b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045af0a"
-source = "src/ww_0045af0a.cpp"
+name = "cTextBox_0045ae81"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045ae81"
+size = 84
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTextBox_0045aed5"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045aed5"
+size = 53
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTextBox_0045af0a"
+source = "src/gadgets/cTextBox.cpp"
 address = "0x0045af0a"
 size = 19
-flags = "-3"
-symbol = "fn_0045af0a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0045af74"

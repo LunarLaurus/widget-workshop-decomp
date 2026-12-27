@@ -32,7 +32,7 @@ public:                                             // 0x000 is the pointer to t
     short fNameId;                                  // 0x028
     char fSent;                                     // 0x02a
     long fUnknown02b;                               // 0x02b
-    long fUnknown02f;                               // 0x02f
+    void (*fDialog)(void* dialog);                  // 0x02f guess: opens the settings of the gadget
     char fUnknown033;                               // 0x033
     char fUnknown034;                               // 0x034
     GadgetSettings fSettings;                       // 0x035
@@ -67,7 +67,7 @@ public:                                             // 0x000 is the pointer to t
     virtual char HasText(unsigned short output);                         // 13 0x0041db47
     virtual char* Text(unsigned short output);                           // 14 0x0041db4e
     virtual long FileSize();                        // 15 0x0041d4ab
-    virtual void Unknown16(void* p);                // 16 0x0041d396
+    virtual long Unknown16(void* p);                // 16 0x0041d396 returns the size of what it wrote
     virtual void Update();                          // 17 0x0041db18
     virtual void Unknown18(void* p);                // 18 0x0041ea4d
     virtual void Unknown19(void* p);                // 19 0x0041ea2e

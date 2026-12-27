@@ -63,5 +63,6 @@ public:
 extern char gUnknown4a2714;                         // guess: the fonts of the program, at 0x004a2714
 extern CFont* fn_0041794d(char* fonts);
 extern CFont* fn_00417969(char* fonts);
+extern CFont* fn_00417931(char* fonts);
 
 #endif
