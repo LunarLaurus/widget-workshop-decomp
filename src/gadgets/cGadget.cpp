@@ -2,6 +2,8 @@
 // guess: every name that is not a class with a type record.
 #include "cGadget.h"
 #include "cGadgetPort.h"
+#include "cGadgetFile.h"
+#include <string.h>
 
 class cUnknown4a2848;                               // guess: the open worksheet; the class is not identified
 extern cUnknown4a2848* gUnknown4a2848;              // 0x004a2848
@@ -23,6 +25,32 @@ void cGadget::Reset()
         Redraw();
     }
     fUnknown196 = 0;
+}
+
+// 0x0041d166 OPEN flags=-3 -r- -O1 -Ov size=343
+// OPEN: the direct call to the conversion operator below has no fixup, so it is right only when every function between the
+// two stands in this file (reddington/GAPS.md). Gate line: DIFFERENT byte 274 (address 0x0041d278) differs
+cGadget::cGadget(GadgetFile* file)
+{
+    Init();
+    const GadgetFile* data = file;
+    fPos = cPoint(data->fPos);
+    fId = data->fId;
+    fSettings = data->fSettings;
+    fUnknown00c = data->fUnknown00c;
+    Reset();
+}
+
+// 0x0041d396 OPEN flags=-3 -r- -O1 -Ov size=277
+// OPEN: the same, for the call to SavedId. Gate line: DIFFERENT byte 21 (address 0x0041d3ab) differs
+long cGadget::Unknown16(void* p)
+{
+    GadgetFile* file = (GadgetFile*)p;
+    file->fId = SavedId(this);
+    file->fPos = fPos;
+    file->fSettings = FileSettings(fSettings);
+    file->fUnknown00c = fUnknown00c;
+    return 0x150;
 }
 
 // 0x0041d4ab MATCH flags=-3 -r- -O1 -Ov size=10
@@ -238,4 +266,38 @@ char cGadget::Nearest(const cPoint& at, short* index, short* id)
     if (best != -1)
         *id = fPorts[best].Number();
     return found;
+}
+
+// 0x0041ef27 MATCH flags=-3 -r- -O1 -Ov size=13
+long SavedId(const cGadget* gadget)
+{
+    return (long)gadget | 0xff000000;
+}
+
+// 0x0041ef34 OPEN flags=-3 -r- -O1 -Ov size=283
+// OPEN: a gap in the gate, not in the source (reddington/GAPS.md). Gate line: DIFFERENT data table referenced at
+// 0x0041ef7e: its extent in the object is 264 bytes, which exceeds the cap of 256 bytes
+FileSettings::operator GadgetSettings() const
+{
+    static GadgetSettings settings;
+    settings.fUnknown00 = fUnknown00;
+    int i;
+    for (i = 0; i < 4; i++)
+        settings.fUnknown04[i] = fUnknown04[i];
+    for (i = 0; i < 4; i++)
+        settings.fUnknown08[i] = fUnknown08[i];
+    memcpy(settings.fTexts, fTexts, sizeof settings.fTexts);
+    return settings;
+}
+
+// 0x0041f04f MATCH flags=-3 -r- -O1 -Ov size=314
+FileSettings::FileSettings(const GadgetSettings& settings)
+{
+    int i;
+    fUnknown00 = settings.fUnknown00;
+    for (i = 0; i < 4; i++)
+        fUnknown04[i] = settings.fUnknown04[i];
+    for (i = 0; i < 4; i++)
+        fUnknown08[i] = settings.fUnknown08[i];
+    memcpy(fTexts, settings.fTexts, sizeof fTexts);
 }

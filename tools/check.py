@@ -482,6 +482,11 @@ def mangled_start(name):
     return '@' + '@'.join(p) + ('$' if not p[-1].startswith('operator') else '')
 
 
+def operator_prefix(what):
+    """'+=' -> '$b' (an operator with a sign, also new and delete), 'GadgetSettings' -> '$o' (a conversion to that type)"""
+    return '$o' if re.match(r'[A-Za-z_]', what) and not what.startswith(('new', 'delete')) else '$b'
+
+
 def behind(src, off, size, n, at):
     """What the compiled symbol has after its first `size` bytes: '' when that may be there, else what is wrong.
 
@@ -508,7 +513,7 @@ def pair(text, heads, funcs):
             if m:
                 n = re.sub(r'\s+', '', m.group(1)); s = mangled_start(n)
                 if 'operator' in n:
-                    s = s.split('operator')[0] + '$b'
+                    s = s.split('operator')[0] + operator_prefix(n.split('operator')[1])
                 hit = next((f for f in free if f[0].startswith(s) or f[0] == '_' + n or f[0] == n), None)
         if hit:
             free.remove(hit); out[at] = (hit[0], hit[1], hit[2] - hit[1])

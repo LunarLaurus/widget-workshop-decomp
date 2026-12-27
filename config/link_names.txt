@@ -22,7 +22,7 @@
 0x0041d166 @cGadget@$bctr$qp10GadgetFile
 0x0041d2bd @cGadget@$bdtr$qv
 0x0041d396 @cGadget@Unknown16$qpv
-0x0041d4b5 @cGadget@Unknown02$qv
+0x0041d4b5 @cGadget@Unknown02$qp5cRectp12cGraphicPort
 0x0041db6c @cGadget@LoadConnections$qs
 0x0041e359 @cGadget@Redraw$qv
 0x0041e56e @cGadget@Input$qi
@@ -125,3 +125,4 @@
   0x00411d3e @cRect@$brand$qrx5cRect
   0x0043d020 @cGadgetPort@Where$qv
   0x0043d014 @cGadgetPort@Number$qv
+0x0041ef34 @FileSettings@$o14GadgetSettings$xqv

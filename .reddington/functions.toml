@@ -1765,12 +1765,18 @@ flags = "-3 -r-"
 symbol = "fn_0041ed83"
 
 [[function]]
-name = "ww_0041ef27"
-source = "src/ww_0041ef27.cpp"
+name = "cGadget_0041ef27"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041ef27"
 size = 13
-flags = "-3"
-symbol = "fn_0041ef27"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cGadget_0041f04f"
+source = "src/gadgets/cGadget.cpp"
+address = "0x0041f04f"
+size = 314
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0041f189"

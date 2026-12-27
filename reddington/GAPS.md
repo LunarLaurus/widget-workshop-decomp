@@ -83,3 +83,20 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
   `push ds` and `pop es`, uses `lods`, `rep movs` and `rep stos`, and pads a branch with `nop`.
 - Cause: the kit holds no `ML.EXE` for the `masm-5.nt` profile.
 - Patch: none. The function stays open until an assembler is supplied.
+
+## 0x0041ef34: a zero-filled static of 264 bytes exceeds the data table cap
+
+- Gate line: `cGadget_0041ef34 0x0041ef34 283 DIFFERENT data table referenced at 0x0041ef7e: its extent in the object is 264 bytes, which exceeds the cap of 256 bytes`
+- Gate: Reddington 0.92.0 from kit.
+- Cause (measured): the function copies a record into its own static object of 264 bytes and returns it.
+- Patch: `reddington/patches/0001-zero-tail-cap.patch`. A patched build of the gate, not the kit's, says SAME for this source.
+
+## 0x0041d166 and 0x0041d396: a direct call to a later function of a module that is not complete
+
+- Gate lines: `cGadget_0041d166 0x0041d166 343 DIFFERENT byte 274 (address 0x0041d278) differs`,
+  `cGadget_0041d396 0x0041d396 277 DIFFERENT byte 21 (address 0x0041d3ab) differs`
+- Gate: Reddington 0.92.0 from kit.
+- Cause (measured): the compiler writes a call to a function of the same file without a fixup, so the displacement is that of
+  the object's own layout. The gate compares those four bytes as they are. They are right only when every function between
+  caller and callee is in the file.
+- Patch: none yet.

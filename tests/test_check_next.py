@@ -40,6 +40,13 @@ class Paths(unittest.TestCase):
         self.assertLessEqual(len("..\\..\\build\\obj\\tabcdefgh\\o.obj"), bcc.LONGEST_OUT)
 
 
+class OperatorNames(unittest.TestCase):
+    def test_a_conversion_operator_has_its_own_mangled_start(self):
+        self.assertEqual(check.operator_prefix("Settings"), "$o")
+        for sign in ("=", "+=", "[]", "==", "new", "delete"):
+            self.assertEqual(check.operator_prefix(sign), "$b", sign)
+
+
 class Rules(unittest.TestCase):
     def refused(self, text, word):
         self.assertTrue(any(word in what for _, what in check.lint_text(text)), text)

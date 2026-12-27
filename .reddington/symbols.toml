@@ -1150,6 +1150,10 @@ name = "@cAreaVolume@sPoints"
 address = "0x004a3100"
 
 [[symbol]]
+name = "@cBigLong@$bctr$qv"
+address = "0x0041f189"
+
+[[symbol]]
 name = "@cBoolControl@$bctr$qpvs"
 address = "0x00417ca0"
 
@@ -1654,7 +1658,7 @@ name = "@cGadget@TimeOver$qul"
 address = "0x0041e762"
 
 [[symbol]]
-name = "@cGadget@Unknown02$qv"
+name = "@cGadget@Unknown02$qp5cRectp12cGraphicPort"
 address = "0x0041d4b5"
 
 [[symbol]]
@@ -1686,8 +1690,16 @@ name = "@cGadget@Update$qv"
 address = "0x0041db18"
 
 [[symbol]]
+name = "@cGadgetPort@Number$qv"
+address = "0x0043d014"
+
+[[symbol]]
 name = "@cGadgetPort@Source$qv"
 address = "0x0043d0a9"
+
+[[symbol]]
+name = "@cGadgetPort@Where$qv"
+address = "0x0043d020"
 
 [[symbol]]
 name = "@cGate@$bctr$q6cPoint"
