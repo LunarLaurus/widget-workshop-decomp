@@ -5447,44 +5447,74 @@ flags = "-3"
 symbol = "fn_0044b2d5"
 
 [[function]]
-name = "ww_0044b534"
-source = "src/ww_0044b534.cpp"
+name = "cMultiplexer_0044b534"
+source = "src/gadgets/cMultiplexer.cpp"
 address = "0x0044b534"
 size = 220
-flags = "-3 -r-"
-symbol = "fn_0044b534"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b77d"
-source = "src/ww_0044b77d.cpp"
+name = "cMultiplexer_0044b610"
+source = "src/gadgets/cMultiplexer.cpp"
+address = "0x0044b610"
+size = 365
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMultiplexer_0044b77d"
+source = "src/gadgets/cMultiplexer.cpp"
 address = "0x0044b77d"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_0044b77d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b9a5"
-source = "src/ww_0044b9a5.cpp"
+name = "cMultiplexer_0044b7b8"
+source = "src/gadgets/cMultiplexer.cpp"
+address = "0x0044b7b8"
+size = 326
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMultiplexer_0044b8fe"
+source = "src/gadgets/cMultiplexer.cpp"
+address = "0x0044b8fe"
+size = 113
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMultiplexer_0044b96f"
+source = "src/gadgets/cMultiplexer.cpp"
+address = "0x0044b96f"
+size = 54
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMultiplexer_0044b9a5"
+source = "src/gadgets/cMultiplexer.cpp"
 address = "0x0044b9a5"
 size = 14
-flags = "-3 -r-"
-symbol = "fn_0044b9a5"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b9b3"
-source = "src/ww_0044b9b3.cpp"
+name = "cMultiplexer_0044b9b3"
+source = "src/gadgets/cMultiplexer.cpp"
 address = "0x0044b9b3"
 size = 14
-flags = "-3 -r-"
-symbol = "fn_0044b9b3"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b9c1"
-source = "src/ww_0044b9c1.cpp"
+name = "cMultiplexer_0044b9c1"
+source = "src/gadgets/cMultiplexer.cpp"
 address = "0x0044b9c1"
 size = 14
-flags = "-3 -r-"
-symbol = "fn_0044b9c1"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMultiplexer_0044b9cf"
+source = "src/gadgets/cMultiplexer.cpp"
+address = "0x0044b9cf"
+size = 472
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044bc00"

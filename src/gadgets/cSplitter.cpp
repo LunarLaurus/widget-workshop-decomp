@@ -2,7 +2,7 @@
 #include "cSplitter.h"
 #include "cGadgetPort.h"
 
-extern void fn_0041e79c(cGadget* gadget, int n);    // loads the value of an input
+extern char fn_0041e79c(cGadget* gadget, int n);    // loads the value of an input
 extern char fn_0043b7ab(cGadget* source);           // whether what a gadget gives is a state
 extern char fn_0043c1e8(cGadget* source);           // whether it is a number
 extern char fn_0043ae7c(cGadget* source);           // whether it is a text

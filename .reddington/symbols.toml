@@ -126,6 +126,10 @@ name = "@$xt$12cBoolControl"
 address = "0x0041cb5e"
 
 [[symbol]]
+name = "@$xt$12cMultiplexer"
+address = "0x0044bba7"
+
+[[symbol]]
 name = "@$xt$12cPtrListNode"
 address = "0x0043ca9a"
 
@@ -1224,6 +1228,10 @@ address = "0x00499eae"
 [[symbol]]
 name = "@cMouseClick@3"
 address = "0x00499f42"
+
+[[symbol]]
+name = "@cMultiplexer@3"
+address = "0x0049a072"
 
 [[symbol]]
 name = "@cMultiplier@$bdtr$qv"

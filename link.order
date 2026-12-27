@@ -608,11 +608,7 @@ ww_0044ae04.cpp                                          # 0x0044ae04
 ww_0044b26a.cpp                                          # 0x0044b26a
 ww_0044b26f.cpp                                          # 0x0044b26f
 ww_0044b2d5.cpp                                          # 0x0044b2d5
-ww_0044b534.cpp                                          # 0x0044b534
-ww_0044b77d.cpp                                          # 0x0044b77d
-ww_0044b9a5.cpp                                          # 0x0044b9a5
-ww_0044b9b3.cpp                                          # 0x0044b9b3
-ww_0044b9c1.cpp                                          # 0x0044b9c1
+gadgets/cMultiplexer.cpp                                 # 0x0044b534
 gadgets/cMultiplier.cpp                                  # 0x0044bc00
 ww_0044bc00.cpp                                          # 0x0044bc00
 ww_0044bc49.cpp                                          # 0x0044bc49
