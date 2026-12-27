@@ -114,6 +114,10 @@ name = "@$xt$16CWUnpackedSprite"
 address = "0x004376e2"
 
 [[symbol]]
+name = "@$xt$16cDynamitePlunger"
+address = "0x004475c8"
+
+[[symbol]]
 name = "@$xt$17CArchiveException"
 address = "0x0046103c"
 
@@ -852,6 +856,10 @@ address = "0x004465e4"
 [[symbol]]
 name = "@cDivider@3"
 address = "0x00499808"
+
+[[symbol]]
+name = "@cDynamitePlunger@3"
+address = "0x00499966"
 
 [[symbol]]
 name = "@cFrameSet@$bctr$qs"

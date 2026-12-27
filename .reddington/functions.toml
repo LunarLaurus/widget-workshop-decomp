@@ -4655,12 +4655,40 @@ flags = "-3 -r-"
 symbol = "fn_00447174"
 
 [[function]]
+name = "cDynamitePlunger_0044722a"
+source = "src/gadgets/cDynamitePlunger.cpp"
+address = "0x0044722a"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_004473a7"
 source = "src/ww_004473a7.cpp"
 address = "0x004473a7"
 size = 75
 flags = "-3 -r-"
 symbol = "fn_004473a7"
+
+[[function]]
+name = "cDynamitePlunger_004473f2"
+source = "src/gadgets/cDynamitePlunger.cpp"
+address = "0x004473f2"
+size = 283
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDynamitePlunger_0044750d"
+source = "src/gadgets/cDynamitePlunger.cpp"
+address = "0x0044750d"
+size = 67
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDynamitePlunger_00447550"
+source = "src/gadgets/cDynamitePlunger.cpp"
+address = "0x00447550"
+size = 113
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_004475c1"
