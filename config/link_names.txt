@@ -84,3 +84,8 @@
 0x0045401c @cSplitter@HasText$qv
 0x0045402a @cSplitter@Update$qv
 0x00454234 @cSplitter@$bdtr$qv
+0x00411f9a @cRectSet@Load$qs
+0x00499adc @cGraphicProjector@sCount
+0x00493dde _gUnknown493dde
+0x00412032 @cRectSet@$bsubs$qi
+0x0041206d @cRectSet@Unload$qv

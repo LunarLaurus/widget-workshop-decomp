@@ -57,6 +57,9 @@ inline cRect operator+(const cRect& a, const cPoint& p)
     return r;
 }
 
+// The same with the point first. The argument written first is then worked out last.
+inline cRect operator+(const cPoint& p, const cRect& a)     { return a + p; }
+
 cRect operator&(const cRect& a, const cRect& b);    // 0x00411c6f intersection
 
 #endif

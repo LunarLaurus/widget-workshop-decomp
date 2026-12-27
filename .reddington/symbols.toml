@@ -138,6 +138,10 @@ name = "@$xt$17CArchiveException"
 address = "0x0046103c"
 
 [[symbol]]
+name = "@$xt$17cGraphicProjector"
+address = "0x004487e5"
+
+[[symbol]]
 name = "@$xt$20cOffscreenUpdateList"
 address = "0x00428095"
 
@@ -1050,6 +1054,14 @@ name = "@cGate@State$qv"
 address = "0x00447d59"
 
 [[symbol]]
+name = "@cGraphicProjector@3"
+address = "0x00499b68"
+
+[[symbol]]
+name = "@cGraphicProjector@sPlaces"
+address = "0x004a31f8"
+
+[[symbol]]
 name = "@cKnot@$bctr$qp5Pointp3Win"
 address = "0x0043cb40"
 
@@ -1172,6 +1184,18 @@ address = "0x00411f4c"
 [[symbol]]
 name = "@cRectSet@$bdtr$qv"
 address = "0x00412043"
+
+[[symbol]]
+name = "@cRectSet@$bsubs$qi"
+address = "0x00412032"
+
+[[symbol]]
+name = "@cRectSet@Load$qs"
+address = "0x00411f9a"
+
+[[symbol]]
+name = "@cRectSet@Unload$qv"
+address = "0x0041206d"
 
 [[symbol]]
 name = "@cSplitter2@$bdtr$qv"
@@ -1364,6 +1388,14 @@ address = "0x00480ec4"
 [[symbol]]
 name = "__pure_error_"
 address = "0x00482cb8"
+
+[[symbol]]
+name = "_floor"
+address = "0x00480e90"
+
+[[symbol]]
+name = "_gUnknown493dde"
+address = "0x00493dde"
 
 [[symbol]]
 name = "_gUnknown4a2848"

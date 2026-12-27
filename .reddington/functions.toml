@@ -4779,12 +4779,47 @@ flags = "-3 -r-"
 symbol = "fn_00447dcc"
 
 [[function]]
+name = "cGraphicProjector_00447ea2"
+source = "src/gadgets/cGraphicProjector.cpp"
+address = "0x00447ea2"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0044801f"
 source = "src/ww_0044801f.cpp"
 address = "0x0044801f"
 size = 75
 flags = "-3 -r-"
 symbol = "fn_0044801f"
+
+[[function]]
+name = "cGraphicProjector_0044806a"
+source = "src/gadgets/cGraphicProjector.cpp"
+address = "0x0044806a"
+size = 184
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cGraphicProjector_00448122"
+source = "src/gadgets/cGraphicProjector.cpp"
+address = "0x00448122"
+size = 1392
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cGraphicProjector_00448692"
+source = "src/gadgets/cGraphicProjector.cpp"
+address = "0x00448692"
+size = 150
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cGraphicProjector_00448728"
+source = "src/gadgets/cGraphicProjector.cpp"
+address = "0x00448728"
+size = 127
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_004487a7"
