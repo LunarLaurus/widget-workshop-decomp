@@ -123,3 +123,5 @@
   0x00484fa3 GetTextExtentPoint32A
   0x004372d8 @cGraphicPort@Bounds$qv
   0x00411d3e @cRect@$brand$qrx5cRect
+  0x0043d020 @cGadgetPort@Where$qv
+  0x0043d014 @cGadgetPort@Number$qv

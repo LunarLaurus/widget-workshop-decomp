@@ -3,6 +3,8 @@
 #ifndef CGADGETPORT_H
 #define CGADGETPORT_H
 
+#include "cPoint.h"
+
 class cGadget;
 
 class cGadgetPort
@@ -10,6 +12,8 @@ class cGadgetPort
 public:
     char fUnknown0[10];                             // 0x0
 
+    cPoint& Where();                                // 0x0043d020 guess: the name
+    short Number();                                 // 0x0043d014 guess: the name
     cGadget* Source();                              // 0x0043d0a9 the gadget at the other end, or 0
     char IsConnected();                             // 0x0043d0b3
 };

@@ -6,6 +6,7 @@
 class cUnknown4a2848;                               // guess: the open worksheet; the class is not identified
 extern cUnknown4a2848* gUnknown4a2848;              // 0x004a2848
 unsigned long Ticks(cUnknown4a2848* p);             // 0x00424a89
+void fn_004236ed(cUnknown4a2848* p, const cRect& r);    // adds a rectangle to what has to be drawn again
 
 // 0x0041cef4 MATCH flags=-3 -r- -O1 -Ov size=118
 void cGadget::Reset()
@@ -86,6 +87,25 @@ long cGadget::Id()
 // 0x0041db67 MATCH flags=-3 -r- -O1 -Ov size=5
 void cGadget::Unknown05(cPoint at)
 {
+}
+
+// 0x0041e359 MATCH flags=-3 -r- -O1 -Ov size=156
+void cGadget::Redraw()
+{
+    fTime = Ticks(gUnknown4a2848);
+    fn_004236ed(gUnknown4a2848, Offset(fPos, fBounds));
+}
+
+// 0x0041e3f5 MATCH flags=-3 -r- -O1 -Ov size=200
+void cGadget::DrawAt(cGraphicPort* port, cPoint at, char wires)
+{
+    cPoint was = fPos;
+    fPos = at;
+    cRect r = fBounds + fPos;
+    Draw(port, &r);
+    if (wires)
+        Unknown02(&r, port);
+    fPos = was;
 }
 
 // 0x0041e4bd MATCH flags=-3 -r- -O1 -Ov size=11
@@ -180,4 +200,42 @@ char cGadget::TimeOver(unsigned long ticks)
         return 1;
     }
     return 0;
+}
+
+inline long SquareOfLength(const cPoint& d)          { return d.h * d.h + d.v * d.v; }
+
+// 0x0041ebd7 MATCH flags=-3 -r- -O1 -Ov size=417
+// Finds the port nearest to a place: its index and its number. guess: the names.
+char cGadget::Nearest(const cPoint& at, short* index, short* id)
+{
+    short best;
+    unsigned short i;
+    long distance;
+    long other;
+    cPoint p;
+    char found = 0;
+    best = -1;
+    p = at - fPos;
+    for (i = 0; i < fPortCount; i++)
+    {
+        if (!found)
+        {
+            best = i;
+            distance = SquareOfLength(p - fPorts[i].Where());
+            found = 1;
+        }
+        else
+        {
+            other = SquareOfLength(p - fPorts[i].Where());
+            if (other < distance)
+            {
+                best = i;
+                distance = other;
+            }
+        }
+    }
+    *index = best;
+    if (best != -1)
+        *id = fPorts[best].Number();
+    return found;
 }

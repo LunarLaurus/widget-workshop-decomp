@@ -53,7 +53,7 @@ public:                                             // 0x000 is the pointer to t
 
     virtual ~cGadget();                             //  0 0x0041d2bd
     virtual void Draw(cGraphicPort* port, cRect* clip) = 0;     //  1 pure
-    virtual void Unknown02();                       //  2 0x0041d4b5 the arguments are not known yet
+    virtual void Unknown02(cRect* clip, cGraphicPort* port);    //  2 0x0041d4b5
     virtual void Redraw();                          //  3 0x0041e359
     virtual void DrawError(cRect* clip, cGraphicPort* port);    //  4 0x0041ed9d
     virtual void Unknown05(cPoint at);                                  //  5 0x0041db67
@@ -74,6 +74,8 @@ public:                                             // 0x000 is the pointer to t
     virtual void Unknown20(int unknown);            // 20 0x0041eb73
 
     void Init();                                    // 0x0041cf8a
+    void DrawAt(cGraphicPort* port, cPoint at, char wires);     // 0x0041e3f5 guess: the names
+    char Nearest(const cPoint& at, short* index, short* id);    // 0x0041ebd7
     long Id();                                      // 0x0041db5c
     cRect* Bounds();                                // 0x0041e4bd
     void ReadInputs();                              // 0x0041e4c8

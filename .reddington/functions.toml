@@ -1607,6 +1607,20 @@ flags = "-3 -r-"
 symbol = "fn_0041e21c"
 
 [[function]]
+name = "cGadget_0041e359"
+source = "src/gadgets/cGadget.cpp"
+address = "0x0041e359"
+size = 156
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cGadget_0041e3f5"
+source = "src/gadgets/cGadget.cpp"
+address = "0x0041e3f5"
+size = 200
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "cGadget_0041e4bd"
 source = "src/gadgets/cGadget.cpp"
 address = "0x0041e4bd"
@@ -1726,6 +1740,13 @@ address = "0x0041eb73"
 size = 5
 flags = "-3"
 symbol = "fn_0041eb73"
+
+[[function]]
+name = "cGadget_0041ebd7"
+source = "src/gadgets/cGadget.cpp"
+address = "0x0041ebd7"
+size = 417
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0041ed78"
