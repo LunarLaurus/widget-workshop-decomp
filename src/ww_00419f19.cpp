@@ -3,10 +3,10 @@
 // the event, 0x004115f6 appends a node to a list; posts a new event to an owner's list and starts it
 
 struct EventBase { virtual ~EventBase(); };
-struct Event : EventBase {
+struct cBoolControl : EventBase {
     char pad[0x0e - 4];
-    Event(int a, short b);  // 0x00417ca0 GUESS
-    virtual ~Event();
+    cBoolControl(int a, short b);  // 0x00417ca0 GUESS
+    virtual ~cBoolControl();
     virtual void s1();
     virtual void s2();
     virtual void s3();
@@ -18,7 +18,7 @@ struct Event : EventBase {
 };
 struct Slot {
     char d[12];          // GUESS
-    Slot(Event* event);  // 0x00411888 GUESS
+    Slot(cBoolControl* event);  // 0x00411888 GUESS
     ~Slot();             // GUESS
 };
 struct ListHead {
@@ -37,8 +37,8 @@ struct Owner {  // GUESS: field names and the unknown bytes
 void fn_00419f19(Owner* self, int a, unsigned short b)
 {
     Slot* n;
-    Event* e;
-    e = new Event(a, b);
+    cBoolControl* e;
+    e = new cBoolControl(a, b);
     n = new Slot(e);
     fn_004115f6(&self->list, n);
     e->start();

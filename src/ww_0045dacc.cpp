@@ -7,9 +7,9 @@ struct Base {  // GUESS
     char d[0x88 - 4];
     virtual ~Base();  // 0x0046ca1d
 };
-struct Element {  // GUESS: a class with a virtual function before its virtual destructor
+struct CDocTemplate {  // GUESS: a class with a virtual function before its virtual destructor
     virtual void first();
-    virtual ~Element();
+    virtual ~CDocTemplate();
 };
 struct Fragment {  // GUESS: a class with several virtual functions before its virtual destructor
     virtual void s0();
@@ -22,7 +22,7 @@ struct List {  // GUESS
     char d[0x0c];
     ~List();  // 0x0046b412
 };
-extern Element* fn_0046b64f(List*);
+extern CDocTemplate* fn_0046b64f(List*);
 extern void fn_00482850(void* block);  // the library operator delete
 extern "C" void* __stdcall GlobalFree(void* block);
 extern "C" unsigned short __stdcall GlobalDeleteAtom(unsigned short atom);

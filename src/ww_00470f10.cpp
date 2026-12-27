@@ -22,12 +22,12 @@ struct Handle {  // GUESS: the base class that holds a handle
     virtual void s15(int v);
     int f4;
 };
-struct Dc : Handle {  // GUESS: a device-context wrapper
+struct CWindowDC : Handle {  // GUESS: a device-context wrapper
     int hdc;
     int fc;
     int f10;
-    Dc(Wnd* w);
-    ~Dc();
+    CWindowDC(Wnd* w);
+    ~CWindowDC();
     void toDevice(Pt* p, int n) { fn_00484f73(hdc, p, n); }
 };
 struct Obj {  // GUESS
@@ -49,7 +49,7 @@ void Obj::fn_00470f10(int v, Raw a, Raw* b, Raw* c)  // GUESS
     f34 = v;
     f38 = Pt(a);
     {
-        Dc dc(0);
+        CWindowDC dc(0);
         (&dc)->s15(f34);
         f40 = f38;
         dc.toDevice(&f40, 1);

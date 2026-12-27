@@ -1,22 +1,22 @@
 // 0x004361cc MATCH flags=-3 -r- size=276
 // refs: removes a node from a doubly linked list (and deletes it when the list owns its nodes)
 
-struct Chain {  // GUESS: a class with a virtual destructor
-    virtual ~Chain();
-    Chain* prev;  // +4
-    Chain* next;  // +8
+struct FElement {  // GUESS: a class with a virtual destructor
+    virtual ~FElement();
+    FElement* prev;  // +4
+    FElement* next;  // +8
 };
 struct Roster {  // GUESS
     int f0;
-    Chain* head;   // +4
-    Chain* tail;   // +8
-    Chain* last;   // +c
+    FElement* head;   // +4
+    FElement* tail;   // +8
+    FElement* last;   // +c
     int owns;      // +10
 };
 
-void fn_004361cc(Roster* self, Chain* node)
+void fn_004361cc(Roster* self, FElement* node)
 {
-    Chain* t;
+    FElement* t;
     t = self->head;
     while (t != 0) {
         if (t == node) {

@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1098, 77,966 bytes of at most 441,168 (17.67 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 1101, 78,104 bytes of at most 441,168 (17.70 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,9 +12,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 1,098, 77,966 bytes (17.67 percent) | 1,077, 71,850 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 842, 65,810 bytes (22.08 percent) | 831, 61,934 bytes | contributor-claimed |
-| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 213, 10,308 bytes (20.38 percent) | 210, 8,209 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 1,101, 78,104 bytes (17.70 percent) | 1,080, 71,988 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 845, 65,948 bytes (22.13 percent) | 834, 62,072 bytes | contributor-claimed |
+| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 216, 10,446 bytes (20.66 percent) | 213, 8,347 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -329,3 +329,7 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
 - 2026-12-22: the earlier "matched" figures are not quoted. They counted byte stubs and bodies of 5 to 8 bytes at addresses inside
   larger functions, and they were checked with a different compiler.
 - 2026-12-22: outside help comes as pull requests only.
+- Gate only, not yet run through `try_func.py` or `check.py` (no Wine on this host): 3 static-object start-up functions from
+  `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
+  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. 0x00437631 is still
+  `DIFFERENT` (see `reddington/GAPS.md`). The kit's gate over all 1,152 listed functions: `1136 SAME, 16 DIFFERENT`.

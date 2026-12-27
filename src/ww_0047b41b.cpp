@@ -2,14 +2,11 @@
 // refs: 0x0046bc97 fetches the next entry of a list (four outputs), 0x0046b99a closes the list; clears the slot of every entry the
 // list gives back and deletes the entry object
 
-struct Entry {  // GUESS: a class with a virtual function before its virtual destructor
-    virtual void first();
-    virtual ~Entry();
-};
+#include "mfcrecords.h"
 struct List {
     char d[4];  // GUESS
 };
-extern void fn_0046bc97(List* list, int* more, int* b, Entry** entry);
+extern void fn_0046bc97(List* list, int* more, int* b, CObject** entry);
 extern void fn_0046b99a(List* list);
 #pragma pack(1)
 struct Owner {  // GUESS: field names and the unknown bytes
@@ -27,7 +24,7 @@ void fn_0047b41b(Owner* p)
 {
     int more = p->f28 == 0 ? 0 : -1;
     int b;
-    Entry* entry;
+    CObject* entry;
     char* slot;
     if (more) {
         do {

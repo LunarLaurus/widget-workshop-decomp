@@ -10,15 +10,15 @@ struct Channel {  // GUESS
     char pad[0x10];
     void* handle;
 };
-struct Source {  // GUESS: a class with a virtual function before its virtual destructor
+struct CPrintDialog {  // GUESS: a class with a virtual function before its virtual destructor
     virtual void first();
-    virtual ~Source();
+    virtual ~CPrintDialog();
     char pad[0x44 - 4];
     Channel* channel;
 };
 extern "C" int __stdcall DeleteDC(void* handle);
 struct Reader {  // GUESS
-    Source* source;
+    CPrintDialog* source;
     char pad[0x14 - 4];
     Helper helper;
     ~Reader();

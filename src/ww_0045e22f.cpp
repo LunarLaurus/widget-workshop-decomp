@@ -28,11 +28,11 @@ struct ListObj {  // GUESS
     int f0;
     Items* head;
 };
-struct Chooser : Picker {  // GUESS: a picker over a list, with an inline constructor and destructor
+struct CNewTypeDlg : Picker {  // GUESS: a picker over a list, with an inline constructor and destructor
     ListObj* items;
     Entry* chosen;
-    Chooser(ListObj* list) : Picker(0x7801, 0) { items = list; chosen = 0; }
-    ~Chooser() {}
+    CNewTypeDlg(ListObj* list) : Picker(0x7801, 0) { items = list; chosen = 0; }
+    ~CNewTypeDlg() {}
 };
 extern void __stdcall fn_0045f9c2(int a, int b, int c);
 struct Dialog {  // GUESS: field names and the unknown bytes
@@ -52,7 +52,7 @@ void fn_0045e22f(Dialog* self)
     }
     entry = self->list.head->first;
     if (self->count > 1) {
-        Chooser chooser(&self->list);
+        CNewTypeDlg chooser(&self->list);
         int result = (&chooser)->run();
         if (result == 1)
             entry = chooser.chosen;

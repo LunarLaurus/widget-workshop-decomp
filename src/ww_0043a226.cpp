@@ -14,9 +14,9 @@ struct HandleMid : HandleBase {
     int attach(int handle);  // 0x00479b64 GUESS
     ~HandleMid() { close(); }
 };
-struct Gdi : HandleMid {  // GUESS: the local handle object the constructor uses
+struct CBitmap : HandleMid {  // GUESS: the local handle object the constructor uses
     virtual void gdi();
-    ~Gdi() {}
+    ~CBitmap() {}
     operator int()
     {
         if (this == 0)
@@ -46,7 +46,7 @@ struct Pattern : BrushBase {  // GUESS
 
 Pattern::Pattern(unsigned colour, int w, int h)
 {
-    Gdi bitmap;
+    CBitmap bitmap;
     int size = w * h;
     Colour c;
     c.b = (unsigned char)colour;

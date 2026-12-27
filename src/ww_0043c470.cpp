@@ -10,16 +10,16 @@ struct Point {  // GUESS: a Mac-style Point
     Point() { h = 0; v = 0; }
     Point(const Point& o) { *this = o; }
 };
-struct PolyItem;  // GUESS
+struct cKnot;  // GUESS
 struct Win;
 extern int* g_004a4330;
-struct PolyNodeBase { int f0; int f4; PolyItem* item; PolyNodeBase(PolyItem* i); };  // GUESS: a list node
+struct PolyNodeBase { int f0; int f4; cKnot* item; PolyNodeBase(cKnot* i); };  // GUESS: a list node
 struct PolyNode : PolyNodeBase {  // GUESS
-    PolyNode(PolyItem*& i) : PolyNodeBase(i) { --*g_004a4330; }
+    PolyNode(cKnot*& i) : PolyNodeBase(i) { --*g_004a4330; }
 };
 struct PolyItemBase { char d[9]; PolyItemBase(Point* p, struct Win* w); };  // GUESS: a 9-byte object
-struct PolyItem : PolyItemBase {  // GUESS
-    PolyItem(Point& p, Win*& w) : PolyItemBase(&p, w) { --*g_004a4330; }
+struct cKnot : PolyItemBase {  // GUESS
+    cKnot(Point& p, Win*& w) : PolyItemBase(&p, w) { --*g_004a4330; }
 };
 struct List { int first; };  // GUESS
 struct Win {  // GUESS
@@ -39,8 +39,8 @@ extern char fn_00411e03(Rect*, Point*);  // GUESS: PtInRect
 extern Point fn_0041e167(int, unsigned short);  // GUESS: a table point
 extern PolyNode* fn_004117ce(List*);  // GUESS: first node
 extern PolyNode* fn_004118d0(PolyNode*);  // GUESS: next node
-extern PolyItem* fn_004118e5(PolyNode*);  // GUESS: node object
-extern Point* fn_0043cef1(PolyItem*);  // GUESS: object point
+extern cKnot* fn_004118e5(PolyNode*);  // GUESS: node object
+extern Point* fn_0043cef1(cKnot*);  // GUESS: object point
 extern double fn_00481228(double);  // GUESS: sqrt
 extern void fn_004115f6(List*, PolyNode*);  // GUESS: append
 extern void fn_004116bb(List*, PolyNode*, PolyNode*);  // GUESS: insert after
@@ -51,7 +51,7 @@ void fn_0043c470(Win* w, Point pt)  // GUESS: adds a point to the polyline neare
     Point p1, p2, p3, p4;
     PolyNode* node;
     PolyNode* bestNode;
-    PolyItem* item;
+    cKnot* item;
     Rect r;
     fn_0041195a(&r, 0, 0, 0, 0);
     best = g_00496620 * 2.0f;
@@ -106,7 +106,7 @@ void fn_0043c470(Win* w, Point pt)  // GUESS: adds a point to the polyline neare
             bestNode = node;
         }
     }
-    item = new PolyItem(pt, w);
+    item = new cKnot(pt, w);
     node = new PolyNode(item);
     if (bestNode == 0)
         fn_004115f6(&w->list, node);

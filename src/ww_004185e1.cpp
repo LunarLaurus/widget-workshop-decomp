@@ -2,9 +2,9 @@
 // refs: 0x00422a47 releases a table (flags 3), 0x00479be9 closes the handle of one of the three embedded handle objects at +0x56,
 // +0x5e and +0x66 (their inline destructor closes them); the destructor of a class that owns a table and a polymorphic part
 
-struct Part {  // GUESS: a class with a virtual function before its virtual destructor
+struct CWinGDib {  // GUESS: a class with a virtual function before its virtual destructor
     virtual void first();
-    virtual ~Part();
+    virtual ~CWinGDib();
 };
 extern void fn_00422a47(int* handle, int flags);
 extern int* g_004a4330;
@@ -22,7 +22,7 @@ struct Handle : HandleMid {  // GUESS: the class the holder has three of
 };
 struct Holder {  // GUESS
     char pad[0x2e];
-    Part* part;
+    CWinGDib* part;
     char pad2[0x4a - 0x32];
     int* handle;
     char pad3[0x56 - 0x4e];

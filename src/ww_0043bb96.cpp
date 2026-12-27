@@ -36,8 +36,8 @@ struct Dev { char pad_00[0x438]; Port port; };  // GUESS: the object that owns t
 extern char g_004a08c8[];
 extern char g_004a0808[];
 extern char g_004a04f0[];
-struct Handle;  // GUESS
-extern void fn_00479be9(Handle*);  // GUESS: detach
+struct CPen;  // GUESS
+extern void fn_00479be9(CPen*);  // GUESS: detach
 struct B0 {  // GUESS: the root of a handle holder chain
     char* vt;
     B0() { vt = g_004a08c8; }
@@ -46,18 +46,18 @@ struct B0 {  // GUESS: the root of a handle holder chain
 struct B1 : B0 {  // GUESS
     int f4;
     B1() { vt = g_004a0808; f4 = 0; }
-    ~B1() { vt = g_004a0808; fn_00479be9((Handle*)this); }
+    ~B1() { vt = g_004a0808; fn_00479be9((CPen*)this); }
 };
-struct Handle : B1 {  // GUESS
-    Handle() { vt = g_004a04f0; }
-    ~Handle() {}
+struct CPen : B1 {  // GUESS
+    CPen() { vt = g_004a04f0; }
+    ~CPen() {}
 };
 extern Rect fn_0043beac(Win*);  // GUESS: the bounds of a polyline
 extern void fn_00411c6f(Rect*, const Rect&, Rect*);  // GUESS: IntersectRect
 extern Point fn_0041e167(int, unsigned short);  // GUESS: a table point
 extern int __stdcall fn_00484dff(int, int, int);  // GUESS: an import (LoadCursor)
-extern int fn_00479b64(Handle*, int);  // GUESS: attach
-extern Handle* fn_0047869b(Port*, Handle*);  // GUESS: select
+extern int fn_00479b64(CPen*, int);  // GUESS: attach
+extern CPen* fn_0047869b(Port*, CPen*);  // GUESS: select
 extern void fn_00479001(void*, Port*, int, int);  // GUESS
 extern void fn_00479069(Port*, int, int);  // GUESS
 extern Node* fn_004117ce(List*);  // GUESS: first node
@@ -91,12 +91,12 @@ void fn_0043bb96(Win* a, Dev* b, Rect* c, unsigned short d)  // GUESS: draws the
         Point& rp = a->fc;
         a2 = rp;
     }
-    Handle obj;
+    CPen obj;
     if (a->f25)
         fn_00479b64(&obj, fn_00484dff(0, 2, 0x80));
     else
         fn_00479b64(&obj, fn_00484dff(0, 2, 0x8000));
-    Handle* prev = fn_0047869b(port, &obj);
+    CPen* prev = fn_0047869b(port, &obj);
     char tmp70[8];
     fn_00479001(tmp70, port, a1.h, a1.v);
     Point last = a1;

@@ -2,24 +2,24 @@
 // refs: 0x0043616b checks that the node belongs to the list; removes a node and everything behind it (the nodes are deleted when the
 // list owns them) and returns 0 when the node is not in the list
 
-struct Link {  // GUESS: a class with a virtual destructor
-    virtual ~Link();
-    Link* prev;  // +4
-    Link* next;  // +8
+struct FElement {  // GUESS: a class with a virtual destructor
+    virtual ~FElement();
+    FElement* prev;  // +4
+    FElement* next;  // +8
 };
 struct List {  // GUESS
     int f0;
     int f4;          // +4
-    Link* tail;     // +8
+    FElement* tail;     // +8
     int count;      // +c
     int owns;       // +10
 };
-extern int fn_0043616b(List* list, Link* node);
+extern int fn_0043616b(List* list, FElement* node);
 
-int fn_0043604e(List* self, Link* node)
+int fn_0043604e(List* self, FElement* node)
 {
-    Link* t;
-    Link* keep;
+    FElement* t;
+    FElement* keep;
     if (!fn_0043616b(self, node))
         return 0;
     keep = node->prev;

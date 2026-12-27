@@ -18,12 +18,36 @@ name = "@$bnwa$qui"
 address = "0x004829b0"
 
 [[symbol]]
+name = "@$xt$10CCmdTarget"
+address = "0x00478278"
+
+[[symbol]]
+name = "@$xt$10CException"
+address = "0x0047a0ea"
+
+[[symbol]]
+name = "@$xt$10CWidgetApp"
+address = "0x004335e1"
+
+[[symbol]]
+name = "@$xt$10CWinThread"
+address = "0x0046d2a2"
+
+[[symbol]]
 name = "@$xt$10HandleBase"
 address = "0x0047b65b"
 
 [[symbol]]
+name = "@$xt$10PowTabInit"
+address = "0x0043fca5"
+
+[[symbol]]
 name = "@$xt$10cSticker10"
 address = "0x00454f63"
+
+[[symbol]]
+name = "@$xt$11CNewTypeDlg"
+address = "0x0045e733"
 
 [[symbol]]
 name = "@$xt$11cComparison"
@@ -42,8 +66,24 @@ name = "@$xt$11cSubtracter"
 address = "0x004597a4"
 
 [[symbol]]
+name = "@$xt$12CPrintDialog"
+address = "0x00470a88"
+
+[[symbol]]
+name = "@$xt$12cBoolControl"
+address = "0x0041cb5e"
+
+[[symbol]]
 name = "@$xt$12cPtrListNode"
 address = "0x0043ca9a"
+
+[[symbol]]
+name = "@$xt$13CCommonDialog"
+address = "0x004709fa"
+
+[[symbol]]
+name = "@$xt$14CFileException"
+address = "0x0046b2ee"
 
 [[symbol]]
 name = "@$xt$15CWHInstanceInit"
@@ -54,24 +94,24 @@ name = "@$xt$15cNumberCruncher"
 address = "0x004597f8"
 
 [[symbol]]
-name = "@$xt$2Dc"
-address = "0x0047a3c5"
+name = "@$xt$17CArchiveException"
+address = "0x0046103c"
 
 [[symbol]]
-name = "@$xt$3Gdi"
-address = "0x0043a382"
+name = "@$xt$4CPen"
+address = "0x0047a1d9"
 
 [[symbol]]
-name = "@$xt$5Local"
-address = "0x004709aa"
+name = "@$xt$4CWnd"
+address = "0x00478223"
+
+[[symbol]]
+name = "@$xt$5CFile"
+address = "0x0046a300"
 
 [[symbol]]
 name = "@$xt$5cGate"
 address = "0x0045d303"
-
-[[symbol]]
-name = "@$xt$6Handle"
-address = "0x0047a1d9"
 
 [[symbol]]
 name = "@$xt$6Window"
@@ -82,16 +122,24 @@ name = "@$xt$6cAdder"
 address = "0x00440eac"
 
 [[symbol]]
+name = "@$xt$7CBitmap"
+address = "0x0043a382"
+
+[[symbol]]
+name = "@$xt$7CDialog"
+address = "0x004709aa"
+
+[[symbol]]
+name = "@$xt$7CObject"
+address = "0x0047b65b"
+
+[[symbol]]
 name = "@$xt$7CString"
 address = "0x004781df"
 
 [[symbol]]
-name = "@$xt$7Chooser"
-address = "0x0045e733"
-
-[[symbol]]
-name = "@$xt$7Failure"
-address = "0x0046103c"
+name = "@$xt$7CWinApp"
+address = "0x0045df0a"
 
 [[symbol]]
 name = "@$xt$7cGadget"
@@ -102,12 +150,16 @@ name = "@$xt$7cOrGate"
 address = "0x0044e8f3"
 
 [[symbol]]
+name = "@$xt$8CPtrList"
+address = "0x004782cc"
+
+[[symbol]]
 name = "@$xt$8CWCursor"
 address = "0x00439db1"
 
 [[symbol]]
-name = "@$xt$8Failure2"
-address = "0x0046b2ee"
+name = "@$xt$8FElement"
+address = "0x00436412"
 
 [[symbol]]
 name = "@$xt$8HWaveOut"
@@ -136,6 +188,18 @@ address = "0x004575af"
 [[symbol]]
 name = "@$xt$8cXorGate"
 address = "0x0045d2af"
+
+[[symbol]]
+name = "@$xt$9CWinGInfo"
+address = "0x004377df"
+
+[[symbol]]
+name = "@$xt$9CWindowDC"
+address = "0x0047a3c5"
+
+[[symbol]]
+name = "@$xt$9EventBase"
+address = "0x0041cb12"
 
 [[symbol]]
 name = "@$xt$9HandleMid"
@@ -190,88 +254,72 @@ name = "@$xt$p11cConnection"
 address = "0x00427c5f"
 
 [[symbol]]
+name = "@$xt$p12CDocTemplate"
+address = "0x0045df62"
+
+[[symbol]]
+name = "@$xt$p12CPrintDialog"
+address = "0x00470b1d"
+
+[[symbol]]
+name = "@$xt$p12cBoolControl"
+address = "0x0041cd06"
+
+[[symbol]]
 name = "@$xt$p12cPtrListNode"
 address = "0x0043ca7f"
 
 [[symbol]]
-name = "@$xt$p4Copy"
-address = "0x00470b1d"
+name = "@$xt$p14CFileException"
+address = "0x0046b2d1"
 
 [[symbol]]
-name = "@$xt$p4Item"
+name = "@$xt$p17CArchiveException"
+address = "0x0046101c"
+
+[[symbol]]
+name = "@$xt$p20cOffscreenUpdateList"
 address = "0x0042827f"
-
-[[symbol]]
-name = "@$xt$p4Link"
-address = "0x00436484"
-
-[[symbol]]
-name = "@$xt$p4Part"
-address = "0x0043766f"
 
 [[symbol]]
 name = "@$xt$p4Slot"
 address = "0x0043ca7f"
 
 [[symbol]]
-name = "@$xt$p5Chain"
-address = "0x00436484"
-
-[[symbol]]
-name = "@$xt$p5Entry"
-address = "0x0047b4e4"
-
-[[symbol]]
-name = "@$xt$p5Event"
-address = "0x0041cd06"
-
-[[symbol]]
-name = "@$xt$p6Handle"
+name = "@$xt$p5CFile"
 address = "0x0046a350"
 
 [[symbol]]
-name = "@$xt$p6Helper"
-address = "0x0046c7c1"
+name = "@$xt$p5cKnot"
+address = "0x0043cae6"
 
 [[symbol]]
-name = "@$xt$p6Source"
-address = "0x00470b1d"
+name = "@$xt$p7CObject"
+address = "0x0047b4e4"
 
 [[symbol]]
 name = "@$xt$p7CString"
 address = "0x0046c7c1"
 
 [[symbol]]
-name = "@$xt$p7Element"
-address = "0x0045df62"
-
-[[symbol]]
-name = "@$xt$p7Failure"
-address = "0x0046101c"
-
-[[symbol]]
 name = "@$xt$p7cGadget"
 address = "0x00439944"
 
 [[symbol]]
-name = "@$xt$p8Failure2"
-address = "0x0046b2d1"
+name = "@$xt$p8CWinGDib"
+address = "0x0043766f"
+
+[[symbol]]
+name = "@$xt$p8FElement"
+address = "0x00436484"
 
 [[symbol]]
 name = "@$xt$p8Fragment"
 address = "0x0046036c"
 
 [[symbol]]
-name = "@$xt$p8PolyItem"
-address = "0x0043cae6"
-
-[[symbol]]
 name = "@$xt$p8PolyNode"
 address = "0x0043ca7f"
-
-[[symbol]]
-name = "@$xt$p8Releaser"
-address = "0x0047b4e4"
 
 [[symbol]]
 name = "@$xt$p9cFrameSet"
@@ -284,6 +332,106 @@ address = "0x0046ca1d"
 [[symbol]]
 name = "@BrushBase@3"
 address = "0x004a0504"
+
+[[symbol]]
+name = "@CArchiveException@$bdtr$qv"
+address = "0x00461098"
+
+[[symbol]]
+name = "@CArchiveException@3"
+address = "0x0049ccac"
+
+[[symbol]]
+name = "@CArchiveException@describe$qv"
+address = "0x0047b69f"
+
+[[symbol]]
+name = "@CArchiveException@first$qv"
+address = "0x00460fff"
+
+[[symbol]]
+name = "@CBitmap@3"
+address = "0x004965e0"
+
+[[symbol]]
+name = "@CCmdTarget@$bdtr$qv"
+address = "0x00464808"
+
+[[symbol]]
+name = "@CCommonDialog@$bdtr$qv"
+address = "0x00470a52"
+
+[[symbol]]
+name = "@CDialog@$bctr$qii"
+address = "0x00466afe"
+
+[[symbol]]
+name = "@CDialog@$bdtr$qv"
+address = "0x004668fb"
+
+[[symbol]]
+name = "@CException@$bctr$qv"
+address = "0x004695bc"
+
+[[symbol]]
+name = "@CException@$bdele$qpv"
+address = "0x0047a13e"
+
+[[symbol]]
+name = "@CException@$bdtr$qv"
+address = "0x0047a154"
+
+[[symbol]]
+name = "@CFile@$bctr$qi"
+address = "0x00469a42"
+
+[[symbol]]
+name = "@CFile@$bdtr$qv"
+address = "0x00469b21"
+
+[[symbol]]
+name = "@CFileException@$bdtr$qv"
+address = "0x0046b346"
+
+[[symbol]]
+name = "@CFileException@3"
+address = "0x0049e630"
+
+[[symbol]]
+name = "@CFileException@describe$qv"
+address = "0x0047b69f"
+
+[[symbol]]
+name = "@CFileException@first$qv"
+address = "0x0046b2b4"
+
+[[symbol]]
+name = "@CNewTypeDlg@3"
+address = "0x0049c8a4"
+
+[[symbol]]
+name = "@CObject@$bdele$qpv"
+address = "0x0047b6ae"
+
+[[symbol]]
+name = "@CObject@$bdtr$qv"
+address = "0x0047b6bc"
+
+[[symbol]]
+name = "@CPrintDialog@$bctr$qi"
+address = "0x004672ca"
+
+[[symbol]]
+name = "@CPrintDialog@$bdtr$qv"
+address = "0x00470ae0"
+
+[[symbol]]
+name = "@CPtrList@$bdtr$qv"
+address = "0x0046b412"
+
+[[symbol]]
+name = "@CString@$bctr$qpxc"
+address = "0x0046c0e5"
 
 [[symbol]]
 name = "@CString@$bctr$qrx7CString"
@@ -318,56 +466,44 @@ name = "@CWHInstanceInit@$bdtr$qv"
 address = "0x0041036e"
 
 [[symbol]]
-name = "@Chooser@3"
-address = "0x0049c8a4"
+name = "@CWidgetApp@$bctr$qv"
+address = "0x0043301a"
 
 [[symbol]]
-name = "@Copy@$bctr$qi"
-address = "0x004672ca"
+name = "@CWidgetApp@$bdtr$qv"
+address = "0x0043304c"
 
 [[symbol]]
-name = "@Dc@$bctr$qp3Wnd"
+name = "@CWinApp@$bdtr$qv"
+address = "0x0045dacc"
+
+[[symbol]]
+name = "@CWinGInfo@$bctr$qv"
+address = "0x004368a6"
+
+[[symbol]]
+name = "@CWinGInfo@$bdtr$qv"
+address = "0x00436bb3"
+
+[[symbol]]
+name = "@CWinThread@$bdtr$qv"
+address = "0x0046ca1d"
+
+[[symbol]]
+name = "@CWindowDC@$bctr$qp3Wnd"
 address = "0x004799de"
 
 [[symbol]]
-name = "@Dc@$bdtr$qv"
+name = "@CWindowDC@$bdtr$qv"
 address = "0x00479a30"
 
 [[symbol]]
-name = "@ErrorBase@$bctr$qv"
-address = "0x004695bc"
+name = "@CWnd@$bdtr$qv"
+address = "0x00472da0"
 
 [[symbol]]
-name = "@Event@$bctr$qis"
-address = "0x00417ca0"
-
-[[symbol]]
-name = "@Failure2@$bdtr$qv"
-address = "0x0046b2b4"
-
-[[symbol]]
-name = "@Failure2@3"
-address = "0x0049e630"
-
-[[symbol]]
-name = "@Failure2@describe$qv"
-address = "0x0046b346"
-
-[[symbol]]
-name = "@Failure@$bdtr$qv"
-address = "0x00460fff"
-
-[[symbol]]
-name = "@Failure@3"
-address = "0x0049ccac"
-
-[[symbol]]
-name = "@Failure@describe$qv"
-address = "0x00461098"
-
-[[symbol]]
-name = "@Gdi@3"
-address = "0x004965e0"
+name = "@FElement@$bdtr$qv"
+address = "0x0043645a"
 
 [[symbol]]
 name = "@HWaveOut@$bctr$qv"
@@ -376,10 +512,6 @@ address = "0x0043edce"
 [[symbol]]
 name = "@HWaveOut@$bdtr$qv"
 address = "0x0043f163"
-
-[[symbol]]
-name = "@Handle@$bctr$qi"
-address = "0x00469a42"
 
 [[symbol]]
 name = "@HandleBase@3"
@@ -402,14 +534,6 @@ name = "@HandleMid@close$qv"
 address = "0x00479be9"
 
 [[symbol]]
-name = "@Helper@$bctr$qpxc"
-address = "0x0046c0e5"
-
-[[symbol]]
-name = "@Helper@$bctr$qrx6Helper"
-address = "0x0046bfec"
-
-[[symbol]]
 name = "@Helper@$bdtr$qv"
 address = "0x0046c070"
 
@@ -420,14 +544,6 @@ address = "0x0046b412"
 [[symbol]]
 name = "@LoadSound$qs"
 address = "0x004407eb"
-
-[[symbol]]
-name = "@Local@$bctr$qii"
-address = "0x00466afe"
-
-[[symbol]]
-name = "@Local@$bdtr$qv"
-address = "0x004668fb"
 
 [[symbol]]
 name = "@Pattern@3"
@@ -562,11 +678,19 @@ name = "@PolyItemBase@$bctr$qp5Pointp3Win"
 address = "0x0043cb40"
 
 [[symbol]]
-name = "@PolyNodeBase@$bctr$qp8PolyItem"
+name = "@PolyNodeBase@$bctr$qp5cKnot"
 address = "0x00411888"
 
 [[symbol]]
-name = "@Slot@$bctr$qp5Event"
+name = "@PowTabInit@$bctr$qv"
+address = "0x0043fb9d"
+
+[[symbol]]
+name = "@PowTabInit@$bdtr$qv"
+address = "0x0043fced"
+
+[[symbol]]
+name = "@Slot@$bctr$qp12cBoolControl"
 address = "0x00411888"
 
 [[symbol]]
@@ -604,6 +728,14 @@ address = "0x00498fe4"
 [[symbol]]
 name = "@cAndGate@3"
 address = "0x00499074"
+
+[[symbol]]
+name = "@cBoolControl@$bctr$qis"
+address = "0x00417ca0"
+
+[[symbol]]
+name = "@cBoolControl@$bdtr$qv"
+address = "0x00417ccb"
 
 [[symbol]]
 name = "@cComparison@3"
