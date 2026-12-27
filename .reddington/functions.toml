@@ -4432,68 +4432,74 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_004441b1"
 
 [[function]]
-name = "ww_00444218"
-source = "src/ww_00444218.cpp"
+name = "cCounter_00444218"
+source = "src/gadgets/cCounter.cpp"
 address = "0x00444218"
 size = 203
-flags = "-3 -r-"
-symbol = "fn_00444218"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00444460"
-source = "src/ww_00444460.cpp"
+name = "cCounter_004442e3"
+source = "src/gadgets/cCounter.cpp"
+address = "0x004442e3"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cCounter_00444460"
+source = "src/gadgets/cCounter.cpp"
 address = "0x00444460"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00444460"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004444ab"
-source = "src/ww_004444ab.cpp"
+name = "cCounter_004444ab"
+source = "src/gadgets/cCounter.cpp"
 address = "0x004444ab"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_004444ab"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044451c"
-source = "src/ww_0044451c.cpp"
+name = "cCounter_0044451c"
+source = "src/gadgets/cCounter.cpp"
 address = "0x0044451c"
 size = 7
-flags = "-3"
-symbol = "fn_0044451c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00444523"
-source = "src/ww_00444523.cpp"
+name = "cCounter_00444523"
+source = "src/gadgets/cCounter.cpp"
 address = "0x00444523"
 size = 14
-flags = "-3 -r-"
-symbol = "fn_00444523"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00444869"
-source = "src/ww_00444869.cpp"
+name = "cCounter_00444531"
+source = "src/gadgets/cCounter.cpp"
+address = "0x00444531"
+size = 45
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cCounter_0044455e"
+source = "src/gadgets/cCounter.cpp"
+address = "0x0044455e"
+size = 779
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cCounter_00444869"
+source = "src/gadgets/cCounter.cpp"
 address = "0x00444869"
 size = 54
-flags = "-3 -r-"
-symbol = "fn_00444869"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00444973"
-source = "src/ww_00444973.cpp"
-address = "0x00444973"
-size = 46
+name = "cCounter_0044489f"
+source = "src/gadgets/cCounter.cpp"
+address = "0x0044489f"
+size = 212
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00444973"
-
-[[function]]
-name = "ww_004449a1"
-source = "src/ww_004449a1.cpp"
-address = "0x004449a1"
-size = 16
-flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004449a1"
 
 [[function]]
 name = "ww_00444a08"

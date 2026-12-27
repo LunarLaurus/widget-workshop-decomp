@@ -278,6 +278,10 @@ name = "@$xt$8cAndGate"
 address = "0x004413bb"
 
 [[symbol]]
+name = "@$xt$8cCounter"
+address = "0x004449b1"
+
+[[symbol]]
 name = "@$xt$8cDivider"
 address = "0x00446590"
 
@@ -916,6 +920,14 @@ address = "0x0049930e"
 [[symbol]]
 name = "@cConnection@$bdtr$qv"
 address = "0x0043af27"
+
+[[symbol]]
+name = "@cCounter@3"
+address = "0x00499532"
+
+[[symbol]]
+name = "@cCounter@sPoints"
+address = "0x004a3170"
 
 [[symbol]]
 name = "@cDialogControl@$bdtr$qv"
