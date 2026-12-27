@@ -12,6 +12,9 @@ class cGadgetPort
 public:
     char fUnknown0[10];                             // 0x0
 
+    void Set(long value);                           // 0x0043d007 guess: the name
+    void Clear();                                   // 0x0043d02b guess: the name
+    long Load(const char* data);                    // 0x0043d068 returns the bytes it read
     cPoint& Where();                                // 0x0043d020 guess: the name
     short Number();                                 // 0x0043d014 guess: the name
     cGadget* Source();                              // 0x0043d0a9 the gadget at the other end, or 0

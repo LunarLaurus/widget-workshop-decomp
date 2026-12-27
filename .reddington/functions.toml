@@ -1442,27 +1442,25 @@ size = 118
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041cf6a"
-source = "src/ww_0041cf6a.cpp"
+name = "cGadget_0041cf6a"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041cf6a"
 size = 20
-flags = "-3"
-symbol = "fn_0041cf6a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041cf7e"
-source = "src/ww_0041cf7e.cpp"
+name = "cGadget_0041cf7e"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041cf7e"
 size = 12
-flags = "-3"
-symbol = "fn_0041cf7e"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0041cf8a"
 source = "src/ww_0041cf8a.cpp"
 address = "0x0041cf8a"
 size = 236
-flags = "-3 -r-"
+flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0041cf8a"
 
 [[function]]
@@ -1478,7 +1476,7 @@ name = "ww_0041d2bd"
 source = "src/ww_0041d2bd.cpp"
 address = "0x0041d2bd"
 size = 217
-flags = "-3 -r-"
+flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0041d2bd"
 
 [[function]]
@@ -1559,52 +1557,46 @@ size = 5
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041db6c"
-source = "src/ww_0041db6c.cpp"
+name = "cGadget_0041db6c"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041db6c"
 size = 145
-flags = "-3 -r-"
-symbol = "fn_0041db6c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e12c"
-source = "src/ww_0041e12c.cpp"
+name = "cGadget_0041e12c"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e12c"
 size = 32
-flags = "-3"
-symbol = "fn_0041e12c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e14c"
-source = "src/ww_0041e14c.cpp"
+name = "cGadget_0041e14c"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e14c"
 size = 27
-flags = "-3"
-symbol = "fn_0041e14c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e167"
-source = "src/ww_0041e167.cpp"
+name = "cGadget_0041e167"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e167"
 size = 108
-flags = "-3 -r-"
-symbol = "fn_0041e167"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e1d3"
-source = "src/ww_0041e1d3.cpp"
+name = "cGadget_0041e1d3"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e1d3"
 size = 73
-flags = "-3 -r-"
-symbol = "fn_0041e1d3"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e21c"
-source = "src/ww_0041e21c.cpp"
+name = "cGadget_0041e21c"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e21c"
 size = 317
-flags = "-3 -r-"
-symbol = "fn_0041e21c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cGadget_0041e359"
@@ -1635,12 +1627,11 @@ size = 66
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e56e"
-source = "src/ww_0041e56e.cpp"
+name = "cGadget_0041e56e"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e56e"
 size = 188
-flags = "-3 -r-"
-symbol = "fn_0041e56e"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cGadget_0041e62a"
@@ -1678,68 +1669,60 @@ size = 58
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e79c"
-source = "src/ww_0041e79c.cpp"
+name = "cGadget_0041e79c"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e79c"
 size = 136
-flags = "-3 -r-"
-symbol = "fn_0041e79c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e824"
-source = "src/ww_0041e824.cpp"
+name = "cGadget_0041e824"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e824"
 size = 11
-flags = "-3"
-symbol = "fn_0041e824"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e82f"
-source = "src/ww_0041e82f.cpp"
+name = "cGadget_0041e82f"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e82f"
 size = 12
-flags = "-3"
-symbol = "fn_0041e82f"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e83b"
-source = "src/ww_0041e83b.cpp"
+name = "cGadget_0041e83b"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e83b"
 size = 11
-flags = "-3"
-symbol = "fn_0041e83b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041e846"
-source = "src/ww_0041e846.cpp"
+name = "cGadget_0041e846"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041e846"
 size = 11
-flags = "-3"
-symbol = "fn_0041e846"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041ea2e"
-source = "src/ww_0041ea2e.cpp"
+name = "cGadget_0041ea2e"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041ea2e"
 size = 31
-flags = "-3"
-symbol = "fn_0041ea2e"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041eb68"
-source = "src/ww_0041eb68.cpp"
+name = "cGadget_0041eb68"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041eb68"
 size = 11
-flags = "-3"
-symbol = "fn_0041eb68"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041eb73"
-source = "src/ww_0041eb73.cpp"
+name = "cGadget_0041eb73"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041eb73"
 size = 5
-flags = "-3"
-symbol = "fn_0041eb73"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cGadget_0041ebd7"
@@ -1749,20 +1732,18 @@ size = 417
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041ed78"
-source = "src/ww_0041ed78.cpp"
+name = "cGadget_0041ed78"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041ed78"
 size = 11
-flags = "-3"
-symbol = "fn_0041ed78"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041ed83"
-source = "src/ww_0041ed83.cpp"
+name = "cGadget_0041ed83"
+source = "src/gadgets/cGadget.cpp"
 address = "0x0041ed83"
 size = 26
-flags = "-3 -r-"
-symbol = "fn_0041ed83"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cGadget_0041ef27"

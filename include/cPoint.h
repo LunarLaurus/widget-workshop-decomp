@@ -24,6 +24,7 @@ public:
     cPoint()                                        { h = 0; v = 0; }
     cPoint(short newH, short newV)                  { h = newH; v = newV; }
     cPoint& operator=(const Point& p)               { *(Point*)this = p; return *this; }
+    void operator+=(const cPoint& p)                { short newH = h + p.h; h = newH; short newV = v + p.v; v = newV; }
 };
 
 inline int Differ(const Point* a, const Point* b)           { return a->h != b->h || a->v != b->v; }

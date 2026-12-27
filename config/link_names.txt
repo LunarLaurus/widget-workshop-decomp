@@ -123,7 +123,11 @@
   0x00484fa3 GetTextExtentPoint32A
   0x004372d8 @cGraphicPort@Bounds$qv
   0x00411d3e @cRect@$brand$qrx5cRect
-  0x0043d020 @cGadgetPort@Where$qv
-  0x0043d014 @cGadgetPort@Number$qv
+0x0043d020 @cGadgetPort@Where$qv
+0x0043d014 @cGadgetPort@Number$qv
 0x0041ef34 @FileSettings@$o14GadgetSettings$xqv
 0x0041ef27 @SavedId$qpx7cGadget
+  0x0043d0b3 @cGadgetPort@IsConnected$qv
+  0x0043d068 @cGadgetPort@Load$qpxc
+  0x0043d007 @cGadgetPort@Set$ql
+  0x0043d02b @cGadgetPort@Clear$qv

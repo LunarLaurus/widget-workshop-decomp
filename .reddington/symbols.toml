@@ -10,6 +10,10 @@ name = "@$bdele$qpv"
 address = "0x00482850"
 
 [[symbol]]
+name = "@$bdla$qpv"
+address = "0x00482850"
+
+[[symbol]]
 name = "@$bnew$qui"
 address = "0x004828e0"
 
@@ -1690,8 +1694,24 @@ name = "@cGadget@Update$qv"
 address = "0x0041db18"
 
 [[symbol]]
+name = "@cGadgetPort@Clear$qv"
+address = "0x0043d02b"
+
+[[symbol]]
+name = "@cGadgetPort@IsConnected$qv"
+address = "0x0043d0b3"
+
+[[symbol]]
+name = "@cGadgetPort@Load$qpxc"
+address = "0x0043d068"
+
+[[symbol]]
 name = "@cGadgetPort@Number$qv"
 address = "0x0043d014"
+
+[[symbol]]
+name = "@cGadgetPort@Set$ql"
+address = "0x0043d007"
 
 [[symbol]]
 name = "@cGadgetPort@Source$qv"

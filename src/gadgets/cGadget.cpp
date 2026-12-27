@@ -1,4 +1,4 @@
-// cGadget.cpp: the base of every gadget. NOT COMPLETE: only the functions below are done; the file goes on to about 0x0041ef40.
+// cGadget.cpp: the base of every gadget. NOT COMPLETE: some functions still stand in ww_ files or are not written.
 // guess: every name that is not a class with a type record.
 #include "cGadget.h"
 #include "cGadgetPort.h"
@@ -9,6 +9,28 @@ class cUnknown4a2848;                               // guess: the open worksheet
 extern cUnknown4a2848* gUnknown4a2848;              // 0x004a2848
 unsigned long Ticks(cUnknown4a2848* p);             // 0x00424a89
 void fn_004236ed(cUnknown4a2848* p, const cRect& r);    // adds a rectangle to what has to be drawn again
+struct cResource                                    // guess: three words that name a loaded resource
+{
+    long a, b, c;
+};
+void fn_0041082a(cResource* r, int type, short id, int unknown);     // finds a resource
+char* fn_004109a9(cResource* r);                                     // locks it
+void fn_00411e4b(cRect* out, unsigned short resourceId);             // the pair of points stored in a resource
+cRect* fn_0042319b(cUnknown4a2848* p);
+void fn_00425316(cUnknown4a2848* p);
+void fn_004246be(cUnknown4a2848* p, cGadget* gadget);
+void fn_0043b780(cGadget* gadget);
+char fn_0043ae7c(cGadget* gadget);
+char fn_0043c1e8(cGadget* gadget);
+char fn_0043b7ab(cGadget* gadget);
+char fn_0043adec(cGadget* gadget);
+double fn_0043c13c(cGadget* gadget);
+int fn_0043aef3(cGadget* gadget);
+void fn_0041e851(void* dialog, cGadget* gadget);
+void fn_0041eb78(void* dialog, cGadget* gadget);
+
+extern int g_00491df4;                              // how many gadgets use the pictures
+extern cFrameSet* g_004a273c;                       // the pictures every gadget shares
 
 // 0x0041cef4 MATCH flags=-3 -r- -O1 -Ov size=118
 void cGadget::Reset()
@@ -25,6 +47,18 @@ void cGadget::Reset()
         Redraw();
     }
     fUnknown196 = 0;
+}
+
+// 0x0041cf6a MATCH flags=-3 -r- -O1 -Ov size=20
+cGadgetPort* cGadget::Port(unsigned short n)
+{
+    return fPorts + n;
+}
+
+// 0x0041cf7e MATCH flags=-3 -r- -O1 -Ov size=12
+short cGadget::PortCount()
+{
+    return fPortCount;
 }
 
 // 0x0041d166 OPEN flags=-3 -r- -O1 -Ov size=343
@@ -117,6 +151,70 @@ void cGadget::Unknown05(cPoint at)
 {
 }
 
+// 0x0041db6c MATCH flags=-3 -r- -O1 -Ov size=145
+void cGadget::LoadConnections(short resourceId)
+{
+    cResource r;
+    char* data;
+    int size;
+    unsigned i;
+    fn_0041082a(&r, 0x3f6, resourceId, 0);
+    data = fn_004109a9(&r);
+    fPortCount = *(unsigned short*)data;
+    data += 2;
+    size = fPortCount * 10;
+    fPorts = (cGadgetPort*)new char[size];
+    for (i = 0; i < fPortCount; i++)
+        data += fPorts[i].Load(data);
+}
+
+// 0x0041e12c MATCH flags=-3 -r- -O1 -Ov size=32
+void cGadget::SetPort(long value, unsigned short n)
+{
+    fPorts[n].Set(value);
+}
+
+// 0x0041e14c MATCH flags=-3 -r- -O1 -Ov size=27
+void cGadget::ClearPort(unsigned short n)
+{
+    fPorts[n].Clear();
+}
+
+// 0x0041e167 MATCH flags=-3 -r- -O1 -Ov size=108
+cPoint cGadget::PortPosition(unsigned short n)
+{
+    return fPorts[n].Where() + fPos;
+}
+
+// 0x0041e1d3 MATCH flags=-3 -r- -O1 -Ov size=73
+void cGadget::MoveBy(const cPoint& by)
+{
+    fPos += by;
+}
+
+// 0x0041e21c MATCH flags=-3 -r- -O1 -Ov size=317
+void cGadget::MoveAndRedraw(const cPoint& by)
+{
+    unsigned short i;
+    cRect r;
+    cPoint d;
+    d = by;
+    r.Set(*fn_0042319b(gUnknown4a2848));
+    Redraw();
+    for (i = 0; i < fPortCount; i++)
+    {
+        if (fPorts[i].IsConnected())
+            fn_0043b780(fPorts[i].Source());
+    }
+    fPos += d;
+    Redraw();
+    for (i = 0; i < fPortCount; i++)
+    {
+        if (fPorts[i].IsConnected())
+            fn_0043b780(fPorts[i].Source());
+    }
+}
+
 // 0x0041e359 MATCH flags=-3 -r- -O1 -Ov size=156
 void cGadget::Redraw()
 {
@@ -164,6 +262,21 @@ void cGadget::Unknown08()
     }
     else
         ReadInputs();
+}
+
+// 0x0041e56e MATCH flags=-3 -r- -O1 -Ov size=188
+double cGadget::Input(int n)
+{
+    cGadget* source = fPorts[n].Source();
+    if (source == 0)
+        return 0.0;
+    if (fn_0043ae7c(source))
+        return fn_0043aef3(source) == 0 ? 0.0 : 1.0;
+    if (fn_0043c1e8(source))
+        return fn_0043c13c(source);
+    if (fn_0043b7ab(source))
+        return fn_0043adec(source) ? 1.0 : 0.0;
+    return -1.0;
 }
 
 // 0x0041e62a MATCH flags=-3 -r- -O1 -Ov size=109
@@ -232,6 +345,65 @@ char cGadget::TimeOver(unsigned long ticks)
 
 inline long SquareOfLength(const cPoint& d)          { return d.h * d.h + d.v * d.v; }
 
+// 0x0041e79c MATCH flags=-3 -r- -O1 -Ov size=136
+char cGadget::ReadState(int n)
+{
+    cGadget* source = fPorts[n].Source();
+    if (source)
+    {
+        fState = fn_0043adec(source);
+        fNumber = fn_0043c13c(source);
+        fText = (char*)fn_0043aef3(source);
+        return 1;
+    }
+    fState = 0;
+    fNumber = 0;
+    fText = 0;
+    return 0;
+}
+
+// 0x0041e824 MATCH flags=-3 -r- -O1 -Ov size=11
+long cGadget::Type()
+{
+    return fType;
+}
+
+// 0x0041e82f MATCH flags=-3 -r- -O1 -Ov size=12
+short cGadget::NameId()
+{
+    return fNameId;
+}
+
+// 0x0041e83b MATCH flags=-3 -r- -O1 -Ov size=11
+char cGadget::Sent()
+{
+    return fSent;
+}
+
+// 0x0041e846 MATCH flags=-3 -r- -O1 -Ov size=11
+cPoint& cGadget::Position()
+{
+    return fPos;
+}
+
+// 0x0041ea2e MATCH flags=-3 -r- -O1 -Ov size=31
+void cGadget::Unknown19(void* p)
+{
+    fn_0041e851(p, this);
+    fn_00425316(gUnknown4a2848);
+}
+
+// 0x0041eb68 MATCH flags=-3 -r- -O1 -Ov size=11
+void (*cGadget::UsualDialog())(void*, cGadget*)
+{
+    return fUnknown02b;
+}
+
+// 0x0041eb73 MATCH flags=-3 -r- -O1 -Ov size=5
+void cGadget::Unknown20(int unknown)
+{
+}
+
 // 0x0041ebd7 MATCH flags=-3 -r- -O1 -Ov size=417
 // Finds the port nearest to a place: its index and its number. guess: the names.
 char cGadget::Nearest(const cPoint& at, short* index, short* id)
@@ -266,6 +438,19 @@ char cGadget::Nearest(const cPoint& at, short* index, short* id)
     if (best != -1)
         *id = fPorts[best].Number();
     return found;
+}
+
+// 0x0041ed78 MATCH flags=-3 -r- -O1 -Ov size=11
+char cGadget::Get00c()
+{
+    return fUnknown00c;
+}
+
+// 0x0041ed83 MATCH flags=-3 -r- -O1 -Ov size=26
+void cGadget::Set00c(char value)
+{
+    fUnknown00c = value;
+    Redraw();
 }
 
 // 0x0041ef27 MATCH flags=-3 -r- -O1 -Ov size=13

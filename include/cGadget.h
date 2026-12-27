@@ -31,7 +31,7 @@ public:                                             // 0x000 is the pointer to t
     cRect fUnknown020;                              // 0x020
     short fNameId;                                  // 0x028
     char fSent;                                     // 0x02a
-    long fUnknown02b;                               // 0x02b
+    void (*fUnknown02b)(void* dialog, cGadget* gadget);        // 0x02b guess: the usual settings dialog
     void (*fDialog)(void* dialog);                  // 0x02f guess: opens the settings of the gadget
     char fUnknown033;                               // 0x033
     char fUnknown034;                               // 0x034
@@ -74,6 +74,21 @@ public:                                             // 0x000 is the pointer to t
     virtual void Unknown20(int unknown);            // 20 0x0041eb73
 
     void Init();                                    // 0x0041cf8a
+    cGadgetPort* Port(unsigned short n);            // 0x0041cf6a guess: the names from here on
+    short PortCount();                              // 0x0041cf7e
+    void SetPort(long value, unsigned short n);     // 0x0041e12c
+    void ClearPort(unsigned short n);               // 0x0041e14c
+    cPoint PortPosition(unsigned short n);          // 0x0041e167
+    void MoveBy(const cPoint& by);                  // 0x0041e1d3
+    void MoveAndRedraw(const cPoint& by);           // 0x0041e21c
+    char ReadState(int n);                          // 0x0041e79c
+    long Type();                                    // 0x0041e824
+    short NameId();                                 // 0x0041e82f
+    char Sent();                                    // 0x0041e83b
+    cPoint& Position();                             // 0x0041e846
+    void (*UsualDialog())(void*, cGadget*);         // 0x0041eb68
+    char Get00c();                                  // 0x0041ed78
+    void Set00c(char value);                        // 0x0041ed83
     void DrawAt(cGraphicPort* port, cPoint at, char wires);     // 0x0041e3f5 guess: the names
     char Nearest(const cPoint& at, short* index, short* id);    // 0x0041ebd7
     long Id();                                      // 0x0041db5c

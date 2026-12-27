@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 792, 53,825 bytes of at most 441,168 (12.20 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 773, 52,638 bytes of at most 441,168 (11.93 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,7 +12,7 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 792, 53,825 bytes (12.20 percent) | 772, 47,946 bytes | reproduced |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 773, 52,638 bytes (11.93 percent) | 753, 46,759 bytes | reproduced |
 | The program's own code | 1,640 | 298,042 | 1,049, 131,330 bytes (44.06 percent) | 1,039, 127,691 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 230, 20,527 bytes (40.59 percent) | 227, 18,428 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
