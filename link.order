@@ -475,9 +475,7 @@ ww_004454a2.cpp                                          # 0x004454a2
 gadgets/cDisplay10.cpp                                   # 0x0044550c
 ww_00445b06.cpp                                          # 0x00445b06
 ww_00445b34.cpp                                          # 0x00445b34
-ww_00445b98.cpp                                          # 0x00445b98
-ww_00445e1c.cpp                                          # 0x00445e1c
-ww_00445e67.cpp                                          # 0x00445e67
+gadgets/cDisplay.cpp                                     # 0x00445b98
 ww_00446470.cpp                                          # 0x00446470
 ww_0044649e.cpp                                          # 0x0044649e
 gadgets/cDivider.cpp                                     # 0x00446504

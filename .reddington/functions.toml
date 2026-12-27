@@ -4742,28 +4742,46 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00445b34"
 
 [[function]]
-name = "ww_00445b98"
-source = "src/ww_00445b98.cpp"
+name = "cDisplay_00445b98"
+source = "src/gadgets/cDisplay.cpp"
 address = "0x00445b98"
 size = 263
-flags = "-3 -r-"
-symbol = "fn_00445b98"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00445e1c"
-source = "src/ww_00445e1c.cpp"
+name = "cDisplay_00445c9f"
+source = "src/gadgets/cDisplay.cpp"
+address = "0x00445c9f"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDisplay_00445e1c"
+source = "src/gadgets/cDisplay.cpp"
 address = "0x00445e1c"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00445e1c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00445e67"
-source = "src/ww_00445e67.cpp"
+name = "cDisplay_00445e67"
+source = "src/gadgets/cDisplay.cpp"
 address = "0x00445e67"
 size = 143
-flags = "-3 -r-"
-symbol = "fn_00445e67"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDisplay_00445ef6"
+source = "src/gadgets/cDisplay.cpp"
+address = "0x00445ef6"
+size = 1306
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDisplay_00446410"
+source = "src/gadgets/cDisplay.cpp"
+address = "0x00446410"
+size = 96
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00446470"

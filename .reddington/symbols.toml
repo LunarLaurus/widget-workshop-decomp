@@ -386,6 +386,10 @@ name = "@$xt$8cCounter"
 address = "0x004449b1"
 
 [[symbol]]
+name = "@$xt$8cDisplay"
+address = "0x004464ae"
+
+[[symbol]]
 name = "@$xt$8cDivider"
 address = "0x00446590"
 
@@ -1416,6 +1420,26 @@ address = "0x00445ace"
 [[symbol]]
 name = "@cDisplay10@sPoints"
 address = "0x004a31b4"
+
+[[symbol]]
+name = "@cDisplay@$bdtr$qv"
+address = "0x00445e67"
+
+[[symbol]]
+name = "@cDisplay@3"
+address = "0x004997a6"
+
+[[symbol]]
+name = "@cDisplay@Draw$qp12cGraphicPortp5cRect"
+address = "0x00445ef6"
+
+[[symbol]]
+name = "@cDisplay@Update$qv"
+address = "0x00446410"
+
+[[symbol]]
+name = "@cDisplay@sPoints"
+address = "0x004a31c4"
 
 [[symbol]]
 name = "@cDivider@$bdtr$qv"
