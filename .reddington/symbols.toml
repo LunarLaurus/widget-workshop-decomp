@@ -298,6 +298,10 @@ name = "@$xt$8cSticker"
 address = "0x004575af"
 
 [[symbol]]
+name = "@$xt$8cTotaler"
+address = "0x0045c673"
+
+[[symbol]]
 name = "@$xt$8cXorGate"
 address = "0x0045d2af"
 
@@ -1408,6 +1412,14 @@ address = "0x0049be58"
 [[symbol]]
 name = "@cSwitch@3"
 address = "0x0049beea"
+
+[[symbol]]
+name = "@cTotaler@3"
+address = "0x0049c38c"
+
+[[symbol]]
+name = "@cTotaler@sPoints"
+address = "0x004a33d8"
 
 [[symbol]]
 name = "@cXorGate@3"

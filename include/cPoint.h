@@ -68,6 +68,9 @@ inline cRect operator+(const cPoint& p, const cRect& a)
 // A third form, seen in one place: the rectangle is worked out first, the sums are taken as in a + p. guess: the name.
 inline cRect Offset(const cPoint& by, const cRect& rect)    { return rect + by; }
 
+// And the fourth, seen in one place: the arguments as in a + p, the sums as in p + a. guess: the name.
+inline cRect Offset(const cRect& rect, const cPoint& by)    { return by + rect; }
+
 cRect operator&(const cRect& a, const cRect& b);    // 0x00411c6f intersection
 
 #endif

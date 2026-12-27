@@ -6964,52 +6964,67 @@ flags = "-3 -r-"
 symbol = "fn_0045bcf1"
 
 [[function]]
-name = "ww_0045be1c"
-source = "src/ww_0045be1c.cpp"
+name = "cTotaler_0045be1c"
+source = "src/gadgets/cTotaler.cpp"
 address = "0x0045be1c"
 size = 201
-flags = "-3 -r-"
-symbol = "fn_0045be1c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045c05d"
-source = "src/ww_0045c05d.cpp"
+name = "cTotaler_0045bee5"
+source = "src/gadgets/cTotaler.cpp"
+address = "0x0045bee5"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTotaler_0045c05d"
+source = "src/gadgets/cTotaler.cpp"
 address = "0x0045c05d"
 size = 87
-flags = "-3 -r-"
-symbol = "fn_0045c05d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045c41c"
-source = "src/ww_0045c41c.cpp"
+name = "cTotaler_0045c0b4"
+source = "src/gadgets/cTotaler.cpp"
+address = "0x0045c0b4"
+size = 768
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTotaler_0045c3b4"
+source = "src/gadgets/cTotaler.cpp"
+address = "0x0045c3b4"
+size = 104
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTotaler_0045c41c"
+source = "src/gadgets/cTotaler.cpp"
 address = "0x0045c41c"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_0045c41c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045c48d"
-source = "src/ww_0045c48d.cpp"
+name = "cTotaler_0045c48d"
+source = "src/gadgets/cTotaler.cpp"
 address = "0x0045c48d"
 size = 7
-flags = "-3"
-symbol = "fn_0045c48d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045c635"
-source = "src/ww_0045c635.cpp"
-address = "0x0045c635"
-size = 46
+name = "cTotaler_0045c494"
+source = "src/gadgets/cTotaler.cpp"
+address = "0x0045c494"
+size = 24
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0045c635"
 
 [[function]]
-name = "ww_0045c663"
-source = "src/ww_0045c663.cpp"
-address = "0x0045c663"
-size = 16
+name = "cTotaler_0045c4ac"
+source = "src/gadgets/cTotaler.cpp"
+address = "0x0045c4ac"
+size = 393
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0045c663"
 
 [[function]]
 name = "ww_0045c710"
