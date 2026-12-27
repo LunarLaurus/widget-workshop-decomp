@@ -5439,36 +5439,60 @@ size = 106
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044ae04"
-source = "src/ww_0044ae04.cpp"
+name = "cMouseMove_0044ae04"
+source = "src/gadgets/cMouseMove.cpp"
 address = "0x0044ae04"
 size = 161
-flags = "-3 -r-"
-symbol = "fn_0044ae04"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b26a"
-source = "src/ww_0044b26a.cpp"
+name = "cMouseMove_0044aea5"
+source = "src/gadgets/cMouseMove.cpp"
+address = "0x0044aea5"
+size = 463
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMouseMove_0044b074"
+source = "src/gadgets/cMouseMove.cpp"
+address = "0x0044b074"
+size = 159
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMouseMove_0044b113"
+source = "src/gadgets/cMouseMove.cpp"
+address = "0x0044b113"
+size = 276
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMouseMove_0044b227"
+source = "src/gadgets/cMouseMove.cpp"
+address = "0x0044b227"
+size = 67
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMouseMove_0044b26a"
+source = "src/gadgets/cMouseMove.cpp"
 address = "0x0044b26a"
 size = 5
-flags = "-3"
-symbol = "fn_0044b26a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b26f"
-source = "src/ww_0044b26f.cpp"
+name = "cMouseMove_0044b26f"
+source = "src/gadgets/cMouseMove.cpp"
 address = "0x0044b26f"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_0044b26f"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044b2d5"
-source = "src/ww_0044b2d5.cpp"
+name = "cMouseMove_0044b2d5"
+source = "src/gadgets/cMouseMove.cpp"
 address = "0x0044b2d5"
 size = 7
-flags = "-3"
-symbol = "fn_0044b2d5"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cMultiplexer_0044b534"

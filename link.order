@@ -601,10 +601,7 @@ ww_0044aaee.cpp                                          # 0x0044aaee
 ww_0044ab7f.cpp                                          # 0x0044ab7f
 ww_0044acb2.cpp                                          # 0x0044acb2
 ww_0044ad18.cpp                                          # 0x0044ad18
-ww_0044ae04.cpp                                          # 0x0044ae04
-ww_0044b26a.cpp                                          # 0x0044b26a
-ww_0044b26f.cpp                                          # 0x0044b26f
-ww_0044b2d5.cpp                                          # 0x0044b2d5
+gadgets/cMouseMove.cpp                                   # 0x0044ae04
 gadgets/cMultiplexer.cpp                                 # 0x0044b534
 gadgets/cMultiplier.cpp                                  # 0x0044bc00
 ww_0044bc00.cpp                                          # 0x0044bc00

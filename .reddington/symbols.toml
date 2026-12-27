@@ -62,6 +62,10 @@ name = "@$xt$10cMiscSound"
 address = "0x0044a859"
 
 [[symbol]]
+name = "@$xt$10cMouseMove"
+address = "0x0044b4e0"
+
+[[symbol]]
 name = "@$xt$10cSplitter2"
 address = "0x004544bc"
 
@@ -1628,6 +1632,34 @@ address = "0x0044ad1f"
 [[symbol]]
 name = "@cMouseClick@Update$qv"
 address = "0x0044ad46"
+
+[[symbol]]
+name = "@cMouseMove@$bdtr$qv"
+address = "0x0044b26f"
+
+[[symbol]]
+name = "@cMouseMove@3"
+address = "0x00499fe0"
+
+[[symbol]]
+name = "@cMouseMove@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044b113"
+
+[[symbol]]
+name = "@cMouseMove@HasNumber$qus"
+address = "0x0044b2d5"
+
+[[symbol]]
+name = "@cMouseMove@Reset$qv"
+address = "0x0044b227"
+
+[[symbol]]
+name = "@cMouseMove@Unknown05$qv"
+address = "0x0044b26a"
+
+[[symbol]]
+name = "@cMouseMove@Update$qv"
+address = "0x0044b2dc"
 
 [[symbol]]
 name = "@cMultiplexer@$bdtr$qv"

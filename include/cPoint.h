@@ -26,6 +26,8 @@ public:
     cPoint& operator=(const Point& p)               { *(Point*)this = p; return *this; }
 };
 
+inline int Differ(const Point* a, const Point* b)           { return a->h != b->h || a->v != b->v; }
+inline int operator!=(const cPoint& a, const cPoint& b)     { return Differ(&a, &b); }
 inline cPoint operator+(const cPoint& a, const cPoint& b)   { return cPoint(a.h + b.h, a.v + b.v); }
 inline cPoint operator-(const cPoint& a, const cPoint& b)   { return cPoint(a.h - b.h, a.v - b.v); }
 inline cPoint operator/(const cPoint& a, int n)             { return cPoint(a.h / n, a.v / n); }
