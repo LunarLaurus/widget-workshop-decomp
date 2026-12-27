@@ -19,7 +19,9 @@ void fn_0045a7e8(void* dialog)
     fn_0041c728(dialog, 0, "");
 }
 
-// 0x0045a801 MATCH flags=-3 -r- -O1 -Ov size=211
+// 0x0045a801 OPEN flags=-3 -r- -O1 -Ov size=211
+// OPEN: the kit's gate never checks the address of another function of this file (reddington/GAPS.md). Gate line, which
+// carries no DISTANCE: DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x0045a8bc
 void cTextBox::Init()
 {
     if (sCount == 0)

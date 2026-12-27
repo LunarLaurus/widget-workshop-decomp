@@ -42,4 +42,6 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
   the dialog function of its own file.
 - Patch: `reddington/patches/0002-same-segment-function-address.patch` (applies to v0.92.0 with `git am`).
 - With the patched gate, not the kit's, so not a score: all 12 functions of the module are SAME.
+- With both patches applied together, over the whole list: `1310 functions: 1309 SAME, 1 DIFFERENT, 0 refused, 0 compile
+  failed, 4524 resolved references, 0 masked`. The one left is 0x0041e50a, a compiler fault.
 - try_func.py says SAME-SHAPE and check.py PASS with the address right.

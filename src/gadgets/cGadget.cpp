@@ -24,24 +24,6 @@ void cGadget::Reset()
     fUnknown196 = 0;
 }
 
-// 0x0041d076 MATCH flags=-3 -r- -O1 -Ov size=240
-cGadget::cGadget()
-{
-    int i;
-
-    Init();
-    fId = (long)this;
-    fId |= 0xff000000;
-    for (i = 0; i < 4; i++)
-        fSettings.fUnknown04[i] = 0;
-    for (i = 0; i < 4; i++)
-        fSettings.fUnknown08[i] = 0;
-    fSettings.fUnknown00 = 0;
-    for (i = 0; i < 4; i++)
-        fSettings.fTexts[i][0] = 0;
-    Reset();
-}
-
 // 0x0041d4ab MATCH flags=-3 -r- -O1 -Ov size=10
 long cGadget::FileSize()
 {
@@ -119,7 +101,9 @@ void cGadget::ReadInputs()
         fLastInputs[i] = Input(i);
 }
 
-// 0x0041e50a MATCH flags=-3 -r- -O1 -Ov size=100
+// 0x0041e50a OPEN flags=-3 -r- -O1 -Ov size=100
+// OPEN: one byte of the double constant -8.888e-88 differs, a known fault of bcc452-r (reddington/GAPS.md). Gate line:
+// DIFFERENT byte 41 (address 0x0041e533) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=1
 void cGadget::Unknown08()
 {
     if (fUnknown13d)
