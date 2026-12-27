@@ -3290,6 +3290,10 @@ name = "_strlen"
 address = "0x0047bcd0"
 
 [[symbol]]
+name = "_strncmp"
+address = "0x0047bcec"
+
+[[symbol]]
 name = "_strncpy"
 address = "0x0047bddc"
 

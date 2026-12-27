@@ -26,7 +26,7 @@ char fn_0043b7ab(cGadget* gadget);
 char fn_0043adec(cGadget* gadget);
 double fn_0043c13c(cGadget* gadget);
 int fn_0043aef3(cGadget* gadget);
-void fn_0041e851(void* dialog, cGadget* gadget);
+char fn_0041e851(void* dialog, cGadget* gadget);
 void fn_0041eb78(void* dialog, cGadget* gadget);
 
 void fn_0041c2ec(void* dialog, unsigned short item, short value);     // the helpers that fill a settings dialog
@@ -35,6 +35,10 @@ void fn_0041c0d4(void* dialog, unsigned short item, char value);
 void fn_0041c728(void* dialog, unsigned short item, const char* value);
 void fn_0041ca72(void* dialog, unsigned short item, void (*action)(void* dialog));
 void fn_0041c660(void* dialog);
+char fn_0041c344(void* dialog, unsigned short item);                    // the helpers that read it back
+unsigned short fn_0041c976(void* dialog, unsigned short item);
+char fn_0041c4c7(void* dialog, unsigned short item);
+char* fn_0041c7d1(void* dialog, unsigned short item);
 
 extern cFrameSet* g_004a2694;                       // the pictures of the error sign
 extern int g_00491df4;                              // how many gadgets use the pictures
@@ -174,6 +178,45 @@ void cGadget::LoadConnections(short resourceId)
     fPorts = (cGadgetPort*)new char[size];
     for (i = 0; i < fPortCount; i++)
         data += fPorts[i].Load(data);
+}
+
+inline long SquareOfLength(const cPoint& d)          { return d.h * d.h + d.v * d.v; }
+
+// 0x0041ddb5 MATCH flags=-3 -r- -O1 -Ov size=443
+// Finds the output port with no wire that is nearest to a place. guess: the names.
+char cGadget::NearestFree(const cPoint& at, short* index)
+{
+    short best;
+    unsigned short i;
+    long distance;
+    long other;
+    cPoint p;
+    char found = 0;
+    best = -1;
+    p = at - fPos;
+    for (i = 0; i < fPortCount; i++)
+    {
+        if (!fPorts[i].IsConnected() && !fPorts[i].Number())
+        {
+            if (!found)
+            {
+                best = i;
+                distance = SquareOfLength(p - fPorts[i].Where());
+                found = 1;
+            }
+            else
+            {
+                other = SquareOfLength(p - fPorts[i].Where());
+                if (other < distance)
+                {
+                    best = i;
+                    distance = other;
+                }
+            }
+        }
+    }
+    *index = best;
+    return found;
 }
 
 // 0x0041e12c MATCH flags=-3 -r- -O1 -Ov size=32
@@ -351,7 +394,6 @@ char cGadget::TimeOver(unsigned long ticks)
     return 0;
 }
 
-inline long SquareOfLength(const cPoint& d)          { return d.h * d.h + d.v * d.v; }
 
 // 0x0041e79c MATCH flags=-3 -r- -O1 -Ov size=136
 char cGadget::ReadState(int n)
@@ -392,6 +434,68 @@ char cGadget::Sent()
 cPoint& cGadget::Position()
 {
     return fPos;
+}
+
+// 0x0041e851 MATCH flags=-3 -r- -O1 -Ov size=477
+// Reads the settings back out of the dialog. Returns whether anything changed.
+char fn_0041e851(void* dialog, cGadget* gadget)
+{
+    short i;
+    char changed = 0;
+    for (i = 0; i < 4; i++)
+    {
+        unsigned char mark = fn_0041c344(dialog, i);
+        if (mark != gadget->fSettings.fUnknown04[i])
+        {
+            changed = 1;
+            gadget->fSettings.fUnknown04[i] = mark;
+        }
+    }
+    for (i = 0; i < 4; i++)
+    {
+        long number = fn_0041c976(dialog, i);
+        if (gadget->fSettings.fUnknown08[i] != number)
+        {
+            changed = 1;
+            gadget->fSettings.fUnknown08[i] = number;
+        }
+    }
+    long bits = 0;
+    for (i = 0; i < 32; i++)
+    {
+        if (fn_0041c4c7(dialog, i))
+            bits |= 1L << i;
+    }
+    if (gadget->fSettings.fUnknown00 != bits)
+    {
+        changed = 1;
+        gadget->fSettings.fUnknown00 = bits;
+    }
+    if (gadget->fUnknown034)
+    {
+        char* text = fn_0041c7d1(dialog, 0);
+        int size = sizeof gadget->fSettings.fTexts;
+        if (text && strncmp(text, gadget->fSettings.fTexts[0], size - 1))
+        {
+            changed = 1;
+            strncpy(gadget->fSettings.fTexts[0], text, size);
+            gadget->fSettings.fTexts[0][size - 1] = 0;
+        }
+    }
+    else
+    {
+        for (i = 0; i < 4; i++)
+        {
+            char* text = fn_0041c7d1(dialog, i);
+            if (text && strncmp(text, gadget->fSettings.fTexts[i], 59))
+            {
+                changed = 1;
+                strncpy(gadget->fSettings.fTexts[i], text, 60);
+                gadget->fSettings.fTexts[i][59] = 0;
+            }
+        }
+    }
+    return changed;
 }
 
 // 0x0041ea2e MATCH flags=-3 -r- -O1 -Ov size=31

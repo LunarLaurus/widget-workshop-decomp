@@ -91,6 +91,7 @@ public:                                             // 0x000 is the pointer to t
     void Set00c(char value);                        // 0x0041ed83
     void DrawAt(cGraphicPort* port, cPoint at, char wires);     // 0x0041e3f5 guess: the names
     char Nearest(const cPoint& at, short* index, short* id);    // 0x0041ebd7
+    char NearestFree(const cPoint& at, short* index);           // 0x0041ddb5
     long Id();                                      // 0x0041db5c
     cRect* Bounds();                                // 0x0041e4bd
     void ReadInputs();                              // 0x0041e4c8
