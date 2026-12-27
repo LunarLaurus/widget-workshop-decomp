@@ -42,6 +42,8 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
   the dialog function of its own file.
 - Patch: `reddington/patches/0002-same-segment-function-address.patch` (applies to v0.92.0 with `git am`).
 - With the patched gate, not the kit's, so not a score: all 12 functions of the module are SAME.
+- Also 0x00458b9f, `cStripChart::Init`, the fixup at 0x00458c85. With the patched gate, not a score:
+  `SAME 263 bytes at 0x00458b9f (resolved 7, masked 0)` and the line goes on.
 - With both patches applied together, over the whole list: `1310 functions: 1309 SAME, 1 DIFFERENT, 0 refused, 0 compile
   failed, 4524 resolved references, 0 masked`. The one left is 0x0041e50a, a compiler fault.
 - try_func.py says SAME-SHAPE and check.py PASS with the address right.

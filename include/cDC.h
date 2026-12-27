@@ -4,6 +4,13 @@
 #define CDC_H
 
 class CFont;
+struct CPen;
+
+struct CPoint                                       // MFC's point: two longs
+{
+    long x;
+    long y;
+};
 
 struct RECT
 {
@@ -48,6 +55,9 @@ public:
 
     int SetBkMode(int mode);                                                        // 0x00478893
     int SetTextAlign(int align);                                                    // 0x004790a9
+    CPen* SelectObject(CPen* pen);                                                  // 0x0047869b
+    CPoint MoveTo(int x, int y);                                                    // 0x00479001
+    int LineTo(int x, int y);                                                       // 0x00479069
 };
 
 #pragma pack(push, 1)

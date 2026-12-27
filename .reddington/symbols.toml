@@ -126,6 +126,10 @@ name = "@$xt$11cRadioGroup"
 address = "0x0041cd21"
 
 [[symbol]]
+name = "@$xt$11cStripChart"
+address = "0x004596c4"
+
+[[symbol]]
 name = "@$xt$11cSubtracter"
 address = "0x004597a4"
 
@@ -598,6 +602,18 @@ name = "@CDC@$bdtr$qv"
 address = "0x004784d9"
 
 [[symbol]]
+name = "@CDC@LineTo$qii"
+address = "0x00479069"
+
+[[symbol]]
+name = "@CDC@MoveTo$qii"
+address = "0x00479001"
+
+[[symbol]]
+name = "@CDC@SelectObject$qp4CPen"
+address = "0x0047869b"
+
+[[symbol]]
 name = "@CDC@SetBkMode$qi"
 address = "0x00478893"
 
@@ -832,6 +848,10 @@ address = "0x0046bdb8"
 [[symbol]]
 name = "@CObject@Serialize$qv"
 address = "0x0047b69f"
+
+[[symbol]]
+name = "@CPen@$bctr$qiiul"
+address = "0x00479c0a"
 
 [[symbol]]
 name = "@CPen@$bdtr$qv"
@@ -2628,6 +2648,34 @@ address = "0x00457ba2"
 [[symbol]]
 name = "@cStopper@sPoints"
 address = "0x004a3388"
+
+[[symbol]]
+name = "@cStripChart@$bdtr$qv"
+address = "0x00459226"
+
+[[symbol]]
+name = "@cStripChart@3"
+address = "0x0049bdf8"
+
+[[symbol]]
+name = "@cStripChart@Draw$qp12cGraphicPortp5cRect"
+address = "0x00458ea7"
+
+[[symbol]]
+name = "@cStripChart@Unknown08$qv"
+address = "0x004592f5"
+
+[[symbol]]
+name = "@cStripChart@Unknown18$qpv"
+address = "0x00459615"
+
+[[symbol]]
+name = "@cStripChart@Update$qv"
+address = "0x00459469"
+
+[[symbol]]
+name = "@cStripChart@sPoints"
+address = "0x004a33a8"
 
 [[symbol]]
 name = "@cSubtracter@$bdtr$qv"

@@ -114,3 +114,7 @@
   0x00412027 @cRectSet@Count$qv
   0x0041e50a @cGadget@Unknown08$qv
   0x0041198a @PtToRect$q6cPointt1
+  0x00479c0a @CPen@$bctr$qiiul
+  0x0047869b @CDC@SelectObject$qp4CPen
+  0x00479001 @CDC@MoveTo$qii
+  0x00479069 @CDC@LineTo$qii

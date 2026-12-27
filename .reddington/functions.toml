@@ -7072,52 +7072,68 @@ size = 684
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00458b9f"
-source = "src/ww_00458b9f.cpp"
-address = "0x00458b9f"
-size = 263
-flags = "-3 -r-"
-symbol = "fn_00458b9f"
+name = "cStripChart_00458b74"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x00458b74"
+size = 43
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_00458b74"
 
 [[function]]
-name = "ww_00458e5c"
-source = "src/ww_00458e5c.cpp"
+name = "cStripChart_00458ca6"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x00458ca6"
+size = 438
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStripChart_00458e5c"
+source = "src/gadgets/cStripChart.cpp"
 address = "0x00458e5c"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00458e5c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00459226"
-source = "src/ww_00459226.cpp"
+name = "cStripChart_00458ea7"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x00458ea7"
+size = 895
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStripChart_00459226"
+source = "src/gadgets/cStripChart.cpp"
 address = "0x00459226"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_00459226"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00459297"
-source = "src/ww_00459297.cpp"
+name = "cStripChart_00459297"
+source = "src/gadgets/cStripChart.cpp"
 address = "0x00459297"
 size = 94
-flags = "-3 -r-"
-symbol = "fn_00459297"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00459686"
-source = "src/ww_00459686.cpp"
-address = "0x00459686"
-size = 46
+name = "cStripChart_004592f5"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x004592f5"
+size = 372
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00459686"
 
 [[function]]
-name = "ww_004596b4"
-source = "src/ww_004596b4.cpp"
-address = "0x004596b4"
-size = 16
+name = "cStripChart_00459469"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x00459469"
+size = 428
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004596b4"
+
+[[function]]
+name = "cStripChart_00459615"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x00459615"
+size = 113
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cSubtracter_00459718"
