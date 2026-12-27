@@ -218,6 +218,10 @@ name = "@$xt$17cGraphicProjector"
 address = "0x004487e5"
 
 [[symbol]]
+name = "@$xt$18cOneNumberCruncher"
+address = "0x0044e406"
+
+[[symbol]]
 name = "@$xt$20cOffscreenUpdateList"
 address = "0x00428095"
 
@@ -1902,6 +1906,30 @@ name = "@cOffscreenUpdateList@$bdtr$qv"
 address = "0x00428448"
 
 [[symbol]]
+name = "@cOneNumberCruncher@$bdtr$qv"
+address = "0x0044e357"
+
+[[symbol]]
+name = "@cOneNumberCruncher@3"
+address = "0x0049a9af"
+
+[[symbol]]
+name = "@cOneNumberCruncher@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044e195"
+
+[[symbol]]
+name = "@cOneNumberCruncher@HasNumber$qus"
+address = "0x0044deee"
+
+[[symbol]]
+name = "@cOneNumberCruncher@Update$qv"
+address = "0x0044def5"
+
+[[symbol]]
+name = "@cOneNumberCruncher@sPoints"
+address = "0x004a3290"
+
+[[symbol]]
 name = "@cOrGate@$bdtr$qv"
 address = "0x0044e88d"
 
@@ -2598,12 +2626,20 @@ name = "__pure_error_"
 address = "0x00482cb8"
 
 [[symbol]]
+name = "_cos"
+address = "0x00480c00"
+
+[[symbol]]
 name = "_fabs"
 address = "0x00480e80"
 
 [[symbol]]
 name = "_floor"
 address = "0x00480e90"
+
+[[symbol]]
+name = "_gFactorials"
+address = "0x0049a3fc"
 
 [[symbol]]
 name = "_gUnknown493dde"
@@ -2630,6 +2666,14 @@ name = "_localtime"
 address = "0x00484308"
 
 [[symbol]]
+name = "_sin"
+address = "0x004811e4"
+
+[[symbol]]
+name = "_sqrt"
+address = "0x00481228"
+
+[[symbol]]
 name = "_sscanf"
 address = "0x0047f514"
 
@@ -2640,6 +2684,10 @@ address = "0x0047bca0"
 [[symbol]]
 name = "_strlen"
 address = "0x0047bcd0"
+
+[[symbol]]
+name = "_tan"
+address = "0x00481264"
 
 [[symbol]]
 name = "_time"

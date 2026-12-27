@@ -5898,52 +5898,53 @@ flags = "-3 -r-"
 symbol = "fn_0044dae5"
 
 [[function]]
-name = "ww_0044dc58"
-source = "src/ww_0044dc58.cpp"
+name = "cOneNumberCruncher_0044dc58"
+source = "src/gadgets/cOneNumberCruncher.cpp"
 address = "0x0044dc58"
 size = 199
-flags = "-3 -r-"
-symbol = "fn_0044dc58"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044de97"
-source = "src/ww_0044de97.cpp"
+name = "cOneNumberCruncher_0044dd1f"
+source = "src/gadgets/cOneNumberCruncher.cpp"
+address = "0x0044dd1f"
+size = 376
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cOneNumberCruncher_0044de97"
+source = "src/gadgets/cOneNumberCruncher.cpp"
 address = "0x0044de97"
 size = 87
-flags = "-3 -r-"
-symbol = "fn_0044de97"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044deee"
-source = "src/ww_0044deee.cpp"
+name = "cOneNumberCruncher_0044deee"
+source = "src/gadgets/cOneNumberCruncher.cpp"
 address = "0x0044deee"
 size = 7
-flags = "-3"
-symbol = "fn_0044deee"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044e357"
-source = "src/ww_0044e357.cpp"
+name = "cOneNumberCruncher_0044def5"
+source = "src/gadgets/cOneNumberCruncher.cpp"
+address = "0x0044def5"
+size = 672
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cOneNumberCruncher_0044e195"
+source = "src/gadgets/cOneNumberCruncher.cpp"
+address = "0x0044e195"
+size = 450
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cOneNumberCruncher_0044e357"
+source = "src/gadgets/cOneNumberCruncher.cpp"
 address = "0x0044e357"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_0044e357"
-
-[[function]]
-name = "ww_0044e3c8"
-source = "src/ww_0044e3c8.cpp"
-address = "0x0044e3c8"
-size = 46
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0044e3c8"
-
-[[function]]
-name = "ww_0044e3f6"
-source = "src/ww_0044e3f6.cpp"
-address = "0x0044e3f6"
-size = 16
-flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0044e3f6"
 
 [[function]]
 name = "ww_0044e464"
