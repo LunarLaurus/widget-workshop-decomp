@@ -71,7 +71,7 @@ cDynamitePlunger::~cDynamitePlunger()
 }
 
 // 0x004475c1 MATCH flags=-3 -r- -O1 -Ov size=7
-char cDynamitePlunger::HasState(unsigned short output)
+unsigned char cDynamitePlunger::HasState(unsigned short output)
 {
     return 1;
 }

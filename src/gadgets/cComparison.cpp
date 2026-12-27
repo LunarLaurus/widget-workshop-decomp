@@ -44,7 +44,7 @@ char cComparison::State(unsigned short output)
 }
 
 // 0x00442abc MATCH flags=-3 -r- -O1 -Ov size=7
-char cComparison::HasState(unsigned short output)
+unsigned char cComparison::HasState(unsigned short output)
 {
     return 1;
 }

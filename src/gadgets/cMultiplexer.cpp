@@ -83,7 +83,7 @@ void cMultiplexer::Reset()
 }
 
 // 0x0044b9a5 MATCH flags=-3 -r- -O1 -Ov size=14
-char cMultiplexer::HasState(unsigned short output)
+unsigned char cMultiplexer::HasState(unsigned short output)
 {
     return fGivesState;
 }

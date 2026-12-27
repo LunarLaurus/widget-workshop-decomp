@@ -14,7 +14,7 @@ public:
     cComparison(GadgetFile* file);                     // 0x00442a33
 
     virtual ~cComparison();                            //  0 0x00442d0a
-    virtual char HasState(unsigned short output);                        //  9 0x00442abc
+    virtual unsigned char HasState(unsigned short output);                        //  9 0x00442abc
     virtual char State(unsigned short output);                           // 10 0x00442aae
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00442bf2
     virtual void Update();                          // 17 0x00442ac3

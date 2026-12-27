@@ -194,6 +194,10 @@ name = "@$xt$13cMiniConstant"
 address = "0x0044a1f2"
 
 [[symbol]]
+name = "@$xt$13cPhysicsCanon"
+address = "0x0044fe92"
+
+[[symbol]]
 name = "@$xt$14CDitheredBrush"
 address = "0x00451617"
 
@@ -2208,6 +2212,42 @@ address = "0x0044f1b7"
 [[symbol]]
 name = "@cPendulum@sPoints"
 address = "0x004a32a6"
+
+[[symbol]]
+name = "@cPhysicsCanon@$bdtr$qv"
+address = "0x0044f790"
+
+[[symbol]]
+name = "@cPhysicsCanon@3"
+address = "0x0049abe0"
+
+[[symbol]]
+name = "@cPhysicsCanon@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044f836"
+
+[[symbol]]
+name = "@cPhysicsCanon@HasNumber$qus"
+address = "0x0044f812"
+
+[[symbol]]
+name = "@cPhysicsCanon@HasState$qus"
+address = "0x0044f801"
+
+[[symbol]]
+name = "@cPhysicsCanon@Reset$qv"
+address = "0x0044f765"
+
+[[symbol]]
+name = "@cPhysicsCanon@Unknown08$qv"
+address = "0x0044fa0d"
+
+[[symbol]]
+name = "@cPhysicsCanon@Unknown18$qpv"
+address = "0x0044fe21"
+
+[[symbol]]
+name = "@cPhysicsCanon@Update$qv"
+address = "0x0044faf1"
 
 [[symbol]]
 name = "@cPlanet@$bdtr$qv"

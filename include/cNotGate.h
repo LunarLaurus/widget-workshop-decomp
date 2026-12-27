@@ -15,7 +15,7 @@ public:
 
     virtual ~cNotGate();                            //  0 0x0044c6bb
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044c5b0
-    virtual char HasState(unsigned short output);                        //  9 0x0044c544
+    virtual unsigned char HasState(unsigned short output);                        //  9 0x0044c544
     virtual char State(unsigned short output);                           // 10 0x0044c536
     virtual void Update();                          // 17 0x0044c54b
 };

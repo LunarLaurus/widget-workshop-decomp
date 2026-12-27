@@ -21,7 +21,7 @@ public:
     virtual ~cMultiplexer();                        //  0 0x0044b8fe
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044b7b8
     virtual void Reset();                           //  7 0x0044b96f
-    virtual char HasState(unsigned short output);   //  9 0x0044b9a5
+    virtual unsigned char HasState(unsigned short output);   //  9 0x0044b9a5
     virtual char HasNumber(unsigned short output);  // 11 0x0044b9b3
     virtual char HasText(unsigned short output);    // 13 0x0044b9c1
     virtual void Update();                          // 17 0x0044b9cf

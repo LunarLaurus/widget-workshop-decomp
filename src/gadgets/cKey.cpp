@@ -158,7 +158,7 @@ cKey::~cKey()
 }
 
 // 0x00448f53 MATCH flags=-3 -r- -O1 -Ov size=7 behind=62
-char cKey::HasState(unsigned short output)
+unsigned char cKey::HasState(unsigned short output)
 {
     return 1;
 }

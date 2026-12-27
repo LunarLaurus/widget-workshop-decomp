@@ -64,7 +64,7 @@ cPendulum::cPendulum(GadgetFile* file) : cGadget(file)
 }
 
 // 0x0044ebe5 MATCH flags=-3 -r- -O1 -Ov size=17
-char cPendulum::HasState(unsigned short output)
+unsigned char cPendulum::HasState(unsigned short output)
 {
     return fSettings.fUnknown04[1] ? 1 : 0;
 }

@@ -68,7 +68,7 @@ void cMetronome::Unknown08()
 }
 
 // 0x00449823 MATCH flags=-3 -r- -O1 -Ov size=7
-char cMetronome::HasState(unsigned short output)
+unsigned char cMetronome::HasState(unsigned short output)
 {
     return 1;
 }

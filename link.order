@@ -512,9 +512,7 @@ gadgets/cNumericKeyPad.cpp                               # 0x0044cfb8
 gadgets/cOneNumberCruncher.cpp                           # 0x0044dc58
 gadgets/cOrGate.cpp                                      # 0x0044e464
 gadgets/cPendulum.cpp                                    # 0x0044e944
-ww_0044f498.cpp                                          # 0x0044f498
-ww_0044f6de.cpp                                          # 0x0044f6de
-ww_0044f765.cpp                                          # 0x0044f765
+gadgets/cPhysicsCanon.cpp                                # 0x0044f498
 gadgets/cPlanet.cpp                                      # 0x0044feec
 gadgets/cRandomNumberGenerator.cpp                       # 0x004506dc
 gadgets/cRGBDisplay.cpp                                  # 0x00450ddc

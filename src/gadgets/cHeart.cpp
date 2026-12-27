@@ -108,7 +108,7 @@ void cHeart::Update()
 }
 
 // 0x00440daa MATCH flags=-3 -r- -O1 -Ov size=18
-char cHeart::HasState(unsigned short output)
+unsigned char cHeart::HasState(unsigned short output)
 {
     return fSettings.fUnknown04[0] == 2;
 }

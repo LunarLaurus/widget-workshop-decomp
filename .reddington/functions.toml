@@ -6094,28 +6094,74 @@ size = 113
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044f498"
-source = "src/ww_0044f498.cpp"
+name = "cPhysicsCanon_0044f498"
+source = "src/gadgets/cPhysicsCanon.cpp"
 address = "0x0044f498"
 size = 136
-flags = "-3 -r-"
-symbol = "fn_0044f498"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044f6de"
-source = "src/ww_0044f6de.cpp"
+name = "cPhysicsCanon_0044f520"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044f520"
+size = 446
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044f6de"
+source = "src/gadgets/cPhysicsCanon.cpp"
 address = "0x0044f6de"
 size = 135
-flags = "-3 -r-"
-symbol = "fn_0044f6de"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044f765"
-source = "src/ww_0044f765.cpp"
+name = "cPhysicsCanon_0044f765"
+source = "src/gadgets/cPhysicsCanon.cpp"
 address = "0x0044f765"
 size = 43
-flags = "-3 -r-"
-symbol = "fn_0044f765"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044f790"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044f790"
+size = 113
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044f801"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044f801"
+size = 17
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044f812"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044f812"
+size = 36
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044f836"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044f836"
+size = 471
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044fa0d"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044fa0d"
+size = 228
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPhysicsCanon_0044fe21"
+source = "src/gadgets/cPhysicsCanon.cpp"
+address = "0x0044fe21"
+size = 113
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cPlanet_0044ffa0"

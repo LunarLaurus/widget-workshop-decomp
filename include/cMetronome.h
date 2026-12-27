@@ -20,7 +20,7 @@ public:
     virtual ~cMetronome();                          //  0 0x0044976d
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044982a
     virtual void Unknown08();                       //  8 0x004497de
-    virtual char HasState(unsigned short output);   //  9 0x00449823
+    virtual unsigned char HasState(unsigned short output);   //  9 0x00449823
     virtual void Update();                          // 17 0x00449945
 };
 

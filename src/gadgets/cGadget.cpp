@@ -42,7 +42,7 @@ void cGadget::Update()
 }
 
 // 0x0041db1d MATCH flags=-3 -r- -O1 -Ov size=7
-char cGadget::HasState(unsigned short output)
+unsigned char cGadget::HasState(unsigned short output)
 {
     return 0;
 }

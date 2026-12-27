@@ -69,7 +69,7 @@ cMouseClick::~cMouseClick()
 }
 
 // 0x0044ad18 MATCH flags=-3 -r- -O1 -Ov size=7
-char cMouseClick::HasState(unsigned short output)
+unsigned char cMouseClick::HasState(unsigned short output)
 {
     return 1;
 }

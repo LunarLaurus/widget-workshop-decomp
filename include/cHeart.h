@@ -15,7 +15,7 @@ public:
 
     virtual ~cHeart();                              //  0 0x00440c19
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00440afe
-    virtual char HasState(unsigned short output);   //  9 0x00440daa
+    virtual unsigned char HasState(unsigned short output);   //  9 0x00440daa
     virtual char HasNumber(unsigned short output);  // 11 0x00440dbc
     virtual void Update();                          // 17 0x00440c8a
 };

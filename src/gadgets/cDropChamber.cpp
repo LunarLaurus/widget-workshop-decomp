@@ -65,7 +65,7 @@ cDropChamber::cDropChamber(GadgetFile* file) : cGadget(file)
 }
 
 // 0x004468d4 MATCH flags=-3 -r- -O1 -Ov size=7
-char cDropChamber::HasState(unsigned short output)
+unsigned char cDropChamber::HasState(unsigned short output)
 {
     return 1;
 }

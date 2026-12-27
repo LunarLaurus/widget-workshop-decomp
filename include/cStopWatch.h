@@ -22,7 +22,7 @@ public:
     virtual ~cStopWatch();                          //  0 0x00458769
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x004583d7
     virtual void Reset();                           //  7 0x004587da
-    virtual char HasState(unsigned short output);   //  9 0x0045880f
+    virtual unsigned char HasState(unsigned short output);   //  9 0x0045880f
     virtual char HasNumber(unsigned short output);  // 11 0x00458821
     virtual void Update();                          // 17 0x00458833
 };

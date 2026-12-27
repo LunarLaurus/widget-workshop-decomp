@@ -44,7 +44,7 @@ cFirstThru::cFirstThru(GadgetFile* file) : cGadget(file)
 }
 
 // 0x0044791d MATCH flags=-3 -r- -O1 -Ov size=7
-char cFirstThru::HasState(unsigned short output)
+unsigned char cFirstThru::HasState(unsigned short output)
 {
     return 1;
 }

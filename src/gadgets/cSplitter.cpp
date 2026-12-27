@@ -33,7 +33,7 @@ cSplitter::cSplitter(GadgetFile* file) : cGadget(file)
 }
 
 // 0x00454000 MATCH flags=-3 -r- -O1 -Ov size=14
-char cSplitter::HasState(unsigned short output)
+unsigned char cSplitter::HasState(unsigned short output)
 {
     return fHasState;
 }

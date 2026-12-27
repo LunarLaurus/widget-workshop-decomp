@@ -43,7 +43,7 @@ char cNotGate::State(unsigned short output)
 }
 
 // 0x0044c544 MATCH flags=-3 -r- -O1 -Ov size=7
-char cNotGate::HasState(unsigned short output)
+unsigned char cNotGate::HasState(unsigned short output)
 {
     return 1;
 }

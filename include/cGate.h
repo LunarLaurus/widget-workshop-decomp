@@ -11,7 +11,7 @@ public:
     cGate(GadgetFile* file);                        // 0x00447d67
 
     virtual ~cGate();                               //  0 0x00447d94
-    virtual char HasState(unsigned short output);                        //  9 0x00447d8d
+    virtual unsigned char HasState(unsigned short output);                        //  9 0x00447d8d
     virtual char State(unsigned short output);                           // 10 0x00447d59
 };
 

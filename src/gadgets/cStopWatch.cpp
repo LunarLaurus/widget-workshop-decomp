@@ -87,7 +87,7 @@ void cStopWatch::Reset()
 }
 
 // 0x0045880f MATCH flags=-3 -r- -O1 -Ov size=18
-char cStopWatch::HasState(unsigned short output)
+unsigned char cStopWatch::HasState(unsigned short output)
 {
     return fSettings.fUnknown04[0] == 2;
 }

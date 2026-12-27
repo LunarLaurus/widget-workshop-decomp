@@ -87,7 +87,7 @@ cSwitch::~cSwitch()
 }
 
 // 0x00459d3e MATCH flags=-3 -r- -O1 -Ov size=7
-char cSwitch::HasState(unsigned short output)
+unsigned char cSwitch::HasState(unsigned short output)
 {
     return 1;
 }

@@ -195,7 +195,7 @@ cSoundSwitch::~cSoundSwitch()
 }
 
 // 0x00452e87 MATCH flags=-3 -r- -O1 -Ov size=7 behind=62
-char cSoundSwitch::HasState(unsigned short output)
+unsigned char cSoundSwitch::HasState(unsigned short output)
 {
     return 1;
 }
