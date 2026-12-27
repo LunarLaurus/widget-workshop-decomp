@@ -114,6 +114,10 @@ name = "@$xt$11cNoiseMaker"
 address = "0x0044c27f"
 
 [[symbol]]
+name = "@$xt$11cRGBDisplay"
+address = "0x004515c3"
+
+[[symbol]]
 name = "@$xt$11cRadioGroup"
 address = "0x0041cd21"
 
@@ -1940,6 +1944,26 @@ address = "0x00411888"
 [[symbol]]
 name = "@cPtrListNode@$bdtr$qv"
 address = "0x004118af"
+
+[[symbol]]
+name = "@cRGBDisplay@$bdtr$qv"
+address = "0x0045155d"
+
+[[symbol]]
+name = "@cRGBDisplay@3"
+address = "0x0049b060"
+
+[[symbol]]
+name = "@cRGBDisplay@Draw$qp12cGraphicPortp5cRect"
+address = "0x004511f2"
+
+[[symbol]]
+name = "@cRGBDisplay@Reset$qv"
+address = "0x00451114"
+
+[[symbol]]
+name = "@cRGBDisplay@Update$qv"
+address = "0x0045112d"
 
 [[symbol]]
 name = "@cRadioGroup@$bdtr$qv"

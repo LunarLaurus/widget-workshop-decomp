@@ -101,3 +101,5 @@
 0x0047b6a4 @CObject@AssertValid$qv
 0x0047b6a9 @CObject@Dump$qv
   0x00411560 @cPtrList@$bctr$qv
+  0x004511f2 @cRGBDisplay@Draw$qp12cGraphicPortp5cRect
+0x0045155d @cRGBDisplay@$bdtr$qv

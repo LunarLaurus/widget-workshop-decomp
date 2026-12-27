@@ -6135,20 +6135,46 @@ size = 160
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00450ddc"
-source = "src/ww_00450ddc.cpp"
+name = "cRGBDisplay_00450ddc"
+source = "src/gadgets/cRGBDisplay.cpp"
 address = "0x00450ddc"
 size = 192
-flags = "-3 -r-"
-symbol = "fn_00450ddc"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00451019"
-source = "src/ww_00451019.cpp"
+name = "cRGBDisplay_00450e9c"
+source = "src/gadgets/cRGBDisplay.cpp"
+address = "0x00450e9c"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRGBDisplay_00451019"
+source = "src/gadgets/cRGBDisplay.cpp"
 address = "0x00451019"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00451019"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRGBDisplay_00451064"
+source = "src/gadgets/cRGBDisplay.cpp"
+address = "0x00451064"
+size = 176
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRGBDisplay_00451114"
+source = "src/gadgets/cRGBDisplay.cpp"
+address = "0x00451114"
+size = 25
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRGBDisplay_0045112d"
+source = "src/gadgets/cRGBDisplay.cpp"
+address = "0x0045112d"
+size = 197
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0045155d"

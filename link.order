@@ -624,8 +624,7 @@ ww_00450117.cpp                                          # 0x00450117
 ww_004504e6.cpp                                          # 0x004504e6
 ww_0045054c.cpp                                          # 0x0045054c
 gadgets/cRandomNumberGenerator.cpp                       # 0x004506dc
-ww_00450ddc.cpp                                          # 0x00450ddc
-ww_00451019.cpp                                          # 0x00451019
+gadgets/cRGBDisplay.cpp                                  # 0x00450ddc
 ww_0045155d.cpp                                          # 0x0045155d
 ww_004516c0.cpp                                          # 0x004516c0
 ww_00451b49.cpp                                          # 0x00451b49
