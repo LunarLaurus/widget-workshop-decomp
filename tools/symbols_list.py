@@ -409,10 +409,16 @@ def _function_extent(obj: ObjectFile, source: Source) -> Tuple[str, int, int, st
     code function, else, in a whole-file module, the code function at the header's place, as the gate picks it. An object
     with no code function at all is a file of static objects: its start-up or exit function whose size is the header's."""
     token = f"fn_{source.va:08x}"
+    # A function that the compiler writes has no name in the source; its "// symbol=" line gives it, as for the gate.
+    named = re.search(r"^// symbol=([@$A-Za-z0-9_]+)\s*$", source.path.read_text(encoding="utf-8", errors="replace"), re.M)
+    if named and source.total == 1:
+        token = named.group(1)
+    if named and token in obj.communals and token in obj.data:  # a communal function is a segment of its own name
+        return token, 0, len(obj.data[token]), token
     order = list(obj.seg_class)  # the segments in the order the object defines them
     code = [(n, s, o) for n, (s, o) in obj.publics.items()
             if obj.seg_class.get(s, "").upper() == "CODE" and s not in obj.communals]
-    found = [c for c in code if token in c[0].lower()]
+    found = [c for c in code if token in (c[0] if named else c[0].lower())]
     if not code and source.size:
         sized = [(name, seg, start, end) for name, seg, start, end in _startups(obj) if end - start == source.size]
         if len(sized) == 1:

@@ -131,3 +131,6 @@
   0x0043d068 @cGadgetPort@Load$qpxc
   0x0043d007 @cGadgetPort@Set$ql
   0x0043d02b @cGadgetPort@Clear$qv
+0x00414b4e @cMenuBar@$bdtr$qv
+0x00415425 @cUndo@$bdtr$qv
+0x00415833 @cFile@$bdtr$qv

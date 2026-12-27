@@ -33,6 +33,10 @@ class FunctionList(unittest.TestCase):
                       'flags = "-3"\nsymbol = "fn_0043c8a4"\n', text)
         self.assertIn('flags = "-3 -O1 -r-"', text)
 
+    def test_a_symbol_line_names_a_function_the_compiler_writes(self):
+        self.source("ww_00410000.cpp", "// 0x00410000 MATCH flags=-3 size=6\n// symbol=@C@$bdtr$qv")
+        self.assertIn('symbol = "@C@$bdtr$qv"\n', self.build())
+
     def test_open_functions_are_not_listed(self):
         self.source("ww_00410000.cpp", "// 0x00410000 OPEN")
         self.assertNotIn("[[function]]", self.build())

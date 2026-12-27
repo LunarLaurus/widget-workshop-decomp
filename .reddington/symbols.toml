@@ -1010,6 +1010,10 @@ name = "@CWnd@$bdtr$qv"
 address = "0x00472da0"
 
 [[symbol]]
+name = "@D_004a2668@$bdtr$qv"
+address = "0x00410b03"
+
+[[symbol]]
 name = "@FElement@$bdtr$qv"
 address = "0x0043645a"
 
@@ -1518,6 +1522,10 @@ name = "@cDynamitePlunger@Unknown05$q6cPoint"
 address = "0x0044750d"
 
 [[symbol]]
+name = "@cFile@$bdtr$qv"
+address = "0x00415833"
+
+[[symbol]]
 name = "@cFirstThru@$bdtr$qv"
 address = "0x00447c3e"
 
@@ -1880,6 +1888,10 @@ address = "0x0044941e"
 [[symbol]]
 name = "@cLightBulb@Update$qv"
 address = "0x00449436"
+
+[[symbol]]
+name = "@cMenuBar@$bdtr$qv"
+address = "0x00414b4e"
 
 [[symbol]]
 name = "@cMetronome@$bdtr$qv"
@@ -3108,6 +3120,10 @@ address = "0x0045cca9"
 [[symbol]]
 name = "@cTuningFork@Update$qv"
 address = "0x0045cbc9"
+
+[[symbol]]
+name = "@cUndo@$bdtr$qv"
+address = "0x00415425"
 
 [[symbol]]
 name = "@cXorGate@$bdtr$qv"

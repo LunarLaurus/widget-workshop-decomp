@@ -113,3 +113,15 @@ Gate: Reddington v0.95.0 with patches 0001 to 0006, run with `rounds --twins --l
 Cause (measured): a start-up candidate for 0x00442788 also holds its exit function, 0x004427b6, which is a seed of its own.
 
 Patch: `reddington/patches/0007-rounds-list-each-function-once-in-a-round.patch`. With it the run finished.
+
+## 0x0041036e: a destructor without a virtual table is not written as a class
+
+Gate line: none. `rounds` wrote no candidate, or only a plain function that counts objects and tests the delete flags by hand.
+
+Gate: Reddington v0.95.0 with patches 0001 to 0007.
+
+Cause (measured): no reader turns such a destructor back into the class that makes it.
+
+Patch: `reddington/patches/0008-ctors-read-a-borland-destructor-as-its-class.patch`. With it one `rounds` run wrote 30
+candidates that the gate called SAME. Still to do in the patch: take the class names from the function table's type records,
+and follow this project's rule that writes no function and no link name for a destructor the compiler makes.
