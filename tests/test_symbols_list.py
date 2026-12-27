@@ -156,6 +156,11 @@ class SymbolsList(unittest.TestCase):
             for m in __import__("re").finditer(r'name = "([^"]+)"\naddress = "(0x[0-9a-f]+)"', text)
         )
 
+    def test_the_behind_count_of_a_header_is_read(self):
+        self.assertEqual(self.tool.behind_of("// 0x0044cc85 MATCH flags=-3 size=756 behind=62"), 62)
+        self.assertEqual(self.tool.behind_of("// 0x0044cc85 MATCH flags=-3 size=756"), 0)
+        self.assertEqual(self.tool.parse_header("// 0x0044cc85 MATCH flags=-3 size=756 behind=62")[2], "-3")
+
     def test_each_named_symbol_gets_the_address_the_original_uses(self):
         self.source()
         self.object()

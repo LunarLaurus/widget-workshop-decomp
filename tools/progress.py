@@ -43,7 +43,7 @@ LIBRARY_START = 0x47BB50  # first run-time library module found by kit/tools/fin
 LIBRARY_END = 0x484793  # last byte range of those modules; function starts after it are import thunks
 
 _HEADER = re.compile(
-    r"^//\s*(0x[0-9a-fA-F]{8})\s+(MATCH|OPEN)\b(?:\s+flags=(.*?))?(?:\s+size=(\d+))?\s*$"
+    r"^//\s*(0x[0-9a-fA-F]{8})\s+(MATCH|OPEN)\b(?:\s+flags=(.*?))?(?:\s+size=(\d+))?(?:\s+behind=\d+)?\s*$"
 )
 _FILE_VA = re.compile(r"ww_([0-9a-fA-F]{8})\.cpp$")
 GATED = "ww_*.cpp"  # the files of the main line: those that the maintainer's gate compiles today

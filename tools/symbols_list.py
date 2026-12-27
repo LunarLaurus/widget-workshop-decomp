@@ -60,7 +60,7 @@ BANNER = (
 MASK32 = 0xFFFFFFFF
 MAX_DATA_DEPTH = 2  # the table the code loads, and what its own pointers lead to: the gate's walk
 
-_HEADER = re.compile(r"^//\s*(0x[0-9a-fA-F]{8})\s+(MATCH|OPEN)\b(?:\s+flags=(.*?))?(?:\s+size=(\d+))?\s*$")
+_HEADER = re.compile(r"^//\s*(0x[0-9a-fA-F]{8})\s+(MATCH|OPEN)\b(?:\s+flags=(.*?))?(?:\s+size=(\d+))?(?:\s+behind=(\d+))?\s*$")
 _ADDRESS = re.compile(r"^0x[0-9a-fA-F]{1,8}$")
 _ADDRESS_NAME = re.compile(r"(?i)(?:fn|g)_([0-9a-z]*)")
 
@@ -328,6 +328,7 @@ class Source(NamedTuple):
     size: Optional[int]
     ordinal: int = 1  # the header's place among the file's headers, from 1
     total: int = 1  # how many headers the file holds
+    behind: int = 0  # the header's `behind=N`: bytes of the file's own unnamed code the symbol holds after the function
 
 
 def is_address_name(name: str) -> bool:
@@ -339,6 +340,12 @@ def is_address_name(name: str) -> bool:
         if len(digits) == 8 and all(c in "0123456789abcdefABCDEF" for c in digits):
             return True
     return False
+
+
+def behind_of(line: str) -> int:
+    """The `behind=N` of a header line, 0 when it has none."""
+    m = _HEADER.match(line.strip())
+    return int(m.group(5)) if m and m.group(5) else 0
 
 
 def parse_header(line: str) -> Optional[Tuple[int, str, str, Optional[int]]]:
@@ -355,10 +362,10 @@ def collect_sources(src_dir: Path) -> List[Source]:
     out: List[Source] = []
     for path in sorted(src_dir.rglob("*.cpp")):
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-        headers = [h for h in (parse_header(line) for line in lines) if h]
-        for ordinal, (va, _state, flags, size) in enumerate(headers, start=1):
+        headers = [(h, behind_of(line)) for h, line in ((parse_header(line), line) for line in lines) if h]
+        for ordinal, ((va, _state, flags, size), behind) in enumerate(headers, start=1):
             if flags:
-                out.append(Source(path, va, flags, size, ordinal, len(headers)))
+                out.append(Source(path, va, flags, size, ordinal, len(headers), behind))
     return out
 
 
@@ -442,8 +449,8 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
     """
     seg, start, end, _name = _function_extent(obj, source)
     body = bytes(obj.data[seg][start:end])
-    if source.size is not None and len(body) != source.size:
-        raise ToolError(f"the compiled function is {len(body)} bytes, the header says {source.size}")
+    if source.size is not None and len(body) != source.size + source.behind:
+        raise ToolError(f"the compiled function is {len(body)} bytes, the header says {source.size + source.behind}")
     original = image.read(source.va, len(body))
     if original is None:
         raise ToolError(f"the original has no bytes at 0x{source.va:08x}")
@@ -455,7 +462,11 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
     found: Dict[str, int] = {}
 
     def record(name: str, address: int) -> None:
-        if name in obj.publics or is_address_name(name):
+        if is_address_name(name):
+            return
+        # A function the file defines is checked by its bytes. Its own static data has no other check: a data table that
+        # points at it needs the address in the map.
+        if name in obj.publics and obj.seg_class.get(obj.publics[name][0], "").upper() == "CODE":
             return
         address &= MASK32
         if found.setdefault(name, address) != address:
@@ -510,6 +521,12 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
                 reached(fx.target, value - fx.addend + at + 4, via)
             elif fx.kind == "ext":
                 reached(fx.target, value - fx.addend, via)
+            elif (fx.kind == "seg" and fx.target != data_seg and fx.target not in obj.communals
+                  and obj.seg_class.get(fx.target, "").upper() != "CODE"):
+                # A pointer into another data segment of the file: a public at that place is what the gate asks for.
+                for name, place in obj.publics.items():
+                    if place == (fx.target, fx.addend):
+                        record(name, value)
             elif fx.kind == "seg" and fx.target == data_seg and depth < MAX_DATA_DEPTH and fx.addend < length:
                 walk(data_seg, fx.addend, (base + fx.addend) & MASK32, depth + 1, via)
 

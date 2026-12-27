@@ -782,6 +782,10 @@ name = "@LoadSound$qs"
 address = "0x004407eb"
 
 [[symbol]]
+name = "@PlaySound$qsi"
+address = "0x004402cc"
+
+[[symbol]]
 name = "@PowTabInit@$bctr$qv"
 address = "0x0043fb9d"
 
@@ -914,6 +918,10 @@ name = "@cGadget@Input$qi"
 address = "0x0041e56e"
 
 [[symbol]]
+name = "@cGadget@InputDiffers$qi"
+address = "0x0041e62a"
+
+[[symbol]]
 name = "@cGadget@LoadConnections$qs"
 address = "0x0041db6c"
 
@@ -944,6 +952,10 @@ address = "0x0041e713"
 [[symbol]]
 name = "@cGadget@Text$qv"
 address = "0x0041db4e"
+
+[[symbol]]
+name = "@cGadget@TimeOver$qul"
+address = "0x0041e762"
 
 [[symbol]]
 name = "@cGadget@Unknown02$qv"
@@ -1052,6 +1064,10 @@ address = "0x0044ca1a"
 [[symbol]]
 name = "@cNumberCruncher@Update$qv"
 address = "0x0044cc85"
+
+[[symbol]]
+name = "@cNumberCruncher@sPoints"
+address = "0x004a326e"
 
 [[symbol]]
 name = "@cOffscreenUpdateList@$bdtr$qv"

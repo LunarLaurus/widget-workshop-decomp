@@ -29,7 +29,7 @@ import argparse, collections, concurrent.futures, copy, csv, difflib, json, path
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'tools')]
 SETS = ['-3 -r- -O1 -Ov', '-3 -r- -k- -O -Ov', '-3 -r-', '-3', '-3 -O1 -r-', '-3 -O1']   # tried when a header line has no flags=
-HEADER = re.compile(r'^//[ \t]*0x([0-9a-fA-F]{8})[ \t]+(MATCH|OPEN)\b(?:[ \t]+flags=(.*?))?(?:[ \t]+size=(\d+))?[ \t]*$', re.M)
+HEADER = re.compile(r'^//[ \t]*0x([0-9a-fA-F]{8})[ \t]+(MATCH|OPEN)\b(?:[ \t]+flags=(.*?))?(?:[ \t]+size=(\d+))?(?:[ \t]+behind=\d+)?[ \t]*$', re.M)
 LOW, HIGH = 0x410000, 0x4e0000            # addresses of the exe's code and data
 
 

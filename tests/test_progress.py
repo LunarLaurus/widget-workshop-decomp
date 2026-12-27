@@ -36,6 +36,10 @@ class Progress(unittest.TestCase):
         self.assertIsNone(self.tool.parse_header("int main() { return 0; }"))
         self.assertIsNone(self.tool.parse_header("// 0x1234 MATCH"))
 
+    def test_parse_header_leaves_the_gate_behind_count_out_of_the_flags(self):
+        h = self.tool.parse_header("// 0x0044cc85 MATCH flags=-3 -r- size=756 behind=62")
+        self.assertEqual((h.flags, h.size), ("-3 -r-", 756))
+
     def test_counts_matched_functions_and_bytes(self):
         self.source("ww_00410000.cpp", "// 0x00410000 MATCH flags=-3 size=16")
         self.source("ww_00410010.cpp", "// 0x00410010 MATCH flags=-3 size=32")
