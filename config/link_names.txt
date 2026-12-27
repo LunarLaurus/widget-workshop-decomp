@@ -109,3 +109,5 @@
   0x0049a3fc _gFactorials
   0x0049bf4c @cTapePlayer@sCount
   0x004903bc _gDropHeights
+  0x004a2858 _gUnknown4a2858
+  0x004a2868 _gUnknown4a2868

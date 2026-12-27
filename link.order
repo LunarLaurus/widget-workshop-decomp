@@ -692,11 +692,7 @@ gadgets/cSticker9.cpp                                    # 0x00457178
 ww_00457178.cpp                                          # 0x00457178
 ww_004573af.cpp                                          # 0x004573af
 ww_004573ea.cpp                                          # 0x004573ea
-ww_00457604.cpp                                          # 0x00457604
-ww_0045786b.cpp                                          # 0x0045786b
-ww_004578b0.cpp                                          # 0x004578b0
-ww_004580a7.cpp                                          # 0x004580a7
-ww_004580d5.cpp                                          # 0x004580d5
+gadgets/cStopper.cpp                                     # 0x00457604
 gadgets/cStopWatch.cpp                                   # 0x0045813c
 ww_00458b9f.cpp                                          # 0x00458b9f
 ww_00458e5c.cpp                                          # 0x00458e5c

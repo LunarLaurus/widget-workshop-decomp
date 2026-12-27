@@ -382,6 +382,10 @@ name = "@$xt$8cSticker"
 address = "0x004575af"
 
 [[symbol]]
+name = "@$xt$8cStopper"
+address = "0x004580e5"
+
+[[symbol]]
 name = "@$xt$8cTextBox"
 address = "0x0045af1d"
 
@@ -2442,6 +2446,38 @@ name = "@cStopWatch@sPoints"
 address = "0x004a3398"
 
 [[symbol]]
+name = "@cStopper@$bdtr$qv"
+address = "0x00457af0"
+
+[[symbol]]
+name = "@cStopper@3"
+address = "0x0049bbf4"
+
+[[symbol]]
+name = "@cStopper@Draw$qp12cGraphicPortp5cRect"
+address = "0x004578c8"
+
+[[symbol]]
+name = "@cStopper@Reset$qv"
+address = "0x004578b0"
+
+[[symbol]]
+name = "@cStopper@Unknown08$qv"
+address = "0x00457b77"
+
+[[symbol]]
+name = "@cStopper@Unknown18$qpv"
+address = "0x00457e95"
+
+[[symbol]]
+name = "@cStopper@Update$qv"
+address = "0x00457ba2"
+
+[[symbol]]
+name = "@cStopper@sPoints"
+address = "0x004a3388"
+
+[[symbol]]
 name = "@cSubtracter@$bdtr$qv"
 address = "0x00459850"
 
@@ -2752,6 +2788,14 @@ address = "0x004a2714"
 [[symbol]]
 name = "_gUnknown4a2848"
 address = "0x004a2848"
+
+[[symbol]]
+name = "_gUnknown4a2858"
+address = "0x004a2858"
+
+[[symbol]]
+name = "_gUnknown4a2868"
+address = "0x004a2868"
 
 [[symbol]]
 name = "_localtime"

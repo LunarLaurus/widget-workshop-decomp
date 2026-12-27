@@ -6960,44 +6960,67 @@ size = 267
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00457604"
-source = "src/ww_00457604.cpp"
+name = "cStopper_00457604"
+source = "src/gadgets/cStopper.cpp"
 address = "0x00457604"
 size = 220
-flags = "-3 -r-"
-symbol = "fn_00457604"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045786b"
-source = "src/ww_0045786b.cpp"
+name = "cStopper_004576e0"
+source = "src/gadgets/cStopper.cpp"
+address = "0x004576e0"
+size = 395
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStopper_0045786b"
+source = "src/gadgets/cStopper.cpp"
 address = "0x0045786b"
 size = 69
-flags = "-3 -r-"
-symbol = "fn_0045786b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004578b0"
-source = "src/ww_004578b0.cpp"
+name = "cStopper_004578b0"
+source = "src/gadgets/cStopper.cpp"
 address = "0x004578b0"
 size = 24
-flags = "-3 -r-"
-symbol = "fn_004578b0"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004580a7"
-source = "src/ww_004580a7.cpp"
-address = "0x004580a7"
-size = 46
+name = "cStopper_004578c8"
+source = "src/gadgets/cStopper.cpp"
+address = "0x004578c8"
+size = 552
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004580a7"
 
 [[function]]
-name = "ww_004580d5"
-source = "src/ww_004580d5.cpp"
-address = "0x004580d5"
-size = 16
+name = "cStopper_00457af0"
+source = "src/gadgets/cStopper.cpp"
+address = "0x00457af0"
+size = 135
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004580d5"
+
+[[function]]
+name = "cStopper_00457b77"
+source = "src/gadgets/cStopper.cpp"
+address = "0x00457b77"
+size = 43
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStopper_00457ba2"
+source = "src/gadgets/cStopper.cpp"
+address = "0x00457ba2"
+size = 755
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStopper_00457e95"
+source = "src/gadgets/cStopper.cpp"
+address = "0x00457e95"
+size = 530
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cStopWatch_0045813c"
