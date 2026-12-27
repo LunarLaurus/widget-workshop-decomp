@@ -6245,44 +6245,95 @@ flags = "-3 -r-"
 symbol = "fn_0045155d"
 
 [[function]]
-name = "ww_004516c0"
-source = "src/ww_004516c0.cpp"
+name = "cSlider_004516c0"
+source = "src/gadgets/cSlider.cpp"
 address = "0x004516c0"
 size = 5
-flags = "-3"
-symbol = "fn_004516c0"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00451b49"
-source = "src/ww_00451b49.cpp"
+name = "cSlider_004516c5"
+source = "src/gadgets/cSlider.cpp"
+address = "0x004516c5"
+size = 734
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_004519a3"
+source = "src/gadgets/cSlider.cpp"
+address = "0x004519a3"
+size = 422
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_00451b49"
+source = "src/gadgets/cSlider.cpp"
 address = "0x00451b49"
 size = 123
-flags = "-3 -r-"
-symbol = "fn_00451b49"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00452043"
-source = "src/ww_00452043.cpp"
+name = "cSlider_00451bc4"
+source = "src/gadgets/cSlider.cpp"
+address = "0x00451bc4"
+size = 1126
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_0045202a"
+source = "src/gadgets/cSlider.cpp"
+address = "0x0045202a"
+size = 25
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_00452043"
+source = "src/gadgets/cSlider.cpp"
 address = "0x00452043"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_00452043"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004520b4"
-source = "src/ww_004520b4.cpp"
+name = "cSlider_004520b4"
+source = "src/gadgets/cSlider.cpp"
 address = "0x004520b4"
 size = 7
-flags = "-3"
-symbol = "fn_004520b4"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00452459"
-source = "src/ww_00452459.cpp"
+name = "cSlider_004520bb"
+source = "src/gadgets/cSlider.cpp"
+address = "0x004520bb"
+size = 721
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_0045238c"
+source = "src/gadgets/cSlider.cpp"
+address = "0x0045238c"
+size = 205
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_00452459"
+source = "src/gadgets/cSlider.cpp"
 address = "0x00452459"
 size = 84
-flags = "-3 -r-"
-symbol = "fn_00452459"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_004524ad"
+source = "src/gadgets/cSlider.cpp"
+address = "0x004524ad"
+size = 384
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSlider_0045262d"
+source = "src/gadgets/cSlider.cpp"
+address = "0x0045262d"
+size = 160
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0045273a"

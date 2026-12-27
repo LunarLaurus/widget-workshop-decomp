@@ -519,11 +519,7 @@ gadgets/cPlanet.cpp                                      # 0x0044feec
 gadgets/cRandomNumberGenerator.cpp                       # 0x004506dc
 gadgets/cRGBDisplay.cpp                                  # 0x00450ddc
 ww_0045155d.cpp                                          # 0x0045155d
-ww_004516c0.cpp                                          # 0x004516c0
-ww_00451b49.cpp                                          # 0x00451b49
-ww_00452043.cpp                                          # 0x00452043
-ww_004520b4.cpp                                          # 0x004520b4
-ww_00452459.cpp                                          # 0x00452459
+gadgets/cSlider.cpp                                      # 0x004516c0
 ww_0045273a.cpp                                          # 0x0045273a
 gadgets/cSoundSwitch.cpp                                 # 0x0045279c
 gadgets/cSoundTransformer.cpp                            # 0x00452f24

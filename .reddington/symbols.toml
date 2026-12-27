@@ -342,6 +342,10 @@ name = "@$xt$7cPlanet"
 address = "0x00450689"
 
 [[symbol]]
+name = "@$xt$7cSlider"
+address = "0x0045274a"
+
+[[symbol]]
 name = "@$xt$7cSwitch"
 address = "0x00459d45"
 
@@ -2388,6 +2392,50 @@ address = "0x0041206d"
 [[symbol]]
 name = "@cResource@Lock$qv"
 address = "0x004109a9"
+
+[[symbol]]
+name = "@cSlider@$bdtr$qv"
+address = "0x00452043"
+
+[[symbol]]
+name = "@cSlider@3"
+address = "0x0049b114"
+
+[[symbol]]
+name = "@cSlider@Draw$qp12cGraphicPortp5cRect"
+address = "0x00451bc4"
+
+[[symbol]]
+name = "@cSlider@HasNumber$qus"
+address = "0x004520b4"
+
+[[symbol]]
+name = "@cSlider@Reset$qv"
+address = "0x0045202a"
+
+[[symbol]]
+name = "@cSlider@Unknown05$q6cPoint"
+address = "0x004520bb"
+
+[[symbol]]
+name = "@cSlider@Unknown08$qv"
+address = "0x00452459"
+
+[[symbol]]
+name = "@cSlider@Unknown18$qpv"
+address = "0x0045262d"
+
+[[symbol]]
+name = "@cSlider@Unknown20$qi"
+address = "0x004516c0"
+
+[[symbol]]
+name = "@cSlider@Update$qv"
+address = "0x004524ad"
+
+[[symbol]]
+name = "@cSlider@sPoints"
+address = "0x004a32c8"
 
 [[symbol]]
 name = "@cSoundSwitch@$bdtr$qv"
