@@ -6014,44 +6014,74 @@ size = 102
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044e944"
-source = "src/ww_0044e944.cpp"
+name = "cPendulum_0044e944"
+source = "src/gadgets/cPendulum.cpp"
 address = "0x0044e944"
 size = 193
-flags = "-3 -r-"
-symbol = "fn_0044e944"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044eb8e"
-source = "src/ww_0044eb8e.cpp"
+name = "cPendulum_0044ea05"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044ea05"
+size = 393
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPendulum_0044eb8e"
+source = "src/gadgets/cPendulum.cpp"
 address = "0x0044eb8e"
 size = 87
-flags = "-3 -r-"
-symbol = "fn_0044eb8e"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044ebe5"
-source = "src/ww_0044ebe5.cpp"
+name = "cPendulum_0044ebe5"
+source = "src/gadgets/cPendulum.cpp"
 address = "0x0044ebe5"
 size = 17
-flags = "-3"
-symbol = "fn_0044ebe5"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044f404"
-source = "src/ww_0044f404.cpp"
-address = "0x0044f404"
-size = 46
+name = "cPendulum_0044ebf6"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044ebf6"
+size = 36
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0044f404"
 
 [[function]]
-name = "ww_0044f432"
-source = "src/ww_0044f432.cpp"
-address = "0x0044f432"
-size = 16
+name = "cPendulum_0044ec1a"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044ec1a"
+size = 49
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0044f432"
+
+[[function]]
+name = "cPendulum_0044ec4b"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044ec4b"
+size = 1040
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPendulum_0044f05b"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044f05b"
+size = 124
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPendulum_0044f137"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044f137"
+size = 128
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPendulum_0044f393"
+source = "src/gadgets/cPendulum.cpp"
+address = "0x0044f393"
+size = 113
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044f498"

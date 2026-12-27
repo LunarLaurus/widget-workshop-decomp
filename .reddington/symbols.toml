@@ -430,6 +430,10 @@ name = "@$xt$9cFrameSet"
 address = "0x0045d223"
 
 [[symbol]]
+name = "@$xt$9cPendulum"
+address = "0x0044f442"
+
+[[symbol]]
 name = "@$xt$9cPointSet"
 address = "0x0045c6c7"
 
@@ -2126,6 +2130,46 @@ name = "@cOrGate@Update$qv"
 address = "0x0044e6e2"
 
 [[symbol]]
+name = "@cPendulum@$bdtr$qv"
+address = "0x0044f05b"
+
+[[symbol]]
+name = "@cPendulum@3"
+address = "0x0049ab24"
+
+[[symbol]]
+name = "@cPendulum@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044ec4b"
+
+[[symbol]]
+name = "@cPendulum@HasNumber$qus"
+address = "0x0044ebf6"
+
+[[symbol]]
+name = "@cPendulum@HasState$qus"
+address = "0x0044ebe5"
+
+[[symbol]]
+name = "@cPendulum@Reset$qv"
+address = "0x0044ec1a"
+
+[[symbol]]
+name = "@cPendulum@Unknown08$qv"
+address = "0x0044f137"
+
+[[symbol]]
+name = "@cPendulum@Unknown18$qpv"
+address = "0x0044f393"
+
+[[symbol]]
+name = "@cPendulum@Update$qv"
+address = "0x0044f1b7"
+
+[[symbol]]
+name = "@cPendulum@sPoints"
+address = "0x004a32a6"
+
+[[symbol]]
 name = "@cPointSet@$bctr$qv"
 address = "0x0041153f"
 
@@ -2968,6 +3012,10 @@ address = "0x004903bc"
 [[symbol]]
 name = "_gFactorials"
 address = "0x0049a3fc"
+
+[[symbol]]
+name = "_gGravities"
+address = "0x004903ec"
 
 [[symbol]]
 name = "_gUnknown493dde"

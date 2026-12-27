@@ -31,6 +31,7 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Also 0x0044b2dc, `cMouseMove::Update`: `distance / 72.0`, the constant at 0x0044b4c4.
 - Also 0x0045381c, `cSpeaker::Tone`: `frequency / 220.0`, the constant at 0x00453948.
 - Also 0x00446de0, `cDropChamber::Update`: `ticks / 60.0`, the constant at 0x0044705c.
+- Also 0x0044f0d7 (`1 / 2pi` at 0x0044f117) and 0x0044f1b7, `cPendulum::Update`: `ticks / 60.0` at 0x0044f37b.
 - Gate: Reddington 0.92.0 from kit. Patch: none. Every function with such a constant waits for the original compiler.
 
 ## 0x0045a801: the address of another function of the same file is masked

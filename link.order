@@ -514,11 +514,7 @@ ww_0044cfa7.cpp                                          # 0x0044cfa7
 gadgets/cNumericKeyPad.cpp                               # 0x0044cfb8
 gadgets/cOneNumberCruncher.cpp                           # 0x0044dc58
 gadgets/cOrGate.cpp                                      # 0x0044e464
-ww_0044e944.cpp                                          # 0x0044e944
-ww_0044eb8e.cpp                                          # 0x0044eb8e
-ww_0044ebe5.cpp                                          # 0x0044ebe5
-ww_0044f404.cpp                                          # 0x0044f404
-ww_0044f432.cpp                                          # 0x0044f432
+gadgets/cPendulum.cpp                                    # 0x0044e944
 ww_0044f498.cpp                                          # 0x0044f498
 ww_0044f6de.cpp                                          # 0x0044f6de
 ww_0044f765.cpp                                          # 0x0044f765
