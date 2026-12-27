@@ -374,12 +374,12 @@ name = "@CArchiveException@3"
 address = "0x0049ccac"
 
 [[symbol]]
-name = "@CArchiveException@describe$qv"
-address = "0x0047b69f"
+name = "@CArchiveException@GetRuntimeClass$xqv"
+address = "0x00460fff"
 
 [[symbol]]
-name = "@CArchiveException@first$qv"
-address = "0x00460fff"
+name = "@CArchiveException@describe$qv"
+address = "0x0047b69f"
 
 [[symbol]]
 name = "@CBitmap@$bdtr$qv"
@@ -390,7 +390,7 @@ name = "@CBitmap@3"
 address = "0x004965e0"
 
 [[symbol]]
-name = "@CBitmap@first$qv"
+name = "@CBitmap@GetRuntimeClass$xqv"
 address = "0x00479f02"
 
 [[symbol]]
@@ -402,7 +402,7 @@ name = "@CBrush@3"
 address = "0x004a0504"
 
 [[symbol]]
-name = "@CBrush@first$qv"
+name = "@CBrush@GetRuntimeClass$xqv"
 address = "0x00479eee"
 
 [[symbol]]
@@ -430,7 +430,7 @@ name = "@CDialog@DoModal$qv"
 address = "0x00466bef"
 
 [[symbol]]
-name = "@CDialog@first$qv"
+name = "@CDialog@GetRuntimeClass$xqv"
 address = "0x00466e26"
 
 [[symbol]]
@@ -546,10 +546,6 @@ name = "@CDitheredBrush@3"
 address = "0x00496600"
 
 [[symbol]]
-name = "@CDitheredBrush@first$qv"
-address = "0x00479eee"
-
-[[symbol]]
 name = "@CDocTemplate@$bdtr$qv"
 address = "0x00468fc3"
 
@@ -582,12 +578,12 @@ name = "@CFileException@3"
 address = "0x0049e630"
 
 [[symbol]]
-name = "@CFileException@describe$qv"
-address = "0x0047b69f"
+name = "@CFileException@GetRuntimeClass$xqv"
+address = "0x0046b2b4"
 
 [[symbol]]
-name = "@CFileException@first$qv"
-address = "0x0046b2b4"
+name = "@CFileException@describe$qv"
+address = "0x0047b69f"
 
 [[symbol]]
 name = "@CGdiObject@$bdtr$qv"
@@ -606,7 +602,7 @@ name = "@CGdiObject@DeleteObject$qv"
 address = "0x00479be9"
 
 [[symbol]]
-name = "@CGdiObject@first$qv"
+name = "@CGdiObject@GetRuntimeClass$xqv"
 address = "0x00479eda"
 
 [[symbol]]
@@ -630,7 +626,7 @@ name = "@CObject@3"
 address = "0x004a08bc"
 
 [[symbol]]
-name = "@CObject@first$qv"
+name = "@CObject@GetRuntimeClass$xqv"
 address = "0x0046bdb8"
 
 [[symbol]]
@@ -642,7 +638,7 @@ name = "@CPen@3"
 address = "0x004a04e4"
 
 [[symbol]]
-name = "@CPen@first$qv"
+name = "@CPen@GetRuntimeClass$xqv"
 address = "0x00479ee4"
 
 [[symbol]]
@@ -726,7 +722,7 @@ name = "@CWinApp@3"
 address = "0x0049c6e0"
 
 [[symbol]]
-name = "@CWinApp@first$qv"
+name = "@CWinApp@GetRuntimeClass$xqv"
 address = "0x0045deb0"
 
 [[symbol]]
@@ -762,6 +758,10 @@ name = "@FElement@$bdtr$qv"
 address = "0x0043645a"
 
 [[symbol]]
+name = "@FElement@3"
+address = "0x0049579c"
+
+[[symbol]]
 name = "@FList@$bdtr$qv"
 address = "0x00427c2c"
 
@@ -772,10 +772,6 @@ address = "0x0043edce"
 [[symbol]]
 name = "@HWaveOut@$bdtr$qv"
 address = "0x0043f163"
-
-[[symbol]]
-name = "@Helper@$bdtr$qv"
-address = "0x0046c070"
 
 [[symbol]]
 name = "@LoadSound$qs"
@@ -1103,14 +1099,6 @@ address = "0x00411587"
 
 [[symbol]]
 name = "@cPtrListNode@$bctr$qi"
-address = "0x00411888"
-
-[[symbol]]
-name = "@cPtrListNode@$bctr$qp12cBoolControl"
-address = "0x00411888"
-
-[[symbol]]
-name = "@cPtrListNode@$bctr$qp5cKnot"
 address = "0x00411888"
 
 [[symbol]]

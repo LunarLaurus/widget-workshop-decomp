@@ -31,7 +31,6 @@ inline int makeBitmap(int w, int h, const void* bits)
 }
 struct CDitheredBrush : CBrush {  // name from the type record
     CDitheredBrush(unsigned colour, int w, int h);
-    virtual void first();
 };
 
 CDitheredBrush::CDitheredBrush(unsigned colour, int w, int h)

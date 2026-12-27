@@ -20,7 +20,7 @@ struct cBoolControl : cDialogControl {
 };
 struct cPtrListNode {
     char d[0x0c];          // GUESS
-    cPtrListNode(cBoolControl* event);  // 0x00411888 GUESS
+    cPtrListNode(int value);          // 0x00411888 GUESS
     ~cPtrListNode();             // GUESS
 };
 struct ListHead {
@@ -41,7 +41,7 @@ void fn_00419f19(Owner* self, int a, unsigned short b)
     cPtrListNode* n;
     cBoolControl* e;
     e = new cBoolControl(a, b);
-    n = new cPtrListNode(e);
+    n = new cPtrListNode((int)e);
     fn_004115f6(&self->list, n);
     e->start();
     if (self->w19 == 0xffff) {

@@ -6,7 +6,7 @@ struct CFileException : CException {  // 0x10 bytes
     int code;
     int detail;
     CFileException(int c, int d) { code = c; detail = d; }  // GUESS: inline
-    virtual void first();
+    virtual struct CRuntimeClass* GetRuntimeClass() const;
     virtual ~CFileException();
     virtual void describe();
 };

@@ -3,6 +3,7 @@
 // GetLastError (import thunks), 0x0046ab5c reports a system error; duplicates the operating system handle of another handle object
 
 #include "mfcrecords.h"
+inline CObject::~CObject() {}
 extern "C" void* __stdcall GetCurrentProcess(void);
 extern "C" int __stdcall DuplicateHandle(void* sourceProcess, void* source, void* targetProcess, void** target, unsigned access,
                                          int inherit, unsigned options);

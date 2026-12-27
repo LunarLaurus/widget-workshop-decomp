@@ -3,6 +3,7 @@
 // list gives back and deletes the entry object
 
 #include "mfcrecords.h"
+inline CObject::~CObject() {}
 struct List {
     char d[4];  // GUESS
 };

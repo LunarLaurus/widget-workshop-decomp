@@ -2,7 +2,7 @@
 // refs: removes a node from a doubly linked list (and deletes it when the list owns its nodes)
 
 struct FElement {  // GUESS: a class with a virtual destructor
-    virtual ~FElement();
+    virtual ~FElement() {}
     FElement* prev;  // +4
     FElement* next;  // +8
 };

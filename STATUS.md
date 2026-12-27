@@ -329,7 +329,9 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
 - 2026-12-22: the earlier "matched" figures are not quoted. They counted byte stubs and bodies of 5 to 8 bytes at addresses inside
   larger functions, and they were checked with a different compiler.
 - 2026-12-22: outside help comes as pull requests only.
-- Gate only, not yet run through `try_func.py` or `check.py` (no Wine on this host): 3 static-object start-up functions from
+- Checked without Wine, with the recompiled `bcc452-r` and not the original compiler: 3 static-object start-up functions from
   `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
-  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. 0x00437631 is still
-  `DIFFERENT` (see `reddington/GAPS.md`). The kit's gate over all 1,152 listed functions: `1150 SAME, 2 DIFFERENT`.
+  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,152
+  listed functions: `1150 SAME, 2 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
+  `NOT PASS: 16. PASS: 1137 functions, 87264 bytes`. `tables/check_fail.csv` is not rewritten: repeat it with the original compiler.
+  Most of the 16 declare a destructor that the compiler makes in the exe, so those class models are not finished.

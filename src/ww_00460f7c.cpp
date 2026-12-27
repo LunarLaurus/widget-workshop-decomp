@@ -5,7 +5,7 @@
 struct CArchiveException : CException {  // 0x0c bytes
     int code;
     CArchiveException(int c) { code = c; }  // GUESS: inline
-    virtual void first();
+    virtual struct CRuntimeClass* GetRuntimeClass() const;
     virtual ~CArchiveException();
     virtual void describe();
 };

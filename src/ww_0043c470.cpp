@@ -17,7 +17,7 @@ struct cPtrListNode {  // 0x0c bytes with a destructor, from the type record
     int f0;
     int f4;
     cKnot* item;
-    cPtrListNode(cKnot* i);
+    cPtrListNode(int value);
     ~cPtrListNode();
 };
 struct cKnot {  // 9 bytes with a destructor and no base, from the type record
@@ -111,7 +111,7 @@ void fn_0043c470(Win* w, Point pt)  // GUESS: adds a point to the polyline neare
         }
     }
     item = new cKnot(&pt, w);
-    node = new cPtrListNode(item);
+    node = new cPtrListNode((int)item);
     if (bestNode == 0)
         fn_004115f6(&w->list, node);
     else

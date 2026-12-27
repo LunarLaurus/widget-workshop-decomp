@@ -3,7 +3,7 @@
 // list owns them) and returns 0 when the node is not in the list
 
 struct FElement {  // GUESS: a class with a virtual destructor
-    virtual ~FElement();
+    virtual ~FElement() {}
     FElement* prev;  // +4
     FElement* next;  // +8
 };

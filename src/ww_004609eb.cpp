@@ -3,6 +3,7 @@
 // owns a buffer at +0x24 and a helper object at +0x30 with a virtual destructor in slot 1
 
 #include "mfcrecords.h"
+inline CObject::~CObject() {}
 struct Stream;
 extern void fn_00460a88(Stream* s);
 extern void fn_00482860(void* block);  // GUESS: the library array delete

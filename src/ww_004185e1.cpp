@@ -4,7 +4,7 @@
 
 #include "mfcrecords.h"
 struct CWSprite {  // the chain, sizes and the CDC member are from the type record
-    virtual void first();  // GUESS
+    virtual struct CRuntimeClass* GetRuntimeClass() const;  // GUESS
     virtual ~CWSprite();
 };
 struct CWReadOnlyUnpackedSprite : CWSprite { virtual ~CWReadOnlyUnpackedSprite(); };
