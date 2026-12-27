@@ -103,3 +103,13 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
   `git am`). With it, and the callees' names in the symbol map, a patched build says SAME for 0x0041d396 and gets past the
   call in 0x0041d166, which then stops at the virtual table: its entries point into this file's own code, whose layout is
   not the target's until the module is complete.
+
+## 0x004427b6: rounds stops on a function listed twice
+
+Gate line: `ERROR rounds: function list names "ww_004427b6" twice`
+
+Gate: Reddington v0.95.0 with patches 0001 to 0006, run with `rounds --twins --lift`.
+
+Cause (measured): a start-up candidate for 0x00442788 also holds its exit function, 0x004427b6, which is a seed of its own.
+
+Patch: `reddington/patches/0007-rounds-list-each-function-once-in-a-round.patch`. With it the run finished.
