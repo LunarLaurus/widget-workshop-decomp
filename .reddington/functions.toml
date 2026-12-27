@@ -5824,12 +5824,33 @@ flags = "-3 -r-"
 symbol = "fn_0045401c"
 
 [[function]]
+name = "cSplitter_0045402a"
+source = "src/gadgets/cSplitter.cpp"
+address = "0x0045402a"
+size = 198
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSplitter_004540f0"
+source = "src/gadgets/cSplitter.cpp"
+address = "0x004540f0"
+size = 324
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00454234"
 source = "src/ww_00454234.cpp"
 address = "0x00454234"
 size = 102
 flags = "-3 -r-"
 symbol = "fn_00454234"
+
+[[function]]
+name = "cSplitter2_0045429c"
+source = "src/gadgets/cSplitter2.cpp"
+address = "0x0045429c"
+size = 421
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00454441"
@@ -5848,6 +5869,13 @@ flags = "-3 -r-"
 symbol = "fn_00454510"
 
 [[function]]
+name = "cSplitter3_00454540"
+source = "src/gadgets/cSplitter3.cpp"
+address = "0x00454540"
+size = 421
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_004546e5"
 source = "src/ww_004546e5.cpp"
 address = "0x004546e5"
@@ -5862,6 +5890,13 @@ address = "0x004547b4"
 size = 46
 flags = "-3 -r-"
 symbol = "fn_004547b4"
+
+[[function]]
+name = "cSplitter4_004547e4"
+source = "src/gadgets/cSplitter4.cpp"
+address = "0x004547e4"
+size = 421
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00454989"

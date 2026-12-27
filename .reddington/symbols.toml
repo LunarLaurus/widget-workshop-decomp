@@ -42,6 +42,18 @@ name = "@$xt$10PowTabInit"
 address = "0x0043fca5"
 
 [[symbol]]
+name = "@$xt$10cSplitter2"
+address = "0x004544bc"
+
+[[symbol]]
+name = "@$xt$10cSplitter3"
+address = "0x00454760"
+
+[[symbol]]
+name = "@$xt$10cSplitter4"
+address = "0x00454a04"
+
+[[symbol]]
 name = "@$xt$10cSticker10"
 address = "0x00454f63"
 
@@ -268,6 +280,10 @@ address = "0x0045d223"
 [[symbol]]
 name = "@$xt$9cPointSet"
 address = "0x0045c6c7"
+
+[[symbol]]
+name = "@$xt$9cSplitter"
+address = "0x00454a58"
 
 [[symbol]]
 name = "@$xt$9cSticker1"
@@ -1144,6 +1160,70 @@ address = "0x00411f4c"
 [[symbol]]
 name = "@cRectSet@$bdtr$qv"
 address = "0x00412043"
+
+[[symbol]]
+name = "@cSplitter2@$bdtr$qv"
+address = "0x00454510"
+
+[[symbol]]
+name = "@cSplitter2@3"
+address = "0x0049b478"
+
+[[symbol]]
+name = "@cSplitter3@$bdtr$qv"
+address = "0x004547b4"
+
+[[symbol]]
+name = "@cSplitter3@3"
+address = "0x0049b4d8"
+
+[[symbol]]
+name = "@cSplitter4@$bdtr$qv"
+address = "0x00454aac"
+
+[[symbol]]
+name = "@cSplitter4@3"
+address = "0x0049b538"
+
+[[symbol]]
+name = "@cSplitter@$bctr$q6cPoint"
+address = "0x00453fa7"
+
+[[symbol]]
+name = "@cSplitter@$bctr$qp10GadgetFile"
+address = "0x00453fd1"
+
+[[symbol]]
+name = "@cSplitter@$bdtr$qv"
+address = "0x00454234"
+
+[[symbol]]
+name = "@cSplitter@3"
+address = "0x0049b418"
+
+[[symbol]]
+name = "@cSplitter@Draw$qp12cGraphicPortp5cRect"
+address = "0x004540f0"
+
+[[symbol]]
+name = "@cSplitter@HasNumber$qv"
+address = "0x0045400e"
+
+[[symbol]]
+name = "@cSplitter@HasState$qv"
+address = "0x00454000"
+
+[[symbol]]
+name = "@cSplitter@HasText$qv"
+address = "0x0045401c"
+
+[[symbol]]
+name = "@cSplitter@Update$qv"
+address = "0x0045402a"
+
+[[symbol]]
+name = "@cSplitter@sFrames"
+address = "0x004a3330"
 
 [[symbol]]
 name = "@cSticker10@3"

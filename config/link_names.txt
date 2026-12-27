@@ -75,3 +75,12 @@
 0x0045deb0 @CWinApp@GetRuntimeClass$xqv
 0x00468fc3 @CDocTemplate@$bdtr$qv
 0x00479f02 @CBitmap@GetRuntimeClass$xqv
+0x00453fa7 @cSplitter@$bctr$q6cPoint
+0x00453fd1 @cSplitter@$bctr$qp10GadgetFile
+0x004a3330 @cSplitter@sFrames
+0x004540f0 @cSplitter@Draw$qp12cGraphicPortp5cRect
+0x00454000 @cSplitter@HasState$qv
+0x0045400e @cSplitter@HasNumber$qv
+0x0045401c @cSplitter@HasText$qv
+0x0045402a @cSplitter@Update$qv
+0x00454234 @cSplitter@$bdtr$qv
