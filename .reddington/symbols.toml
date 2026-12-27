@@ -82,6 +82,10 @@ name = "@$xt$10cSticker10"
 address = "0x00454f63"
 
 [[symbol]]
+name = "@$xt$10cStopWatch"
+address = "0x00458b1d"
+
+[[symbol]]
 name = "@$xt$11CNewTypeDlg"
 address = "0x0045e733"
 
@@ -1406,6 +1410,10 @@ name = "@cGadget@Number$qus"
 address = "0x0041db39"
 
 [[symbol]]
+name = "@cGadget@ReadInputs$qv"
+address = "0x0041e4c8"
+
+[[symbol]]
 name = "@cGadget@Redraw$qv"
 address = "0x0041e359"
 
@@ -2324,6 +2332,38 @@ address = "0x0049b598"
 [[symbol]]
 name = "@cSticker@Update$qv"
 address = "0x00454b7a"
+
+[[symbol]]
+name = "@cStopWatch@$bdtr$qv"
+address = "0x00458769"
+
+[[symbol]]
+name = "@cStopWatch@3"
+address = "0x0049bca8"
+
+[[symbol]]
+name = "@cStopWatch@Draw$qp12cGraphicPortp5cRect"
+address = "0x004583d7"
+
+[[symbol]]
+name = "@cStopWatch@HasNumber$qus"
+address = "0x00458821"
+
+[[symbol]]
+name = "@cStopWatch@HasState$qus"
+address = "0x0045880f"
+
+[[symbol]]
+name = "@cStopWatch@Reset$qv"
+address = "0x004587da"
+
+[[symbol]]
+name = "@cStopWatch@Update$qv"
+address = "0x00458833"
+
+[[symbol]]
+name = "@cStopWatch@sPoints"
+address = "0x004a3398"
 
 [[symbol]]
 name = "@cSubtracter@$bdtr$qv"

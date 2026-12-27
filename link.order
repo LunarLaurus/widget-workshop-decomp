@@ -707,11 +707,7 @@ ww_0045786b.cpp                                          # 0x0045786b
 ww_004578b0.cpp                                          # 0x004578b0
 ww_004580a7.cpp                                          # 0x004580a7
 ww_004580d5.cpp                                          # 0x004580d5
-ww_0045813c.cpp                                          # 0x0045813c
-ww_0045838c.cpp                                          # 0x0045838c
-ww_00458769.cpp                                          # 0x00458769
-ww_00458adf.cpp                                          # 0x00458adf
-ww_00458b0d.cpp                                          # 0x00458b0d
+gadgets/cStopWatch.cpp                                   # 0x0045813c
 ww_00458b9f.cpp                                          # 0x00458b9f
 ww_00458e5c.cpp                                          # 0x00458e5c
 ww_00459226.cpp                                          # 0x00459226

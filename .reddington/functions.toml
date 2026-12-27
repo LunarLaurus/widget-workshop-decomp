@@ -6977,44 +6977,67 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_004580d5"
 
 [[function]]
-name = "ww_0045813c"
-source = "src/ww_0045813c.cpp"
+name = "cStopWatch_0045813c"
+source = "src/gadgets/cStopWatch.cpp"
 address = "0x0045813c"
 size = 228
-flags = "-3 -r-"
-symbol = "fn_0045813c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045838c"
-source = "src/ww_0045838c.cpp"
+name = "cStopWatch_00458220"
+source = "src/gadgets/cStopWatch.cpp"
+address = "0x00458220"
+size = 364
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStopWatch_0045838c"
+source = "src/gadgets/cStopWatch.cpp"
 address = "0x0045838c"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_0045838c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00458769"
-source = "src/ww_00458769.cpp"
+name = "cStopWatch_004583d7"
+source = "src/gadgets/cStopWatch.cpp"
+address = "0x004583d7"
+size = 914
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStopWatch_00458769"
+source = "src/gadgets/cStopWatch.cpp"
 address = "0x00458769"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_00458769"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00458adf"
-source = "src/ww_00458adf.cpp"
-address = "0x00458adf"
-size = 46
+name = "cStopWatch_004587da"
+source = "src/gadgets/cStopWatch.cpp"
+address = "0x004587da"
+size = 53
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00458adf"
 
 [[function]]
-name = "ww_00458b0d"
-source = "src/ww_00458b0d.cpp"
-address = "0x00458b0d"
-size = 16
+name = "cStopWatch_0045880f"
+source = "src/gadgets/cStopWatch.cpp"
+address = "0x0045880f"
+size = 18
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00458b0d"
+
+[[function]]
+name = "cStopWatch_00458821"
+source = "src/gadgets/cStopWatch.cpp"
+address = "0x00458821"
+size = 18
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cStopWatch_00458833"
+source = "src/gadgets/cStopWatch.cpp"
+address = "0x00458833"
+size = 684
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00458b9f"

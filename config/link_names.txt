@@ -103,3 +103,6 @@
   0x00411560 @cPtrList@$bctr$qv
   0x004511f2 @cRGBDisplay@Draw$qp12cGraphicPortp5cRect
 0x0045155d @cRGBDisplay@$bdtr$qv
+  0x004a3398 @cStopWatch@sPoints
+  0x00458769 @cStopWatch@$bdtr$qv
+  0x004583d7 @cStopWatch@Draw$qp12cGraphicPortp5cRect
