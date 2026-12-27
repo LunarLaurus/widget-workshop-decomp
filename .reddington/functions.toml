@@ -5029,68 +5029,74 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_004487d5"
 
 [[function]]
-name = "ww_00448844"
-source = "src/ww_00448844.cpp"
+name = "cKey_00448844"
+source = "src/gadgets/cKey.cpp"
 address = "0x00448844"
 size = 182
-flags = "-3 -r-"
-symbol = "fn_00448844"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00448a85"
-source = "src/ww_00448a85.cpp"
+name = "cKey_004488fa"
+source = "src/gadgets/cKey.cpp"
+address = "0x004488fa"
+size = 395
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cKey_00448a85"
+source = "src/gadgets/cKey.cpp"
 address = "0x00448a85"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00448a85"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00448da7"
-source = "src/ww_00448da7.cpp"
+name = "cKey_00448c57"
+source = "src/gadgets/cKey.cpp"
+address = "0x00448c57"
+size = 336
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cKey_00448da7"
+source = "src/gadgets/cKey.cpp"
 address = "0x00448da7"
 size = 31
-flags = "-3"
-symbol = "fn_00448da7"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00448dc6"
-source = "src/ww_00448dc6.cpp"
+name = "cKey_00448dc6"
+source = "src/gadgets/cKey.cpp"
 address = "0x00448dc6"
 size = 62
-flags = "-3 -r-"
-symbol = "fn_00448dc6"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00448ee2"
-source = "src/ww_00448ee2.cpp"
+name = "cKey_00448e04"
+source = "src/gadgets/cKey.cpp"
+address = "0x00448e04"
+size = 39
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cKey_00448e2b"
+source = "src/gadgets/cKey.cpp"
+address = "0x00448e2b"
+size = 183
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cKey_00448ee2"
+source = "src/gadgets/cKey.cpp"
 address = "0x00448ee2"
 size = 113
-flags = "-3 -r-"
-symbol = "fn_00448ee2"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00448f53"
-source = "src/ww_00448f53.cpp"
+name = "cKey_00448f53"
+source = "src/gadgets/cKey.cpp"
 address = "0x00448f53"
 size = 7
-flags = "-3"
-symbol = "fn_00448f53"
-
-[[function]]
-name = "ww_00448f5a"
-source = "src/ww_00448f5a.cpp"
-address = "0x00448f5a"
-size = 46
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00448f5a"
-
-[[function]]
-name = "ww_00448f88"
-source = "src/ww_00448f88.cpp"
-address = "0x00448f88"
-size = 16
-flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00448f88"
 
 [[function]]
 name = "cLightBulb_00448fe8"

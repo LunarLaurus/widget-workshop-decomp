@@ -1,0 +1,67 @@
+// The part of MFC's device context that the gadgets call, and the port that holds one. The places in the virtual table are
+// measured from the calls; the names are MFC's and are a guess from what each call is given.
+#ifndef CDC_H
+#define CDC_H
+
+class CFont;
+
+struct RECT
+{
+    long left;
+    long top;
+    long right;
+    long bottom;
+};
+
+class CDC
+{
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual CFont* SelectObject(CFont* font);                                       // 12
+    virtual void Unknown13();
+    virtual long SetTextColor(long color);                                          // 14
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual int DrawText(const char* text, int count, RECT* box, unsigned int format);  // 28
+
+    int SetBkMode(int mode);                                                        // 0x00478893
+    int SetTextAlign(int align);                                                    // 0x004790a9
+};
+
+#pragma pack(push, 1)
+class cGraphicPort
+{
+public:
+    char fUnknown000[0x438];
+    CDC fDC;                                        // 0x438
+};
+#pragma pack(pop)
+
+
+extern char gUnknown4a2714;                         // guess: the fonts of the program, at 0x004a2714
+extern CFont* fn_0041794d(char* fonts);
+extern CFont* fn_00417969(char* fonts);
+
+#endif

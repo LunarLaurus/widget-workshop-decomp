@@ -577,14 +577,7 @@ ww_00447dcc.cpp                                          # 0x00447dcc
 ww_0044801f.cpp                                          # 0x0044801f
 ww_004487a7.cpp                                          # 0x004487a7
 ww_004487d5.cpp                                          # 0x004487d5
-ww_00448844.cpp                                          # 0x00448844
-ww_00448a85.cpp                                          # 0x00448a85
-ww_00448da7.cpp                                          # 0x00448da7
-ww_00448dc6.cpp                                          # 0x00448dc6
-ww_00448ee2.cpp                                          # 0x00448ee2
-ww_00448f53.cpp                                          # 0x00448f53
-ww_00448f5a.cpp                                          # 0x00448f5a
-ww_00448f88.cpp                                          # 0x00448f88
+gadgets/cKey.cpp                                         # 0x00448844
 gadgets/cLightBulb.cpp                                   # 0x00448fe8
 ww_004494ec.cpp                                          # 0x004494ec
 ww_00449722.cpp                                          # 0x00449722

@@ -91,3 +91,4 @@
 0x0041206d @cRectSet@Unload$qv
 0x004109a9 @cResource@Lock$qv
 0x004a2676 _gUnknown4a2676
+0x004a26f8 _gUnknown4a26f8

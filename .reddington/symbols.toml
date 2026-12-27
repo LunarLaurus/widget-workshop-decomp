@@ -210,6 +210,10 @@ name = "@$xt$4CWnd"
 address = "0x00478223"
 
 [[symbol]]
+name = "@$xt$4cKey"
+address = "0x00448f98"
+
+[[symbol]]
 name = "@$xt$5CFile"
 address = "0x0046a300"
 
@@ -1178,6 +1182,14 @@ name = "@cHeart@3"
 address = "0x00498f82"
 
 [[symbol]]
+name = "@cKey@3"
+address = "0x00499c20"
+
+[[symbol]]
+name = "@cKey@sPoints"
+address = "0x004a321c"
+
+[[symbol]]
 name = "@cKnot@$bctr$qp5Pointp3Win"
 address = "0x0043cb40"
 
@@ -1566,6 +1578,10 @@ name = "_gUnknown4a2676"
 address = "0x004a2676"
 
 [[symbol]]
+name = "_gUnknown4a26f8"
+address = "0x004a26f8"
+
+[[symbol]]
 name = "_gUnknown4a2848"
 address = "0x004a2848"
 
@@ -1580,6 +1596,10 @@ address = "0x0047f514"
 [[symbol]]
 name = "_time"
 address = "0x00484748"
+
+[[symbol]]
+name = "_toupper"
+address = "0x00480bc4"
 
 [[symbol]]
 name = "lstrcmpiA"
