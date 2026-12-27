@@ -8,7 +8,7 @@ extern char fn_0043b7ab(Holder*);  // GUESS
 extern char fn_0043c1e8(Holder*);  // GUESS
 extern char fn_0043ae7c(Holder*);  // GUESS
 extern int fn_0043aef3(Holder*);  // GUESS
-char fn_0043adec(Holder* p)  // GUESS: the truth value of a holder, by the kind of value it holds
+unsigned char fn_0043adec(Holder* p)  // GUESS: the truth value of a holder, by the kind of value it holds
 {
     if (fn_0043b7ab(p))
         return p->f0->vt->f10(p->f0, p->f8);

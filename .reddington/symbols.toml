@@ -226,6 +226,10 @@ name = "@$xt$8cDivider"
 address = "0x00446590"
 
 [[symbol]]
+name = "@$xt$8cNotGate"
+address = "0x0044c721"
+
+[[symbol]]
 name = "@$xt$8cPtrList"
 address = "0x00434c81"
 
@@ -1028,6 +1032,10 @@ address = "0x0044bce0"
 [[symbol]]
 name = "@cMultiplier@3"
 address = "0x0049a0d4"
+
+[[symbol]]
+name = "@cNotGate@3"
+address = "0x0049a218"
 
 [[symbol]]
 name = "@cNumberCruncher@$bctr$q6cPoint"

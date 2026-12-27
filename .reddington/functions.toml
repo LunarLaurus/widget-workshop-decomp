@@ -5167,6 +5167,13 @@ flags = "-3 -r-"
 symbol = "fn_0044c2d4"
 
 [[function]]
+name = "cNotGate_0044c37f"
+source = "src/gadgets/cNotGate.cpp"
+address = "0x0044c37f"
+size = 364
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0044c4eb"
 source = "src/ww_0044c4eb.cpp"
 address = "0x0044c4eb"
@@ -5189,6 +5196,20 @@ address = "0x0044c544"
 size = 7
 flags = "-3"
 symbol = "fn_0044c544"
+
+[[function]]
+name = "cNotGate_0044c54b"
+source = "src/gadgets/cNotGate.cpp"
+address = "0x0044c54b"
+size = 101
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNotGate_0044c5b0"
+source = "src/gadgets/cNotGate.cpp"
+address = "0x0044c5b0"
+size = 267
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044c6bb"
