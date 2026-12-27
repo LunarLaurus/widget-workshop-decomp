@@ -814,13 +814,6 @@ gap = 381
 symbol = "fn_00445c9f"
 
 [[function]]
-name = "ww_00449093"
-source = "src/ww_00449093.cpp"
-address = "0x00449093"
-gap = 381
-symbol = "fn_00449093"
-
-[[function]]
 name = "ww_00450e9c"
 source = "src/ww_00450e9c.cpp"
 address = "0x00450e9c"

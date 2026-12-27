@@ -50,6 +50,10 @@ name = "@$xt$10cFirstThru"
 address = "0x00447ce2"
 
 [[symbol]]
+name = "@$xt$10cLightBulb"
+address = "0x00449496"
+
+[[symbol]]
 name = "@$xt$10cMiscSound"
 address = "0x0044a859"
 
@@ -1176,6 +1180,10 @@ address = "0x0043cb40"
 [[symbol]]
 name = "@cKnot@$bdtr$qv"
 address = "0x0043ceb9"
+
+[[symbol]]
+name = "@cLightBulb@3"
+address = "0x00499cb2"
 
 [[symbol]]
 name = "@cMiniConstant@3"

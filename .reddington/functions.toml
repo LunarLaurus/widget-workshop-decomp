@@ -5093,28 +5093,53 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00448f88"
 
 [[function]]
-name = "ww_00448fe8"
-source = "src/ww_00448fe8.cpp"
+name = "cLightBulb_00448fe8"
+source = "src/gadgets/cLightBulb.cpp"
 address = "0x00448fe8"
 size = 171
-flags = "-3 -r-"
-symbol = "fn_00448fe8"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00449210"
-source = "src/ww_00449210.cpp"
+name = "cLightBulb_00449093"
+source = "src/gadgets/cLightBulb.cpp"
+address = "0x00449093"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cLightBulb_00449210"
+source = "src/gadgets/cLightBulb.cpp"
 address = "0x00449210"
 size = 75
-flags = "-3 -r-"
-symbol = "fn_00449210"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044925b"
-source = "src/ww_0044925b.cpp"
+name = "cLightBulb_0044925b"
+source = "src/gadgets/cLightBulb.cpp"
 address = "0x0044925b"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_0044925b"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cLightBulb_004492c1"
+source = "src/gadgets/cLightBulb.cpp"
+address = "0x004492c1"
+size = 349
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cLightBulb_0044941e"
+source = "src/gadgets/cLightBulb.cpp"
+address = "0x0044941e"
+size = 24
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cLightBulb_00449436"
+source = "src/gadgets/cLightBulb.cpp"
+address = "0x00449436"
+size = 96
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_004494ec"
