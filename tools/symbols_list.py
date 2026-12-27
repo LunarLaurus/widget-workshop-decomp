@@ -527,6 +527,15 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
                 for name, place in obj.publics.items():
                     if place == (fx.target, fx.addend):
                         record(name, value)
+            elif fx.kind == "seg" and fx.target != data_seg and obj.seg_class.get(fx.target, "").upper() == "CODE":
+                # A place in the file's own code, such as the handler of a catch: the gate asks for the function that
+                # starts at or before it, also one the file defines itself.
+                before = [(o, n) for n, (s, o) in obj.publics.items() if s == fx.target and o <= fx.addend]
+                if before:
+                    start_of, name = max(before)
+                    address = (value - (fx.addend - start_of)) & MASK32
+                    if found.setdefault(name, address) != address:
+                        raise ToolError(f"{name} is placed at two addresses inside one function")
             elif fx.kind == "seg" and fx.target == data_seg and depth < MAX_DATA_DEPTH and fx.addend < length:
                 walk(data_seg, fx.addend, (base + fx.addend) & MASK32, depth + 1, via)
 
