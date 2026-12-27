@@ -6320,44 +6320,74 @@ size = 7
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00452f24"
-source = "src/ww_00452f24.cpp"
+name = "cSoundTransformer_00452f24"
+source = "src/gadgets/cSoundTransformer.cpp"
 address = "0x00452f24"
 size = 250
-flags = "-3 -r-"
-symbol = "fn_00452f24"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045318b"
-source = "src/ww_0045318b.cpp"
+name = "cSoundTransformer_0045301e"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x0045301e"
+size = 365
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundTransformer_0045318b"
+source = "src/gadgets/cSoundTransformer.cpp"
 address = "0x0045318b"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_0045318b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00453467"
-source = "src/ww_00453467.cpp"
+name = "cSoundTransformer_004531c6"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x004531c6"
+size = 163
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundTransformer_00453269"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x00453269"
+size = 450
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundTransformer_0045342b"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x0045342b"
+size = 60
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundTransformer_00453467"
+source = "src/gadgets/cSoundTransformer.cpp"
 address = "0x00453467"
 size = 7
-flags = "-3"
-symbol = "fn_00453467"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045377f"
-source = "src/ww_0045377f.cpp"
-address = "0x0045377f"
-size = 46
+name = "cSoundTransformer_0045346e"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x0045346e"
+size = 84
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0045377f"
 
 [[function]]
-name = "ww_004537ad"
-source = "src/ww_004537ad.cpp"
-address = "0x004537ad"
-size = 16
+name = "cSoundTransformer_004534c2"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x004534c2"
+size = 552
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004537ad"
+
+[[function]]
+name = "cSoundTransformer_004536ea"
+source = "src/gadgets/cSoundTransformer.cpp"
+address = "0x004536ea"
+size = 149
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cSpeaker_00453960"

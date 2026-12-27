@@ -226,6 +226,10 @@ name = "@$xt$17cGraphicProjector"
 address = "0x004487e5"
 
 [[symbol]]
+name = "@$xt$17cSoundTransformer"
+address = "0x004537bd"
+
+[[symbol]]
 name = "@$xt$18cOneNumberCruncher"
 address = "0x0044e406"
 
@@ -2188,6 +2192,42 @@ address = "0x00452c87"
 [[symbol]]
 name = "@cSoundSwitch@sPoints"
 address = "0x004a32ec"
+
+[[symbol]]
+name = "@cSoundTransformer@$bdtr$qv"
+address = "0x004531c6"
+
+[[symbol]]
+name = "@cSoundTransformer@3"
+address = "0x0049b2f4"
+
+[[symbol]]
+name = "@cSoundTransformer@Draw$qp12cGraphicPortp5cRect"
+address = "0x00453269"
+
+[[symbol]]
+name = "@cSoundTransformer@HasText$qus"
+address = "0x00453467"
+
+[[symbol]]
+name = "@cSoundTransformer@Reset$qv"
+address = "0x0045342b"
+
+[[symbol]]
+name = "@cSoundTransformer@Unknown08$qv"
+address = "0x0045346e"
+
+[[symbol]]
+name = "@cSoundTransformer@Unknown18$qpv"
+address = "0x004536ea"
+
+[[symbol]]
+name = "@cSoundTransformer@Update$qv"
+address = "0x004534c2"
+
+[[symbol]]
+name = "@cSoundTransformer@sPoints"
+address = "0x004a3300"
 
 [[symbol]]
 name = "@cSpeaker@$bdtr$qv"
