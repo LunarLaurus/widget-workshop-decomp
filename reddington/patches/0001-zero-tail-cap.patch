@@ -1,0 +1,135 @@
+From de9272426e598510e5e1c5cb8b97b1aa5167e874 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 16:47:43 +0000
+Subject: [PATCH] gate: apply the data-table cap to file-backed bytes only
+
+A static object in the zero-filled tail of the data section was refused when larger than 256 bytes, although
+no byte of it is compared with the file: each is checked to be zero.
+---
+ docs/X86-GATE.md                             |  3 +-
+ internal/adapters/x86/gate/datatable.go      | 19 +++++++-----
+ internal/adapters/x86/gate/datatable_test.go | 32 ++++++++++++++++++++
+ 3 files changed, 45 insertions(+), 9 deletions(-)
+
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index 1f9cdcb..d58ed54 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -105,7 +105,8 @@ from the verified manifest, never from the config or the caller.
+ 
+ A reference into the module's own initialised data that is not a string (a Borland exception-frame table is the usual case) is
+ compared by content, not masked. The extent is the object's own: from the referenced offset to the end of that data segment,
+-never from source text, and at most 256 bytes (a larger extent is `DIFFERENT`, not cut short).
++never from source text. At most 256 bytes of it may lie in the target's file (more is `DIFFERENT`, not cut short). Bytes in the
++section's zero-filled tail do not count, because each is only checked to be zero.
+ 
+ - The address the code loads must lie in a section of the target that holds data and is not code, and the whole extent must lie
+   inside that section in memory; otherwise the verdict is `DIFFERENT`. A segment that supplies no bytes (a COFF `.bss`, or a
+diff --git a/internal/adapters/x86/gate/datatable.go b/internal/adapters/x86/gate/datatable.go
+index b66ce8e..c10ad2b 100644
+--- a/internal/adapters/x86/gate/datatable.go
++++ b/internal/adapters/x86/gate/datatable.go
+@@ -10,8 +10,9 @@ import (
+ )
+ 
+ const (
+-	// maxDataTable is the most bytes of the module's initialised data one reference may ask the gate to compare. A larger
+-	// extent is refused, not truncated: a cap that silently cut the comparison short would be a hole.
++	// maxDataTable is the most bytes of the target's file one reference may ask the gate to compare with the module's data.
++	// More is refused, not truncated: a cap that silently cut the comparison short would be a hole. Bytes in the target's
++	// zero-filled tail do not count, because each is only checked to be zero.
+ 	maxDataTable = 256
+ 	// maxDataDepth is how many levels of pointers back into the same data segment are followed: the table the code loads
+ 	// (level 1) and the data its own pointers lead to (level 2). A pointer at the second level is checked as a value but its
+@@ -66,7 +67,8 @@ func (st *dataTableState) mask(n int, what string) {
+ // the names), and a pointer into the same data segment against the segment's place in the target, which is address minus
+ // offset. A fixup that cannot be resolved is counted as masked. A pointer into the same segment is followed to its own
+ // extent, to a depth of maxDataDepth. The target must hold the extent in file-backed bytes of an initialised data section
+-// that is not code, and the extent must not exceed maxDataTable bytes.
++// that is not code, or in the zero-filled tail of that section, and no more than maxDataTable bytes of the extent may be
++// file-backed.
+ func checkDataTable(obj *object.Object, segIdx int, offset, address, site uint32, img imageReader, syms symbolResolver,
+ 	dt *dataTables) selfResult {
+ 	seg := obj.Segments[segIdx]
+@@ -93,7 +95,7 @@ func checkZeroTail(seg *object.Segment, from, end int, base uint32, where string
+ 		}
+ 	}
+ 	for p := from; p < end; p++ {
+-		at := base + uint32(p) //nolint:gosec // G115: p is inside the extent, which is at most maxDataTable bytes
++		at := base + uint32(p) //nolint:gosec // G115: p is inside the extent, which DataExtent placed in the image
+ 		if seg.Mask[p] {
+ 			return fmt.Sprintf("%s: the byte at address 0x%08x is filled by the linker, but the target zero-fills it", where, at)
+ 		}
+@@ -138,9 +140,6 @@ func walkDataTable(obj *object.Object, segIdx int, offset, address, site uint32,
+ 	end := len(seg.Data)
+ 	extent := end - int(offset)
+ 	where := fmt.Sprintf("data table referenced at 0x%08x", site)
+-	if extent > maxDataTable {
+-		return fmt.Sprintf("%s: its extent in the object is %d bytes, which exceeds the cap of %d bytes", where, extent, maxDataTable)
+-	}
+ 	base := address - offset
+ 	if known, ok := dt.base[segIdx]; ok && known != base {
+ 		return fmt.Sprintf("%s: it puts the data segment at 0x%08x, but an earlier reference put it at 0x%08x", where, base, known)
+@@ -153,6 +152,10 @@ func walkDataTable(obj *object.Object, segIdx int, offset, address, site uint32,
+ 		return fmt.Sprintf("%s: the %d bytes at address 0x%08x are not inside an initialised data section of the target "+
+ 			"(the address is in code, outside the image, or the extent runs past the section)", where, extent, address)
+ 	}
++	if fileBacked > maxDataTable {
++		return fmt.Sprintf("%s: its extent in the object is %d bytes, %d of them in the target's file, which exceeds the cap of %d bytes",
++			where, extent, fileBacked, maxDataTable)
++	}
+ 	got := make([]byte, extent)
+ 	if fileBacked > 0 {
+ 		file, err := img.ReadAt(address, fileBacked)
+@@ -181,7 +184,7 @@ func walkDataTable(obj *object.Object, segIdx int, offset, address, site uint32,
+ 			p++
+ 			continue
+ 		}
+-		at := address + uint32(p-int(offset)) //nolint:gosec // G115: p is inside the extent, which is at most maxDataTable bytes
++		at := address + uint32(p-int(offset)) //nolint:gosec // G115: p is inside the extent, which DataExtent placed in the image
+ 		fx, isFixup := fixups[p]
+ 		if p >= zeroFrom {
+ 			seen[p] = true // checkZeroTail found the byte zero, with no fixup and no mask over it
+diff --git a/internal/adapters/x86/gate/datatable_test.go b/internal/adapters/x86/gate/datatable_test.go
+index 898edcb..d17f0a1 100644
+--- a/internal/adapters/x86/gate/datatable_test.go
++++ b/internal/adapters/x86/gate/datatable_test.go
+@@ -340,3 +340,35 @@ func TestARelativeFixupInsideTheTableIsMaskedNotCompared(t *testing.T) {
+ 		t.Fatalf("verdict = %+v", v)
+ 	}
+ }
++
++// A large zero static is one reference to many bytes, none of which the target holds in its file. The cap bounds what is
++// compared with the file; the zero-filled tail is checked byte by byte for zeros whatever its length.
++func TestALargeZeroStaticInTheZeroFilledTailIsNotOverTheCap(t *testing.T) {
++	check := func(raw []byte, target uint32) Verdict {
++		t.Helper()
++		text := cat([]byte{0xa1}, le32(target), []byte{0xc3})
++		cfg := workspace(t, text, "int f() { return 0; }")
++		if err := os.WriteFile("target.exe", x86fixture.PEWithDataTail(0x400000, text, raw, 2048), 0o600); err != nil {
++			t.Fatal(err)
++		}
++		code := cat([]byte{0xa1}, le32(0), []byte{0xc3})
++		cfg.Function.Size = len(code)
++		mod := &x86fixture.Module{BSS: 1000, BSSData: make([]byte, 1000)}
++		obj := x86fixture.OMFModule([]x86fixture.Func{{Name: "@f$qv", Code: code,
++			SelfRefs: []x86fixture.SelfRef{{Offset: 1, Segment: "_BSS"}}}}, mod)
++		v, err := Check(context.Background(), cfg, &stubRunner{object: obj})
++		if err != nil {
++			t.Fatalf("Check: %v", err)
++		}
++		return v
++	}
++	v := check(bytes.Repeat([]byte{0x5a}, 16), 0x402010)
++	if !v.Same || v.Masked != 0 || v.ZeroBytes != 1000 {
++		t.Fatalf("1000 zero bytes in the tail: %+v", v)
++	}
++	// 300 bytes of the same extent are in the file, so the cap applies to it.
++	v = check(make([]byte, 300), 0x402000)
++	if v.Same || !strings.Contains(v.Reason, "exceeds the cap of 256 bytes") {
++		t.Fatalf("300 file bytes and a tail: %+v", v)
++	}
++}
+-- 
+2.43.0
+
