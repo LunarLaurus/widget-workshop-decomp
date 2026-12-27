@@ -719,10 +719,7 @@ ww_00459ad7.cpp                                          # 0x00459ad7
 ww_00459cd8.cpp                                          # 0x00459cd8
 ww_00459d3e.cpp                                          # 0x00459d3e
 ww_00459d98.cpp                                          # 0x00459d98
-ww_0045a057.cpp                                          # 0x0045a057
-ww_0045a628.cpp                                          # 0x0045a628
-ww_0045a753.cpp                                          # 0x0045a753
-ww_0045a781.cpp                                          # 0x0045a781
+gadgets/cTapePlayer.cpp                                  # 0x0045a057
 gadgets/cTextBox.cpp                                     # 0x0045a7e8
 ww_0045af74.cpp                                          # 0x0045af74
 ww_0045b0fd.cpp                                          # 0x0045b0fd

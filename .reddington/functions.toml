@@ -7195,36 +7195,81 @@ flags = "-3"
 symbol = "fn_00459d98"
 
 [[function]]
-name = "ww_0045a057"
-source = "src/ww_0045a057.cpp"
+name = "cTapePlayer_0045a057"
+source = "src/gadgets/cTapePlayer.cpp"
 address = "0x0045a057"
 size = 329
-flags = "-3 -r-"
-symbol = "fn_0045a057"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045a628"
-source = "src/ww_0045a628.cpp"
+name = "cTapePlayer_0045a1a0"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a1a0"
+size = 365
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTapePlayer_0045a30d"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a30d"
+size = 106
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTapePlayer_0045a377"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a377"
+size = 526
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTapePlayer_0045a585"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a585"
+size = 163
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTapePlayer_0045a628"
+source = "src/gadgets/cTapePlayer.cpp"
 address = "0x0045a628"
 size = 7
-flags = "-3"
-symbol = "fn_0045a628"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045a753"
-source = "src/ww_0045a753.cpp"
-address = "0x0045a753"
-size = 46
+name = "cTapePlayer_0045a62f"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a62f"
+size = 160
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0045a753"
 
 [[function]]
-name = "ww_0045a781"
-source = "src/ww_0045a781.cpp"
-address = "0x0045a781"
-size = 16
+name = "cTapePlayer_0045a6cf"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a6cf"
+size = 68
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0045a781"
+
+[[function]]
+name = "cTapePlayer_0045a713"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a713"
+size = 19
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTapePlayer_0045a726"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a726"
+size = 8
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTapePlayer_0045a72e"
+source = "src/gadgets/cTapePlayer.cpp"
+address = "0x0045a72e"
+size = 37
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cTextBox_0045a7e8"

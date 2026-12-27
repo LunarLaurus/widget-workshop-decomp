@@ -130,6 +130,10 @@ name = "@$xt$11cSubtracter"
 address = "0x004597a4"
 
 [[symbol]]
+name = "@$xt$11cTapePlayer"
+address = "0x0045a791"
+
+[[symbol]]
 name = "@$xt$11cTuningFork"
 address = "0x0045cd1a"
 
@@ -2434,6 +2438,46 @@ name = "@cSwitch@Unknown20$qi"
 address = "0x00459880"
 
 [[symbol]]
+name = "@cTapePlayer@$bdtr$qv"
+address = "0x0045a585"
+
+[[symbol]]
+name = "@cTapePlayer@3"
+address = "0x0049c074"
+
+[[symbol]]
+name = "@cTapePlayer@Draw$qp12cGraphicPortp5cRect"
+address = "0x0045a377"
+
+[[symbol]]
+name = "@cTapePlayer@FileSize$qv"
+address = "0x0045a713"
+
+[[symbol]]
+name = "@cTapePlayer@HasText$qus"
+address = "0x0045a628"
+
+[[symbol]]
+name = "@cTapePlayer@Unknown16$qpv"
+address = "0x0045a6cf"
+
+[[symbol]]
+name = "@cTapePlayer@Unknown18$qpv"
+address = "0x0045a72e"
+
+[[symbol]]
+name = "@cTapePlayer@Update$qv"
+address = "0x0045a62f"
+
+[[symbol]]
+name = "@cTapePlayer@sCount"
+address = "0x0049bf4c"
+
+[[symbol]]
+name = "@cTapePlayer@sPoints"
+address = "0x004a33bc"
+
+[[symbol]]
 name = "@cTextBox@$bdtr$qv"
 address = "0x0045ae1b"
 
@@ -2664,6 +2708,14 @@ address = "0x004a2848"
 [[symbol]]
 name = "_localtime"
 address = "0x00484308"
+
+[[symbol]]
+name = "_memcpy"
+address = "0x0047bb70"
+
+[[symbol]]
+name = "_memset"
+address = "0x0047bbe0"
 
 [[symbol]]
 name = "_sin"

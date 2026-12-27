@@ -107,3 +107,4 @@
   0x00458769 @cStopWatch@$bdtr$qv
   0x004583d7 @cStopWatch@Draw$qp12cGraphicPortp5cRect
   0x0049a3fc _gFactorials
+  0x0049bf4c @cTapePlayer@sCount
