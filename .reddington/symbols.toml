@@ -154,6 +154,10 @@ name = "@$xt$12cBoolControl"
 address = "0x0041cb5e"
 
 [[symbol]]
+name = "@$xt$12cDropChamber"
+address = "0x0044711b"
+
+[[symbol]]
 name = "@$xt$12cMultiplexer"
 address = "0x0044bba7"
 
@@ -1284,6 +1288,46 @@ address = "0x004465e4"
 [[symbol]]
 name = "@cDivider@3"
 address = "0x00499808"
+
+[[symbol]]
+name = "@cDropChamber@$bdtr$qv"
+address = "0x00446d59"
+
+[[symbol]]
+name = "@cDropChamber@3"
+address = "0x004998d4"
+
+[[symbol]]
+name = "@cDropChamber@Draw$qp12cGraphicPortp5cRect"
+address = "0x00446966"
+
+[[symbol]]
+name = "@cDropChamber@HasNumber$qus"
+address = "0x004468db"
+
+[[symbol]]
+name = "@cDropChamber@HasState$qus"
+address = "0x004468d4"
+
+[[symbol]]
+name = "@cDropChamber@Reset$qv"
+address = "0x004468e2"
+
+[[symbol]]
+name = "@cDropChamber@Unknown08$qv"
+address = "0x0044690d"
+
+[[symbol]]
+name = "@cDropChamber@Unknown18$qpv"
+address = "0x0044706c"
+
+[[symbol]]
+name = "@cDropChamber@Update$qv"
+address = "0x00446de0"
+
+[[symbol]]
+name = "@cDropChamber@sPoints"
+address = "0x004a31d6"
 
 [[symbol]]
 name = "@cDynamitePlunger@$bdtr$qv"
@@ -2680,6 +2724,10 @@ address = "0x00480e80"
 [[symbol]]
 name = "_floor"
 address = "0x00480e90"
+
+[[symbol]]
+name = "_gDropHeights"
+address = "0x004903bc"
 
 [[symbol]]
 name = "_gFactorials"

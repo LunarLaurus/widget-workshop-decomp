@@ -4801,52 +4801,74 @@ flags = "-3 -r-"
 symbol = "fn_004465e4"
 
 [[function]]
-name = "ww_00446614"
-source = "src/ww_00446614.cpp"
+name = "cDropChamber_00446614"
+source = "src/gadgets/cDropChamber.cpp"
 address = "0x00446614"
 size = 211
-flags = "-3 -r-"
-symbol = "fn_00446614"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044687d"
-source = "src/ww_0044687d.cpp"
+name = "cDropChamber_004466e7"
+source = "src/gadgets/cDropChamber.cpp"
+address = "0x004466e7"
+size = 406
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDropChamber_0044687d"
+source = "src/gadgets/cDropChamber.cpp"
 address = "0x0044687d"
 size = 87
-flags = "-3 -r-"
-symbol = "fn_0044687d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004468d4"
-source = "src/ww_004468d4.cpp"
+name = "cDropChamber_004468d4"
+source = "src/gadgets/cDropChamber.cpp"
 address = "0x004468d4"
 size = 7
-flags = "-3"
-symbol = "fn_004468d4"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004468db"
-source = "src/ww_004468db.cpp"
+name = "cDropChamber_004468db"
+source = "src/gadgets/cDropChamber.cpp"
 address = "0x004468db"
 size = 7
-flags = "-3"
-symbol = "fn_004468db"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004470dd"
-source = "src/ww_004470dd.cpp"
-address = "0x004470dd"
-size = 46
+name = "cDropChamber_004468e2"
+source = "src/gadgets/cDropChamber.cpp"
+address = "0x004468e2"
+size = 43
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004470dd"
 
 [[function]]
-name = "ww_0044710b"
-source = "src/ww_0044710b.cpp"
-address = "0x0044710b"
-size = 16
+name = "cDropChamber_0044690d"
+source = "src/gadgets/cDropChamber.cpp"
+address = "0x0044690d"
+size = 89
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0044710b"
+
+[[function]]
+name = "cDropChamber_00446966"
+source = "src/gadgets/cDropChamber.cpp"
+address = "0x00446966"
+size = 1011
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDropChamber_00446d59"
+source = "src/gadgets/cDropChamber.cpp"
+address = "0x00446d59"
+size = 135
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDropChamber_0044706c"
+source = "src/gadgets/cDropChamber.cpp"
+address = "0x0044706c"
+size = 113
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00447174"

@@ -525,12 +525,7 @@ gadgets/cDivider.cpp                                     # 0x00446504
 ww_00446504.cpp                                          # 0x00446504
 ww_0044654d.cpp                                          # 0x0044654d
 ww_004465e4.cpp                                          # 0x004465e4
-ww_00446614.cpp                                          # 0x00446614
-ww_0044687d.cpp                                          # 0x0044687d
-ww_004468d4.cpp                                          # 0x004468d4
-ww_004468db.cpp                                          # 0x004468db
-ww_004470dd.cpp                                          # 0x004470dd
-ww_0044710b.cpp                                          # 0x0044710b
+gadgets/cDropChamber.cpp                                 # 0x00446614
 gadgets/cDynamitePlunger.cpp                             # 0x00447174
 ww_00447174.cpp                                          # 0x00447174
 ww_004473a7.cpp                                          # 0x004473a7
