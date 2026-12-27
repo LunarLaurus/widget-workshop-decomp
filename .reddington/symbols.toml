@@ -338,6 +338,10 @@ name = "@$xt$7cOrGate"
 address = "0x0044e8f3"
 
 [[symbol]]
+name = "@$xt$7cPlanet"
+address = "0x00450689"
+
+[[symbol]]
 name = "@$xt$7cSwitch"
 address = "0x00459d45"
 
@@ -624,6 +628,10 @@ address = "0x0047869b"
 [[symbol]]
 name = "@CDC@SetBkMode$qi"
 address = "0x00478893"
+
+[[symbol]]
+name = "@CDC@SetTextAlign$qi"
+address = "0x004790a9"
 
 [[symbol]]
 name = "@CDialog@$bctr$qii"
@@ -2198,6 +2206,26 @@ name = "@cPendulum@sPoints"
 address = "0x004a32a6"
 
 [[symbol]]
+name = "@cPlanet@$bdtr$qv"
+address = "0x004504e6"
+
+[[symbol]]
+name = "@cPlanet@3"
+address = "0x0049af14"
+
+[[symbol]]
+name = "@cPlanet@Draw$qp12cGraphicPortp5cRect"
+address = "0x004503f6"
+
+[[symbol]]
+name = "@cPlanet@HasNumber$qus"
+address = "0x0045054c"
+
+[[symbol]]
+name = "@cPlanet@Update$qv"
+address = "0x00450553"
+
+[[symbol]]
 name = "@cPointSet@$bctr$qv"
 address = "0x0041153f"
 
@@ -2976,6 +3004,10 @@ address = "0x00484895"
 [[symbol]]
 name = "GetMenu"
 address = "0x00484cc7"
+
+[[symbol]]
+name = "GetTextExtentPoint32A"
+address = "0x00484fa3"
 
 [[symbol]]
 name = "GlobalDeleteAtom"

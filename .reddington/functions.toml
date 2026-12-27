@@ -6118,36 +6118,32 @@ flags = "-3 -r-"
 symbol = "fn_0044f765"
 
 [[function]]
-name = "ww_0044feec"
-source = "src/ww_0044feec.cpp"
-address = "0x0044feec"
-size = 180
-flags = "-3 -r-"
-symbol = "fn_0044feec"
+name = "cPlanet_0044ffa0"
+source = "src/gadgets/cPlanet.cpp"
+address = "0x0044ffa0"
+size = 375
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00450117"
-source = "src/ww_00450117.cpp"
+name = "cPlanet_00450117"
+source = "src/gadgets/cPlanet.cpp"
 address = "0x00450117"
 size = 59
-flags = "-3 -r-"
-symbol = "fn_00450117"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004504e6"
-source = "src/ww_004504e6.cpp"
-address = "0x004504e6"
-size = 102
-flags = "-3 -r-"
-symbol = "fn_004504e6"
+name = "cPlanet_004503f6"
+source = "src/gadgets/cPlanet.cpp"
+address = "0x004503f6"
+size = 240
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045054c"
-source = "src/ww_0045054c.cpp"
+name = "cPlanet_0045054c"
+source = "src/gadgets/cPlanet.cpp"
 address = "0x0045054c"
 size = 7
-flags = "-3"
-symbol = "fn_0045054c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cRandomNumberGenerator_004506dc"

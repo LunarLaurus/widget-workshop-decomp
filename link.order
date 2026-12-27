@@ -515,10 +515,7 @@ gadgets/cPendulum.cpp                                    # 0x0044e944
 ww_0044f498.cpp                                          # 0x0044f498
 ww_0044f6de.cpp                                          # 0x0044f6de
 ww_0044f765.cpp                                          # 0x0044f765
-ww_0044feec.cpp                                          # 0x0044feec
-ww_00450117.cpp                                          # 0x00450117
-ww_004504e6.cpp                                          # 0x004504e6
-ww_0045054c.cpp                                          # 0x0045054c
+gadgets/cPlanet.cpp                                      # 0x0044feec
 gadgets/cRandomNumberGenerator.cpp                       # 0x004506dc
 gadgets/cRGBDisplay.cpp                                  # 0x00450ddc
 ww_0045155d.cpp                                          # 0x0045155d

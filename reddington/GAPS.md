@@ -49,3 +49,12 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - With both patches applied together, over the whole list: `1310 functions: 1309 SAME, 1 DIFFERENT, 0 refused, 0 compile
   failed, 4524 resolved references, 0 masked`. The one left is 0x0041e50a, a compiler fault.
 - try_func.py says SAME-SHAPE and check.py PASS with the address right.
+
+## 0x0044feec: an initialised table of records is larger than the data table cap
+
+- Gate line: `DIFFERENT data table referenced at 0x0044feff: its extent in the object is 724 bytes, which exceeds the cap of 256 bytes; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0`
+- Gate: Reddington 0.92.0 from kit `cloud-ww-bcc452-r.tar.xz`.
+- Cause (measured): the planet table is nine records of 68 bytes, all in the target's file. The gate caps one reference at 256 bytes.
+- Also 0x00450152, 0x004504e6 and 0x00450553 of the same module.
+- Patch: `reddington/patches/0003-data-table-cap.patch` (applies after 0001 with `git am`).
+- With patches 0001 to 0003 (a patched gate, not the kit's): `1336 functions: 1336 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 4682 resolved references, 0 masked`. Measured before the four functions were marked OPEN.

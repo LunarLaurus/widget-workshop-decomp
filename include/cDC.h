@@ -20,6 +20,20 @@ struct RECT
     long bottom;
 };
 
+struct tagSIZE                                      // Windows' size
+{
+    long cx;
+    long cy;
+};
+
+struct CSize : public tagSIZE                       // MFC's size
+{
+    CSize()                                         { }
+    CSize(tagSIZE size)                             { *(tagSIZE*)this = size; }
+};
+
+extern "C" int __stdcall GetTextExtentPoint32A(void* dc, const char* text, int count, tagSIZE* size);
+
 class CDC
 {
 public:
@@ -48,10 +62,20 @@ public:
     virtual void Unknown22();
     virtual void Unknown23();
     virtual void Unknown24();
-    virtual void Unknown25();
+    virtual int TextOut(int x, int y, const char* text, int count);                 // 25
     virtual void Unknown26();
     virtual void Unknown27();
     virtual int DrawText(const char* text, int count, RECT* box, unsigned int format);  // 28
+
+    void* fOutput;                                  // 0x04 MFC's m_hDC
+    void* fAttrib;                                  // 0x08 MFC's m_hAttribDC
+
+    CSize GetTextExtent(const char* text, int count) const
+    {
+        tagSIZE size;
+        GetTextExtentPoint32A(fAttrib, text, count, &size);
+        return size;
+    }
 
     int SetBkMode(int mode);                                                        // 0x00478893
     int SetTextAlign(int align);                                                    // 0x004790a9
@@ -71,6 +95,7 @@ public:
 
 
 extern char gUnknown4a2714;                         // guess: the fonts of the program, at 0x004a2714
+extern CFont* fn_00417915(char* fonts);
 extern CFont* fn_0041794d(char* fonts);
 extern CFont* fn_00417969(char* fonts);
 extern CFont* fn_00417931(char* fonts);

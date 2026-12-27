@@ -119,3 +119,5 @@
   0x00479001 @CDC@MoveTo$qii
   0x00479069 @CDC@LineTo$qii
   0x004903ec _gGravities
+  0x004790a9 @CDC@SetTextAlign$qi
+  0x00484fa3 GetTextExtentPoint32A
