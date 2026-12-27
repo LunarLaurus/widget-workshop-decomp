@@ -4108,6 +4108,13 @@ flags = "-3 -r-"
 symbol = "fn_00441410"
 
 [[function]]
+name = "cAnimalSound_004414e1"
+source = "src/gadgets/cAnimalSound.cpp"
+address = "0x004414e1"
+size = 408
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00441679"
 source = "src/ww_00441679.cpp"
 address = "0x00441679"
@@ -4122,6 +4129,20 @@ address = "0x004416d5"
 size = 111
 flags = "-3 -r-"
 symbol = "fn_004416d5"
+
+[[function]]
+name = "cAnimalSound_00441744"
+source = "src/gadgets/cAnimalSound.cpp"
+address = "0x00441744"
+size = 311
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cAnimalSound_0044187b"
+source = "src/gadgets/cAnimalSound.cpp"
+address = "0x0044187b"
+size = 231
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00441962"
@@ -4146,6 +4167,13 @@ address = "0x004419a8"
 size = 7
 flags = "-3"
 symbol = "fn_004419a8"
+
+[[function]]
+name = "cAnimalSound_004419af"
+source = "src/gadgets/cAnimalSound.cpp"
+address = "0x004419af"
+size = 132
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_00441a8c"
@@ -5071,6 +5099,13 @@ flags = "-3 -r-"
 symbol = "fn_0044a24c"
 
 [[function]]
+name = "cMiscSound_0044a31d"
+source = "src/gadgets/cMiscSound.cpp"
+address = "0x0044a31d"
+size = 398
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0044a4ab"
 source = "src/ww_0044a4ab.cpp"
 address = "0x0044a4ab"
@@ -5085,6 +5120,20 @@ address = "0x0044a507"
 size = 111
 flags = "-3 -r-"
 symbol = "fn_0044a507"
+
+[[function]]
+name = "cMiscSound_0044a576"
+source = "src/gadgets/cMiscSound.cpp"
+address = "0x0044a576"
+size = 299
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cMiscSound_0044a6a1"
+source = "src/gadgets/cMiscSound.cpp"
+address = "0x0044a6a1"
+size = 231
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044a788"
@@ -5109,6 +5158,13 @@ address = "0x0044a7ce"
 size = 7
 flags = "-3"
 symbol = "fn_0044a7ce"
+
+[[function]]
+name = "cMiscSound_0044a7d5"
+source = "src/gadgets/cMiscSound.cpp"
+address = "0x0044a7d5"
+size = 132
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0044a8b0"

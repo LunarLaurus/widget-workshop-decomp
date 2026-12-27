@@ -42,6 +42,10 @@ name = "@$xt$10PowTabInit"
 address = "0x0043fca5"
 
 [[symbol]]
+name = "@$xt$10cMiscSound"
+address = "0x0044a859"
+
+[[symbol]]
 name = "@$xt$10cSplitter2"
 address = "0x004544bc"
 
@@ -92,6 +96,10 @@ address = "0x00469559"
 [[symbol]]
 name = "@$xt$12CPrintDialog"
 address = "0x00470a88"
+
+[[symbol]]
+name = "@$xt$12cAnimalSound"
+address = "0x00441a33"
 
 [[symbol]]
 name = "@$xt$12cBoolControl"
@@ -400,10 +408,6 @@ address = "0x0043766f"
 [[symbol]]
 name = "@$xt$p8FElement"
 address = "0x00436484"
-
-[[symbol]]
-name = "@$xt$p9cFrameSet"
-address = "0x0045d20b"
 
 [[symbol]]
 name = "@%FTList$t23cOffscreenUpdateElement%@$bdtr$qv"
@@ -866,6 +870,10 @@ name = "@cAndGate@3"
 address = "0x00499074"
 
 [[symbol]]
+name = "@cAnimalSound@3"
+address = "0x0049910a"
+
+[[symbol]]
 name = "@cAreaVolume@3"
 address = "0x004991c0"
 
@@ -1094,6 +1102,10 @@ name = "@cKnot@$bdtr$qv"
 address = "0x0043ceb9"
 
 [[symbol]]
+name = "@cMiscSound@3"
+address = "0x00499eae"
+
+[[symbol]]
 name = "@cMultiplier@$bdtr$qv"
 address = "0x0044bce0"
 
@@ -1220,6 +1232,10 @@ address = "0x00411f9a"
 [[symbol]]
 name = "@cRectSet@Unload$qv"
 address = "0x0041206d"
+
+[[symbol]]
+name = "@cResource@Lock$qv"
+address = "0x004109a9"
 
 [[symbol]]
 name = "@cSplitter2@$bdtr$qv"
@@ -1400,6 +1416,10 @@ address = "0x00484937"
 [[symbol]]
 name = "GlobalLock"
 address = "0x0048492b"
+
+[[symbol]]
+name = "SizeofResource"
+address = "0x00484883"
 
 [[symbol]]
 name = "__DestructorCountPtr"
