@@ -134,6 +134,10 @@ name = "@$xt$12cPtrListNode"
 address = "0x0043ca9a"
 
 [[symbol]]
+name = "@$xt$12cSoundSwitch"
+address = "0x00452ecc"
+
+[[symbol]]
 name = "@$xt$13CCommonDialog"
 address = "0x004709fa"
 
@@ -400,6 +404,10 @@ address = "0x00457123"
 [[symbol]]
 name = "@$xt$9cSticker9"
 address = "0x0045755b"
+
+[[symbol]]
+name = "@$xt$p10CException"
+address = "0x004756e3"
 
 [[symbol]]
 name = "@$xt$p11cConnection"
@@ -674,6 +682,14 @@ name = "@CException@$bdtr$qv"
 address = "0x0047a154"
 
 [[symbol]]
+name = "@CException@3"
+address = "0x004a04c4"
+
+[[symbol]]
+name = "@CException@GetRuntimeClass$xqv"
+address = "0x00469753"
+
+[[symbol]]
 name = "@CFile@$bctr$qi"
 address = "0x00469a42"
 
@@ -738,8 +754,20 @@ name = "@CObject@3"
 address = "0x004a08bc"
 
 [[symbol]]
+name = "@CObject@AssertValid$qv"
+address = "0x0047b6a4"
+
+[[symbol]]
+name = "@CObject@Dump$qv"
+address = "0x0047b6a9"
+
+[[symbol]]
 name = "@CObject@GetRuntimeClass$xqv"
 address = "0x0046bdb8"
+
+[[symbol]]
+name = "@CObject@Serialize$qv"
+address = "0x0047b69f"
 
 [[symbol]]
 name = "@CPen@$bdtr$qv"
@@ -910,6 +938,10 @@ name = "@UnloadSound$qs"
 address = "0x00440804"
 
 [[symbol]]
+name = "@_CatchCleanup$qv"
+address = "0x0047ca17"
+
+[[symbol]]
 name = "@_ThrowException$qpvt1t1t1uiuiuipuc"
 address = "0x0047c89c"
 
@@ -930,16 +962,68 @@ name = "@cAdder@3"
 address = "0x00498fe4"
 
 [[symbol]]
+name = "@cAndGate@$bdtr$qv"
+address = "0x00441355"
+
+[[symbol]]
 name = "@cAndGate@3"
 address = "0x00499074"
+
+[[symbol]]
+name = "@cAndGate@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044124a"
+
+[[symbol]]
+name = "@cAndGate@Update$qv"
+address = "0x004411aa"
+
+[[symbol]]
+name = "@cAnimalSound@$bdtr$qv"
+address = "0x004416d5"
 
 [[symbol]]
 name = "@cAnimalSound@3"
 address = "0x0049910a"
 
 [[symbol]]
+name = "@cAnimalSound@Draw$qp12cGraphicPortp5cRect"
+address = "0x00441744"
+
+[[symbol]]
+name = "@cAnimalSound@HasText$qus"
+address = "0x004419a8"
+
+[[symbol]]
+name = "@cAnimalSound@Reset$qv"
+address = "0x00441991"
+
+[[symbol]]
+name = "@cAnimalSound@Unknown08$qv"
+address = "0x0044187b"
+
+[[symbol]]
+name = "@cAnimalSound@Update$qv"
+address = "0x004419af"
+
+[[symbol]]
+name = "@cAreaVolume@$bdtr$qv"
+address = "0x0044208c"
+
+[[symbol]]
 name = "@cAreaVolume@3"
 address = "0x004991c0"
+
+[[symbol]]
+name = "@cAreaVolume@Draw$qp12cGraphicPortp5cRect"
+address = "0x00441ecc"
+
+[[symbol]]
+name = "@cAreaVolume@HasNumber$qus"
+address = "0x00441d29"
+
+[[symbol]]
+name = "@cAreaVolume@Update$qv"
+address = "0x00441d30"
 
 [[symbol]]
 name = "@cAreaVolume@sPoints"
@@ -954,24 +1038,84 @@ name = "@cBoolControl@$bdtr$qv"
 address = "0x00417ccb"
 
 [[symbol]]
+name = "@cCoinToss@$bdtr$qv"
+address = "0x0044259e"
+
+[[symbol]]
 name = "@cCoinToss@3"
 address = "0x00499276"
+
+[[symbol]]
+name = "@cCoinToss@Draw$qp12cGraphicPortp5cRect"
+address = "0x004423da"
+
+[[symbol]]
+name = "@cCoinToss@HasNumber$qus"
+address = "0x004426a1"
+
+[[symbol]]
+name = "@cCoinToss@Update$qv"
+address = "0x004426a8"
 
 [[symbol]]
 name = "@cCoinToss@sPoints"
 address = "0x004a310c"
 
 [[symbol]]
+name = "@cComparison@$bdtr$qv"
+address = "0x00442d0a"
+
+[[symbol]]
 name = "@cComparison@3"
 address = "0x0049930e"
+
+[[symbol]]
+name = "@cComparison@Draw$qp12cGraphicPortp5cRect"
+address = "0x00442bf2"
+
+[[symbol]]
+name = "@cComparison@HasState$qus"
+address = "0x00442abc"
+
+[[symbol]]
+name = "@cComparison@State$qus"
+address = "0x00442aae"
+
+[[symbol]]
+name = "@cComparison@Update$qv"
+address = "0x00442ac3"
 
 [[symbol]]
 name = "@cConnection@$bdtr$qv"
 address = "0x0043af27"
 
 [[symbol]]
+name = "@cCounter@$bdtr$qv"
+address = "0x004444ab"
+
+[[symbol]]
 name = "@cCounter@3"
 address = "0x00499532"
+
+[[symbol]]
+name = "@cCounter@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044455e"
+
+[[symbol]]
+name = "@cCounter@HasNumber$qus"
+address = "0x0044451c"
+
+[[symbol]]
+name = "@cCounter@Number$qus"
+address = "0x00444523"
+
+[[symbol]]
+name = "@cCounter@Reset$qv"
+address = "0x00444531"
+
+[[symbol]]
+name = "@cCounter@Update$qv"
+address = "0x0044489f"
 
 [[symbol]]
 name = "@cCounter@sPoints"
@@ -982,16 +1126,48 @@ name = "@cDialogControl@$bdtr$qv"
 address = "0x00417c18"
 
 [[symbol]]
+name = "@cDigitalClock@$bdtr$qv"
+address = "0x00445310"
+
+[[symbol]]
 name = "@cDigitalClock@3"
 address = "0x004995e8"
+
+[[symbol]]
+name = "@cDigitalClock@Draw$qp12cGraphicPortp5cRect"
+address = "0x00444cac"
+
+[[symbol]]
+name = "@cDigitalClock@HasNumber$qus"
+address = "0x00445381"
+
+[[symbol]]
+name = "@cDigitalClock@Unknown08$qv"
+address = "0x00445388"
+
+[[symbol]]
+name = "@cDigitalClock@Update$qv"
+address = "0x004453af"
 
 [[symbol]]
 name = "@cDigitalClock@sPoints"
 address = "0x004a3180"
 
 [[symbol]]
+name = "@cDisplay10@$bdtr$qv"
+address = "0x004457db"
+
+[[symbol]]
 name = "@cDisplay10@3"
 address = "0x004996c6"
+
+[[symbol]]
+name = "@cDisplay10@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044586a"
+
+[[symbol]]
+name = "@cDisplay10@Update$qv"
+address = "0x00445ace"
 
 [[symbol]]
 name = "@cDisplay10@sPoints"
@@ -1006,12 +1182,56 @@ name = "@cDivider@3"
 address = "0x00499808"
 
 [[symbol]]
+name = "@cDynamitePlunger@$bdtr$qv"
+address = "0x00447550"
+
+[[symbol]]
 name = "@cDynamitePlunger@3"
 address = "0x00499966"
 
 [[symbol]]
+name = "@cDynamitePlunger@Draw$qp12cGraphicPortp5cRect"
+address = "0x004473f2"
+
+[[symbol]]
+name = "@cDynamitePlunger@HasState$qus"
+address = "0x004475c1"
+
+[[symbol]]
+name = "@cDynamitePlunger@Unknown05$qv"
+address = "0x0044750d"
+
+[[symbol]]
+name = "@cFirstThru@$bdtr$qv"
+address = "0x00447c3e"
+
+[[symbol]]
 name = "@cFirstThru@3"
 address = "0x00499a1c"
+
+[[symbol]]
+name = "@cFirstThru@Draw$qp12cGraphicPortp5cRect"
+address = "0x00447a6e"
+
+[[symbol]]
+name = "@cFirstThru@HasState$qus"
+address = "0x0044791d"
+
+[[symbol]]
+name = "@cFirstThru@Reset$qv"
+address = "0x00447a2a"
+
+[[symbol]]
+name = "@cFirstThru@State$qus"
+address = "0x00447924"
+
+[[symbol]]
+name = "@cFirstThru@Unknown05$qv"
+address = "0x00447a0d"
+
+[[symbol]]
+name = "@cFirstThru@Update$qv"
+address = "0x00447986"
 
 [[symbol]]
 name = "@cFirstThru@sPoints"
@@ -1182,20 +1402,80 @@ name = "@cGate@State$qus"
 address = "0x00447d59"
 
 [[symbol]]
+name = "@cGraphicProjector@$bdtr$qv"
+address = "0x0044806a"
+
+[[symbol]]
 name = "@cGraphicProjector@3"
 address = "0x00499b68"
+
+[[symbol]]
+name = "@cGraphicProjector@Draw$qp12cGraphicPortp5cRect"
+address = "0x00448122"
+
+[[symbol]]
+name = "@cGraphicProjector@Unknown08$qv"
+address = "0x00448692"
+
+[[symbol]]
+name = "@cGraphicProjector@Update$qv"
+address = "0x00448728"
 
 [[symbol]]
 name = "@cGraphicProjector@sPlaces"
 address = "0x004a31f8"
 
 [[symbol]]
+name = "@cHeart@$bdtr$qv"
+address = "0x00440c19"
+
+[[symbol]]
 name = "@cHeart@3"
 address = "0x00498f82"
 
 [[symbol]]
+name = "@cHeart@Draw$qp12cGraphicPortp5cRect"
+address = "0x00440afe"
+
+[[symbol]]
+name = "@cHeart@HasNumber$qus"
+address = "0x00440dbc"
+
+[[symbol]]
+name = "@cHeart@HasState$qus"
+address = "0x00440daa"
+
+[[symbol]]
+name = "@cHeart@Update$qv"
+address = "0x00440c8a"
+
+[[symbol]]
+name = "@cKey@$bdtr$qv"
+address = "0x00448ee2"
+
+[[symbol]]
 name = "@cKey@3"
 address = "0x00499c20"
+
+[[symbol]]
+name = "@cKey@Draw$qp12cGraphicPortp5cRect"
+address = "0x00448c57"
+
+[[symbol]]
+name = "@cKey@HasState$qus"
+address = "0x00448f53"
+
+[[symbol]]
+name = "@cKey@Unknown05$qv"
+address = "0x00448dc6"
+
+[[symbol]]
+name = "@cKey@Unknown08$qv"
+address = "0x00448e04"
+
+[[symbol]]
+name = "@cKey@Update$qv"
+address = "0x00448e2b"
 
 [[symbol]]
 name = "@cKey@sPoints"
@@ -1210,28 +1490,148 @@ name = "@cKnot@$bdtr$qv"
 address = "0x0043ceb9"
 
 [[symbol]]
+name = "@cLightBulb@$bdtr$qv"
+address = "0x0044925b"
+
+[[symbol]]
 name = "@cLightBulb@3"
 address = "0x00499cb2"
+
+[[symbol]]
+name = "@cLightBulb@Draw$qp12cGraphicPortp5cRect"
+address = "0x004492c1"
+
+[[symbol]]
+name = "@cLightBulb@Reset$qv"
+address = "0x0044941e"
+
+[[symbol]]
+name = "@cLightBulb@Update$qv"
+address = "0x00449436"
+
+[[symbol]]
+name = "@cMiniConstant@$bdtr$qv"
+address = "0x0044a107"
 
 [[symbol]]
 name = "@cMiniConstant@3"
 address = "0x00499e1c"
 
 [[symbol]]
+name = "@cMiniConstant@Draw$qp12cGraphicPortp5cRect"
+address = "0x00449e13"
+
+[[symbol]]
+name = "@cMiniConstant@HasNumber$qus"
+address = "0x0044a186"
+
+[[symbol]]
+name = "@cMiniConstant@Number$qus"
+address = "0x0044a178"
+
+[[symbol]]
+name = "@cMiniConstant@Reset$qv"
+address = "0x0044a0e9"
+
+[[symbol]]
+name = "@cMiniConstant@Unknown08$qv"
+address = "0x0044a18d"
+
+[[symbol]]
+name = "@cMiniConstant@Unknown20$qi"
+address = "0x00449b24"
+
+[[symbol]]
 name = "@cMiniConstant@sPoints"
 address = "0x004a3238"
+
+[[symbol]]
+name = "@cMiscSound@$bdtr$qv"
+address = "0x0044a507"
 
 [[symbol]]
 name = "@cMiscSound@3"
 address = "0x00499eae"
 
 [[symbol]]
+name = "@cMiscSound@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044a576"
+
+[[symbol]]
+name = "@cMiscSound@HasText$qus"
+address = "0x0044a7ce"
+
+[[symbol]]
+name = "@cMiscSound@Reset$qv"
+address = "0x0044a7b7"
+
+[[symbol]]
+name = "@cMiscSound@Unknown08$qv"
+address = "0x0044a6a1"
+
+[[symbol]]
+name = "@cMiscSound@Update$qv"
+address = "0x0044a7d5"
+
+[[symbol]]
+name = "@cMouseClick@$bdtr$qv"
+address = "0x0044acb2"
+
+[[symbol]]
 name = "@cMouseClick@3"
 address = "0x00499f42"
 
 [[symbol]]
+name = "@cMouseClick@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044ab97"
+
+[[symbol]]
+name = "@cMouseClick@HasState$qus"
+address = "0x0044ad18"
+
+[[symbol]]
+name = "@cMouseClick@Reset$qv"
+address = "0x0044ab7f"
+
+[[symbol]]
+name = "@cMouseClick@Unknown08$qv"
+address = "0x0044ad1f"
+
+[[symbol]]
+name = "@cMouseClick@Update$qv"
+address = "0x0044ad46"
+
+[[symbol]]
+name = "@cMultiplexer@$bdtr$qv"
+address = "0x0044b8fe"
+
+[[symbol]]
 name = "@cMultiplexer@3"
 address = "0x0049a072"
+
+[[symbol]]
+name = "@cMultiplexer@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044b7b8"
+
+[[symbol]]
+name = "@cMultiplexer@HasNumber$qus"
+address = "0x0044b9b3"
+
+[[symbol]]
+name = "@cMultiplexer@HasState$qus"
+address = "0x0044b9a5"
+
+[[symbol]]
+name = "@cMultiplexer@HasText$qus"
+address = "0x0044b9c1"
+
+[[symbol]]
+name = "@cMultiplexer@Reset$qv"
+address = "0x0044b96f"
+
+[[symbol]]
+name = "@cMultiplexer@Update$qv"
+address = "0x0044b9cf"
 
 [[symbol]]
 name = "@cMultiplier@$bdtr$qv"
@@ -1242,16 +1642,48 @@ name = "@cMultiplier@3"
 address = "0x0049a0d4"
 
 [[symbol]]
+name = "@cNoiseMaker@$bdtr$qv"
+address = "0x0044c1db"
+
+[[symbol]]
 name = "@cNoiseMaker@3"
 address = "0x0049a188"
+
+[[symbol]]
+name = "@cNoiseMaker@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044c042"
+
+[[symbol]]
+name = "@cNoiseMaker@Update$qv"
+address = "0x0044bfbc"
 
 [[symbol]]
 name = "@cNoiseMaker@sPoints"
 address = "0x004a3258"
 
 [[symbol]]
+name = "@cNotGate@$bdtr$qv"
+address = "0x0044c6bb"
+
+[[symbol]]
 name = "@cNotGate@3"
 address = "0x0049a218"
+
+[[symbol]]
+name = "@cNotGate@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044c5b0"
+
+[[symbol]]
+name = "@cNotGate@HasState$qus"
+address = "0x0044c544"
+
+[[symbol]]
+name = "@cNotGate@State$qus"
+address = "0x0044c536"
+
+[[symbol]]
+name = "@cNotGate@Update$qv"
+address = "0x0044c54b"
 
 [[symbol]]
 name = "@cNumberCruncher@$bctr$q6cPoint"
@@ -1294,8 +1726,20 @@ name = "@cOffscreenUpdateList@$bdtr$qv"
 address = "0x00428448"
 
 [[symbol]]
+name = "@cOrGate@$bdtr$qv"
+address = "0x0044e88d"
+
+[[symbol]]
 name = "@cOrGate@3"
 address = "0x0049aa40"
+
+[[symbol]]
+name = "@cOrGate@Draw$qp12cGraphicPortp5cRect"
+address = "0x0044e782"
+
+[[symbol]]
+name = "@cOrGate@Update$qv"
+address = "0x0044e6e2"
 
 [[symbol]]
 name = "@cPointSet@$bctr$qv"
@@ -1330,8 +1774,28 @@ name = "@cPtrListNode@$bdtr$qv"
 address = "0x004118af"
 
 [[symbol]]
+name = "@cRandomNumberGenerator@$bdtr$qv"
+address = "0x00450a87"
+
+[[symbol]]
 name = "@cRandomNumberGenerator@3"
 address = "0x0049afac"
+
+[[symbol]]
+name = "@cRandomNumberGenerator@Draw$qp12cGraphicPortp5cRect"
+address = "0x00450972"
+
+[[symbol]]
+name = "@cRandomNumberGenerator@HasNumber$qus"
+address = "0x00450af8"
+
+[[symbol]]
+name = "@cRandomNumberGenerator@Unknown18$qpv"
+address = "0x00450cdb"
+
+[[symbol]]
+name = "@cRandomNumberGenerator@Update$qv"
+address = "0x00450aff"
 
 [[symbol]]
 name = "@cRect@Contains$xqrx6cPoint"
@@ -1368,6 +1832,42 @@ address = "0x0041206d"
 [[symbol]]
 name = "@cResource@Lock$qv"
 address = "0x004109a9"
+
+[[symbol]]
+name = "@cSoundSwitch@$bdtr$qv"
+address = "0x00452e0a"
+
+[[symbol]]
+name = "@cSoundSwitch@3"
+address = "0x0049b20a"
+
+[[symbol]]
+name = "@cSoundSwitch@Draw$qp12cGraphicPortp5cRect"
+address = "0x00452a51"
+
+[[symbol]]
+name = "@cSoundSwitch@HasState$qus"
+address = "0x00452e87"
+
+[[symbol]]
+name = "@cSoundSwitch@Init$qv"
+address = "0x0045279c"
+
+[[symbol]]
+name = "@cSoundSwitch@Reset$qv"
+address = "0x00452c52"
+
+[[symbol]]
+name = "@cSoundSwitch@Unknown08$qv"
+address = "0x00452c09"
+
+[[symbol]]
+name = "@cSoundSwitch@Update$qv"
+address = "0x00452c87"
+
+[[symbol]]
+name = "@cSoundSwitch@sPoints"
+address = "0x004a32ec"
 
 [[symbol]]
 name = "@cSplitter2@$bdtr$qv"
@@ -1434,44 +1934,124 @@ name = "@cSplitter@sFrames"
 address = "0x004a3330"
 
 [[symbol]]
+name = "@cSticker10@$bdtr$qv"
+address = "0x00454df2"
+
+[[symbol]]
 name = "@cSticker10@3"
 address = "0x0049b628"
+
+[[symbol]]
+name = "@cSticker10@Draw$qp12cGraphicPortp5cRect"
+address = "0x00454e58"
+
+[[symbol]]
+name = "@cSticker1@$bdtr$qv"
+address = "0x0045522a"
 
 [[symbol]]
 name = "@cSticker1@3"
 address = "0x0049b6b8"
 
 [[symbol]]
+name = "@cSticker1@Draw$qp12cGraphicPortp5cRect"
+address = "0x00455290"
+
+[[symbol]]
+name = "@cSticker2@$bdtr$qv"
+address = "0x00455662"
+
+[[symbol]]
 name = "@cSticker2@3"
 address = "0x0049b748"
+
+[[symbol]]
+name = "@cSticker2@Draw$qp12cGraphicPortp5cRect"
+address = "0x004556c8"
+
+[[symbol]]
+name = "@cSticker3@$bdtr$qv"
+address = "0x00455a9a"
 
 [[symbol]]
 name = "@cSticker3@3"
 address = "0x0049b7d8"
 
 [[symbol]]
+name = "@cSticker3@Draw$qp12cGraphicPortp5cRect"
+address = "0x00455b00"
+
+[[symbol]]
+name = "@cSticker4@$bdtr$qv"
+address = "0x00455ed2"
+
+[[symbol]]
 name = "@cSticker4@3"
 address = "0x0049b868"
+
+[[symbol]]
+name = "@cSticker4@Draw$qp12cGraphicPortp5cRect"
+address = "0x00455f38"
+
+[[symbol]]
+name = "@cSticker5@$bdtr$qv"
+address = "0x0045630a"
 
 [[symbol]]
 name = "@cSticker5@3"
 address = "0x0049b8f8"
 
 [[symbol]]
+name = "@cSticker5@Draw$qp12cGraphicPortp5cRect"
+address = "0x00456370"
+
+[[symbol]]
+name = "@cSticker6@$bdtr$qv"
+address = "0x00456742"
+
+[[symbol]]
 name = "@cSticker6@3"
 address = "0x0049b988"
+
+[[symbol]]
+name = "@cSticker6@Draw$qp12cGraphicPortp5cRect"
+address = "0x004567a8"
+
+[[symbol]]
+name = "@cSticker7@$bdtr$qv"
+address = "0x00456b7a"
 
 [[symbol]]
 name = "@cSticker7@3"
 address = "0x0049ba18"
 
 [[symbol]]
+name = "@cSticker7@Draw$qp12cGraphicPortp5cRect"
+address = "0x00456be0"
+
+[[symbol]]
+name = "@cSticker8@$bdtr$qv"
+address = "0x00456fb2"
+
+[[symbol]]
 name = "@cSticker8@3"
 address = "0x0049baa8"
 
 [[symbol]]
+name = "@cSticker8@Draw$qp12cGraphicPortp5cRect"
+address = "0x00457018"
+
+[[symbol]]
+name = "@cSticker9@$bdtr$qv"
+address = "0x004573ea"
+
+[[symbol]]
 name = "@cSticker9@3"
 address = "0x0049bb38"
+
+[[symbol]]
+name = "@cSticker9@Draw$qp12cGraphicPortp5cRect"
+address = "0x00457450"
 
 [[symbol]]
 name = "@cSticker@$bctr$q6cPoint"
@@ -1502,28 +2082,140 @@ name = "@cSubtracter@3"
 address = "0x0049be58"
 
 [[symbol]]
+name = "@cSwitch@$bdtr$qv"
+address = "0x00459cd8"
+
+[[symbol]]
 name = "@cSwitch@3"
 address = "0x0049beea"
+
+[[symbol]]
+name = "@cSwitch@Draw$qp12cGraphicPortp5cRect"
+address = "0x00459b22"
+
+[[symbol]]
+name = "@cSwitch@HasState$qus"
+address = "0x00459d3e"
+
+[[symbol]]
+name = "@cSwitch@Reset$qv"
+address = "0x00459cb5"
+
+[[symbol]]
+name = "@cSwitch@Unknown05$qv"
+address = "0x00459c3d"
+
+[[symbol]]
+name = "@cSwitch@Unknown08$qv"
+address = "0x00459c8e"
+
+[[symbol]]
+name = "@cSwitch@Unknown20$qi"
+address = "0x00459880"
+
+[[symbol]]
+name = "@cTextBox@$bdtr$qv"
+address = "0x0045ae1b"
 
 [[symbol]]
 name = "@cTextBox@3"
 address = "0x0049c180"
 
 [[symbol]]
+name = "@cTextBox@Draw$qp12cGraphicPortp5cRect"
+address = "0x0045acd5"
+
+[[symbol]]
+name = "@cTextBox@Unknown16$qpv"
+address = "0x0045aed5"
+
+[[symbol]]
+name = "@cTextBox@Unknown18$qpv"
+address = "0x0045af0a"
+
+[[symbol]]
+name = "@cTextBox@Update$qv"
+address = "0x0045ae81"
+
+[[symbol]]
+name = "@cTotaler@$bdtr$qv"
+address = "0x0045c41c"
+
+[[symbol]]
 name = "@cTotaler@3"
 address = "0x0049c38c"
+
+[[symbol]]
+name = "@cTotaler@Draw$qp12cGraphicPortp5cRect"
+address = "0x0045c0b4"
+
+[[symbol]]
+name = "@cTotaler@HasNumber$qus"
+address = "0x0045c48d"
+
+[[symbol]]
+name = "@cTotaler@Reset$qv"
+address = "0x0045c3b4"
+
+[[symbol]]
+name = "@cTotaler@Unknown08$qv"
+address = "0x0045c494"
+
+[[symbol]]
+name = "@cTotaler@Update$qv"
+address = "0x0045c4ac"
 
 [[symbol]]
 name = "@cTotaler@sPoints"
 address = "0x004a33d8"
 
 [[symbol]]
+name = "@cTuningFork@$bdtr$qv"
+address = "0x0045cac3"
+
+[[symbol]]
 name = "@cTuningFork@3"
 address = "0x0049c488"
 
 [[symbol]]
+name = "@cTuningFork@Draw$qp12cGraphicPortp5cRect"
+address = "0x0045c952"
+
+[[symbol]]
+name = "@cTuningFork@HasNumber$qus"
+address = "0x0045cbbb"
+
+[[symbol]]
+name = "@cTuningFork@HasText$qus"
+address = "0x0045cbc2"
+
+[[symbol]]
+name = "@cTuningFork@Unknown08$qv"
+address = "0x0045ca67"
+
+[[symbol]]
+name = "@cTuningFork@Unknown18$qpv"
+address = "0x0045cca9"
+
+[[symbol]]
+name = "@cTuningFork@Update$qv"
+address = "0x0045cbc9"
+
+[[symbol]]
+name = "@cXorGate@$bdtr$qv"
+address = "0x0045d1a5"
+
+[[symbol]]
 name = "@cXorGate@3"
 address = "0x0049c518"
+
+[[symbol]]
+name = "@cXorGate@Draw$qp12cGraphicPortp5cRect"
+address = "0x0045d09a"
+
+[[symbol]]
+name = "@cXorGate@Update$qv"
+address = "0x0045cfee"
 
 [[symbol]]
 name = "CreateBitmap"

@@ -94,3 +94,9 @@
 0x004a26f8 _gUnknown4a26f8
 0x00478893 @CDC@SetBkMode$qi
 0x004a2714 _gUnknown4a2714
+0x0047a13e @CException@$bdele$qpv
+0x0047b6ae @CObject@$bdele$qpv
+0x00469753 @CException@GetRuntimeClass$xqv
+0x0047b69f @CObject@Serialize$qv
+0x0047b6a4 @CObject@AssertValid$qv
+0x0047b6a9 @CObject@Dump$qv

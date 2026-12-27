@@ -669,10 +669,8 @@ ww_00452043.cpp                                          # 0x00452043
 ww_004520b4.cpp                                          # 0x004520b4
 ww_00452459.cpp                                          # 0x00452459
 ww_0045273a.cpp                                          # 0x0045273a
+gadgets/cSoundSwitch.cpp                                 # 0x0045279c
 ww_00452a06.cpp                                          # 0x00452a06
-ww_00452e87.cpp                                          # 0x00452e87
-ww_00452e8e.cpp                                          # 0x00452e8e
-ww_00452ebc.cpp                                          # 0x00452ebc
 ww_00452f24.cpp                                          # 0x00452f24
 ww_0045318b.cpp                                          # 0x0045318b
 ww_00453467.cpp                                          # 0x00453467

@@ -6110,6 +6110,20 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045273a"
 
 [[function]]
+name = "cSoundSwitch_0045279c"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x0045279c"
+size = 237
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundSwitch_00452889"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x00452889"
+size = 381
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_00452a06"
 source = "src/ww_00452a06.cpp"
 address = "0x00452a06"
@@ -6118,28 +6132,46 @@ flags = "-3 -r-"
 symbol = "fn_00452a06"
 
 [[function]]
-name = "ww_00452e87"
-source = "src/ww_00452e87.cpp"
+name = "cSoundSwitch_00452a51"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x00452a51"
+size = 440
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundSwitch_00452c09"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x00452c09"
+size = 73
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundSwitch_00452c52"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x00452c52"
+size = 53
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundSwitch_00452c87"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x00452c87"
+size = 387
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundSwitch_00452e0a"
+source = "src/gadgets/cSoundSwitch.cpp"
+address = "0x00452e0a"
+size = 125
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cSoundSwitch_00452e87"
+source = "src/gadgets/cSoundSwitch.cpp"
 address = "0x00452e87"
 size = 7
-flags = "-3"
-symbol = "fn_00452e87"
-
-[[function]]
-name = "ww_00452e8e"
-source = "src/ww_00452e8e.cpp"
-address = "0x00452e8e"
-size = 46
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00452e8e"
-
-[[function]]
-name = "ww_00452ebc"
-source = "src/ww_00452ebc.cpp"
-address = "0x00452ebc"
-size = 16
-flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00452ebc"
 
 [[function]]
 name = "ww_00452f24"
