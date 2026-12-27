@@ -318,6 +318,10 @@ name = "@$xt$9CWindowDC"
 address = "0x0047a3c5"
 
 [[symbol]]
+name = "@$xt$9cCoinToss"
+address = "0x004427c6"
+
+[[symbol]]
 name = "@$xt$9cFrameSet"
 address = "0x0045d223"
 
@@ -912,6 +916,14 @@ address = "0x00417ca0"
 [[symbol]]
 name = "@cBoolControl@$bdtr$qv"
 address = "0x00417ccb"
+
+[[symbol]]
+name = "@cCoinToss@3"
+address = "0x00499276"
+
+[[symbol]]
+name = "@cCoinToss@sPoints"
+address = "0x004a310c"
 
 [[symbol]]
 name = "@cComparison@3"

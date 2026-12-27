@@ -4245,44 +4245,53 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0044212b"
 
 [[function]]
-name = "ww_00442190"
-source = "src/ww_00442190.cpp"
+name = "cCoinToss_00442190"
+source = "src/gadgets/cCoinToss.cpp"
 address = "0x00442190"
 size = 147
-flags = "-3 -r-"
-symbol = "fn_00442190"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044261a"
-source = "src/ww_0044261a.cpp"
+name = "cCoinToss_00442223"
+source = "src/gadgets/cCoinToss.cpp"
+address = "0x00442223"
+size = 439
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cCoinToss_004423da"
+source = "src/gadgets/cCoinToss.cpp"
+address = "0x004423da"
+size = 452
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cCoinToss_0044259e"
+source = "src/gadgets/cCoinToss.cpp"
+address = "0x0044259e"
+size = 124
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cCoinToss_0044261a"
+source = "src/gadgets/cCoinToss.cpp"
 address = "0x0044261a"
 size = 135
-flags = "-3 -r-"
-symbol = "fn_0044261a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_004426a1"
-source = "src/ww_004426a1.cpp"
+name = "cCoinToss_004426a1"
+source = "src/gadgets/cCoinToss.cpp"
 address = "0x004426a1"
 size = 7
-flags = "-3"
-symbol = "fn_004426a1"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00442788"
-source = "src/ww_00442788.cpp"
-address = "0x00442788"
-size = 46
+name = "cCoinToss_004426a8"
+source = "src/gadgets/cCoinToss.cpp"
+address = "0x004426a8"
+size = 224
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00442788"
-
-[[function]]
-name = "ww_004427b6"
-source = "src/ww_004427b6.cpp"
-address = "0x004427b6"
-size = 16
-flags = "-3 -r- -O1 -Ov"
-symbol = "fn_004427b6"
 
 [[function]]
 name = "ww_0044281c"

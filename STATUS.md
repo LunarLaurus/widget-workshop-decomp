@@ -4,7 +4,7 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 1087, 77,106 bytes of at most 441,168 (17.48 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
+Matched functions: 1082, 76,755 bytes of at most 441,168 (17.40 percent). Each one printed `SAME-SHAPE` from `try_func.py` with the
 Borland C++ compiler of `docs/TOOLCHAIN.md` (it reports 4.52), and the lead re-ran the first 148 independently with the same result. Count a function only on that line.
 The source-form lessons from all of this are in `docs/AUTHORING.md`.
 
@@ -12,9 +12,9 @@ That line counts the header lines that say `MATCH` in `src/ww_*.cpp`, as before.
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 2,638 | 441,168 | 1,087, 77,106 bytes (17.48 percent) | 1,066, 70,990 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 905, 85,397 bytes (28.65 percent) | 894, 81,521 bytes | contributor-claimed |
-| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 212, 10,322 bytes (20.41 percent) | 209, 8,223 bytes | contributor-claimed |
+| All code below the run-time library (main line) | 2,638 | 441,168 | 1,082, 76,755 bytes (17.40 percent) | 1,061, 70,639 bytes | reproduced |
+| The program's own code | 1,640 | 298,042 | 907, 86,574 bytes (29.05 percent) | 896, 82,698 bytes | contributor-claimed |
+| of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 210, 10,260 bytes (20.29 percent) | 207, 8,161 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
 | Import thunks | 385 | 2,310 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -333,7 +333,7 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
   `check.py` passes it, both with `bcc452-r`; `relink.py` was not run.
 - Checked without Wine, with the recompiled `bcc452-r` and not the original compiler: 3 static-object start-up functions from
   `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
-  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,212
-  listed functions: `1210 SAME, 2 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
+  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,214
+  listed functions: `1212 SAME, 2 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
   `NOT PASS: 16. PASS: 1137 functions, 87264 bytes`. `tables/check_fail.csv` is not rewritten: repeat it with the original compiler.
   Most of the 16 declare a destructor that the compiler makes in the exe, so those class models are not finished.
