@@ -75,3 +75,11 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Cause (read in the source): only `return-shared` writes a `goto`.
 - Patch: `reddington/patches/0005-search-add-rewrites-that-introduce-goto.patch` (applies after 0004 with `git am`): `if-to-goto`
   and `cross-jump`. No function has come to `SAME` with them so far.
+
+## 0x004228c0: a hand-written picture blit, and no assembler profile for it
+
+- Not a gate refusal: the kit has no assembler, so there is nothing to gate the function with.
+- Evidence that it was written by hand (read in the code): it saves every register with `pusha`, sets `es` with
+  `push ds` and `pop es`, uses `lods`, `rep movs` and `rep stos`, and pads a branch with `nop`.
+- Cause: the kit holds no `ML.EXE` for the `masm-5.nt` profile.
+- Patch: none. The function stays open until an assembler is supplied.
