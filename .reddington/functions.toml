@@ -5163,6 +5163,41 @@ flags = "-3 -r-"
 symbol = "fn_0044bce0"
 
 [[function]]
+name = "cNoiseMaker_0044bd10"
+source = "src/gadgets/cNoiseMaker.cpp"
+address = "0x0044bd10"
+size = 127
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNoiseMaker_0044bd8f"
+source = "src/gadgets/cNoiseMaker.cpp"
+address = "0x0044bd8f"
+size = 422
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNoiseMaker_0044bf35"
+source = "src/gadgets/cNoiseMaker.cpp"
+address = "0x0044bf35"
+size = 135
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNoiseMaker_0044bfbc"
+source = "src/gadgets/cNoiseMaker.cpp"
+address = "0x0044bfbc"
+size = 134
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNoiseMaker_0044c042"
+source = "src/gadgets/cNoiseMaker.cpp"
+address = "0x0044c042"
+size = 409
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "ww_0044c1db"
 source = "src/ww_0044c1db.cpp"
 address = "0x0044c1db"

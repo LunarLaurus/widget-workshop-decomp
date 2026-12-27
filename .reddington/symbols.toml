@@ -74,6 +74,10 @@ name = "@$xt$11cMultiplier"
 address = "0x0044bc8c"
 
 [[symbol]]
+name = "@$xt$11cNoiseMaker"
+address = "0x0044c27f"
+
+[[symbol]]
 name = "@$xt$11cSubtracter"
 address = "0x004597a4"
 
@@ -1060,6 +1064,14 @@ address = "0x0044bce0"
 [[symbol]]
 name = "@cMultiplier@3"
 address = "0x0049a0d4"
+
+[[symbol]]
+name = "@cNoiseMaker@3"
+address = "0x0049a188"
+
+[[symbol]]
+name = "@cNoiseMaker@sPoints"
+address = "0x004a3258"
 
 [[symbol]]
 name = "@cNotGate@3"
