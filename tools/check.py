@@ -587,7 +587,7 @@ class Judge:
                 if v in exe.thunk and exe.thunk[v] == t:
                     ok += 1; continue
                 a = self.address_of(src, t)
-                if '$bdtr$' in t and made_destructor(v) and t not in src.at:
+                if '$bdtr$' in t and made_destructor(v) and t not in src.at and not self.named_elsewhere(v, t):
                     bad.append('at 0x%08x yours calls %s as a function of its own; %s' % (q, readable(t), REMOVE)); continue
                 if a == v or (a is None and self.named_elsewhere(v, t)):
                     ok += 1; continue

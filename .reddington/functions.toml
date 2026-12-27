@@ -866,140 +866,158 @@ flags = "-3 -r-"
 symbol = "fn_00417985"
 
 [[function]]
-name = "ww_00417bbc"
-source = "src/ww_00417bbc.cpp"
+name = "cDialogControl_00417bbc"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417bbc"
 size = 52
-flags = "-3 -r-"
-symbol = "fn_00417bbc"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c18"
-source = "src/ww_00417c18.cpp"
+name = "cDialogControl_00417bf0"
+source = "src/game/cDialogControl.cpp"
+address = "0x00417bf0"
+size = 18
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDialogControl_00417c02"
+source = "src/game/cDialogControl.cpp"
+address = "0x00417c02"
+size = 22
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDialogControl_00417c18"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c18"
 size = 42
-flags = "-3 -r-"
-symbol = "fn_00417c18"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c42"
-source = "src/ww_00417c42.cpp"
+name = "cDialogControl_00417c42"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c42"
 size = 16
-flags = "-3"
-symbol = "fn_00417c42"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c64"
-source = "src/ww_00417c64.cpp"
+name = "cDialogControl_00417c52"
+source = "src/game/cDialogControl.cpp"
+address = "0x00417c52"
+size = 18
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDialogControl_00417c64"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c64"
 size = 12
-flags = "-3"
-symbol = "fn_00417c64"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c70"
-source = "src/ww_00417c70.cpp"
+name = "cDialogControl_00417c70"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c70"
 size = 11
-flags = "-3 -r-"
-symbol = "fn_00417c70"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c7b"
-source = "src/ww_00417c7b.cpp"
+name = "cDialogControl_00417c7b"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c7b"
 size = 14
-flags = "-3"
-symbol = "fn_00417c7b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c89"
-source = "src/ww_00417c89.cpp"
+name = "cDialogControl_00417c89"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c89"
 size = 16
-flags = "-3"
-symbol = "fn_00417c89"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417c99"
-source = "src/ww_00417c99.cpp"
+name = "cDialogControl_00417c99"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417c99"
 size = 7
-flags = "-3"
-symbol = "fn_00417c99"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417ca0"
-source = "src/ww_00417ca0.cpp"
+name = "cDialogControl_00417ca0"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417ca0"
 size = 43
-flags = "-3 -r-"
-symbol = "fn_00417ca0"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417ccb"
-source = "src/ww_00417ccb.cpp"
+name = "cDialogControl_00417ccb"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417ccb"
 size = 55
-flags = "-3 -r-"
-symbol = "fn_00417ccb"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417d49"
-source = "src/ww_00417d49.cpp"
+name = "cDialogControl_00417d02"
+source = "src/game/cDialogControl.cpp"
+address = "0x00417d02"
+size = 25
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDialogControl_00417d1b"
+source = "src/game/cDialogControl.cpp"
+address = "0x00417d1b"
+size = 46
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cDialogControl_00417d49"
+source = "src/game/cDialogControl.cpp"
 address = "0x00417d49"
 size = 10
-flags = "-3"
-symbol = "fn_00417d49"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417d54"
-source = "src/ww_00417d54.cpp"
+name = "cButton_00417d54"
+source = "src/game/cButton.cpp"
 address = "0x00417d54"
 size = 51
-flags = "-3 -r-"
-symbol = "fn_00417d54"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417d87"
-source = "src/ww_00417d87.cpp"
+name = "cButton_00417d87"
+source = "src/game/cButton.cpp"
 address = "0x00417d87"
 size = 5
-flags = "-3"
-symbol = "fn_00417d87"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417d8c"
-source = "src/ww_00417d8c.cpp"
+name = "cButton_00417d8c"
+source = "src/game/cButton.cpp"
 address = "0x00417d8c"
 size = 55
-flags = "-3 -r-"
-symbol = "fn_00417d8c"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417dc3"
-source = "src/ww_00417dc3.cpp"
+name = "cButton_00417dc3"
+source = "src/game/cButton.cpp"
 address = "0x00417dc3"
 size = 29
-flags = "-3 -r-"
-symbol = "fn_00417dc3"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417de0"
-source = "src/ww_00417de0.cpp"
+name = "cButton_00417de0"
+source = "src/game/cButton.cpp"
 address = "0x00417de0"
 size = 14
-flags = "-3"
-symbol = "fn_00417de0"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00417dee"
-source = "src/ww_00417dee.cpp"
+name = "cButton_00417dee"
+source = "src/game/cButton.cpp"
 address = "0x00417dee"
 size = 10
-flags = "-3 -r-"
-symbol = "fn_00417dee"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_004185e1"
@@ -1082,148 +1100,179 @@ flags = "-3 -r-"
 symbol = "fn_00419e0b"
 
 [[function]]
-name = "ww_00419e18"
-source = "src/ww_00419e18.cpp"
+name = "cIntControl_00419e18"
+source = "src/game/cIntControl.cpp"
 address = "0x00419e18"
 size = 43
-flags = "-3 -r-"
-symbol = "fn_00419e18"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00419e43"
-source = "src/ww_00419e43.cpp"
+name = "cIntControl_00419e43"
+source = "src/game/cIntControl.cpp"
 address = "0x00419e43"
 size = 55
-flags = "-3 -r-"
-symbol = "fn_00419e43"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00419ec1"
-source = "src/ww_00419ec1.cpp"
+name = "cIntControl_00419e7a"
+source = "src/game/cIntControl.cpp"
+address = "0x00419e7a"
+size = 25
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cIntControl_00419e93"
+source = "src/game/cIntControl.cpp"
+address = "0x00419e93"
+size = 46
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cIntControl_00419ec1"
+source = "src/game/cIntControl.cpp"
 address = "0x00419ec1"
 size = 10
-flags = "-3 -r-"
-symbol = "fn_00419ec1"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00419ecc"
-source = "src/ww_00419ecc.cpp"
+name = "cRadioGroup_00419ecc"
+source = "src/game/cRadioGroup.cpp"
 address = "0x00419ecc"
 size = 77
-flags = "-3 -r-"
-symbol = "fn_00419ecc"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00419f19"
-source = "src/ww_00419f19.cpp"
+name = "cRadioGroup_00419f19"
+source = "src/game/cRadioGroup.cpp"
 address = "0x00419f19"
 size = 237
-flags = "-3 -r-"
-symbol = "fn_00419f19"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a0b2"
-source = "src/ww_0041a0b2.cpp"
+name = "cRadioGroup_0041a006"
+source = "src/game/cRadioGroup.cpp"
+address = "0x0041a006"
+size = 81
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRadioGroup_0041a057"
+source = "src/game/cRadioGroup.cpp"
+address = "0x0041a057"
+size = 91
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRadioGroup_0041a0b2"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a0b2"
 size = 12
-flags = "-3"
-symbol = "fn_0041a0b2"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a0be"
-source = "src/ww_0041a0be.cpp"
+name = "cRadioGroup_0041a0be"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a0be"
 size = 241
-flags = "-3 -r-"
-symbol = "fn_0041a0be"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a2a2"
-source = "src/ww_0041a2a2.cpp"
+name = "cRadioGroup_0041a1af"
+source = "src/game/cRadioGroup.cpp"
+address = "0x0041a1af"
+size = 243
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRadioGroup_0041a2a2"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a2a2"
 size = 12
-flags = "-3 -r-"
-symbol = "fn_0041a2a2"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a33a"
-source = "src/ww_0041a33a.cpp"
+name = "cRadioGroup_0041a2ae"
+source = "src/game/cRadioGroup.cpp"
+address = "0x0041a2ae"
+size = 140
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRadioGroup_0041a33a"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a33a"
 size = 11
-flags = "-3 -r-"
-symbol = "fn_0041a33a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a396"
-source = "src/ww_0041a396.cpp"
+name = "cRadioGroup_0041a345"
+source = "src/game/cRadioGroup.cpp"
+address = "0x0041a345"
+size = 81
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cRadioGroup_0041a396"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a396"
 size = 32
-flags = "-3"
-symbol = "fn_0041a396"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a3b6"
-source = "src/ww_0041a3b6.cpp"
+name = "cRadioGroup_0041a3b6"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a3b6"
 size = 41
-flags = "-3 -r-"
-symbol = "fn_0041a3b6"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a3df"
-source = "src/ww_0041a3df.cpp"
+name = "cRadioGroup_0041a3df"
+source = "src/game/cRadioGroup.cpp"
 address = "0x0041a3df"
 size = 10
-flags = "-3 -r-"
-symbol = "fn_0041a3df"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a3ec"
-source = "src/ww_0041a3ec.cpp"
+name = "cTextControl_0041a3ec"
+source = "src/game/cTextControl.cpp"
 address = "0x0041a3ec"
 size = 43
-flags = "-3 -r-"
-symbol = "fn_0041a3ec"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a417"
-source = "src/ww_0041a417.cpp"
+name = "cTextControl_0041a417"
+source = "src/game/cTextControl.cpp"
 address = "0x0041a417"
 size = 55
-flags = "-3 -r-"
-symbol = "fn_0041a417"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a44e"
-source = "src/ww_0041a44e.cpp"
+name = "cTextControl_0041a44e"
+source = "src/game/cTextControl.cpp"
 address = "0x0041a44e"
 size = 77
-flags = "-3 -r-"
-symbol = "fn_0041a44e"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a49b"
-source = "src/ww_0041a49b.cpp"
+name = "cTextControl_0041a49b"
+source = "src/game/cTextControl.cpp"
 address = "0x0041a49b"
 size = 105
-flags = "-3 -r-"
-symbol = "fn_0041a49b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a504"
-source = "src/ww_0041a504.cpp"
+name = "cTextControl_0041a504"
+source = "src/game/cTextControl.cpp"
 address = "0x0041a504"
 size = 23
-flags = "-3 -r-"
-symbol = "fn_0041a504"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0041a51b"
-source = "src/ww_0041a51b.cpp"
+name = "cTextControl_0041a51b"
+source = "src/game/cTextControl.cpp"
 address = "0x0041a51b"
 size = 10
-flags = "-3 -r-"
-symbol = "fn_0041a51b"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "ww_0041a528"

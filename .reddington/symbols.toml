@@ -98,6 +98,10 @@ name = "@$xt$11cConnection"
 address = "0x00427c79"
 
 [[symbol]]
+name = "@$xt$11cIntControl"
+address = "0x0041ccb2"
+
+[[symbol]]
 name = "@$xt$11cMouseClick"
 address = "0x0044adb0"
 
@@ -108,6 +112,10 @@ address = "0x0044bc8c"
 [[symbol]]
 name = "@$xt$11cNoiseMaker"
 address = "0x0044c27f"
+
+[[symbol]]
+name = "@$xt$11cRadioGroup"
+address = "0x0041cd21"
 
 [[symbol]]
 name = "@$xt$11cSubtracter"
@@ -144,6 +152,10 @@ address = "0x0043ca9a"
 [[symbol]]
 name = "@$xt$12cSoundSwitch"
 address = "0x00452ecc"
+
+[[symbol]]
+name = "@$xt$12cTextControl"
+address = "0x0041cc5a"
 
 [[symbol]]
 name = "@$xt$13CCommonDialog"
@@ -276,6 +288,10 @@ address = "0x004781df"
 [[symbol]]
 name = "@$xt$7CWinApp"
 address = "0x0045df0a"
+
+[[symbol]]
+name = "@$xt$7cButton"
+address = "0x0041cbb6"
 
 [[symbol]]
 name = "@$xt$7cGadget"
@@ -1038,12 +1054,40 @@ name = "@cAreaVolume@sPoints"
 address = "0x004a3100"
 
 [[symbol]]
-name = "@cBoolControl@$bctr$qis"
+name = "@cBoolControl@$bctr$qpvs"
 address = "0x00417ca0"
 
 [[symbol]]
 name = "@cBoolControl@$bdtr$qv"
 address = "0x00417ccb"
+
+[[symbol]]
+name = "@cBoolControl@3"
+address = "0x00491534"
+
+[[symbol]]
+name = "@cBoolControl@GetValue$qv"
+address = "0x00417d02"
+
+[[symbol]]
+name = "@cBoolControl@SetValue$quc"
+address = "0x00417d1b"
+
+[[symbol]]
+name = "@cBoolControl@Type$qv"
+address = "0x00417d49"
+
+[[symbol]]
+name = "@cButton@$bdtr$qv"
+address = "0x00417d8c"
+
+[[symbol]]
+name = "@cButton@3"
+address = "0x00491564"
+
+[[symbol]]
+name = "@cButton@Type$qv"
+address = "0x00417dee"
 
 [[symbol]]
 name = "@cCoinToss@$bdtr$qv"
@@ -1130,8 +1174,40 @@ name = "@cCounter@sPoints"
 address = "0x004a3170"
 
 [[symbol]]
+name = "@cDialogControl@$bctr$qpvs"
+address = "0x00417bbc"
+
+[[symbol]]
 name = "@cDialogControl@$bdtr$qv"
 address = "0x00417c18"
+
+[[symbol]]
+name = "@cDialogControl@3"
+address = "0x0049150c"
+
+[[symbol]]
+name = "@cDialogControl@Disable$qv"
+address = "0x00417bf0"
+
+[[symbol]]
+name = "@cDialogControl@Enable$qv"
+address = "0x00417c52"
+
+[[symbol]]
+name = "@cDialogControl@GetData$qv"
+address = "0x00417c70"
+
+[[symbol]]
+name = "@cDialogControl@Is$qs"
+address = "0x00417c02"
+
+[[symbol]]
+name = "@cDialogControl@IsEnabled$qv"
+address = "0x00417c42"
+
+[[symbol]]
+name = "@cDialogControl@Type$qv"
+address = "0x00417c99"
 
 [[symbol]]
 name = "@cDigitalClock@$bdtr$qv"
@@ -1456,6 +1532,30 @@ address = "0x00440daa"
 [[symbol]]
 name = "@cHeart@Update$qv"
 address = "0x00440c8a"
+
+[[symbol]]
+name = "@cIntControl@$bctr$qpvs"
+address = "0x00419e18"
+
+[[symbol]]
+name = "@cIntControl@$bdtr$qv"
+address = "0x00419e43"
+
+[[symbol]]
+name = "@cIntControl@3"
+address = "0x00491764"
+
+[[symbol]]
+name = "@cIntControl@GetValue$qv"
+address = "0x00419e7a"
+
+[[symbol]]
+name = "@cIntControl@SetValue$qs"
+address = "0x00419e93"
+
+[[symbol]]
+name = "@cIntControl@Type$qv"
+address = "0x00419ec1"
 
 [[symbol]]
 name = "@cKey@$bdtr$qv"
@@ -1822,6 +1922,10 @@ name = "@cPointSet@Unload$qv"
 address = "0x004114eb"
 
 [[symbol]]
+name = "@cPtrList@$bctr$qv"
+address = "0x00411560"
+
+[[symbol]]
 name = "@cPtrList@$bdtr$qv"
 address = "0x00411587"
 
@@ -1832,6 +1936,46 @@ address = "0x00411888"
 [[symbol]]
 name = "@cPtrListNode@$bdtr$qv"
 address = "0x004118af"
+
+[[symbol]]
+name = "@cRadioGroup@$bdtr$qv"
+address = "0x0041a1af"
+
+[[symbol]]
+name = "@cRadioGroup@3"
+address = "0x0049181c"
+
+[[symbol]]
+name = "@cRadioGroup@Disable$qv"
+address = "0x0041a006"
+
+[[symbol]]
+name = "@cRadioGroup@Enable$qv"
+address = "0x0041a345"
+
+[[symbol]]
+name = "@cRadioGroup@GetData$qv"
+address = "0x0041a3b6"
+
+[[symbol]]
+name = "@cRadioGroup@GetValue$qv"
+address = "0x0041a2a2"
+
+[[symbol]]
+name = "@cRadioGroup@Is$qs"
+address = "0x0041a057"
+
+[[symbol]]
+name = "@cRadioGroup@IsEnabled$qv"
+address = "0x0041a33a"
+
+[[symbol]]
+name = "@cRadioGroup@SetValue$qs"
+address = "0x0041a2ae"
+
+[[symbol]]
+name = "@cRadioGroup@Type$qv"
+address = "0x0041a3df"
 
 [[symbol]]
 name = "@cRandomNumberGenerator@$bdtr$qv"
@@ -2198,6 +2342,18 @@ name = "@cTextBox@Update$qv"
 address = "0x0045ae81"
 
 [[symbol]]
+name = "@cTextControl@$bdtr$qv"
+address = "0x0041a417"
+
+[[symbol]]
+name = "@cTextControl@3"
+address = "0x0049184c"
+
+[[symbol]]
+name = "@cTextControl@Type$qv"
+address = "0x0041a51b"
+
+[[symbol]]
 name = "@cTotaler@$bdtr$qv"
 address = "0x0045c41c"
 
@@ -2294,6 +2450,10 @@ name = "DuplicateHandle"
 address = "0x004848e3"
 
 [[symbol]]
+name = "EnableWindow"
+address = "0x004849b5"
+
+[[symbol]]
 name = "GetCurrentProcess"
 address = "0x00484931"
 
@@ -2316,6 +2476,18 @@ address = "0x00484937"
 [[symbol]]
 name = "GlobalLock"
 address = "0x0048492b"
+
+[[symbol]]
+name = "IsWindowEnabled"
+address = "0x00484aab"
+
+[[symbol]]
+name = "SendMessageA"
+address = "0x00484b47"
+
+[[symbol]]
+name = "SetFocus"
+address = "0x00484b35"
 
 [[symbol]]
 name = "SizeofResource"

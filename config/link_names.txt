@@ -100,3 +100,4 @@
 0x0047b69f @CObject@Serialize$qv
 0x0047b6a4 @CObject@AssertValid$qv
 0x0047b6a9 @CObject@Dump$qv
+  0x00411560 @cPtrList@$bctr$qv
