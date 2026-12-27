@@ -19,7 +19,7 @@ public:
 
     virtual ~cMouseMove();                          //  0 0x0044b26f
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044b113
-    virtual void Unknown05();                       //  5 0x0044b26a
+    virtual void Unknown05(cPoint at);                                  //  5 0x0044b26a
     virtual void Reset();                           //  7 0x0044b227
     virtual char HasNumber(unsigned short output);  // 11 0x0044b2d5
     virtual void Update();                          // 17 0x0044b2dc

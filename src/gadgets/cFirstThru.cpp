@@ -86,7 +86,7 @@ void cFirstThru::Update()
 }
 
 // 0x00447a0d MATCH flags=-3 -r- -O1 -Ov size=29
-void cFirstThru::Unknown05()
+void cFirstThru::Unknown05(cPoint at)
 {
     Reset();
     Redraw();

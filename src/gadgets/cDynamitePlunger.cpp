@@ -47,7 +47,7 @@ void cDynamitePlunger::Draw(cGraphicPort* port, cRect* clip)
 }
 
 // 0x0044750d MATCH flags=-3 -r- -O1 -Ov size=67
-void cDynamitePlunger::Unknown05()
+void cDynamitePlunger::Unknown05(cPoint at)
 {
     if (!fState)
     {

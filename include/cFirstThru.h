@@ -19,7 +19,7 @@ public:
 
     virtual ~cFirstThru();                          //  0 0x00447c3e
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00447a6e
-    virtual void Unknown05();                       //  5 0x00447a0d
+    virtual void Unknown05(cPoint at);                                  //  5 0x00447a0d
     virtual void Reset();                           //  7 0x00447a2a
     virtual char HasState(unsigned short output);            //  9 0x0044791d
     virtual char State(unsigned short output);               // 10 0x00447924

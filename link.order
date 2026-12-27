@@ -515,14 +515,7 @@ gadgets/cNotGate.cpp                                     # 0x0044c2d4
 gadgets/cNumberCruncher.cpp                              # 0x0044c778
 ww_0044cf79.cpp                                          # 0x0044cf79
 ww_0044cfa7.cpp                                          # 0x0044cfa7
-ww_0044d0b6.cpp                                          # 0x0044d0b6
-ww_0044d30f.cpp                                          # 0x0044d30f
-ww_0044d36a.cpp                                          # 0x0044d36a
-ww_0044d726.cpp                                          # 0x0044d726
-ww_0044d766.cpp                                          # 0x0044d766
-ww_0044d797.cpp                                          # 0x0044d797
-ww_0044da9d.cpp                                          # 0x0044da9d
-ww_0044dae5.cpp                                          # 0x0044dae5
+gadgets/cNumericKeyPad.cpp                               # 0x0044cfb8
 gadgets/cOneNumberCruncher.cpp                           # 0x0044dc58
 gadgets/cOrGate.cpp                                      # 0x0044e464
 ww_0044e944.cpp                                          # 0x0044e944

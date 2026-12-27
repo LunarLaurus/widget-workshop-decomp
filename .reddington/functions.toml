@@ -5767,68 +5767,116 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0044cfa7"
 
 [[function]]
-name = "ww_0044d0b6"
-source = "src/ww_0044d0b6.cpp"
+name = "cNumericKeyPad_0044cfb8"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044cfb8"
+size = 62
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044cff6"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044cff6"
+size = 192
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044d0b6"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044d0b6"
 size = 237
-flags = "-3 -r-"
-symbol = "fn_0044d0b6"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044d30f"
-source = "src/ww_0044d30f.cpp"
+name = "cNumericKeyPad_0044d1a3"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044d1a3"
+size = 364
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044d30f"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044d30f"
 size = 91
-flags = "-3 -r-"
-symbol = "fn_0044d30f"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044d36a"
-source = "src/ww_0044d36a.cpp"
+name = "cNumericKeyPad_0044d36a"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044d36a"
 size = 135
-flags = "-3 -r-"
-symbol = "fn_0044d36a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044d726"
-source = "src/ww_0044d726.cpp"
+name = "cNumericKeyPad_0044d3f1"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044d3f1"
+size = 333
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044d53e"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044d53e"
+size = 488
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044d726"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044d726"
 size = 64
-flags = "-3 -r-"
-symbol = "fn_0044d726"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044d766"
-source = "src/ww_0044d766.cpp"
+name = "cNumericKeyPad_0044d766"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044d766"
 size = 49
-flags = "-3 -r-"
-symbol = "fn_0044d766"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044d797"
-source = "src/ww_0044d797.cpp"
+name = "cNumericKeyPad_0044d797"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044d797"
 size = 7
-flags = "-3"
-symbol = "fn_0044d797"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044da9d"
-source = "src/ww_0044da9d.cpp"
+name = "cNumericKeyPad_0044d79e"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044d79e"
+size = 205
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044d86b"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044d86b"
+size = 562
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044da9d"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044da9d"
 size = 72
-flags = "-3 -r-"
-symbol = "fn_0044da9d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0044dae5"
-source = "src/ww_0044dae5.cpp"
+name = "cNumericKeyPad_0044dae5"
+source = "src/gadgets/cNumericKeyPad.cpp"
 address = "0x0044dae5"
 size = 72
-flags = "-3 -r-"
-symbol = "fn_0044dae5"
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cNumericKeyPad_0044db2d"
+source = "src/gadgets/cNumericKeyPad.cpp"
+address = "0x0044db2d"
+size = 48
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cOneNumberCruncher_0044dc58"

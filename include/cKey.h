@@ -21,7 +21,7 @@ public:
 
     virtual ~cKey();                                //  0 0x00448ee2
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00448c57
-    virtual void Unknown05();                       //  5 0x00448dc6
+    virtual void Unknown05(cPoint at);                                  //  5 0x00448dc6
     virtual void Unknown08();                       //  8 0x00448e04
     virtual char HasState(unsigned short output);   //  9 0x00448f53
     virtual void Update();                          // 17 0x00448e2b

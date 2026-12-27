@@ -51,7 +51,7 @@ void cSwitch::Draw(cGraphicPort* port, cRect* clip)
 }
 
 // 0x00459c3d MATCH flags=-3 -r- -O1 -Ov size=81
-void cSwitch::Unknown05()
+void cSwitch::Unknown05(cPoint at)
 {
     fState = fState ? 0 : 1;
     if (fState)

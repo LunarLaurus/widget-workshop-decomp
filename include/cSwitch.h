@@ -15,7 +15,7 @@ public:
 
     virtual ~cSwitch();                             //  0 0x00459cd8
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00459b22
-    virtual void Unknown05();                       //  5 0x00459c3d
+    virtual void Unknown05(cPoint at);                                  //  5 0x00459c3d
     virtual void Reset();                           //  7 0x00459cb5
     virtual void Unknown08();                       //  8 0x00459c8e
     virtual char HasState(unsigned short output);                        //  9 0x00459d3e

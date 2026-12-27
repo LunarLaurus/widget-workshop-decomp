@@ -104,7 +104,7 @@ char cKey::IsDown(char letter)
 }
 
 // 0x00448dc6 MATCH flags=-3 -r- -O1 -Ov size=62
-void cKey::Unknown05()
+void cKey::Unknown05(cPoint at)
 {
     if (!fState)
     {

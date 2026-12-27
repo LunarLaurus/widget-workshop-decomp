@@ -84,7 +84,7 @@ long cGadget::Id()
 }
 
 // 0x0041db67 MATCH flags=-3 -r- -O1 -Ov size=5
-void cGadget::Unknown05()
+void cGadget::Unknown05(cPoint at)
 {
 }
 

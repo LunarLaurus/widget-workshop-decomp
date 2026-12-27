@@ -56,7 +56,7 @@ public:                                             // 0x000 is the pointer to t
     virtual void Unknown02();                       //  2 0x0041d4b5 the arguments are not known yet
     virtual void Redraw();                          //  3 0x0041e359
     virtual void DrawError(cRect* clip, cGraphicPort* port);    //  4 0x0041ed9d
-    virtual void Unknown05();                       //  5 0x0041db67
+    virtual void Unknown05(cPoint at);                                  //  5 0x0041db67
     virtual char Contains(cPoint p);                //  6 0x0041dac5
     virtual void Reset();                           //  7 0x0041cef4
     virtual void Unknown08();                       //  8 0x0041e50a

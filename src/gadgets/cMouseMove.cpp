@@ -67,7 +67,7 @@ void cMouseMove::Reset()
 }
 
 // 0x0044b26a MATCH flags=-3 -r- -O1 -Ov size=5
-void cMouseMove::Unknown05()
+void cMouseMove::Unknown05(cPoint at)
 {
 }
 

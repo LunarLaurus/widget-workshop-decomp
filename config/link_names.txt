@@ -111,3 +111,5 @@
   0x004903bc _gDropHeights
   0x004a2858 _gUnknown4a2858
   0x004a2868 _gUnknown4a2868
+  0x00412027 @cRectSet@Count$qv
+  0x0041e50a @cGadget@Unknown08$qv
