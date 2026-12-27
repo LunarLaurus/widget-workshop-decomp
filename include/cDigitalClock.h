@@ -20,7 +20,7 @@ public:
     virtual ~cDigitalClock();                       //  0 0x00445310
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00444cac
     virtual void Unknown08();                       //  8 0x00445388
-    virtual char HasNumber();                       // 11 0x00445381
+    virtual char HasNumber(unsigned short output);                       // 11 0x00445381
     virtual void Update();                          // 17 0x004453af
 };
 

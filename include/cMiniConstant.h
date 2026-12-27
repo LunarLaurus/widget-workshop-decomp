@@ -19,8 +19,8 @@ public:
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00449e13
     virtual void Reset();                           //  7 0x0044a0e9
     virtual void Unknown08();                       //  8 0x0044a18d
-    virtual char HasNumber();                       // 11 0x0044a186
-    virtual double Number();                        // 12 0x0044a178
+    virtual char HasNumber(unsigned short output);                       // 11 0x0044a186
+    virtual double Number(unsigned short output);                        // 12 0x0044a178
     virtual void Unknown20(int unknown);            // 20 0x00449b24 reads the number from the text the user set
 };
 

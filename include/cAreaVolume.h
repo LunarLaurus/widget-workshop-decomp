@@ -19,7 +19,7 @@ public:
 
     virtual ~cAreaVolume();                         //  0 0x0044208c
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x00441ecc
-    virtual char HasNumber();                       // 11 0x00441d29
+    virtual char HasNumber(unsigned short output);                       // 11 0x00441d29
     virtual void Update();                          // 17 0x00441d30
 };
 

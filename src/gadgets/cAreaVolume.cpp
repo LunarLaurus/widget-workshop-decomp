@@ -45,7 +45,7 @@ cAreaVolume::cAreaVolume(GadgetFile* file) : cGadget(file)
 }
 
 // 0x00441d29 MATCH flags=-3 -r- -O1 -Ov size=7
-char cAreaVolume::HasNumber()
+char cAreaVolume::HasNumber(unsigned short output)
 {
     return 1;
 }

@@ -92,13 +92,13 @@ cMiniConstant::~cMiniConstant()
 }
 
 // 0x0044a178 MATCH flags=-3 -r- -O1 -Ov size=14
-double cMiniConstant::Number()
+double cMiniConstant::Number(unsigned short output)
 {
     return fUnknown142;
 }
 
 // 0x0044a186 MATCH flags=-3 -r- -O1 -Ov size=7
-char cMiniConstant::HasNumber()
+char cMiniConstant::HasNumber(unsigned short output)
 {
     return 1;
 }

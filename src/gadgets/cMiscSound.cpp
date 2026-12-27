@@ -95,7 +95,7 @@ void cMiscSound::Reset()
 }
 
 // 0x0044a7ce MATCH flags=-3 -r- -O1 -Ov size=7
-char cMiscSound::HasText()
+char cMiscSound::HasText(unsigned short output)
 {
     return 1;
 }

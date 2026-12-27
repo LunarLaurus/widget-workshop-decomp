@@ -19,8 +19,8 @@ public:
     virtual ~cCounter();                            //  0 0x004444ab
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044455e
     virtual void Reset();                           //  7 0x00444531
-    virtual char HasNumber();                       // 11 0x0044451c
-    virtual double Number();                        // 12 0x00444523
+    virtual char HasNumber(unsigned short output);                       // 11 0x0044451c
+    virtual double Number(unsigned short output);                        // 12 0x00444523
     virtual void Update();                          // 17 0x0044489f
 };
 

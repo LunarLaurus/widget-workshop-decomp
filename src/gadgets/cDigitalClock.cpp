@@ -98,7 +98,7 @@ cDigitalClock::~cDigitalClock()
 }
 
 // 0x00445381 MATCH flags=-3 -r- -O1 -Ov size=7
-char cDigitalClock::HasNumber()
+char cDigitalClock::HasNumber(unsigned short output)
 {
     return 1;
 }

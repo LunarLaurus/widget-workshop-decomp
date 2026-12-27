@@ -55,13 +55,13 @@ cCounter::~cCounter()
 }
 
 // 0x0044451c MATCH flags=-3 -r- -O1 -Ov size=7
-char cCounter::HasNumber()
+char cCounter::HasNumber(unsigned short output)
 {
     return 1;
 }
 
 // 0x00444523 MATCH flags=-3 -r- -O1 -Ov size=14
-double cCounter::Number()
+double cCounter::Number(unsigned short output)
 {
     return fUnknown142;
 }

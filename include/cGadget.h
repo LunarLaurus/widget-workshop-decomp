@@ -60,12 +60,12 @@ public:                                             // 0x000 is the pointer to t
     virtual char Contains(cPoint p);                //  6 0x0041dac5
     virtual void Reset();                           //  7 0x0041cef4
     virtual void Unknown08();                       //  8 0x0041e50a
-    virtual char HasState();                        //  9 0x0041db1d
-    virtual char State();                           // 10 0x0041db24
-    virtual char HasNumber();                       // 11 0x0041db32
-    virtual double Number();                        // 12 0x0041db39
-    virtual char HasText();                         // 13 0x0041db47
-    virtual char* Text();                           // 14 0x0041db4e
+    virtual char HasState(unsigned short output);            //  9 0x0041db1d
+    virtual char State(unsigned short output);                           // 10 0x0041db24
+    virtual char HasNumber(unsigned short output);                       // 11 0x0041db32
+    virtual double Number(unsigned short output);                        // 12 0x0041db39
+    virtual char HasText(unsigned short output);                         // 13 0x0041db47
+    virtual char* Text(unsigned short output);                           // 14 0x0041db4e
     virtual long FileSize();                        // 15 0x0041d4ab
     virtual void Unknown16(void* p);                // 16 0x0041d396
     virtual void Update();                          // 17 0x0041db18

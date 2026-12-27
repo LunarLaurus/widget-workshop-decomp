@@ -17,7 +17,7 @@ public:
 
     virtual ~cCoinToss();                           //  0 0x0044259e
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x004423da
-    virtual char HasNumber();                       // 11 0x004426a1
+    virtual char HasNumber(unsigned short output);                       // 11 0x004426a1
     virtual void Update();                          // 17 0x004426a8
 };
 

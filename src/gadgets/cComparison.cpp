@@ -38,13 +38,13 @@ cComparison::cComparison(GadgetFile* file) : cGadget(file)
 }
 
 // 0x00442aae MATCH flags=-3 -r- -O1 -Ov size=14
-char cComparison::State()
+char cComparison::State(unsigned short output)
 {
     return fState;
 }
 
 // 0x00442abc MATCH flags=-3 -r- -O1 -Ov size=7
-char cComparison::HasState()
+char cComparison::HasState(unsigned short output)
 {
     return 1;
 }

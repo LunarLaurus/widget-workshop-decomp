@@ -37,13 +37,13 @@ cNotGate::cNotGate(GadgetFile* file) : cGadget(file)
 }
 
 // 0x0044c536 MATCH flags=-3 -r- -O1 -Ov size=14
-char cNotGate::State()
+char cNotGate::State(unsigned short output)
 {
     return fState;
 }
 
 // 0x0044c544 MATCH flags=-3 -r- -O1 -Ov size=7
-char cNotGate::HasState()
+char cNotGate::HasState(unsigned short output)
 {
     return 1;
 }

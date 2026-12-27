@@ -48,7 +48,7 @@ cNumberCruncher::cNumberCruncher(GadgetFile* file) : cGadget(file)
 }
 
 // 0x0044ca13 MATCH flags=-3 -r- -O1 -Ov size=7
-char cNumberCruncher::HasNumber()
+char cNumberCruncher::HasNumber(unsigned short output)
 {
     return 1;
 }

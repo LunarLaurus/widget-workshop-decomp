@@ -71,7 +71,7 @@ cCoinToss::cCoinToss(GadgetFile* file) : cGadget(file)
 }
 
 // 0x004426a1 MATCH flags=-3 -r- -O1 -Ov size=7
-char cCoinToss::HasNumber()
+char cCoinToss::HasNumber(unsigned short output)
 {
     return 1;
 }

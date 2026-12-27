@@ -120,7 +120,7 @@ cTotaler::~cTotaler()
 }
 
 // 0x0045c48d MATCH flags=-3 -r- -O1 -Ov size=7
-char cTotaler::HasNumber()
+char cTotaler::HasNumber(unsigned short output)
 {
     return 1;
 }

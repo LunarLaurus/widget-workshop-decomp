@@ -7,7 +7,7 @@ cGate::cGate(cPoint)
 }
 
 // 0x00447d59 MATCH flags=-3 -r- -O1 -Ov size=14
-char cGate::State()
+char cGate::State(unsigned short output)
 {
     return fState;
 }
@@ -18,7 +18,7 @@ cGate::cGate(GadgetFile* file) : cGadget(file)
 }
 
 // 0x00447d8d MATCH flags=-3 -r- -O1 -Ov size=7
-char cGate::HasState()
+char cGate::HasState(unsigned short output)
 {
     return 1;
 }

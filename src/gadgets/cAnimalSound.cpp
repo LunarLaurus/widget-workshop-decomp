@@ -98,7 +98,7 @@ void cAnimalSound::Reset()
 }
 
 // 0x004419a8 MATCH flags=-3 -r- -O1 -Ov size=7
-char cAnimalSound::HasText()
+char cAnimalSound::HasText(unsigned short output)
 {
     return 1;
 }

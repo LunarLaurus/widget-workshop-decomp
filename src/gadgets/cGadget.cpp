@@ -60,37 +60,37 @@ void cGadget::Update()
 }
 
 // 0x0041db1d MATCH flags=-3 -r- -O1 -Ov size=7
-char cGadget::HasState()
+char cGadget::HasState(unsigned short output)
 {
     return 0;
 }
 
 // 0x0041db24 MATCH flags=-3 -r- -O1 -Ov size=14
-char cGadget::State()
+char cGadget::State(unsigned short output)
 {
     return fState;
 }
 
 // 0x0041db32 MATCH flags=-3 -r- -O1 -Ov size=7
-char cGadget::HasNumber()
+char cGadget::HasNumber(unsigned short output)
 {
     return 0;
 }
 
 // 0x0041db39 MATCH flags=-3 -r- -O1 -Ov size=14
-double cGadget::Number()
+double cGadget::Number(unsigned short output)
 {
     return fNumber;
 }
 
 // 0x0041db47 MATCH flags=-3 -r- -O1 -Ov size=7
-char cGadget::HasText()
+char cGadget::HasText(unsigned short output)
 {
     return 0;
 }
 
 // 0x0041db4e MATCH flags=-3 -r- -O1 -Ov size=14
-char* cGadget::Text()
+char* cGadget::Text(unsigned short output)
 {
     return fText;
 }

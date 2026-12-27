@@ -19,7 +19,7 @@ public:
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044ab97
     virtual void Reset();                           //  7 0x0044ab7f
     virtual void Unknown08();                       //  8 0x0044ad1f
-    virtual char HasState();                        //  9 0x0044ad18
+    virtual char HasState(unsigned short output);                        //  9 0x0044ad18
     virtual void Update();                          // 17 0x0044ad46
 };
 

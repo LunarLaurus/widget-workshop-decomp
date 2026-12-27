@@ -33,19 +33,19 @@ cSplitter::cSplitter(GadgetFile* file) : cGadget(file)
 }
 
 // 0x00454000 MATCH flags=-3 -r- -O1 -Ov size=14
-char cSplitter::HasState()
+char cSplitter::HasState(unsigned short output)
 {
     return fHasState;
 }
 
 // 0x0045400e MATCH flags=-3 -r- -O1 -Ov size=14
-char cSplitter::HasNumber()
+char cSplitter::HasNumber(unsigned short output)
 {
     return fHasNumber;
 }
 
 // 0x0045401c MATCH flags=-3 -r- -O1 -Ov size=14
-char cSplitter::HasText()
+char cSplitter::HasText(unsigned short output)
 {
     return fHasText;
 }

@@ -4812,36 +4812,74 @@ flags = "-3"
 symbol = "fn_004475c1"
 
 [[function]]
-name = "ww_0044791d"
-source = "src/ww_0044791d.cpp"
+name = "cFirstThru_00447624"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x00447624"
+size = 127
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_004476a3"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x004476a3"
+size = 459
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_0044786e"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x0044786e"
+size = 175
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_0044791d"
+source = "src/gadgets/cFirstThru.cpp"
 address = "0x0044791d"
 size = 7
-flags = "-3"
-symbol = "fn_0044791d"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_00447c3e"
-source = "src/ww_00447c3e.cpp"
+name = "cFirstThru_00447924"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x00447924"
+size = 98
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_00447986"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x00447986"
+size = 135
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_00447a0d"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x00447a0d"
+size = 29
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_00447a2a"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x00447a2a"
+size = 68
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_00447a6e"
+source = "src/gadgets/cFirstThru.cpp"
+address = "0x00447a6e"
+size = 464
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cFirstThru_00447c3e"
+source = "src/gadgets/cFirstThru.cpp"
 address = "0x00447c3e"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_00447c3e"
-
-[[function]]
-name = "ww_00447ca4"
-source = "src/ww_00447ca4.cpp"
-address = "0x00447ca4"
-size = 46
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00447ca4"
-
-[[function]]
-name = "ww_00447cd2"
-source = "src/ww_00447cd2.cpp"
-address = "0x00447cd2"
-size = 16
-flags = "-3 -r- -O1 -Ov"
-symbol = "fn_00447cd2"
 
 [[function]]
 name = "ww_00447d38"

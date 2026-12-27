@@ -22,7 +22,7 @@ public:
     virtual ~cNumberCruncher();                     //  0 0x0044cc09
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x0044ca43
     virtual void Reset();                           //  7 0x0044ca1a
-    virtual char HasNumber();                       // 11 0x0044ca13
+    virtual char HasNumber(unsigned short output);                       // 11 0x0044ca13
     virtual void Update();                          // 17 0x0044cc85
 };
 

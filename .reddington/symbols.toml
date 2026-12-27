@@ -46,6 +46,10 @@ name = "@$xt$10cDisplay10"
 address = "0x00445b44"
 
 [[symbol]]
+name = "@$xt$10cFirstThru"
+address = "0x00447ce2"
+
+[[symbol]]
 name = "@$xt$10cMiscSound"
 address = "0x0044a859"
 
@@ -974,6 +978,14 @@ name = "@cDynamitePlunger@3"
 address = "0x00499966"
 
 [[symbol]]
+name = "@cFirstThru@3"
+address = "0x00499a1c"
+
+[[symbol]]
+name = "@cFirstThru@sPoints"
+address = "0x004a31e8"
+
+[[symbol]]
 name = "@cFrameSet@$bctr$qs"
 address = "0x00422940"
 
@@ -1018,15 +1030,15 @@ name = "@cGadget@FileSize$qv"
 address = "0x0041d4ab"
 
 [[symbol]]
-name = "@cGadget@HasNumber$qv"
+name = "@cGadget@HasNumber$qus"
 address = "0x0041db32"
 
 [[symbol]]
-name = "@cGadget@HasState$qv"
+name = "@cGadget@HasState$qus"
 address = "0x0041db1d"
 
 [[symbol]]
-name = "@cGadget@HasText$qv"
+name = "@cGadget@HasText$qus"
 address = "0x0041db47"
 
 [[symbol]]
@@ -1046,7 +1058,7 @@ name = "@cGadget@LoadConnections$qs"
 address = "0x0041db6c"
 
 [[symbol]]
-name = "@cGadget@Number$qv"
+name = "@cGadget@Number$qus"
 address = "0x0041db39"
 
 [[symbol]]
@@ -1062,7 +1074,7 @@ name = "@cGadget@Send$qi"
 address = "0x0041e6cf"
 
 [[symbol]]
-name = "@cGadget@State$qv"
+name = "@cGadget@State$qus"
 address = "0x0041db24"
 
 [[symbol]]
@@ -1070,7 +1082,7 @@ name = "@cGadget@TakeInput$qi"
 address = "0x0041e713"
 
 [[symbol]]
-name = "@cGadget@Text$qv"
+name = "@cGadget@Text$qus"
 address = "0x0041db4e"
 
 [[symbol]]
@@ -1130,11 +1142,11 @@ name = "@cGate@3"
 address = "0x00499a7c"
 
 [[symbol]]
-name = "@cGate@HasState$qv"
+name = "@cGate@HasState$qus"
 address = "0x00447d8d"
 
 [[symbol]]
-name = "@cGate@State$qv"
+name = "@cGate@State$qus"
 address = "0x00447d59"
 
 [[symbol]]
@@ -1210,7 +1222,7 @@ name = "@cNumberCruncher@Draw$qp12cGraphicPortp5cRect"
 address = "0x0044ca43"
 
 [[symbol]]
-name = "@cNumberCruncher@HasNumber$qv"
+name = "@cNumberCruncher@HasNumber$qus"
 address = "0x0044ca13"
 
 [[symbol]]
@@ -1346,15 +1358,15 @@ name = "@cSplitter@Draw$qp12cGraphicPortp5cRect"
 address = "0x004540f0"
 
 [[symbol]]
-name = "@cSplitter@HasNumber$qv"
+name = "@cSplitter@HasNumber$qus"
 address = "0x0045400e"
 
 [[symbol]]
-name = "@cSplitter@HasState$qv"
+name = "@cSplitter@HasState$qus"
 address = "0x00454000"
 
 [[symbol]]
-name = "@cSplitter@HasText$qv"
+name = "@cSplitter@HasText$qus"
 address = "0x0045401c"
 
 [[symbol]]

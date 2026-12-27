@@ -566,10 +566,7 @@ gadgets/cDynamitePlunger.cpp                             # 0x00447174
 ww_00447174.cpp                                          # 0x00447174
 ww_004473a7.cpp                                          # 0x004473a7
 ww_004475c1.cpp                                          # 0x004475c1
-ww_0044791d.cpp                                          # 0x0044791d
-ww_00447c3e.cpp                                          # 0x00447c3e
-ww_00447ca4.cpp                                          # 0x00447ca4
-ww_00447cd2.cpp                                          # 0x00447cd2
+gadgets/cFirstThru.cpp                                   # 0x00447624
 gadgets/cGate.cpp                                        # 0x00447d38
 ww_00447d38.cpp                                          # 0x00447d38
 ww_00447d59.cpp                                          # 0x00447d59

@@ -16,7 +16,7 @@ public:
     virtual ~cDynamitePlunger();                    //  0 0x00447550
     virtual void Draw(cGraphicPort* port, cRect* clip);         //  1 0x004473f2
     virtual void Unknown05();                       //  5 0x0044750d
-    virtual char HasState();                        //  9 0x004475c1
+    virtual char HasState(unsigned short output);                        //  9 0x004475c1
 };
 
 #endif
