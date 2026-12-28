@@ -562,6 +562,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00411f4c"
 
 [[function]]
+name = "ww_00411f6b"
+source = "src/ww_00411f6b.cpp"
+address = "0x00411f6b"
+size = 47
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_00411f6b"
+
+[[function]]
 name = "ww_00411f9a"
 source = "src/ww_00411f9a.cpp"
 address = "0x00411f9a"

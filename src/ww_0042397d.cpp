@@ -1,86 +1,83 @@
-// OPEN: not yet the target's code. DISTANCE order=28 size=22 slots=48 regs_local=0 regs_eval=3 bytes=312
+// OPEN: not yet the target's code. DISTANCE order=0 size=0 slots=40 regs_local=0 regs_eval=0 bytes=42
 // 0x0042397d OPEN flags=-3 -r- -O1 -Ov size=476
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-#pragma pack(1)
-struct S_0042397d_param_1 {
-    char pad0[36];
-    short * f24;
-    int f28;
-    char pad2c[9];
-    int * f35;
-    short f39;
-    int * f3b;
-    int f3f;
-};
-#pragma pack()
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { S3 *f0; int unk4; int unk8; char unkc; unsigned char fd; };
+struct S2 { int unk0[9]; int f24; int f28; int unk2c; int unk30; char unk34; S1 *f35; unsigned short f39; S1 *f3b; int f3f; };
+struct S3 { int unk0; int f4; int f8; };
+int fn_004117d8(int);
+int fn_004118da(int);
+S1 *fn_004118e5(int);
+int fn_00411d3e(int, int);
+int fn_004231b4(S2 *);
+int fn_0043a489(S1 *, int, int);
+int fn_0043bb96(S1 *, int, int, short);
+int fn_0043cdfd(int, int, int);
+int fn_0043d209(int, int, int);
+int fn_0043d39b(int, int, int);
 
-#pragma pack(1)
-struct S_0042397d_piVar3 {
-    char pad0[13];
-    char fd;
-};
-#pragma pack()
-
-struct V_0042397d_piVar3 {
-    virtual int v0();
-    virtual int v1(int, short *);
-    virtual int v2(int, int *);
-};
-
-extern short * fn_00411d3e(void *, void *);
-extern void fn_0043d209(void *, void *, void *);
-extern int fn_004117d8(int);
-extern int fn_004118da(int);
-extern int fn_004118e5(int);
-extern int fn_004231b4(int);
-extern void fn_0043a489(void *, void *, void *);
-extern void fn_0043bb96(void *, void *, void *, short);
-extern void fn_0043cdfd(int *, int, void *);
-extern void fn_0043d39b(void *, void *, void *);
-
-void fn_0042397d(int param_1, short * param_2)
+void fn_0042397d(S2 *p1, int p2)
 {
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  int uVar4;
-  short *psVar5;
-  
-  piVar1 = (int *)(((S_0042397d_param_1*)param_1)->f28 + 0x135c);
-  fn_00411d3e((short *)(param_1 + 0x2d),(short *)(param_1 + 8));
-  fn_0043d209(((S_0042397d_param_1*)param_1)->f24,param_2,piVar1);
-  for (iVar2 = fn_004117d8(param_1 + 0x10); iVar2 != 0; iVar2 = fn_004118da(iVar2)) {
-    piVar3 = (int *)fn_004118e5(iVar2);
-    if (((S_0042397d_piVar3*)piVar3)->fd != '\0') {
-      psVar5 = param_2;
-      uVar4 = fn_004231b4(param_1);
-      ((V_0042397d_piVar3*)piVar3)->v1(uVar4, psVar5);
+    int v0;
+    int v1;
+    S1 *v2;
+    S1 *v3;
+
+    v0 = p1->f28 + 0x135c;
+    fn_00411d3e((int)p1 + 0x2d, (int)p1 + 8);
+    fn_0043d209(p1->f24, p2, v0);
+    v1 = fn_004117d8((int)p1 + 0x10);
+    if (v1) {
+        do {
+            v2 = fn_004118e5(v1);
+            if (!v2->fd) {
+                goto L00423a01;
+            }
+            ((int (*)(S1 *, int, int))v2->f0->f4)(v2, fn_004231b4(p1), p2);
+L00423a01:
+            if (v2 != p1->f3b) {
+                goto L00423a29;
+            }
+            if (v2->fd) {
+                ((int (*)(S1 *, int, int))v2->f0->f8)(v2, p2, v0);
+            }
+L00423a29:
+            v1 = fn_004118da(v1);
+        } while (v1 != 0);
     }
-    if ((piVar3 == ((S_0042397d_param_1*)param_1)->f3b) && (((S_0042397d_piVar3*)piVar3)->fd != '\0')) {
-      ((V_0042397d_piVar3*)piVar3)->v2((int)(param_2), piVar1);
+    v1 = fn_004117d8((int)p1 + 0x10);
+    while (v1 != 0) {
+        v2 = fn_004118e5(v1);
+        if (v2->fd) {
+            ((int (*)(S1 *, int, int))v2->f0->f4)(v2, fn_004231b4(p1), p2);
+        }
+        if (v2 != p1->f3b) {
+            goto L00423aa9;
+        }
+        if (!v2->fd) {
+            goto L00423aa9;
+        }
+        ((int (*)(S1 *, int, int))v2->f0->f8)(v2, p2, v0);
+L00423aa9:
+        v1 = fn_004118da(v1);
     }
-  }
-  for (iVar2 = fn_004117d8(param_1 + 0x10); iVar2 != 0; iVar2 = fn_004118da(iVar2)) {
-    piVar3 = (int *)fn_004118e5(iVar2);
-    if (((S_0042397d_piVar3*)piVar3)->fd != '\0') {
-      psVar5 = param_2;
-      uVar4 = fn_004231b4(param_1);
-      ((V_0042397d_piVar3*)piVar3)->v1(uVar4, psVar5);
+    v1 = fn_004117d8((int)p1 + 0x1a);
+    while (v1 != 0) {
+        v3 = fn_004118e5(v1);
+        fn_0043a489(v3, v0, p2);
+        if (v3 != p1->f35) {
+            goto L00423b12;
+        }
+        fn_0043bb96(v3, v0, p2, p1->f39);
+L00423b12:
+        v1 = fn_004118da(v1);
     }
-    if ((piVar3 == ((S_0042397d_param_1*)param_1)->f3b) && (((S_0042397d_piVar3*)piVar3)->fd != '\0')) {
-      ((V_0042397d_piVar3*)piVar3)->v2((int)(param_2), piVar1);
+    if (!p1->f3f) {
+        goto L00423b41;
     }
-  }
-  for (iVar2 = fn_004117d8(param_1 + 0x1a); iVar2 != 0; iVar2 = fn_004118da(iVar2)) {
-    piVar3 = (int *)fn_004118e5(iVar2);
-    fn_0043a489(piVar3,piVar1,param_2);
-    if (piVar3 == ((S_0042397d_param_1*)param_1)->f35) {
-      fn_0043bb96(piVar3,piVar1,param_2,((S_0042397d_param_1*)param_1)->f39);
-    }
-  }
-  if (((S_0042397d_param_1*)param_1)->f3f != 0) {
-    fn_0043cdfd((int *)(((S_0042397d_param_1*)param_1)->f3f),(int)piVar1,param_2);
-  }
-  fn_0043d39b(((S_0042397d_param_1*)param_1)->f24,param_2,piVar1);
-  return;
+    fn_0043cdfd(p1->f3f, v0, p2);
+L00423b41:
+    fn_0043d39b(p1->f24, p2, v0);
 }

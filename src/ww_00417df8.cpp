@@ -1,19 +1,250 @@
-// OPEN: not yet the target's code. DISTANCE order=583 size=1597 slots=259 regs_local=0 regs_eval=1 bytes=285
-// 0x00417df8 OPEN flags=-3 -r- size=2025
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00484e1d an import (CreateFont), 0x00479b64 attaches a handle to a font object, strings 0x004914e0 0x004914ec 0x004914f6 0x00491500
-extern int g_00491488;
-extern char g_004a2715[];
-extern char g_004a2725[];
-extern char g_004a271d[];
-extern char g_004a272d[];
-extern int __stdcall fn_00422940(int, int, int, int, int, int, int, int, int, int, int, int, int, char*);  // GUESS: an import (CreateFont)
-extern void fn_004372d8(char*, int);  // GUESS: attaches a handle to a font object
-void fn_00417df8()  // GUESS: creates the four program fonts
+// OPEN: not yet the target's code. DISTANCE order=101 size=22 slots=157 regs_local=0 regs_eval=28 bytes=1681
+// 0x00417df8 OPEN flags=-3 -r- -O1 -Ov size=2025
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+typedef struct S5 S5;
+typedef struct S6 S6;
+typedef struct S7 S7;
+typedef struct S8 S8;
+typedef struct S9 S9;
+typedef struct S10 S10;
+typedef struct S11 S11;
+typedef struct S12 S12;
+typedef struct S13 S13;
+typedef struct S14 S14;
+typedef struct S15 S15;
+typedef struct S16 S16;
+typedef struct S17 S17;
+struct S1 { int unk0; int unk4; int unk8; int unkc; int f10; int f14; int f18; short unk1c; unsigned short f1e; unsigned short f20; unsigned short f22; unsigned short f24; unsigned short f26; unsigned short f28; unsigned short f2a; unsigned short f2c; unsigned short f2e; unsigned short f30; unsigned short f32; };
+struct S2 { int f0; int f4; S16 *f8; S15 *fc; int f10; int f14; int f18; S16 *f1c; S15 *f20; int f24; int f28; int f2c; S1 *f30; S14 *f34; int f38; S14 *f3c; int f40; int f44; int unk48; int unk4c; int unk50; unsigned short f54; short unk56; int unk58; int unk5c; int unk60; S3 *f64; S3 *f68; int unk6c; };
+struct S3 { S17 *f0; int unk4[270]; int f43c; };
+struct S4 { int f0; int f4; };
+struct S5 { S6 *f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; unsigned short f2c; S3 *f2e; unsigned short f32; unsigned short f34; unsigned short f36; unsigned short f38; short unk3a; int unk3c; int unk40; int unk44; short unk48; S3 *f4a; int f4e; int f52; int f56; int f5a; int f5e; int f62; int f66; int f6a; };
+struct S6 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S7 { int f0; int f4; int f8; };
+struct S8 { int f0; int f4; int f8; int fc; };
+struct S9 { int f0; int f4; int f8; int fc; };
+struct S10 { int unk0; unsigned short f4; unsigned short f6; int f8; unsigned short fc; unsigned short fe; unsigned short f10; unsigned short f12; unsigned short f14; unsigned short f16; unsigned short f18; unsigned short f1a; S13 *f1c; int f20; short unk24; unsigned short f26; S4 *f28; };
+struct S11 { int f0; int f4; S8 *f8; int fc; int f10; };
+struct S12 { int f0; };
+struct S13 { unsigned short f0; unsigned short f2; unsigned short f4; unsigned short f6; };
+struct S14 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S15 { int unk0; int f4; };
+struct S16 { int unk0; int f4; };
+struct S17 { int f0; };
+extern int g_004915b4;
+extern int g_0049161c;
+extern int g_0049162a;
+extern int g_00491638;
+extern int g_004950a4;
+extern int g_004a0808;
+extern int g_004a08c8;
+extern S12 *g_004a4330;
+int fn_0041082a(S7 *, int, short, int);
+int fn_0041191c(S11 *, S1 *);
+int fn_0041195a(int, short, short, short, short);
+int fn_004186f9(S5 *, int);
+int fn_00422940(S3 *, int);
+S13 *fn_00422a68(S3 *, int);
+int fn_00436dd4(S3 *, int, int);
+int fn_004372d8(S10 *, S3 *);
+S14 *__stdcall fn_0047260b(int);
+S15 *__stdcall fn_004783ee(int);
+S16 *__stdcall fn_00479b3f(int);
+int fn_00479b64(int, int);
+int fn_0047dacc(void);
+S3 *fn_004828e0(int);
+int __stdcall fn_00484adb(int, S8 *, int);
+int __stdcall fn_00484b11(int, int);
+int __stdcall fn_00484b47(int, int, int, int);
+int __stdcall fn_00484b77(int, int);
+int __stdcall fn_00484c49(S9 *, int, S1 *);
+int __stdcall fn_00484ccd(int);
+int __stdcall fn_00484cd9(int, int);
+int __stdcall fn_00484d0f(int, S1 *);
+int __stdcall fn_00484e1d(int, int, int, int, int, int, int, int, int, int, int, int, int, int);
+
+S5 *fn_00417df8(S5 *p1, S6 *p2, short p3, short p4, int p5, int p6)
 {
-    g_00491488 = 1;
-    fn_004372d8(g_004a2715, fn_00422940(11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, "Small Fonts"));
-    fn_004372d8(g_004a2725, fn_00422940(16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, "Helvetica"));
-    fn_004372d8(g_004a271d, fn_00422940(16, 0, 0, 0, 700, 0, 0, 0, 0, 0, 0, 2, 0, "Helvetica"));
-    fn_004372d8(g_004a272d, fn_00422940(24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, "Helvetica"));
+    S3 *v0;
+    S3 *v1;
+    int v2;
+    S3 *v3;
+    S3 *v4;
+    S7 loc284;
+    S7 loc272;
+    S8 loc260;
+    S9 loc244;
+    S1 loc228;
+    S10 loc176;
+    S11 loc132;
+    S2 loc112;
+
+L00417df8:
+    fn_0047dacc();
+    fn_0041195a((int)p1 + 4, 0, 0, 0, 0);
+    fn_0041195a((int)p1 + 0xc, 0, 0, 0, 0);
+    p1->f14 = 0;
+    p1->f18 = 0;
+    p1->f1c = 0;
+    p1->f20 = 0;
+    p1->f24 = 0;
+    p1->f28 = 0;
+    fn_0041195a((int)p1 + 0x32, 0, 0, 0, 0);
+    p1->f56 = (int)&g_004a08c8;
+    g_004a4330->f0 += 1;
+    p1->f56 = (int)&g_004a0808;
+    p1->f5a = 0;
+    g_004a4330->f0 += 1;
+    p1->f56 = (int)&g_004950a4;
+    g_004a4330->f0 += 1;
+    p1->f5e = (int)&g_004a08c8;
+    g_004a4330->f0 += 1;
+    p1->f5e = (int)&g_004a0808;
+    p1->f62 = 0;
+    g_004a4330->f0 += 1;
+    p1->f5e = (int)&g_004950a4;
+    g_004a4330->f0 += 1;
+    p1->f66 = (int)&g_004a08c8;
+    g_004a4330->f0 += 1;
+    p1->f66 = (int)&g_004a0808;
+    p1->f6a = 0;
+    g_004a4330->f0 += 1;
+    p1->f66 = (int)&g_004950a4;
+    g_004a4330->f0 += 1;
+    p1->f4e = p5;
+    p1->f52 = p6;
+    fn_00484d0f(p5, &loc228);
+    fn_00484d0f(p6, (S1 *)((int)p1 + 0x3a));
+    loc112.f40 = (int)p1 + 0x3a;
+    loc112.f3c = fn_0047260b(p6);
+    fn_00484cd9(loc112.f3c->f1c, loc112.f40);
+    fn_00484cd9(loc112.f3c->f1c, loc112.f40 + 8);
+    loc112.f38 = (int)p1 + 0x3a;
+    loc112.f34 = fn_0047260b(p5);
+    fn_00484b11(loc112.f34->f1c, loc112.f38);
+    fn_00484b11(loc112.f34->f1c, loc112.f38 + 8);
+    loc112.f30 = &loc228;
+    loc112.f2c = (int)p1 + 0x3a;
+    fn_00484c49(&loc244, loc112.f2c, loc112.f30);
+    v0 = fn_004828e0(0x44c);
+    loc112.f68 = v0;
+    if (!v0) {
+        goto L00418093;
+    }
+L00418041:
+    loc112.f54 = 0x14;
+    loc112.f28 = loc244.fc - loc244.f4;
+    loc112.f24 = loc244.f8 - loc244.f0;
+    fn_00436dd4(loc112.f68, loc112.f24, loc112.f28);
+    g_004a4330->f0 -= 6;
+    loc112.f54 = 8;
+    v1 = loc112.f68;
+    goto L00418096;
+L00418093:
+    v1 = loc112.f68;
+L00418096:
+    p1->f2e = v1;
+    loc112.f20 = fn_004783ee(fn_00484ccd(p2->f1c));
+    loc112.f14 = p2->f1c;
+    loc112.f10 = loc112.f20->f4;
+    loc112.f18 = fn_00484b47(p2->f1c, 0x136, loc112.f10, loc112.f14);
+    loc112.f1c = fn_00479b3f(loc112.f18);
+    loc112.fc = loc112.f20;
+    fn_00484b77(p2->f1c, loc112.fc->f4);
+    loc112.f8 = loc112.f1c;
+    ((int (*)(S2 *, S3 *))p1->f2e->f0->f0)(&loc112, p1->f2e);
+    loc132.fc = 0;
+    loc132.f10 = 0;
+    loc260.f0 = loc132.fc;
+    loc260.f8 = loc132.fc + loc112.f0;
+    loc260.f4 = loc132.f10;
+    loc260.fc = loc132.f10 + loc112.f4;
+    loc132.f8 = &loc260;
+    if (loc112.f8 != 0) {
+        goto L0041815b;
+    }
+L00418157:
+    v2 = 0;
+    goto L00418161;
+L0041815b:
+    v2 = loc112.f8->f4;
+L00418161:
+    fn_00484adb(p1->f2e->f43c, loc132.f8, v2);
+    p1->f0 = p2;
+    fn_0041082a(&loc272, 0x3fc, p3, 0);
+    p1->f14 = loc272.f0;
+    p1->f18 = loc272.f4;
+    p1->f1c = loc272.f8;
+    fn_0041082a(&loc284, 0x3fc, p4, 0);
+    p1->f20 = loc284.f0;
+    p1->f24 = loc284.f4;
+    p1->f28 = loc284.f8;
+    p1->f2c = 0;
+    fn_0041191c(&loc132, &loc228);
+    p1->f4 = loc132.f0;
+    p1->f8 = loc132.f4;
+    v3 = fn_004828e0(0x10);
+    loc112.f64 = v3;
+    if (!v3) {
+        goto L00418252;
+    }
+L0041822a:
+    loc112.f54 = 0x2c;
+    fn_00422940(loc112.f64, 0x1f9);
+    g_004a4330->f0 -= 1;
+    loc112.f54 = 0x20;
+    v4 = loc112.f64;
+    goto L00418255;
+L00418252:
+    v4 = loc112.f64;
+L00418255:
+    p1->f4a = v4;
+    loc176.f28 = (S4 *)((int)p1 + 4);
+    p1->fc = loc176.f28->f0;
+    p1->f10 = loc176.f28->f4;
+    loc176.f26 = *(short *)((char *)p1 + 16);
+    *(short *)((char *)p1 + 16) = loc176.f26;
+    fn_0041195a((int)p1 + 0xc, *(short *)((char *)p1 + 14) + 4, *(short *)((char *)p1 + 12) + 4, *(short *)((char *)p1 + 18) - 4, *(short *)((char *)p1 + 16) - 4);
+    loc176.f1c = fn_00422a68(p1->f4a, 1);
+    loc176.f1a = loc176.f1c->f4 - loc176.f1c->f0;
+    loc176.f18 = loc176.f1c->f6 - loc176.f1c->f2;
+    loc176.f16 = loc176.f18;
+    loc176.f14 = loc176.f1a;
+    loc176.f20 = *(int *)((char *)&loc176 + 20);
+    loc176.f12 = 1;
+    loc176.f10 = 1;
+    loc176.fe = *(short *)((char *)&loc176 + 34) + loc176.f12;
+    *(short *)((char *)&loc176 + 34) = loc176.fe;
+    loc176.fc = *(short *)((char *)&loc176 + 32) + loc176.f10;
+    *(short *)((char *)&loc176 + 32) = loc176.fc;
+    loc176.f8 = loc176.f20;
+    fn_004372d8(&loc176, p1->f2e);
+    loc228.f32 = loc176.f4;
+    loc228.f30 = loc176.f6;
+    loc228.f2e = loc228.f30;
+    loc228.f2c = loc228.f32;
+    loc228.f2a = loc228.f2c - *(short *)((char *)&loc176 + 32);
+    loc228.f28 = loc228.f2e - *(short *)((char *)&loc176 + 34);
+    loc228.f26 = loc228.f28;
+    loc228.f24 = loc228.f2a;
+    p1->f34 = loc228.f26;
+    p1->f32 = loc228.f24;
+    p1->f38 = p1->f34 + *(short *)((char *)&loc176 + 10);
+    p1->f36 = p1->f32 + *(short *)((char *)&loc176 + 8);
+    loc228.f22 = (short)((short)(*(short *)((char *)p1 + 16) - *(short *)((char *)p1 + 12)) / 9);
+    loc228.f20 = (short)((short)(*(short *)((char *)p1 + 16) - *(short *)((char *)p1 + 12)) / 0xc);
+    loc228.f1e = (short)((short)(*(short *)((char *)p1 + 16) - *(short *)((char *)p1 + 12)) / 0xc);
+    loc228.f18 = loc228.f22;
+    fn_00479b64((int)p1 + 0x56, fn_00484e1d(loc228.f18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, (int)&g_0049161c));
+    loc228.f14 = loc228.f20;
+    fn_00479b64((int)p1 + 0x5e, fn_00484e1d(loc228.f14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, (int)&g_0049162a));
+    loc228.f10 = loc228.f1e;
+    fn_00479b64((int)p1 + 0x66, fn_00484e1d(loc228.f10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, (int)&g_00491638));
+    fn_004186f9(p1, 0);
+    g_004a4330->f0 += 1;
+    return p1;
 }

@@ -1,31 +1,76 @@
-// OPEN: not yet the target's code. DISTANCE order=79 size=133 slots=30 regs_local=0 regs_eval=0 bytes=107
-// 0x00425800 OPEN flags=-3 -r- size=265
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00432683 which sub-object is current, 0x00426313, 0x0042391d, 0x004118e5, slot 5 of the item's virtual table, data 0x004a2864
-struct Key { int i; Key(const Key& o) { i = o.i; } };  // GUESS: a 4-byte value with an inline copy constructor
-struct Node;  // GUESS
-struct Item;  // GUESS
-struct Vt { void* s[5]; void (*f5)(Item*, Key, short, char); };  // GUESS
-struct Item { Vt* vt; };  // GUESS
-struct Obj;  // GUESS
-extern int g_004a2864;
-extern unsigned short fn_00425c6d(int);  // GUESS: which sub-object is current
-extern void fn_00425431(Obj*, Key, short, char);  // GUESS
-extern Node* fn_0042391d(Obj*, Key);  // GUESS: the node of a key
-extern Item* fn_004118e5(Node*);  // GUESS: a node's object
-void fn_00425800(Obj* o, Key k, unsigned short s, char c)  // GUESS: forwards to the object itself or to the item of a key
+// OPEN: not yet the target's code. DISTANCE order=20 size=10 slots=40 regs_local=0 regs_eval=0 bytes=199
+// 0x00425800 OPEN flags=-3 -r- -O1 -Ov size=265
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { int unk0[13]; char unk34; int f35; unsigned short f39; int f3b; int f3f; };
+struct S2 { int f0; };
+struct S3 { unsigned short f0; int f2; int f6; int fa; short unke; short unk10; };
+int fn_004118e5(int);
+int fn_0042391d(S1 *, int);
+int fn_0042533a(S1 *, int, S3 *);
+int fn_004253c8(S1 *);
+int fn_00425431(S1 *, int, short);
+int fn_004254ba(S1 *, int);
+int fn_00425bf2(S1 *, int);
+int fn_00425c6d(S1 *, int);
+
+void fn_00425800(S1 *p1, S2 *p2)
 {
-    Node* n;
-    Item* item;
-    switch (fn_00425c6d(g_004a2864)) {
-    case 2:
-        fn_00425431(o, k, s, c);
-        break;
-    default:
-        n = fn_0042391d(o, k);
-        if (n) {
-            item = fn_004118e5(n);
-            item->vt->f5(item, k, s, c);
-        }
+    S2 *v0;
+    S2 *v1;
+    unsigned short v2;
+    S2 *v3;
+    S3 loc18;
+
+L00425800:
+    v0 = p2;
+    loc18.f2 = fn_00425c6d(p1, v0->f0);
+    if (!loc18.f2) {
+        goto L0042584d;
     }
+L0042582b:
+    if (loc18.f2 == p1->f3f) {
+        goto L00425905;
+    }
+L0042583a:
+    fn_00425bf2(p1, loc18.f2);
+    goto L00425905;
+L0042584d:
+    v1 = p2;
+    loc18.fa = fn_0042533a(p1, v1->f0, &loc18);
+    if (!loc18.fa) {
+        goto L004258b0;
+    }
+L00425876:
+    if (fn_004118e5(loc18.fa) != p1->f35) {
+        goto L00425894;
+    }
+L00425887:
+    if (loc18.f0 == p1->f39) {
+        goto L00425905;
+    }
+L00425894:
+    v2 = loc18.f0;
+    fn_00425431(p1, fn_004118e5(loc18.fa), v2);
+    goto L00425905;
+L004258b0:
+    v3 = p2;
+    loc18.fa = fn_0042391d(p1, v3->f0);
+    if (!loc18.fa) {
+        goto L004258fc;
+    }
+L004258d5:
+    loc18.f6 = fn_004118e5(loc18.fa);
+    if (loc18.f6 == p1->f3b) {
+        goto L00425905;
+    }
+L004258ec:
+    fn_004254ba(p1, loc18.f6);
+    goto L00425905;
+L004258fc:
+    fn_004253c8(p1);
+L00425905:
+    return;
 }

@@ -1,38 +1,34 @@
-// OPEN: not yet the target's code. DISTANCE order=17 size=13 slots=8 regs_local=0 regs_eval=2 bytes=66
-// 0x0042d4b1 OPEN flags=-3 -r- -O1 -Ov size=103
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-#pragma pack(1)
-struct S_0042d4b1_param_1 {
-    char pad0[18];
-    short f12;
-    char f14;
-};
-#pragma pack()
+// OPEN: not yet the target's code. DISTANCE order=5 size=2 slots=12 regs_local=0 regs_eval=4 bytes=43
+// 0x0042d4b1 OPEN flags=-3 -r- size=103
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { int unk0; int unk4; int unk8; int unkc; short unk10; short f12; unsigned char f14; };
+struct S2 { unsigned short f0; int f2; };
+struct S3 { int f0; int unk4; };
+int fn_00413e78(int);
+int fn_004140d2(void);
+int fn_0042d82d(S3 *);
+int fn_0042d915(int, int);
+int fn_00482850(int);
 
-extern int fn_00413e78(void *);
-extern char * fn_0042d82d(void *);
-extern void fn_0042d915(void *, unsigned int);
-extern void fn_00482850(void *);
-extern void fn_004140d2(void);
-
-void fn_0042d4b1(int param_1)
+void fn_0042d4b1(S1 *p1)
 {
-  unsigned int local_8;
-  unsigned char *pbVar3;
-  int iVar2;
-  short sVar1;
-  
-  if (((S_0042d4b1_param_1*)param_1)->f14 != '\0') {
-    iVar2 = fn_00413e78((char *)(param_1 + 0x15));
-    if (iVar2 != 0) {
-      pbVar3 = (unsigned char *)fn_0042d82d(&local_8);
-      sVar1 = ((S_0042d4b1_param_1*)param_1)->f12;
-      (pbVar3 + sVar1 * 2)[0] = 0;
-      (pbVar3 + sVar1 * 2)[1] = 1;
-      fn_0042d915(pbVar3,local_8);
-      fn_00482850((int *)pbVar3);
-      fn_004140d2();
+    S2 loc14;
+    S3 loc8;
+
+    if (p1->f14) {
+        if (!fn_00413e78((int)p1 + 0x15)) {
+            goto L0042d514;
+        }
+        loc14.f2 = fn_0042d82d(&loc8);
+        loc14.f0 = 0x100;
+        ((short *)loc14.f2)[p1->f12] = loc14.f0;
+        fn_0042d915(loc14.f2, loc8.f0);
+        fn_00482850(loc14.f2);
+        fn_004140d2();
     }
-  }
-  return;
+L0042d514:
+    ;
 }
