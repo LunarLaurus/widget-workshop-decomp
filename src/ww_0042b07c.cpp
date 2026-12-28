@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=338 size=292 slots=1536 regs_local=10 regs_eval=3 bytes=5922
+// OPEN: not yet the target's code. DISTANCE order=258 size=15 slots=1520 regs_local=10 regs_eval=3 bytes=5774
 // 0x0042b07c OPEN flags=-3 -r- size=7311
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 #include <string.h>
@@ -154,34 +154,18 @@ void fn_0042b07c(void)
     int v8;
     S15 *v9;
     int v10;
-    int v11;
+    S15 *v11;
+    int v12;
+    S15 *v13;
     int v14;
-    int v15;
-    int v16;
-    S15 *v19;
-    int v20;
-    int v21;
-    int v22;
-    int v25;
-    int v28;
-    S15 *v29;
-    int v30;
-    int v31;
-    int v34;
-    int v35;
-    int v36;
-    S16 *v39;
-    S14 *v40;
-    S16 *v41;
-    int v42;
-    int v45;
-    int v46;
-    int v47;
-    S15 *v50;
-    int v51;
-    S14 *v52;
-    S14 *v53;
-    S14 *v54;
+    S16 *v15;
+    S14 *v16;
+    S16 *v17;
+    S15 *v18;
+    int v19;
+    S14 *v20;
+    S14 *v21;
+    S14 *v22;
     S17 loc2340;
     S15 loc2328;
     S17 loc2312;
@@ -359,31 +343,19 @@ L0042b22b:
     loc1516.fc = loc1516.f12 - loc1488.fa;
     loc1488.f16 = loc1516.fc;
     loc1488.f14 = loc1516.fe;
-    v11 = loc1488.f14;
-    v14 = v11 >> 1;
-    if (v14 >= 0) {
-    } else {
-        v14 = v14 + 0;
-    }
-    loc1516.fa = (short)v14;
-    v15 = loc1488.f16;
-    v16 = v15 >> 1;
-    if (v16 >= 0) {
-    } else {
-        v16 = v16 + 0;
-    }
-    loc1516.f8 = (short)v16;
+    loc1516.fa = (short)(loc1488.f14 / 2);
+    loc1516.f8 = (short)(loc1488.f16 / 2);
     loc1488.f16 = loc1516.f8;
     loc1488.f14 = loc1516.fa;
     ((int (*)(S8 *, S3 *))loc1396.f4->f0->f0)(&loc1516, loc1396.f4);
     loc1596.f48 = 0;
     loc1596.f4c = 0;
-    v19 = loc1596.f48;
-    loc2092.f0 = v19;
-    loc2092.f8 = (int)v19 + loc1516.f0;
-    v20 = loc1596.f4c;
-    loc2092.f4 = v20;
-    loc2092.fc = v20 + loc1516.f4;
+    v11 = loc1596.f48;
+    loc2092.f0 = v11;
+    loc2092.f8 = (int)v11 + loc1516.f0;
+    v12 = loc1596.f4c;
+    loc2092.f4 = v12;
+    loc2092.fc = v12 + loc1516.f4;
     fn_00437481(loc1396.f4, &loc2092, 0);
     loc1596.f40 = 1;
     if (loc1596.f40 > loc1488.f18) {
@@ -472,32 +444,20 @@ L0042b8b2:
     loc1624.fc = loc1624.f12 - loc1596.fa;
     loc1596.f16 = loc1624.fc;
     loc1596.f14 = loc1624.fe;
-    v21 = loc1596.f14;
-    v22 = v21 >> 1;
-    if (v22 >= 0) {
-    } else {
-        v22 = v22 + 0;
-    }
-    loc1624.fa = (short)v22;
-    v25 = loc1596.f16;
-    v28 = v25 >> 1;
-    if (v28 >= 0) {
-    } else {
-        v28 = v28 + 0;
-    }
-    loc1624.f8 = (short)v28;
+    loc1624.fa = (short)(loc1596.f14 / 2);
+    loc1624.f8 = (short)(loc1596.f16 / 2);
     loc1596.f16 = loc1624.f8;
     loc1596.f14 = loc1624.fa;
     fn_0044081d();
     ((int (*)(S10 *, S3 *))loc1396.f4->f0->f0)(&loc1624, loc1396.f4);
     loc1652.f14 = 0;
     loc1652.f18 = 0;
-    v29 = loc1652.f14;
-    loc2140.f0 = v29;
-    loc2140.f8 = (int)v29 + loc1624.f0;
-    v30 = loc1652.f18;
-    loc2140.f4 = v30;
-    loc2140.fc = v30 + loc1624.f4;
+    v13 = loc1652.f14;
+    loc2140.f0 = v13;
+    loc2140.f8 = (int)v13 + loc1624.f0;
+    v14 = loc1652.f18;
+    loc2140.f4 = v14;
+    loc2140.fc = v14 + loc1624.f4;
     fn_00437481(loc1396.f4, &loc2140, 0);
     fn_0044081d();
     fn_00411a0f(&loc2328, &loc1420);
@@ -533,20 +493,8 @@ L0042bb2c:
     loc1744.f4c = loc1744.f52 - loc1652.fa;
     loc1652.f12 = loc1744.f4c;
     loc1652.f10 = loc1744.f4e;
-    v31 = loc1652.f10;
-    v34 = v31 >> 1;
-    if (v34 >= 0) {
-    } else {
-        v34 = v34 + 0;
-    }
-    loc1744.f4a = (short)v34;
-    v35 = loc1652.f12;
-    v36 = v35 >> 1;
-    if (v36 >= 0) {
-    } else {
-        v36 = v36 + 0;
-    }
-    loc1744.f48 = (short)v36;
+    loc1744.f4a = (short)(loc1652.f10 / 2);
+    loc1744.f48 = (short)(loc1652.f12 / 2);
     loc1652.f12 = loc1744.f48;
     loc1652.f10 = loc1744.f4a;
     fn_0044081d();
@@ -561,22 +509,22 @@ L0042bb2c:
     fn_0044081d();
     loc1744.f42 = 0;
     do {
-        v39 = fn_004828e0(0x10);
-        loc1384.f3c = v39;
-        if (!v39) {
+        v15 = fn_004828e0(0x10);
+        loc1384.f3c = v15;
+        if (!v15) {
             goto L0042bd23;
         }
         loc1384.f2c = 0x50;
         fn_004229c3(loc1384.f3c, loc1744.f42 + 0x2710, loc1384.fc);
-        v40 = g_004a4330;
-        v40->f0 -= 1;
+        v16 = g_004a4330;
+        v16->f0 -= 1;
         loc1384.f2c = 0x44;
-        v41 = loc1384.f3c;
+        v17 = loc1384.f3c;
         goto L0042bd29;
 L0042bd23:
-        v41 = loc1384.f3c;
+        v17 = loc1384.f3c;
 L0042bd29:
-        ((int *)loc1744.f44)[loc1744.f42] = (int)v41;
+        ((int *)loc1744.f44)[loc1744.f42] = (int)v17;
         fn_0044081d();
         loc1744.f42 += 1;
     } while (loc1744.f42 <= 0x144);
@@ -657,32 +605,20 @@ L0042bf23:
     loc1780.f10 = loc1780.f16;
     loc1780.fc = *(int *)((char *)&loc1780 + 16);
     *(int *)((char *)&loc1652 + 16) = loc1780.fc;
-    v42 = loc1652.f10;
-    v45 = v42 >> 1;
-    if (v45 >= 0) {
-    } else {
-        v45 = v45 + 0;
-    }
-    loc1780.fa = (short)v45;
-    v46 = loc1652.f12;
-    v47 = v46 >> 1;
-    if (v47 >= 0) {
-    } else {
-        v47 = v47 + 0;
-    }
-    loc1780.f8 = (short)v47;
+    loc1780.fa = (short)(loc1652.f10 / 2);
+    loc1780.f8 = (short)(loc1652.f12 / 2);
     loc1652.f12 = loc1780.f8;
     loc1652.f10 = loc1780.fa;
     fn_0044081d();
     ((int (*)(S13 *, S3 *))loc1396.f4->f0->f0)(&loc1780, loc1396.f4);
     loc1836.f30 = 0;
     loc1836.f34 = 0;
-    v50 = loc1836.f30;
-    loc2188.f0 = v50;
-    loc2188.f8 = (int)v50 + loc1780.f0;
-    v51 = loc1836.f34;
-    loc2188.f4 = v51;
-    loc2188.fc = v51 + loc1780.f4;
+    v18 = loc1836.f30;
+    loc2188.f0 = v18;
+    loc2188.f8 = (int)v18 + loc1780.f0;
+    v19 = loc1836.f34;
+    loc2188.f4 = v19;
+    loc2188.fc = v19 + loc1780.f4;
     fn_00437481(loc1396.f4, &loc2188, 0);
     fn_0044081d();
     fn_00411a0f(&loc2328, &loc1420);
@@ -868,8 +804,8 @@ L0042cbad:
 L0042cbcf:
     loc2044.f10 = 0;
 L0042cbd7:
-    v52 = g_004a4330;
-    v52->f0 += 1;
+    v20 = g_004a4330;
+    v20->f0 += 1;
     fn_00422a47((S16 *)((int *)loc1744.f44)[loc2044.f10], 3);
     fn_0044081d();
     loc2044.f10 += 1;
@@ -893,13 +829,13 @@ L0042cc9e:
         goto L0042cc8d;
     }
     fn_0044081d();
-    v53 = g_004a4330;
-    v53->f0 -= 1;
+    v21 = g_004a4330;
+    v21->f0 -= 1;
     g_004a2944->f1340 = 1;
     fn_00484af3(loc1384.f1b);
     fn_00472da0(&loc56, 2);
-    v54 = g_004a4330;
-    v54->f0 -= 1;
+    v22 = g_004a4330;
+    v22->f0 -= 1;
     fn_00440871();
 L0042cd05:
     ;

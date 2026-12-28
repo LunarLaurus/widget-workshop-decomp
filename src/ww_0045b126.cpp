@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=40 size=69 slots=73 regs_local=0 regs_eval=1 bytes=391
+// OPEN: not yet the target's code. DISTANCE order=14 size=13 slots=15 regs_local=0 regs_eval=1 bytes=390
 // 0x0045b126 OPEN flags=-3 -r- -O1 -Ov size=429
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 typedef struct S1 S1;
@@ -31,20 +31,20 @@ S2 *fn_0045b126(S2 *p1, short p2)
     unsigned short v11;
     short v12;
     short v13;
-    int v14;
-    int v15;
-    int v16;
-    int v17;
+    unsigned short v14;
+    unsigned short v15;
+    unsigned short v16;
+    unsigned short v17;
     unsigned short v18;
-    int v19;
-    int v20;
-    int v21;
-    int v22;
+    unsigned short v19;
+    unsigned short v20;
+    unsigned short v21;
+    unsigned short v22;
     unsigned short v23;
     unsigned short v24;
     unsigned short v25;
     unsigned short v26;
-    unsigned short v27;
+    int v27;
     unsigned short v28;
     unsigned short v29;
     unsigned short v30;
@@ -52,15 +52,7 @@ S2 *fn_0045b126(S2 *p1, short p2)
     unsigned short v32;
     unsigned short v33;
     unsigned short v34;
-    int v35;
-    unsigned short v36;
-    unsigned short v37;
-    unsigned short v38;
-    unsigned short v39;
-    unsigned short v40;
-    unsigned short v41;
-    unsigned short v42;
-    S3 *v43;
+    S3 *v35;
 
 L0045b126:
     fn_0041d076(p1);
@@ -82,47 +74,29 @@ L0045b126:
     v11 = v8 - v4;
     v12 = v11;
     v13 = v10;
-    v14 = v13;
-    v15 = v14 >> 1;
-    if (v15 >= 0) {
-        v17 = v15;
-        goto L0045b1ef;
-    }
-L0045b1ec:
-    v17 = v15 + 0;
-L0045b1ef:
-    v18 = (short)v17;
-    v19 = v12;
-    v20 = v19 >> 1;
-    if (v20 >= 0) {
-        v22 = v20;
-        goto L0045b1fe;
-    }
-L0045b1fb:
-    v22 = v20 + 0;
-L0045b1fe:
-    v23 = (short)v22;
+    v14 = (short)(v13 / 2);
+    v15 = (short)(v12 / 2);
+    v16 = v15;
+    v17 = v14;
+    v18 = p1->f18;
+    v19 = p1->f1a;
+    v20 = v19;
+    v21 = v18;
+    v22 = v21 + v17;
+    v23 = v20 + v16;
     v24 = v23;
-    v25 = v18;
-    v26 = p1->f18;
-    v27 = p1->f1a;
-    v28 = v27;
-    v29 = v26;
-    v30 = v29 + v25;
-    v31 = v28 + v24;
-    v32 = v31;
-    v33 = v30;
-    v34 = p2 - v33;
-    v36 = (short)v35 - v32;
-    v37 = v36;
-    v38 = v34;
-    v39 = v38 - v1;
-    v40 = v37 - v0;
-    v41 = v40;
-    v42 = v39;
-    p1->f14 = v42;
+    v25 = v22;
+    v26 = p2 - v25;
+    v28 = (short)v27 - v24;
+    v29 = v28;
+    v30 = v26;
+    v31 = v30 - v1;
+    v32 = v29 - v0;
+    v33 = v32;
+    v34 = v31;
+    p1->f14 = v34;
     p1->vf3(p1);
-    v43 = g_004a4330;
-    v43->f0 += 1;
+    v35 = g_004a4330;
+    v35->f0 += 1;
     return p1;
 }

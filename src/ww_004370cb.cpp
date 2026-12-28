@@ -1,15 +1,17 @@
-// OPEN: not yet the target's code. DISTANCE order=176 size=591 slots=69 regs_local=0 regs_eval=3 bytes=49
-// 0x004370cb OPEN flags=-3 -r- size=76
+// OPEN: not yet the target's code. DISTANCE order=6 size=9 slots=2 regs_local=0 regs_eval=0 bytes=29
+// 0x004370cb OPEN flags=-3 -r- -O1 -Ov size=76
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: slot 8 of the object's virtual table, data 0x004a294c
-#include <stdlib.h>
-struct Obj;  // GUESS
-struct Vt { void* s[8]; int (*f8)(Obj*); };  // GUESS
-struct Obj { Vt* vt; char pad_04[0x10]; int f14; int f18; };  // GUESS
+typedef struct S1 S1;
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; int f18; };
 extern short g_004a294c;
-int fn_004370cb(Obj* o)  // GUESS: the size of the object, with the extra rows
+
+int fn_004370cb(S1 *p1, int p2, int p3)
 {
-    if (g_004a294c > 0)
-        return o->vt->f8(o);
-    return o->vt->f8(o) + (abs(o->f18) - 1) * ((o->f14 + 3) & ~3);
+    int v0;
+
+    if (g_004a294c > 0) {
+        return ((p1->f14 + 3) & -4) * p3 + p2;
+    }
+    v0 = p1->f18;
+    return ((v0 ^ (v0 >> 0x1f)) - (v0 >> 0x1f) - 1 - p3) * ((p1->f14 + 3) & -4) + p2;
 }

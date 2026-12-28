@@ -1,26 +1,80 @@
-// OPEN: not yet the target's code. DISTANCE order=324 size=872 slots=192 regs_local=0 regs_eval=5 bytes=193
-// 0x0043fa74 OPEN flags=-3 -r- size=231
+// OPEN: not yet the target's code. DISTANCE order=24 size=39 slots=42 regs_local=0 regs_eval=3 bytes=185
+// 0x0043fa74 OPEN flags=-3 -r- -O1 -Ov size=231
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x0046c933 the current thread's object, 0x00484cc7 and 0x00484ac3 imports, 0x0047b50c finds the object of a window
-struct Obj;  // GUESS
-struct Vt { void* s[19]; Obj* (*f19)(Obj*); };  // GUESS
-struct Obj { Vt* vt; char pad_04[0x18]; int f1c; };  // GUESS
-struct Peer { int f0; int f4; };  // GUESS
-extern Obj* fn_0043e530();  // GUESS: the current thread's object
-extern int __stdcall fn_00484cc7(int);  // GUESS: an import (GetParent)
-extern Peer* __stdcall fn_0047b50c(int);  // GUESS: the object of a window handle
-extern int __stdcall fn_00484ac3(int, int, int);  // GUESS: an import (a window message)
-void fn_0043fa74(int msg)  // GUESS: sends a message with 1 to the main window of the current thread
+typedef struct S1 S1;
+struct S1 { unsigned char f0; };
+extern int g_004a3080;
+int fn_0043e530(S1 *, int, int);
+
+short fn_0043fa74(S1 *p1, int p2, int p3, short p4, short p5)
 {
-    Obj* cur;
-    Obj* t;
-    cur = fn_0043e530() ? (t = fn_0043e530(), t->vt->f19(t)) : 0;
-    if (cur) {
-        int m = msg;
-        Obj* c2;
-        Obj* t2;
-        c2 = fn_0043e530() ? (t2 = fn_0043e530(), t2->vt->f19(t2)) : 0;
-        Peer* h = fn_0047b50c(fn_00484cc7(c2->f1c));
-        fn_00484ac3(h->f4, m, 1);
+    int v0;
+    int v1;
+    short v2;
+    int v3;
+    int v4;
+    int v5;
+    int v6;
+    S1 *v7;
+    short v8;
+    unsigned short v9;
+
+L0043fa74:
+    if (p5 != 0) {
+        goto L0043fab0;
     }
+L0043fa81:
+    if ((unsigned int)(unsigned short)p4 <= (unsigned int)p3) {
+        goto L0043fa8f;
+    }
+L0043fa8a:
+    v0 = p3;
+    goto L0043fa93;
+L0043fa8f:
+    v0 = (unsigned short)p4;
+L0043fa93:
+    v1 = v0;
+    fn_0043e530(p1, p2, v1);
+    v9 = (short)v1;
+    goto L0043fb57;
+L0043fab0:
+    v2 = p5;
+    v3 = *(int *)((char *)(g_004a3080 + v2 * 8) + 1024);
+    v4 = *(int *)((char *)(g_004a3080 + v2 * 8) + 1028);
+    v5 = 0;
+    v6 = 0;
+    v7 = p1;
+    if ((unsigned int)v6 >= (unsigned int)p3) {
+        goto L0043fb53;
+    }
+L0043faee:
+    v5 = (unsigned int)(v6 * v3) >> (char)v4;
+    if ((unsigned short)p4 <= v5) {
+        goto L0043fb53;
+    }
+L0043fb05:
+    v8 = (short)v7->f0 + (short)(unsigned char)((char *)p2)[v5] - 0x80;
+    if (v8 >= 0) {
+        goto L0043fb2f;
+    }
+L0043fb27:
+    v8 = 0;
+    goto L0043fb3d;
+L0043fb2f:
+    if (v8 <= 0xff) {
+        goto L0043fb3d;
+    }
+L0043fb37:
+    v8 = 0xff;
+L0043fb3d:
+    v7->f0 = (char)v8;
+    v6 += 1;
+    v7 = (S1 *)((int)v7 + 1);
+    if ((unsigned int)v6 < (unsigned int)p3) {
+        goto L0043faee;
+    }
+L0043fb53:
+    v9 = (short)v5;
+L0043fb57:
+    return v9;
 }
