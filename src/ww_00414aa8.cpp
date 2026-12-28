@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=23 size=8 slots=8 regs_local=0 regs_eval=0 bytes=72
+// OPEN: not yet the target's code. DISTANCE order=23 size=7 slots=9 regs_local=0 regs_eval=0 bytes=78
 // 0x00414aa8 OPEN flags=-3 -r- -O1 -Ov size=151
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 extern "C" void *__stdcall GetMenu(void *);
@@ -18,7 +18,7 @@ void fn_00414aa8(int param_1, char param_2)
     int uCheck;
     int iVar1;
 
-    if ((fn_0046c933() != 0 ? ((V_00414aa8_piVar2 *)(int *)fn_0046c933())->v19() : 0) == 0) {
+    if ((fn_0046c933() != 0 ? ((V_00414aa8_piVar2 *)(int *)fn_0046c933())->v19() : 0) == v0) {
         return;
     }
     uCheck = param_2 == '\0' ? fn_0046c933() : 8;
@@ -26,5 +26,5 @@ void fn_00414aa8(int param_1, char param_2)
         v1 = (int *)(v0 = fn_0046c933());
         iVar1 = ((V_00414aa8_piVar2 *)(int *)fn_0046c933())->v19();
     }
-    CheckMenuItem((void *)fn_0047b50c((char)(pHVar3 = GetMenu(((S_00414aa8_iVar1 *)iVar1)->f1c)))[1], param_1, uCheck);
+    CheckMenuItem((void *)fn_0047b50c((int)(pHVar3 = GetMenu(((S_00414aa8_iVar1 *)iVar1)->f1c)))[1], param_1, uCheck);
 }
