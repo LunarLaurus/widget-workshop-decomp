@@ -3290,6 +3290,10 @@ name = "_sin"
 address = "0x004811e4"
 
 [[symbol]]
+name = "_sprintf"
+address = "0x0047f4a0"
+
+[[symbol]]
 name = "_sqrt"
 address = "0x00481228"
 
