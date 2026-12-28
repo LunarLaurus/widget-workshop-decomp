@@ -1308,6 +1308,14 @@ flags = "-3 -r-"
 symbol = "fn_00419ab1"
 
 [[function]]
+name = "ww_00419ad8"
+source = "src/ww_00419ad8.cpp"
+address = "0x00419ad8"
+size = 209
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_00419ad8"
+
+[[function]]
 name = "ww_00419ba9"
 source = "src/ww_00419ba9.cpp"
 address = "0x00419ba9"

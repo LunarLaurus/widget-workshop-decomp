@@ -1,6 +1,6 @@
 // OPEN: not yet the target's code. DISTANCE order=57 size=31 slots=8 regs_local=0 regs_eval=4 bytes=205
 // 0x00430d2c OPEN flags=-3 -r- -O1 -Ov size=324
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 struct RECT { long left, top, right, bottom; };
 extern void fn_004402cc(short, int);
 extern void fn_00430e70(int);
@@ -19,7 +19,7 @@ extern int g_00493ddd;
 void fn_00430d2c(int param_1, unsigned int param_2, int param_3)
 {
   short *psVar1;
-
+  
   if (param_2 == 0x5dd) {
     fn_004402cc(0x80,0);
     fn_00430e70(param_1);
@@ -62,4 +62,5 @@ void fn_00430d2c(int param_1, unsigned int param_2, int param_3)
   else {
     fn_004305c4(param_1,param_2);
   }
+  return;
 }

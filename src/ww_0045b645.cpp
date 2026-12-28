@@ -1,12 +1,13 @@
-// 0x0045b645 OPEN
-// OPEN: the original reserves a local of 4 bytes (push ecx, pop ecx) that nothing reads or writes. Ours is 23 bytes of 25.
-// DIFFERENT size differs: the object's function "@fn_0045b645$qi" is 23 bytes, declared 25
-// Names are guesses from addresses.
-
+// OPEN: not yet the target's code. DISTANCE order=2 size=1 slots=1 regs_local=0 regs_eval=0 bytes=9
+// 0x0045b645 OPEN flags=-3 -r- -O1 -Ov size=25
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 extern char g_0049c20a[];
-extern void fn_0041c728(int, int, char*);
+extern void fn_0041c728(int, short, char *);
 
-void fn_0045b645(int a)
+short fn_0045b645(int param_1)
 {
-    fn_0041c728(a, 0, g_0049c20a);
+    int v0;
+
+    fn_0041c728(0, (char)0, g_0049c20a);
+    v0 = param_1;
 }

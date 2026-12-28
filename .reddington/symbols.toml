@@ -1014,6 +1014,10 @@ name = "@CWnd@$bdtr$qv"
 address = "0x00472da0"
 
 [[symbol]]
+name = "@D_0041505b@$bdtr$qv"
+address = "0x0041505b"
+
+[[symbol]]
 name = "@D_004a2668@$bdtr$qv"
 address = "0x00410b03"
 
@@ -1040,6 +1044,10 @@ address = "0x0043f163"
 [[symbol]]
 name = "@LoadSound$qs"
 address = "0x004407eb"
+
+[[symbol]]
+name = "@M_00461630@$bdtr$qv"
+address = "0x00461630"
 
 [[symbol]]
 name = "@PlaySound$qsi"
