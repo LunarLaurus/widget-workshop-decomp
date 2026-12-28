@@ -1,13 +1,16 @@
-// OPEN: not yet the target's code. DISTANCE order=8 size=13 slots=0 regs_local=0 regs_eval=0 bytes=16
-// 0x0043047f OPEN flags=-3 -r- -O1 -Ov size=54
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern "C" int __stdcall SetWindowPos(void *, int, int, int, int, int, int);
-extern void fn_004725c3(void *);
-extern int g_0049f618;
+// 0x0043047f MATCH flags=-3 -r- -O1 -Ov size=54
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+struct CWnd {
+    char pad00[0x1c];
+    void *m_hWnd;
+    void *GetSafeHwnd() const { return this == 0 ? 0 : m_hWnd; }
+};
+extern CWnd g_0049f5fc;  // GUESS: MFC's wndTopMost
+extern "C" int __stdcall SetWindowPos(void *, void *, int, int, int, int, int);
+extern void fn_004725c3(CWnd *);
 
-void fn_0043047f(int * param_1)
+void fn_0043047f(CWnd *window)
 {
-  SetWindowPos((void *)param_1[7],g_0049f618,0,0,0,0,3);
-  fn_004725c3(param_1);
-  return;
+    SetWindowPos(window->m_hWnd, g_0049f5fc.GetSafeHwnd(), 0, 0, 0, 0, 3);
+    fn_004725c3(window);
 }

@@ -806,6 +806,10 @@ name = "@CException@3"
 address = "0x004a04c4"
 
 [[symbol]]
+name = "@CException@Delete$qv"
+address = "0x0046961f"
+
+[[symbol]]
 name = "@CException@GetRuntimeClass$xqv"
 address = "0x00469753"
 
@@ -814,8 +818,28 @@ name = "@CFile@$bctr$qi"
 address = "0x00469a42"
 
 [[symbol]]
+name = "@CFile@$bctr$qv"
+address = "0x00469a08"
+
+[[symbol]]
 name = "@CFile@$bdtr$qv"
 address = "0x00469b21"
+
+[[symbol]]
+name = "@CFile@GetLength$xqv"
+address = "0x00469f76"
+
+[[symbol]]
+name = "@CFile@Open$qpxcuipv"
+address = "0x00469c56"
+
+[[symbol]]
+name = "@CFile@Remove$qpxc"
+address = "0x00469ff1"
+
+[[symbol]]
+name = "@CFile@Seek$qlui"
+address = "0x00469dfa"
 
 [[symbol]]
 name = "@CFileException@$bdtr$qv"
@@ -824,6 +848,10 @@ address = "0x0046b346"
 [[symbol]]
 name = "@CFileException@3"
 address = "0x0049e630"
+
+[[symbol]]
+name = "@CFileException@Delete$qv"
+address = "0x0046961f"
 
 [[symbol]]
 name = "@CFileException@GetRuntimeClass$xqv"
@@ -3190,6 +3218,14 @@ name = "@cXorGate@Update$qv"
 address = "0x0045cfee"
 
 [[symbol]]
+name = "@fn_00416185$qipxcpul"
+address = "0x00416185"
+
+[[symbol]]
+name = "@fn_00416269$qipxcpxvui"
+address = "0x00416269"
+
+[[symbol]]
 name = "ClipCursor"
 address = "0x004849df"
 
@@ -3298,6 +3334,10 @@ name = "SetFocus"
 address = "0x00484b35"
 
 [[symbol]]
+name = "SetWindowPos"
+address = "0x00484b17"
+
+[[symbol]]
 name = "SizeofResource"
 address = "0x00484883"
 
@@ -3312,6 +3352,10 @@ address = "0x00484cfd"
 [[symbol]]
 name = "__DestructorCountPtr"
 address = "0x004a4330"
+
+[[symbol]]
+name = "__Return_unwind"
+address = "0x0047ce07"
 
 [[symbol]]
 name = "__ctype"

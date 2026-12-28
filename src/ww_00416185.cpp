@@ -1,43 +1,56 @@
-// OPEN: not yet the target's code. DISTANCE order=33 size=89 slots=32 regs_local=0 regs_eval=1 bytes=103
-// 0x00416185 OPEN flags=-3 -r- size=228
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { S3 *f0; int unk4; int unk8; int unkc; int unk10; };
-struct S2 { int f0; };
-struct S3 { int unk0[11]; int f2c; };
-extern int g_00490f16;
-int fn_00469a08(S1 *);
-int fn_00469b21(S1 *, int);
-int fn_00469c56(S1 *, int, int, int);
-int fn_00469dfa(S1 *, int, int);
-int fn_00469f76(S1 *);
-int fn_0047dacc(void);
-int fn_004829b0(int);
+// 0x00416185 MATCH flags=-3 -r- size=228
+// Written by hand from the original, as its sibling 0x00416269 is. Class and member names are guesses. Reads a whole file
+// into a new block.
+struct CObject {
+    virtual void *GetRuntimeClass() const;
+    void operator delete(void *p) { ::operator delete(p); }
+    virtual ~CObject() {}
+    virtual void Serialize();
+    virtual void AssertValid();
+    virtual void Dump();
+};
+struct CException : CObject {
+    int fAutoDelete;
+    void Delete();
+    virtual void *GetRuntimeClass() const;
+    void operator delete(void *p) { CObject::operator delete(p); }
+    virtual ~CException() {}
+};
+struct CFile : CObject {
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual void v9(); virtual void v10();
+    virtual void Read(void *data, unsigned int count);
+    virtual void Write(const void *data, unsigned int count);
+    virtual void *GetRuntimeClass() const;
+    int m_hFile;
+    int m_bCloseOnDelete;
+    CFile();
+    void Load(void *data, unsigned int count) { Read(data, count); }
+    unsigned long GetLength() const;
+    long Seek(long offset, unsigned int from);
+    void Save(const void *data, unsigned int count) { Write(data, count); }
+    virtual ~CFile();
+    int Open(const char *name, unsigned int mode, void *error);
+    static void __stdcall Remove(const char *name);
+};
+extern int g_004a2668;
+extern void fn_00410b5b(int, int);
+extern char *fn_004829b0(unsigned int);  // GUESS: allocates
 
-int fn_00416185(int p1, int p2, S2 *p3)
+char *fn_00416185(int unused, const char *name, unsigned long *size)
 {
-    unsigned short v0;
-    int v1;
-    int v2;
-    int v3;
-    int v4;
-    S1 loc20;
-
-L00416185:
-    fn_0047dacc();
-    v0 = 8;
-    v0 = 0x14;
-    fn_00469a08(&loc20);
-    fn_00469c56(&loc20, p2, 0, 0);
-    p3->f0 = fn_00469f76(&loc20);
-    v1 = fn_004829b0(p3->f0);
-    fn_00469dfa(&loc20, 0, 0);
-    v2 = p3->f0;
-    v3 = v1;
-    ((int (*)(S1 *, int, int))loc20.f0->f2c)(&loc20, v3, v2);
-    fn_00469b21(&loc20, 2);
-L00416262:
-    return v1;
+    try {
+        CFile file;
+        file.Open(name, 0, 0);
+        *size = file.GetLength();
+        char *block = fn_004829b0(*size);
+        file.Seek(0, 0);
+        file.Load(block, *size);
+        return block;
+    }
+    catch (CException *e) {
+        fn_00410b5b(g_004a2668, 3);
+        e->Delete();
+        return 0;
+    }
 }
