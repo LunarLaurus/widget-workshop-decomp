@@ -334,3 +334,11 @@ this rewrite by chance among many and had left the function open. With the patch
 nearer ones; the patched tool found it in 14 spellings (patched tool's line, not a committed result).
 
 Patch: reddington/patches/v0.98.0/0033-permute-search-tries-every-declaration-swap-before-i.patch
+
+## 0x004386d7: a nearer graft can have the wrong logic
+
+- Measured: `similar --graft` offered the source of a sibling that writes the colour the other way round. Gate order distance
+  went down, but the original reads the pixel into the buffer, so it was not kept. Grafts whose size distance grew also scored
+  nearer on order alone.
+- Patch 0036 offers a whole body only between functions within a quarter of each other's size. It cannot judge logic: read any
+  nearer graft against the original.

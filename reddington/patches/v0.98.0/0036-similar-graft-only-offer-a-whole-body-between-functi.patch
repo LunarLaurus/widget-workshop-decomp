@@ -1,0 +1,62 @@
+From 2deb8d43802df4b1bf889d0a7f799181988e109b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 12:46:50 +0000
+Subject: [PATCH] similar --graft: only offer a whole body between functions of
+ like size
+
+---
+ cmd/reddington-x86gate/similarruns.go      | 11 +++++++++++
+ cmd/reddington-x86gate/similarruns_test.go | 11 +++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/cmd/reddington-x86gate/similarruns.go b/cmd/reddington-x86gate/similarruns.go
+index 8e4a3d0..cf98126 100644
+--- a/cmd/reddington-x86gate/similarruns.go
++++ b/cmd/reddington-x86gate/similarruns.go
+@@ -84,6 +84,11 @@ func runRuns(img *pe.Image, list, out, graft string, least int, stdout io.Writer
+ 		if graft == "" {
+ 			continue
+ 		}
++		for d := range shared {
++			if !likeSize(known[d].size, known[a].size) {
++				delete(shared, d) // its runs are still reported: only its whole body is no candidate
++			}
++		}
+ 		for i, d := range mostShared(shared, donorsPerTarget) {
+ 			text, err := os.ReadFile(known[d].source)
+ 			if err != nil {
+@@ -110,6 +115,12 @@ func runRuns(img *pe.Image, list, out, graft string, least int, stdout io.Writer
+ 	return nil
+ }
+ 
++// likeSize says whether two functions are close enough in size, within a quarter, for one's whole body to be a
++// candidate for the other. A far smaller body can score nearer on instruction order while being another function's logic.
++func likeSize(donor, target int) bool {
++	return 4*max(donor, target) <= 5*min(donor, target)
++}
++
+ // donorsPerTarget is how many donors, by shared bytes, --graft writes a source from.
+ const donorsPerTarget = 4
+ 
+diff --git a/cmd/reddington-x86gate/similarruns_test.go b/cmd/reddington-x86gate/similarruns_test.go
+index a70821b..d347ece 100644
+--- a/cmd/reddington-x86gate/similarruns_test.go
++++ b/cmd/reddington-x86gate/similarruns_test.go
+@@ -24,3 +24,14 @@ func TestADonorsSourceIsRenamedForTheTarget(t *testing.T) {
+ 		t.Errorf("most shared %v", got)
+ 	}
+ }
++
++func TestAWholeBodyIsOnlyGraftedBetweenFunctionsOfLikeSize(t *testing.T) {
++	for _, c := range []struct {
++		donor, target int
++		want          bool
++	}{{100, 100, true}, {100, 125, true}, {125, 100, true}, {100, 140, false}, {140, 100, false}, {46, 2315, false}} {
++		if got := likeSize(c.donor, c.target); got != c.want {
++			t.Errorf("likeSize(%d, %d) = %v", c.donor, c.target, got)
++		}
++	}
++}
+-- 
+2.43.0
+
