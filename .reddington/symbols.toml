@@ -3150,6 +3150,10 @@ name = "@cXorGate@Update$qv"
 address = "0x0045cfee"
 
 [[symbol]]
+name = "ClipCursor"
+address = "0x004849df"
+
+[[symbol]]
 name = "CreateBitmap"
 address = "0x00484e35"
 
@@ -3202,8 +3206,20 @@ name = "IsWindowEnabled"
 address = "0x00484aab"
 
 [[symbol]]
+name = "LoadCursorA"
+address = "0x00484bf5"
+
+[[symbol]]
+name = "ReleaseCapture"
+address = "0x00484af3"
+
+[[symbol]]
 name = "SendMessageA"
 address = "0x00484b47"
+
+[[symbol]]
+name = "SetCursor"
+address = "0x00484b1d"
 
 [[symbol]]
 name = "SetFocus"
@@ -3340,3 +3356,7 @@ address = "0x00480bc4"
 [[symbol]]
 name = "lstrcmpiA"
 address = "0x00484871"
+
+[[symbol]]
+name = "timeGetTime"
+address = "0x00484d75"
