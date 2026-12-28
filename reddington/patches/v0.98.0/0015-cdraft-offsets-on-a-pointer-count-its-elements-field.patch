@@ -1,0 +1,93 @@
+From 76f1fd9ab05ae4da7e1d7f576bbdbad24966c432 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 03:18:14 +0000
+Subject: [PATCH 15/15] cdraft: offsets on a pointer count its elements; fields
+ that are pointers to pointers
+
+---
+ internal/adapters/x86/cdraft/cdraft.go      | 37 +++++++++++++++++++--
+ internal/adapters/x86/cdraft/cdraft_test.go |  9 +++++
+ 2 files changed, 43 insertions(+), 3 deletions(-)
+
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index 26acced..2ae7dd3 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -42,8 +42,8 @@ var (
+ 	refuse = regexp.MustCompile(`unaff_|extraout_|in_stack_|in_[A-Z]{2,3}\b|\._\d|_DAT_|CONCAT|SUB[0-9]|ZEXT|SEXT|CARRY|BORROW|PTR_|switchD|\bcode\b|__stdcall|__fastcall|__regparm`)
+ 	// a call of a name that is neither FUN_ nor a keyword is a library or import call
+ 	called = regexp.MustCompile(`\b([A-Za-z_]\w*)\s*\(`)
+-	field  = regexp.MustCompile(`\*\((\w+(?: \*+)?) \*\)\(\(int\)(\w+) \+ (0x[0-9a-f]+|\d+)\)`)
+-	fieldI = regexp.MustCompile(`\*\((\w+(?: \*+)?) \*\)\((\w+) \+ (0x[0-9a-f]+|\d+)\)`)
++	field  = regexp.MustCompile(`\*\((\w+(?: \*+)?) ?\*\)\(\(int\)(\w+) \+ (0x[0-9a-f]+|\d+)\)`)
++	fieldI = regexp.MustCompile(`\*\((\w+(?: \*+)?) ?\*\)\((\w+) \+ (0x[0-9a-f]+|\d+)\)`)
+ 	member = regexp.MustCompile(`\(\(int\)(\w+) \+ (0x[0-9a-f]+|\d+)\)`)
+ )
+ 
+@@ -207,7 +207,18 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 		})
+ 	}
+ 	access(field)
+-	access(fieldI)
++	// without the cast to int the offset counts elements of what the name points to
++	body = fieldI.ReplaceAllStringFunc(body, func(at string) string {
++		m := fieldI.FindStringSubmatch(at)
++		off := m[3]
++		if n, err := strconv.ParseInt(off, 0, 32); err == nil {
++			off = strconv.FormatInt(n*int64(stride(sig, body, m[2])), 10)
++		}
++		if out, ok := note(m[2], off, plain(m[1])); ok {
++			return out
++		}
++		return at
++	})
+ 	body = member.ReplaceAllStringFunc(body, func(at string) string {
+ 		m := member.FindStringSubmatch(at)
+ 		if out, ok := note(m[1], m[2], ""); ok {
+@@ -496,6 +507,26 @@ func values(out string) string {
+ 
+ var memberOf = regexp.MustCompile(`^(?:\(\([\w ]+\*\)\w+\)|\w+)->(f[0-9a-f]+)$`)
+ 
++// stride is the size of what a name of the signature or a local points to, and 1 for a name that is no pointer.
++func stride(sig signature, body, name string) int {
++	typ := ""
++	for _, p := range sig.params {
++		if p.name == name {
++			typ = p.typ
++		}
++	}
++	if typ == "" {
++		if m := regexp.MustCompile(`(?m)^\s*(\w+(?: \w+)* \*+)` + regexp.QuoteMeta(name) + `;`).FindStringSubmatch(body); m != nil {
++			typ = m[1]
++		}
++	}
++	typ = strings.TrimSpace(plain(typ))
++	if !strings.HasSuffix(typ, "*") {
++		return 1
++	}
++	return sizeOf(strings.TrimSpace(strings.TrimSuffix(typ, "*")))
++}
++
+ func sizeOf(typ string) int {
+ 	switch {
+ 	case strings.HasSuffix(typ, "*"):
+diff --git a/internal/adapters/x86/cdraft/cdraft_test.go b/internal/adapters/x86/cdraft/cdraft_test.go
+index b8b1884..393db40 100644
+--- a/internal/adapters/x86/cdraft/cdraft_test.go
++++ b/internal/adapters/x86/cdraft/cdraft_test.go
+@@ -110,3 +110,12 @@ func TestTableCallThroughAMemberAndAUsedResult(t *testing.T) {
+ 		t.Fatal(why, src)
+ 	}
+ }
++
++func TestOffsetsCountElementsAndPointerFieldsAreMembers(t *testing.T) {
++	s := New()
++	s.Add(0x2400, "void __cdecl FUN_00002400(short *param_1,int param_2)\n\n{\n  *(int *)(param_1 + 1) = 0;\n  **(int **)(param_2 + 0xc) = 1;\n}\n")
++	src, why, ok := s.Source(0x2400)
++	if !ok || !strings.Contains(src, "->f2 = 0") || !strings.Contains(src, "int * fc;") && !strings.Contains(src, "int *fc;") {
++		t.Fatal(why, src)
++	}
++}
+-- 
+2.43.0
+

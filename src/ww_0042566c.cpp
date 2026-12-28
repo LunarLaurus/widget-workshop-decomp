@@ -1,10 +1,12 @@
-// OPEN: not yet the target's code. DISTANCE order=86 size=33 slots=18 regs_local=0 regs_eval=0 bytes=275
+// OPEN: not yet the target's code. DISTANCE order=86 size=30 slots=18 regs_local=0 regs_eval=0 bytes=271
 // 0x0042566c OPEN flags=-3 -r- -O1 -Ov size=399
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 struct S_0042566c_param_1;
 #pragma pack(1)
 struct S_0042566c_param_1 {
-    char pad0[85];
+    char pad0[63];
+    int * f3f;
+    char pad43[18];
     char f55;
 };
 #pragma pack()
@@ -36,7 +38,7 @@ void fn_0042566c(S_0042566c_param_1 *param_1, int param_2)
   int *piVar3;
   int iVar2;
   char cVar1;
-
+  
   local_c = (int *)fn_00425c6d(param_1,(short)param_2);
   if (local_c == 0) {
     local_8 = fn_0042533a(param_1,param_2,&local_e);
@@ -71,7 +73,7 @@ void fn_0042566c(S_0042566c_param_1 *param_1, int param_2)
       fn_004402cc(0x89,0);
       fn_004154b4(g_004a2704);
       fn_00416142(g_004a270c);
-      if (local_c == *(int **)(param_1 + 0x3f)) {
+      if (local_c == param_1->f3f) {
         fn_004253c8(param_1);
       }
       piVar4 = local_c;

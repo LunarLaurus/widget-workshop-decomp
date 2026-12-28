@@ -190,3 +190,10 @@ The patches beside that folder are the earlier series on 0.92.0 and 0.95.0.
 Gate: `SAME 35 bytes at 0x0042fe99 (resolved 1, masked 0)` (Reddington 0.92.0 from kit, with the form written out)
 Cause (measured): a decompiler shows an 8-byte structure passed by value as two values, and no rewrite put them back.
 Patch: the last patch of `reddington/patches/v0.98.0/` adds the `pass-pair` rewrite.
+
+## 0x0041153f: offsets on a typed pointer were read as bytes
+
+Gate: Reddington 0.92.0 from kit
+Cause (measured): the converter for decompiled C read `param + 1` on a `short *` as one byte, and did not take a field that
+is itself a pointer to a pointer. Fixing both gave six functions that the kit gate calls SAME.
+Patch: in `reddington/patches/v0.98.0/`.
