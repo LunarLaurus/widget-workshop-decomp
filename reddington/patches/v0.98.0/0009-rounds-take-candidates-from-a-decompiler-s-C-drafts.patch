@@ -1,7 +1,7 @@
 From b5671bf602bfd5c0af2018a3666cf183e95c8cec Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 01:02:50 +0000
-Subject: [PATCH 09/13] rounds: take candidates from a decompiler's C
+Subject: [PATCH 09/14] rounds: take candidates from a decompiler's C
  (--drafts)
 
 A new cdraft package converts Ghidra's C for one function to C++: types,

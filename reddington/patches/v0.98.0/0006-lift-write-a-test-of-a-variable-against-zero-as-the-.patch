@@ -1,7 +1,7 @@
 From 85e218126258bd2fa8bbc780889422c34c625fbd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 23:57:08 +0000
-Subject: [PATCH 06/13] lift: write a test of a variable against zero as the
+Subject: [PATCH 06/14] lift: write a test of a variable against zero as the
  plain test
 
 A lifted condition cast a variable to its own type to compare it with zero, which a person does not write. The cast and the

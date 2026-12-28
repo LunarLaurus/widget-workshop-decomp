@@ -184,3 +184,9 @@ Cause (measured): `adopt` and `rounds --drafts` write the decompiler's guessed t
 matched source declares it. Upstream is at 0.98.0 and `adopt` takes types only from one header.
 Patch: `reddington/patches/v0.98.0/` is the whole local series on upstream v0.98.0; its last patch adds `search --learn`.
 The patches beside that folder are the earlier series on 0.92.0 and 0.95.0.
+
+## 0x0042fe99: `search` cannot make two arguments into one structure passed by value
+
+Gate: `SAME 35 bytes at 0x0042fe99 (resolved 1, masked 0)` (Reddington 0.92.0 from kit, with the form written out)
+Cause (measured): a decompiler shows an 8-byte structure passed by value as two values, and no rewrite put them back.
+Patch: the last patch of `reddington/patches/v0.98.0/` adds the `pass-pair` rewrite.

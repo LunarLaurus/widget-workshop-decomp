@@ -1,0 +1,196 @@
+From f339f18b1dea78bc2fb9d412c5b52ff067da4fa5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 03:09:54 +0000
+Subject: [PATCH 14/14] search: pass-pair rewrite for two arguments that are
+ one structure passed by value
+
+---
+ docs/GENERATORS.md                |  1 +
+ internal/permute/pair.go          | 97 +++++++++++++++++++++++++++++++
+ internal/permute/rewrites_test.go | 23 +++++++-
+ internal/permute/table.go         |  1 +
+ 4 files changed, 121 insertions(+), 1 deletion(-)
+ create mode 100644 internal/permute/pair.go
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index e6cc843..dceb4dd 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -112,6 +112,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `flag-word` | the other way round |
+ | `empty-branch` | an `if` that does nothing goes |
+ | `argument-type` | a parameter of a function that is called gets another plain type |
++| `pass-pair` | two arguments side by side become one structure of two words, passed by value |
+ | `wide-argument` | two arguments that are the halves of one 64-bit value become one `__int64` |
+ | `own-parameter` | a local that nothing sets, and whose address is taken, is the parameter itself |
+ | `return-value` | a function that returns nothing returns 0 or 1, or the other way round |
+diff --git a/internal/permute/pair.go b/internal/permute/pair.go
+new file mode 100644
+index 0000000..98c8d27
+--- /dev/null
++++ b/internal/permute/pair.go
+@@ -0,0 +1,97 @@
++package permute
++
++import (
++	"strings"
++
++	"reddington/internal/csrc"
++)
++
++// pairName is the structure that two arguments are passed as. Its copy constructor is what makes the compiler build the
++// argument member by member in the space it has made for it, rather than push each value.
++const pairName = "Pair"
++
++const pairDecl = "struct Pair { long x, y; Pair(const Pair& o) : x(o.x), y(o.y) {} };"
++
++var pairable = map[string]bool{"int": true, "unsigned int": true, "long": true, "unsigned long": true, "void *": true, "char *": true}
++
++// passPair: two arguments of one call that stand side by side are one structure of two words, passed by value. A
++// decompiler shows such a structure as the two values it holds.
++func passPair(c *change) bool {
++	type spot struct {
++		call *csrc.Expr
++		item *csrc.Item
++		n    int // the first of the two arguments
++	}
++	protos := map[string]*csrc.Item{}
++	for _, it := range c.f.Items {
++		if it.Kind == csrc.Proto && it.V.Name != c.f.Func.Name {
++			protos[it.V.Name] = it
++		}
++	}
++	params := func(it *csrc.Item) (string, []string, string, bool) {
++		open, end := strings.Index(it.Text, "("), strings.LastIndex(it.Text, ")")
++		if open < 0 || end < open {
++			return "", nil, "", false
++		}
++		list := strings.Split(it.Text[open+1:end], ",")
++		for i := range list {
++			list[i] = strings.TrimSpace(list[i])
++		}
++		return it.Text[:open+1], list, it.Text[end:], true
++	}
++	var spots []spot
++	uses := map[string]int{}
++	for _, s := range c.allSlots() {
++		e := *s.at
++		if e.Op == csrc.Name {
++			uses[e.Text]++
++		}
++		if e.Op != csrc.Call || e.Kids[0].Op != csrc.Name || protos[e.Kids[0].Text] == nil {
++			continue
++		}
++		it := protos[e.Kids[0].Text]
++		_, list, _, ok := params(it)
++		if !ok || len(list) != len(e.Kids)-1 {
++			continue
++		}
++		for n := 0; n+1 < len(list); n++ {
++			a, b := e.Kids[n+1], e.Kids[n+2]
++			if pairable[list[n]] && pairable[list[n+1]] && (a.Op == csrc.Name || a.Op == csrc.Arrow) && (b.Op == csrc.Name || b.Op == csrc.Arrow) {
++				spots = append(spots, spot{e, it, n})
++			}
++		}
++	}
++	if len(spots) == 0 {
++		return false
++	}
++	s := spots[c.r.Intn(len(spots))]
++	head, list, tail, _ := params(s.item)
++	first, second := s.call.Kids[s.n+1], s.call.Kids[s.n+2]
++	arg := &csrc.Expr{Op: csrc.Unary, Text: "*", Kids: []*csrc.Expr{{Op: csrc.Cast, Text: pairName + " *",
++		Kids: []*csrc.Expr{csrc.Un("&", first)}}}}
++	// Two parameters of the function that nothing else reads are the same structure in the function's own list.
++	own := func(e *csrc.Expr) int {
++		for i, p := range c.f.Func.Params {
++			if e.Op == csrc.Name && p.Name == e.Text && uses[e.Text] == 1 {
++				return i
++			}
++		}
++		return -1
++	}
++	if i, j := own(first), own(second); i >= 0 && j == i+1 && !strings.Contains(c.f.Func.Name, "::") {
++		c.f.Func.Params[i] = csrc.Var{Type: pairName, Name: first.Text}
++		c.f.Func.Params = append(c.f.Func.Params[:j], c.f.Func.Params[j+1:]...)
++		arg = first
++	}
++	list = append(append(list[:s.n:s.n], pairName), list[s.n+2:]...)
++	s.item.Text = head + strings.Join(list, ", ") + tail
++	s.call.Kids = append(append(s.call.Kids[:s.n+1:s.n+1], arg), s.call.Kids[s.n+3:]...)
++	for _, it := range c.f.Items {
++		if it.Text == pairDecl {
++			return true
++		}
++	}
++	c.f.Items = append([]*csrc.Item{{Kind: csrc.Raw, Text: pairDecl}}, c.f.Items...)
++	c.f.Known = append(c.f.Known, pairName)
++	return true
++}
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index 2301115..0026018 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -88,6 +88,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"step-walk":         {"if (!p->f4) { return 1; } for (;;) { if (!p->f8) { return 1; } p = (S1 *)((int)p + 4); } // words", "while (p->f4) { p = (S1 *)((int)p + 4); } return 1; // words"},
+ 		"move-case":         {"switch (a) { case 1: return 5; case 2: case 4: p->f4 = 1; break; default: return 7; } return 0;", "switch (a) { case 2: case 4: p->f4 = 1; break; default: return 7; case 1: return 5; } return 0;"},
+ 		"fill-loop":         {"if (a) { memset((void *)p, 0, a * 4); } return 0;", "int v1; int *v0; v0 = (int *)p; for (v1 = 0; v1 < a; v1++) { v0[v1] = 0; } return 0;"},
++		"pass-pair":         {"return fn_00403000(a, p->f4, 0);", "return fn_00403000(*(Pair *)&a, 0); // pair"},
+ 		"empty-branch":      {"if (a) { } else { p->f4 = 1; } return 0;", "if (!a) { p->f4 = 1; } return 0;"},
+ 	}
+ 	for _, w := range table {
+@@ -108,7 +109,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 				h = strings.Replace(h, "unsigned char f8;", "unsigned char f8_0 : 3; unsigned char f8_3 : 1; unsigned char f8_4 : 2; unsigned char f8_6 : 2;", 1)
+ 			}
+ 			ret := "int"
+-			for mark, with := range map[string][2]string{" // char": {"2000(int)", "2000(unsigned char)"}, " // wide": {"3000(int, int, int)", "3000(int, __int64)"}, " // void": {}, " // words": {"unsigned char f8", "int f8"},
++			for mark, with := range map[string][2]string{" // char": {"2000(int)", "2000(unsigned char)"}, " // pair": {"int fn_00403000(int, int, int);", "int fn_00403000(Pair, int);"}, " // wide": {"3000(int, int, int)", "3000(int, __int64)"}, " // void": {}, " // words": {"unsigned char f8", "int f8"},
+ 				" // struct": {"g_00410004;\n", "g_00410004;\nstruct G410000 { int f0; int f4; };\n"}} {
+ 				if strings.HasSuffix(b, mark) {
+ 					b = strings.TrimSuffix(b, mark)
+@@ -117,6 +118,9 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 					}
+ 				}
+ 			}
++			if strings.Contains(b, "(Pair *)") {
++				h = pairDecl + "\n" + h
++			}
+ 			return h + ret + " fn_00401000(int a, S1 *p) { " + b + " }"
+ 		}
+ 		from, want := parsed(t, wrap(c[0])), parsed(t, wrap(c[1])).String()
+@@ -338,3 +342,20 @@ func TestTheOtherWaysToSayAStep(t *testing.T) {
+ 		t.Errorf("a step moved into a loop: %s", x.f.String())
+ 	}
+ }
++
++func TestTwoParametersBecomeOnePairPassedByValue(t *testing.T) {
++	f := parsed(t, "extern void fn_00402000(int, int, int); void f(int a, int b, int c) { fn_00402000(a, b, c); }")
++	seen := map[string]bool{}
++	for seed := int64(0); seed < 40; seed++ {
++		x := &change{f: f.Clone(), r: rand.New(rand.NewSource(seed))}
++		if passPair(x) {
++			seen[x.f.String()] = true
++		}
++	}
++	for got := range seen {
++		if strings.Contains(got, "fn_00402000(int, Pair)") && strings.Contains(got, "Pair b)") && strings.Contains(got, "fn_00402000(a, b);") {
++			return
++		}
++	}
++	t.Fatalf("never made: %v", seen)
++}
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index e918d18..854e7c0 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -82,6 +82,7 @@ var table = []rewrite{
+ 	{name: "assign-inside", tree: assignInside, weight: 3},
+ 	{name: "fold-tail", tree: foldTail, weight: 2},
+ 	{name: "argument-type", tree: argumentType, weight: 2},
++	{name: "pass-pair", tree: passPair, weight: 2},
+ 	{name: "wide-argument", tree: wideArgument, weight: 1},
+ 	{name: "own-parameter", tree: ownParameter, weight: 1},
+ 	{name: "return-value", tree: returnValue, weight: 1},
+-- 
+2.43.0
+
