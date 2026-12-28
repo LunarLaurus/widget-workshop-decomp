@@ -1722,6 +1722,10 @@ name = "@__InitExceptBlock"
 address = "0x0047dacc"
 
 [[symbol]]
+name = "@_vector_delete_$qpvuiuiuit1"
+address = "0x004829c0"
+
+[[symbol]]
 name = "@_vector_new_$qpvuiuiuit1"
 address = "0x00482acc"
 

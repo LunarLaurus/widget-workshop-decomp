@@ -4234,6 +4234,14 @@ flags = "-3 -r-"
 symbol = "fn_0043502c"
 
 [[function]]
+name = "ww_0043511e"
+source = "src/ww_0043511e.cpp"
+address = "0x0043511e"
+size = 473
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CWidgetTbar@$bdtr$qv"
+
+[[function]]
 name = "ww_00435473"
 source = "src/ww_00435473.cpp"
 address = "0x00435473"
