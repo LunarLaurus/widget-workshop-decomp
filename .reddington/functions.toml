@@ -1218,6 +1218,22 @@ flags = "-3 -r-"
 symbol = "fn_00416ee2"
 
 [[function]]
+name = "ww_00416f1a"
+source = "src/ww_00416f1a.cpp"
+address = "0x00416f1a"
+size = 269
+flags = "-3 -r-"
+symbol = "fn_00416f1a"
+
+[[function]]
+name = "ww_00417027"
+source = "src/ww_00417027.cpp"
+address = "0x00417027"
+size = 107
+flags = "-3 -r-"
+symbol = "fn_00417027"
+
+[[function]]
 name = "ww_00417157"
 source = "src/ww_00417157.cpp"
 address = "0x00417157"
