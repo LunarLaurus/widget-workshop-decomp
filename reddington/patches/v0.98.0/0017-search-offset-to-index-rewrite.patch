@@ -1,0 +1,111 @@
+From c76e8e63134089d01ee01a3ab8c2c0963518ac1c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 04:42:57 +0000
+Subject: [PATCH 17/17] search: offset-to-index rewrite
+
+---
+ docs/GENERATORS.md                |  1 +
+ internal/permute/indexoffset.go   | 53 +++++++++++++++++++++++++++++++
+ internal/permute/rewrites_test.go |  1 +
+ internal/permute/table.go         |  1 +
+ 4 files changed, 56 insertions(+)
+ create mode 100644 internal/permute/indexoffset.go
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index e8ae409..f57a94a 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -114,6 +114,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `argument-type` | a parameter of a function that is called gets another plain type |
+ | `pass-pair` | two arguments side by side become one structure of two words, passed by value |
+ | `while-break` | a loop that runs for ever and first tests whether to leave becomes a `while` |
++| `offset-to-index` | `*(short *)(x + 6)` -> `((short *)x)[3]` |
+ | `wide-argument` | two arguments that are the halves of one 64-bit value become one `__int64` |
+ | `own-parameter` | a local that nothing sets, and whose address is taken, is the parameter itself |
+ | `return-value` | a function that returns nothing returns 0 or 1, or the other way round |
+diff --git a/internal/permute/indexoffset.go b/internal/permute/indexoffset.go
+new file mode 100644
+index 0000000..7e49d73
+--- /dev/null
++++ b/internal/permute/indexoffset.go
+@@ -0,0 +1,53 @@
++package permute
++
++import (
++	"strconv"
++	"strings"
++
++	"reddington/internal/csrc"
++)
++
++// offsetToIndex: "*(T *)(x + n)" is "((T *)x)[n / sizeof(T)]". A decompiler writes a read at a distance from an address
++// that is held in an int the first way; with the second the compiler keeps the distance in the instruction that reads.
++func offsetToIndex(c *change) bool {
++	sizes := map[string]int{"short *": 2, "unsigned short *": 2, "int *": 4, "unsigned int *": 4, "long *": 4,
++		"char *": 1, "unsigned char *": 1}
++	parts := func(e *csrc.Expr) (base *csrc.Expr, typ string, index int, ok bool) {
++		if e.Op != csrc.Unary || e.Text != "*" || e.Kids[0].Op != csrc.Cast || sizes[e.Kids[0].Text] == 0 {
++			return nil, "", 0, false
++		}
++		sum := e.Kids[0].Kids[0]
++		if sum.Op != csrc.Binary || sum.Text != "+" {
++			return nil, "", 0, false
++		}
++		base, num := sum.Kids[0], sum.Kids[1]
++		if base.Op == csrc.Number {
++			base, num = num, base
++		}
++		n, err := strconv.ParseInt(strings.TrimSpace(num.Text), 0, 32)
++		size := sizes[e.Kids[0].Text]
++		if num.Op != csrc.Number || err != nil || int(n)%size != 0 || base.Op != csrc.Name && base.Op != csrc.Arrow {
++			return nil, "", 0, false
++		}
++		return base, e.Kids[0].Text, int(n) / size, true
++	}
++	var all []slot
++	for _, s := range c.allSlots() {
++		if _, _, _, ok := parts(*s.at); ok {
++			all = append(all, s)
++		}
++	}
++	if len(all) == 0 {
++		return false
++	}
++	// every such place at once, or one of them
++	if n := c.r.Intn(len(all) + 1); n < len(all) {
++		all = all[n : n+1]
++	}
++	for _, s := range all {
++		base, typ, index, _ := parts(*s.at)
++		*s.at = &csrc.Expr{Op: csrc.Index, Kids: []*csrc.Expr{{Op: csrc.Cast, Text: typ, Kids: []*csrc.Expr{base}},
++			csrc.Num(strconv.Itoa(index))}}
++	}
++	return true
++}
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index 4fec91d..86c9fd4 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -90,6 +90,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"fill-loop":         {"if (a) { memset((void *)p, 0, a * 4); } return 0;", "int v1; int *v0; v0 = (int *)p; for (v1 = 0; v1 < a; v1++) { v0[v1] = 0; } return 0;"},
+ 		"pass-pair":         {"return fn_00403000(a, p->f4, 0);", "return fn_00403000(*(Pair *)&a, 0); // pair"},
+ 		"while-break":       {"for (;; p = p->f0) { if (p == 0) { break; } a++; } return a;", "while (p != 0) { a++; p = p->f0; } return a;"},
++		"offset-to-index":   {"return *(short *)(a + 6);", "return ((short *)a)[3];"},
+ 		"empty-branch":      {"if (a) { } else { p->f4 = 1; } return 0;", "if (!a) { p->f4 = 1; } return 0;"},
+ 	}
+ 	for _, w := range table {
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index a53b02d..0f9a2b2 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -84,6 +84,7 @@ var table = []rewrite{
+ 	{name: "argument-type", tree: argumentType, weight: 2},
+ 	{name: "pass-pair", tree: passPair, weight: 2},
+ 	{name: "while-break", tree: whileBreak, weight: 5},
++	{name: "offset-to-index", tree: offsetToIndex, weight: 4},
+ 	{name: "wide-argument", tree: wideArgument, weight: 1},
+ 	{name: "own-parameter", tree: ownParameter, weight: 1},
+ 	{name: "return-value", tree: returnValue, weight: 1},
+-- 
+2.43.0
+

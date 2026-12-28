@@ -4021,6 +4021,14 @@ flags = "-3 -r-"
 symbol = "fn_00438ea5"
 
 [[function]]
+name = "ww_00438edd"
+source = "src/ww_00438edd.cpp"
+address = "0x00438edd"
+size = 51
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_00438edd"
+
+[[function]]
 name = "ww_00438f74"
 source = "src/ww_00438f74.cpp"
 address = "0x00438f74"
