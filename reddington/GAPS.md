@@ -203,3 +203,10 @@ Patch: in `reddington/patches/v0.98.0/`.
 Gate: `SAME` from the kit gate for this function and 0x0043c8c6 once written as `while` loops
 Cause (measured): no rewrite moved the leaving test of an endless loop into its head.
 Patch: `reddington/patches/v0.98.0/`, the `while-break` rewrite.
+
+## 0x00438edd: an element read by byte offset is not tried as an indexed read
+
+Gate: `SAME` from the kit gate for this function once the read is written as `((T *)x)[k]`
+Cause (measured): the converter for decompiled C writes a read at a fixed byte offset as a cast of pointer arithmetic, and
+the compiler then loads through a different addressing form. No rewrite tried the indexed spelling.
+Patch: `reddington/patches/v0.98.0/`, the `offset-to-index` rewrite.
