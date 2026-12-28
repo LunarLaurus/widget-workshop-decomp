@@ -1,0 +1,87 @@
+From a6b77e141985c9e40fdd0f8a98117f274265ce5a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:45:26 +0000
+Subject: [PATCH 20/20] search: callee-convention rewrite
+
+---
+ docs/GENERATORS.md                |  1 +
+ internal/permute/indexoffset.go   | 19 +++++++++++++++++++
+ internal/permute/rewrites_test.go |  3 ++-
+ internal/permute/table.go         |  1 +
+ 4 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index de1cfc0..216d213 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -116,6 +116,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `while-break` | a loop that runs for ever and first tests whether to leave becomes a `while` |
+ | `offset-to-index` | `*(short *)(x + 6)` -> `((short *)x)[3]` |
+ | `unused-local` | a local set to 0 and never read is declared first, which reserves a frame slot (Borland C++) |
++| `callee-convention` | a called function becomes `__stdcall`, or stops being so |
+ | `wide-argument` | two arguments that are the halves of one 64-bit value become one `__int64` |
+ | `own-parameter` | a local that nothing sets, and whose address is taken, is the parameter itself |
+ | `return-value` | a function that returns nothing returns 0 or 1, or the other way round |
+diff --git a/internal/permute/indexoffset.go b/internal/permute/indexoffset.go
+index ff123b3..1dffb69 100644
+--- a/internal/permute/indexoffset.go
++++ b/internal/permute/indexoffset.go
+@@ -71,3 +71,22 @@ func unusedLocal(c *change) bool {
+ 
+ // unusedName is the local that unusedLocal declares. tidy keeps it when it has a value.
+ const unusedName = "unused"
++
++// calleeConvention makes a function that is called __stdcall, or takes that away. Which of the two it is shows only in
++// whether the caller moves esp back after the call, and a draft takes every function for __cdecl.
++func calleeConvention(c *change) bool {
++	const word = " __stdcall"
++	all := c.protos(func(it *csrc.Item) bool {
++		return len(it.ParamTypes()) > 0 && !strings.Contains(it.Head, "__")
++	})
++	if len(all) == 0 {
++		return false
++	}
++	it := all[c.r.Intn(len(all))]
++	if ret, ok := strings.CutSuffix(it.Ret, word); ok {
++		it.Ret = ret
++	} else {
++		it.Ret += word
++	}
++	return true
++}
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index cf1d44c..146ad36 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -92,6 +92,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"while-break":       {"for (;; p = p->f0) { if (p == 0) { break; } a++; } return a;", "while (p != 0) { a++; p = p->f0; } return a;"},
+ 		"offset-to-index":   {"return *(short *)(a + 6);", "return ((short *)a)[3];"},
+ 		"unused-local":      {"return 1;", "int unused = 0; return 1;"},
++		"callee-convention": {"return fn_00402000(a);", "return fn_00402000(a); // stdcall"},
+ 		"empty-branch":      {"if (a) { } else { p->f4 = 1; } return 0;", "if (!a) { p->f4 = 1; } return 0;"},
+ 	}
+ 	for _, w := range table {
+@@ -112,7 +113,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 				h = strings.Replace(h, "unsigned char f8;", "unsigned char f8_0 : 3; unsigned char f8_3 : 1; unsigned char f8_4 : 2; unsigned char f8_6 : 2;", 1)
+ 			}
+ 			ret := "int"
+-			for mark, with := range map[string][2]string{" // char": {"2000(int)", "2000(unsigned char)"}, " // pair": {"int fn_00403000(int, int, int);", "int fn_00403000(Pair, int);"}, " // wide": {"3000(int, int, int)", "3000(int, __int64)"}, " // void": {}, " // words": {"unsigned char f8", "int f8"},
++			for mark, with := range map[string][2]string{" // char": {"2000(int)", "2000(unsigned char)"}, " // pair": {"int fn_00403000(int, int, int);", "int fn_00403000(Pair, int);"}, " // wide": {"3000(int, int, int)", "3000(int, __int64)"}, " // stdcall": {"int fn_00402000(int);", "int __stdcall fn_00402000(int);"}, " // void": {}, " // words": {"unsigned char f8", "int f8"},
+ 				" // struct": {"g_00410004;\n", "g_00410004;\nstruct G410000 { int f0; int f4; };\n"}} {
+ 				if strings.HasSuffix(b, mark) {
+ 					b = strings.TrimSuffix(b, mark)
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index 5e0d6a7..ea66309 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -86,6 +86,7 @@ var table = []rewrite{
+ 	{name: "while-break", tree: whileBreak, weight: 5},
+ 	{name: "offset-to-index", tree: offsetToIndex, weight: 4},
+ 	{name: "unused-local", tree: unusedLocal, weight: 3},
++	{name: "callee-convention", tree: calleeConvention, weight: 3},
+ 	{name: "wide-argument", tree: wideArgument, weight: 1},
+ 	{name: "own-parameter", tree: ownParameter, weight: 1},
+ 	{name: "return-value", tree: returnValue, weight: 1},
+-- 
+2.43.0
+

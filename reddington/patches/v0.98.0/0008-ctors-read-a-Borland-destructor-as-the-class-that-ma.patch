@@ -1,7 +1,7 @@
 From 7a19cb90cd303875d073f30d7c221a3ad2985589 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 23:31:23 +0000
-Subject: [PATCH 08/19] ctors: read a Borland destructor as the class that
+Subject: [PATCH 08/20] ctors: read a Borland destructor as the class that
  makes it
 
 A destructor without a virtual table was written only as a plain function that counts objects and tests the delete flags by

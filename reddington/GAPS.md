@@ -225,3 +225,10 @@ Gate: `SAME` from the kit gate once the function declares a local set to 0 that 
 Cause (measured): Borland keeps a slot for such a local and writes nothing to it, and no rewrite declared one. The
 clean-up after a rewrite would also have removed it.
 Patch: `reddington/patches/v0.98.0/`, the `unused-local` rewrite.
+
+## 0x0042aff5: the calling convention of a called function is not tried
+
+Gate: `DISTANCE order=1 size=3 slots=0 regs_local=0 regs_eval=0 bytes=8` with the call declared `__cdecl` (Reddington 0.92.0 from kit)
+Cause (measured): the caller of a `__stdcall` function does not move esp back, and a draft declares every callee
+`__cdecl`. No rewrite changed it.
+Patch: `reddington/patches/v0.98.0/`, the `callee-convention` rewrite.

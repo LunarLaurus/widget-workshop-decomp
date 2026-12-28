@@ -1,7 +1,7 @@
 From fb527a8d925fe8d133dfaf18a82288db277f7cde Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 21:42:22 +0000
-Subject: [PATCH 03/19] search: add rewrites that introduce goto
+Subject: [PATCH 03/20] search: add rewrites that introduce goto
 
 if-to-goto writes an if as jumps to labels, and cross-jump makes two places that end alike share one ending. The search
 could remove a goto but not add one, apart from a shared return.
