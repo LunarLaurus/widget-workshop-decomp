@@ -1,25 +1,33 @@
-// OPEN: not yet the target's code. DISTANCE order=71 size=14 slots=13 regs_local=0 regs_eval=2 bytes=114
-// 0x00418c05 OPEN flags=-3 -r- size=155
-// Drafted by tooling. Names are guesses from addresses or come from the class type records.
-// refs: 0x0041082a finds a resource, 0x004109a9 locks it, 0x004829b0 operator new[], 0x004119fa reads one entry
-struct Rec { int a; int b; int c; };  // GUESS: a three-word resource descriptor
-extern void fn_0041082a(Rec*, int, short, int);  // GUESS: finds a resource
-extern char* fn_004109a9(Rec*);  // GUESS: locks a resource
-extern void fn_004119fa(char*, char*);  // GUESS: reads one entry
-#pragma pack(1)
-struct TableP { unsigned short count; char* entries; };  // GUESS
-#pragma pack()
-void fn_00418c05(TableP* t, unsigned short id)  // GUESS: loads a table of 8-byte entries from a resource
+// OPEN: not yet the target's code. DISTANCE order=92 size=71 slots=22 regs_local=0 regs_eval=2 bytes=123
+// 0x00418c05 OPEN flags=-3 -r- -O1 -Ov size=155
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+struct S1 { int f0; int f4; };
+struct S2 { int f0; int f4; int unk8[26]; int f70; int f74; };
+struct S3 { int unk0[270]; S4 *f438; };
+struct S4 { int unk0[12]; int f30; int unk34; int f38; int unk3c[10]; int f64; };
+int fn_0042dcb0(S2 *, S3 *);
+int fn_00411a0f(int, int);
+int fn_004790a9(int, int);
+
+int fn_00418c05(S2 *p1, S3 *p2)
 {
-    Rec r;
-    char* p;
-    unsigned i;
-    int size;
-    fn_0041082a(&r, 0x3f4, id, 0);
-    p = fn_004109a9(&r);
-    t->count = *(unsigned short*)p;
-    size = t->count << 3;
-    t->entries = new char[size];
-    for (i = 0; i < t->count; i++)
-        fn_004119fa(t->entries + (i << 3), p + (i << 3) + 2);
+    int v0;
+    S1 *v1;
+    int v2;
+    int v3;
+
+    fn_0042dcb0(p1, p2);
+    v0 = ((int (*)(int, int))p2->f438->f30)((int)p2 + 0x438, (int)p1 + 0x88);
+    fn_004790a9((int)p2 + 0x438, p1->f70);
+    ((int (*)(int, int))p2->f438->f38)((int)p2 + 0x438, p1->f74);
+    fn_00411a0f((int)p2 + 0x438, 1);
+    v1 = (S1 *)((int)p1 + 0x7c);
+    v2 = p1->f4;
+    v3 = p1->f0;
+    ((int (*)(int, int, int, int, int))p2->f438->f64)((int)p2 + 0x438, v3, v2, v1->f0, v1->f4);
+    return ((int (*)(int, int))p2->f438->f30)((int)p2 + 0x438, v0);
 }
