@@ -1,5 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// 0x0042aff5 OPEN flags=-3 -r- -O1 -Ov size=44
+// 0x0042aff5 MATCH flags=-3 -r- -O1 -Ov size=44
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 struct S_0042aff5_param_2;
 extern "C" void *__stdcall GetStockObject(int);
