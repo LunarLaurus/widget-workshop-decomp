@@ -14,8 +14,8 @@ void fn_0042f14d(S4 *p1)
 {
     int v0;
     int v1;
-    int v2;
     S3 *v3;
+    int v2;
     int v4;
     int v5;
 

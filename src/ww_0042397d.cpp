@@ -1,5 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=0 size=0 slots=40 regs_local=0 regs_eval=0 bytes=42
-// 0x0042397d OPEN flags=-3 -r- -O1 -Ov size=476
+// 0x0042397d MATCH flags=-3 -r- -O1 -Ov size=476
 // Drafted by tooling. Names are guesses from addresses or come from the class type records.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -20,9 +19,9 @@ int fn_0043d39b(int, int, int);
 
 void fn_0042397d(S2 *p1, int p2)
 {
-    int v0;
     int v1;
     S1 *v2;
+    int v0;
     S1 *v3;
 
     v0 = p1->f28 + 0x135c;

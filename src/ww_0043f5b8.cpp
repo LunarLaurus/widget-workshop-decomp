@@ -1,5 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=0 size=0 slots=16 regs_local=0 regs_eval=0 bytes=12
-// 0x0043f5b8 OPEN flags=-3 -r- size=481
+// 0x0043f5b8 MATCH flags=-3 -r- size=481
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 extern int g_00496c50;
 extern int g_00496c54;
@@ -22,9 +21,9 @@ int fn_00482850(int);
 
 void fn_0043f5b8(int p1, int p2, int p3)
 {
-    int v0;
-    int v1;
     int v2;
+    int v1;
+    int v0;
     int v3;
     int v4;
 

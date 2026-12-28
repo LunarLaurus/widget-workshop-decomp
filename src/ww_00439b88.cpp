@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=8 size=10 slots=10 regs_local=0 regs_eval=0 bytes=106
+// OPEN: not yet the target's code. DISTANCE order=8 size=10 slots=6 regs_local=0 regs_eval=0 bytes=102
 // 0x00439b88 OPEN flags=-3 -r- -O1 -Ov size=203
 // Drafted by tooling. Names are guesses from addresses or come from the class type records.
 typedef struct S1 S1;
@@ -14,8 +14,8 @@ int __stdcall fn_00484bf5(int, int);
 void fn_00439b88(S3 *p1)
 {
     int v0;
-    S1 *v1;
     int v2;
+    S1 *v1;
     S2 *v3;
 
     p1->f26 = 1;
