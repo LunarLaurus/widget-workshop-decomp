@@ -73,9 +73,7 @@ short cGadget::PortCount()
     return fPortCount;
 }
 
-// 0x0041d166 OPEN flags=-3 -r- -O1 -Ov size=343
-// OPEN: the direct call to the conversion operator below has no fixup, so it is right only when every function between the
-// two stands in this file (reddington/GAPS.md). Gate line: DIFFERENT byte 274 (address 0x0041d278) differs
+// 0x0041d166 MATCH flags=-3 -r- -O1 -Ov size=343
 cGadget::cGadget(GadgetFile* file)
 {
     Init();
@@ -87,8 +85,7 @@ cGadget::cGadget(GadgetFile* file)
     Reset();
 }
 
-// 0x0041d396 OPEN flags=-3 -r- -O1 -Ov size=277
-// OPEN: the same, for the call to SavedId. Gate line: DIFFERENT byte 21 (address 0x0041d3ab) differs
+// 0x0041d396 MATCH flags=-3 -r- -O1 -Ov size=277
 long cGadget::Unknown16(void* p)
 {
     GadgetFile* file = (GadgetFile*)p;
@@ -624,9 +621,7 @@ long SavedId(const cGadget* gadget)
     return (long)gadget | 0xff000000;
 }
 
-// 0x0041ef34 OPEN flags=-3 -r- -O1 -Ov size=283
-// OPEN: a gap in the gate, not in the source (reddington/GAPS.md). Gate line: DIFFERENT data table referenced at
-// 0x0041ef7e: its extent in the object is 264 bytes, which exceeds the cap of 256 bytes
+// 0x0041ef34 MATCH flags=-3 -r- -O1 -Ov size=283
 FileSettings::operator GadgetSettings() const
 {
     static GadgetSettings settings;

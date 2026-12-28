@@ -447,6 +447,27 @@ class Derived(NamedTuple):
     symbols: Dict[str, int]
 
 
+def _local_calls(obj: ObjectFile, seg: str, start: int, body: bytes, original: bytes, va: int) -> Dict[str, Tuple[int, int]]:
+    """The direct calls without a fixup to another function of the same file: {name: (offset in body, address in original)}.
+
+    The displacement is that of the object's own layout, so it differs from the original's while the file does not hold every
+    function between the two. The gate then needs the callee's address by name.
+    """
+    at_offset = {o: n for n, (s, o) in obj.publics.items() if s == seg}
+    masked = obj.mask.get(seg, set())
+    found: Dict[str, Tuple[int, int]] = {}
+    for at in range(1, len(body) - 3):
+        if body[at - 1] != 0xE8 or original[at - 1] != 0xE8 or any((start + at + k) in masked for k in range(4)):
+            continue
+        to = (start + at + 4 + struct.unpack_from("<i", body, at)[0]) & MASK32
+        if start <= to < start + len(body) or to not in at_offset:
+            continue
+        address = (va + at + 4 + struct.unpack_from("<i", original, at)[0]) & MASK32
+        if body[at:at + 4] != original[at:at + 4]:
+            found[at_offset[to]] = (at, address)
+    return found
+
+
 def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, int]:
     """The address of every named symbol of one source, read from where the original refers to it.
 
@@ -460,12 +481,15 @@ def derive_source(obj: ObjectFile, source: Source, image: Image) -> Dict[str, in
     original = image.read(source.va, len(body))
     if original is None:
         raise ToolError(f"the original has no bytes at 0x{source.va:08x}")
-    masked = obj.mask.get(seg, set())
+    masked = set(obj.mask.get(seg, set()))
+    local = _local_calls(obj, seg, start, body, original, source.va)
+    for name, (at, _address) in local.items():
+        masked.update(range(start + at, start + at + 4))
     for i, b in enumerate(body):
         if (start + i) not in masked and b != original[i]:
             raise ToolError(f"the compiled function differs from the original at byte {i} outside its fixups")
 
-    found: Dict[str, int] = {}
+    found: Dict[str, int] = {name: address for name, (_at, address) in local.items()}
 
     def record(name: str, address: int) -> None:
         if is_address_name(name):

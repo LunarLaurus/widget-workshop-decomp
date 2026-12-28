@@ -16,7 +16,7 @@ with `reddington/patches/v0.98.0` applied. The patches are to be upstreamed. The
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
 | All code below the run-time library (main line) | 2,638 | 441,168 | 1,035, 70,062 bytes (15.88 percent) | 1,015, 64,183 bytes | reproduced |
-| The program's own code | 1,640 | 298,042 | 1,329, 153,289 bytes (51.43 percent) | 1,320, 149,883 bytes | contributor-claimed |
+| The program's own code | 1,640 | 298,042 | 1,332, 154,192 bytes (51.73 percent) | 1,323, 150,786 bytes | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 443 | 50,572 | 354, 27,356 bytes (54.09 percent) | 352, 25,490 bytes | contributor-claimed |
 | Microsoft's MFC library | 996 | 119,182 | 308, 24,439 bytes (20.51 percent) | 297, 21,966 bytes | contributor-claimed |
 | Borland run-time library | 338 | 34,842 | 0, 0 bytes | 0, 0 bytes | contributor-claimed |
@@ -336,7 +336,7 @@ the 10-byte class of `include/cConnection.h` needs a name of its own, so that th
   `check.py` passes it, both with `bcc452-r`; `relink.py` was not run.
 - Checked without Wine, with the recompiled `bcc452-r` and not the original compiler: 3 static-object start-up functions from
   `reddington-x86gate twins` (0x0043353a `CWidgetApp`, 0x00437631 `CWinGInfo`, 0x0043fb5b `PowTabInit`), and classes renamed to
-  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,637
-  listed functions: `1637 SAME, 0 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
+  the names in the exe's type records, with MFC's chain, sizes and members in `include/mfcrecords.h`. The gate over all 1,640
+  listed functions: `1640 SAME, 0 DIFFERENT` (0x00437631 and 0x0041e50a, see `reddington/GAPS.md`). `check.py --all`:
   `NOT PASS: 16. PASS: 1137 functions, 87264 bytes`. `tables/check_fail.csv` is not rewritten: repeat it with the original compiler.
   Most of the 16 declare a destructor that the compiler makes in the exe, so those class models are not finished.

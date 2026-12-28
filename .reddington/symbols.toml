@@ -1298,6 +1298,14 @@ name = "@FRect@$bctr$qiiii"
 address = "0x0041195a"
 
 [[symbol]]
+name = "@FileSettings@$bctr$qrx14GadgetSettings"
+address = "0x0041f04f"
+
+[[symbol]]
+name = "@FileSettings@$o14GadgetSettings$xqv"
+address = "0x0041ef34"
+
+[[symbol]]
 name = "@HWaveOut@$bctr$qv"
 address = "0x0043edce"
 
@@ -1324,6 +1332,10 @@ address = "0x0043fced"
 [[symbol]]
 name = "@PtToRect$q6cPointt1"
 address = "0x0041198a"
+
+[[symbol]]
+name = "@SavedId$qpx7cGadget"
+address = "0x0041ef27"
 
 [[symbol]]
 name = "@Ticks$qp14cUnknown4a2848"

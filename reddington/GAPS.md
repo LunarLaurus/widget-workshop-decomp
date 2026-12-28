@@ -105,6 +105,7 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
   `git am`). With it, and the callees' names in the symbol map, a patched build says SAME for 0x0041d396 and gets past the
   call in 0x0041d166, which then stops at the virtual table: its entries point into this file's own code, whose layout is
   not the target's until the module is complete.
+- 2026-12-28: closed by `patches/v0.98.0/0040` (pointers in inline data) and the callees' addresses. All three are SAME, with 0x0041ef34.
 
 ## 0x004427b6: rounds stops on a function listed twice
 
