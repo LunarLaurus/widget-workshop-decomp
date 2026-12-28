@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=35 size=35 slots=90 regs_local=1 regs_eval=1 bytes=514
+// OPEN: not yet the target's code. DISTANCE order=35 size=35 slots=88 regs_local=1 regs_eval=1 bytes=513
 // 0x0042e0ff OPEN flags=-3 -r- -O1 -Ov size=609
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 #include <string.h>
@@ -29,8 +29,8 @@ S4 *fn_004828e0(int);
 
 int fn_0042e0ff(S3 *p1, short p2)
 {
-    S4 *v0;
     S4 *v1;
+    S4 *v0;
     int v2;
     S5 loc152;
 

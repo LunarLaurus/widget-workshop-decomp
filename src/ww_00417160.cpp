@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=23 size=35 slots=73 regs_local=1 regs_eval=0 bytes=309
+// OPEN: not yet the target's code. DISTANCE order=23 size=10 slots=45 regs_local=1 regs_eval=0 bytes=342
 // 0x00417160 OPEN flags=-3 -r- -O1 -Ov size=450
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 #include <string.h>
@@ -39,13 +39,13 @@ int __stdcall fn_00484dab(S3 *);
 
 void fn_00417160(int p1, int p2, int p3, int p4)
 {
-    S1 *v0;
-    S3 loc1148;
+    S7 loc304;
     S4 loc1072;
+    S8 loc39;
     S5 loc816;
     S6 loc560;
-    S7 loc304;
-    S8 loc39;
+    S3 loc1148;
+    S1 *v0;
 
     if (g_00491077 != 0x3a) {
         goto L0041718f;

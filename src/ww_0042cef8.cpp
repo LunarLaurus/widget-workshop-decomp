@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=27 size=9 slots=49 regs_local=1 regs_eval=0 bytes=225
+// OPEN: not yet the target's code. DISTANCE order=27 size=3 slots=51 regs_local=1 regs_eval=0 bytes=200
 // 0x0042cef8 OPEN flags=-3 -r- -O1 -Ov size=294
 // Drafted by tooling. Names are guesses from addresses or come from the class type records.
 #include <string.h>
@@ -26,9 +26,9 @@ int __stdcall fn_00484ceb(int, int);
 
 int fn_0042cef8(S2 *p1)
 {
-    S3 loc292;
-    S4 loc290;
     S5 loc12;
+    S4 loc290;
+    S3 loc292;
 
 L0042cef8:
     loc12.f4 = fn_0047260b(fn_00484ceb(p1->f1c, 0x6b));
