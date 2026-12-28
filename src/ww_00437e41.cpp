@@ -1,27 +1,19 @@
-// OPEN: not yet the target's code. DISTANCE order=14 size=20 slots=8 regs_local=0 regs_eval=0 bytes=100
-// 0x00437e41 OPEN flags=-3 -r- -O1 -Ov size=168
+// OPEN: not yet the target's code. DISTANCE order=88 size=24 slots=33 regs_local=0 regs_eval=0 bytes=104
+// 0x00437e41 OPEN flags=-3 -r- size=168
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct V_00437e41_param_1;
-struct V_00437e41_param_2;
-struct V_00437e41_param_1 { virtual int v0(); virtual int v1(); virtual int v2(); virtual char * v3(int, int); virtual int v4(); };
-struct V_00437e41_param_2 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual char * v7(int, int); };
-extern void fn_00435d89(void *, void *, unsigned int, unsigned int, int, int);
-extern void fn_00435cc8(void *, void *, unsigned int, int, int, int, char);
-
-int fn_00437e41(V_00437e41_param_1 *param_1, V_00437e41_param_2 *param_2, int param_3, int param_4, int param_5, int param_6, unsigned int param_7, unsigned int param_8, int param_9)
+// refs: 0x00484c61 an import, slot 16 of the object's virtual table
+struct Obj;  // GUESS
+struct Vt { void* s[16]; Obj* (*f16)(Obj*, int); };  // GUESS
+struct Obj { Vt* vt; char pad_04[0x18]; int f1c; };  // GUESS
+extern int __stdcall fn_00484c61(int, int, int, int, int);  // GUESS: an import
+void fn_00437e41(Obj* o, int a, int b, int c, int d)  // GUESS: sends a message to a window, or to its child
 {
-    int v0;
-    int iVar2;
-    char *pcVar3;
-    char *pcVar4;
-
-    v0 = param_1->v4();
-    iVar2 = param_2->v4();
-    pcVar3 = (char *)param_1->v3(param_5, param_6);
-    pcVar4 = (char *)param_2->v7(param_3, param_4);
-    if (param_9 != 0) {
-        fn_00435cc8(pcVar4, pcVar3, param_7, param_8, iVar2, v0, '\0');
-    } else {
-        fn_00435d89((int *)pcVar4, (int *)pcVar3, param_7, param_8, iVar2, v0);
-    }
+    Obj* k;
+    if (k = o->vt->f16(o, a)) {
+        int p3 = d;
+        int p2 = c;
+        int p1 = b;
+        fn_00484c61(k->f1c, 2, p1, p2, p3);
+    } else
+        fn_00484c61(o->f1c, a, b, c, d);
 }

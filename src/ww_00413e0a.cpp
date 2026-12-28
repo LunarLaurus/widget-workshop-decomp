@@ -1,33 +1,26 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=1 slots=0 regs_local=0 regs_eval=1 bytes=45
-// 0x00413e0a OPEN flags=-3 -r- -O1 -Ov size=109
+// OPEN: not yet the target's code. DISTANCE order=78 size=141 slots=22 regs_local=0 regs_eval=2 bytes=80
+// 0x00413e0a OPEN flags=-3 -r- size=109
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { int unk0; int unk4; S3 *f8; int unkc[90]; int f174; };
-struct S2 { int f0; };
-struct S3 { int unk0[17]; int f44; };
-extern int g_004934ec;
-extern S2 *g_004a4330;
-int fn_004361a2(int);
-int fn_00469b21(int, int);
-int fn_00482850(S1 *);
-
-void fn_00413e0a(S1 *p1, char p2)
+// refs: 0x00422a47 releases a shared object, 0x00436fd5 destructor of a member, 0x00482850 operator delete, data 0x004a4330
+#pragma pack(1)
+struct Obj { short f0; char pad_02[8]; int fa; int fe; char f12[1]; };  // GUESS
+#pragma pack()
+extern int* g_004a4330;
+extern void fn_004361a2(int, int);  // GUESS: releases a shared object
+extern void fn_00469b21(void*, int);  // GUESS: destructor of a member
+extern void fn_00482850(void*);  // GUESS: operator delete
+void fn_00413e0a(Obj* p, int flags)  // GUESS: destructor with a delete flag
 {
-    g_004a4330->f0 -= 1;
-    if (p1) {
-        ((int (*)(int))p1->f8->f44)((int)p1 + 8);
-        g_004a4330->f0 -= 1;
-        g_004a4330->f0 -= 1;
-        p1->f174 = (int)&g_004934ec;
-        fn_004361a2((int)p1 + 0x174);
-        fn_00469b21((int)p1 + 8, 2);
-        if (!(p2 & 1)) {
-            goto L00413e75;
+    --*g_004a4330;
+    if (p) {
+        ++*g_004a4330;
+        fn_004361a2(p->fe, 3);
+        if (p->f0) {
+            ++*g_004a4330;
+            fn_004361a2(p->fa, 3);
         }
-        fn_00482850(p1);
+        fn_00469b21(p->f12, 2);
+        if (flags & 1)
+            fn_00482850(p);
     }
-L00413e75:
-    ;
 }

@@ -1,109 +1,52 @@
-// OPEN: not yet the target's code. DISTANCE order=18 size=12 slots=100 regs_local=0 regs_eval=0 bytes=275
-// 0x0043beac OPEN flags=-3 -r- -O1 -Ov size=552
+// OPEN: not yet the target's code. DISTANCE order=172 size=214 slots=93 regs_local=0 regs_eval=4 bytes=243
+// 0x0043beac OPEN flags=-3 -r- size=552
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-typedef struct S5 S5;
-typedef struct S6 S6;
-typedef struct S7 S7;
-struct S1 { int f0; };
-struct S2 { int f0; };
-struct S3 { int f0; int f4; unsigned short f8; unsigned short fa; };
-struct S4 { int f0; };
-struct S5 { int f0; S1 *f4; int f8; };
-struct S6 { short f0; short f2; unsigned short f4; unsigned short f6; unsigned short f8; unsigned short fa; };
-struct S7 { short f0; short f2; short f4; short f6; int unk8; };
-int fn_004117ce(int);
-int fn_004118d0(int);
-S1 *fn_004118e5(int);
-int fn_0041195a(S7 *, int, int, int, int);
-int fn_0041198a(S7 *, int, int);
-int fn_00411a0f(int, S7 *);
-char fn_00411e03(S7 *, S6 *);
-int fn_0041e167(S5 *, int, short);
-S4 *fn_0043cef1(S1 *);
-
-int fn_0043beac(int p1, S3 *p2)
+// refs: 0x0041195a SetRect, 0x004117ce first and 0x004118d0 next node, 0x004118e5 its object, 0x0041e846 0x0041e4bd 0x00411a0f 0x00411b5f 0x0043beac
+struct Rect { short top; short left; short bottom; short right; };  // GUESS: a Mac-style Rect
+struct Point { short v; short h; };  // GUESS: a Mac-style Point
+struct Node;  // GUESS
+struct Item;  // GUESS
+struct Obj { char pad_00[0x10]; char list1[0xa]; char list2[1]; };  // GUESS: lists at 0x10 and 0x1a
+extern void fn_0041195a(Rect*, short, short, short, short);  // GUESS: SetRect
+extern Node* fn_0041e167(void*);  // GUESS: first node
+extern Node* fn_004118d0(Node*);  // GUESS: next node
+extern Item* fn_004118e5(Node*);  // GUESS: a node's object
+extern Point* fn_0041e846(Item*);  // GUESS: an object's offset
+extern Rect* fn_0041e4bd(Item*);  // GUESS: an object's rectangle
+extern void fn_0041e167(Rect*, Rect*);  // GUESS: copies a rectangle
+extern void fn_00411e03(Rect*, Rect*);  // GUESS: unions a rectangle into another
+extern void fn_0043beac(Rect*, Item*);  // GUESS: an object's bounds
+Rect* fn_0043beac(Rect* out, Obj* o)  // GUESS: the union of the bounds of every item of both lists
 {
-    S2 *v0;
-    S4 *v1;
-    unsigned short v2;
-    unsigned short v3;
-    unsigned short v4;
-    unsigned short v5;
-    unsigned short v6;
-    unsigned short v7;
-    unsigned short v8;
-    unsigned short v9;
-    S5 loc44;
-    S5 loc36;
-    S6 loc24;
-    S7 loc12;
-
-    fn_0041195a(&loc12, 0, 0, 0, 0);
-    loc24.fa = 0;
-    loc24.f8 = 0;
-    loc24.f6 = 0;
-    loc24.f4 = 0;
-    loc24.f2 = 0;
-    loc24.f0 = 0;
-    if (p2->f0) {
-        fn_0041e167(&loc36, p2->f0, p2->f8);
-        *(int *)((char *)&loc24 + 8) = loc36.f0;
-    } else {
-        loc44.f4 = (S1 *)((int)p2 + 0xc);
-        *(int *)((char *)&loc24 + 8) = loc44.f4->f0;
+    Rect u;
+    Node* n;
+    Item* it;
+    Rect t1;
+    Point* off;
+    Rect* rp;
+    Rect r2;
+    Item* it2;
+    Rect t2;
+    fn_0041195a(&u, 0, 0, 0, 0);
+    u.top = u.left = u.right = u.bottom = 0;
+    n = fn_0041e167(o->list1);
+    while (n) {
+        it = fn_004118e5(n);
+        off = fn_0041e846(it);
+        rp = fn_0041e4bd(it);
+        fn_0041e167(&r2, rp);
+        fn_0041195a(&r2, r2.left + off->h, r2.top + off->v, r2.right + off->h, r2.bottom + off->v);
+        fn_0041e167(&t1, &r2);
+        fn_00411e03(&u, &t1);
+        n = fn_004118d0(n);
     }
-    if (p2->f4) {
-        fn_0041e167(&loc44, p2->f4, p2->fa);
-        *(int *)((char *)&loc24 + 4) = loc44.f0;
-    } else {
-        v0 = (S2 *)((int)p2 + 0xc);
-        *(int *)((char *)&loc24 + 4) = v0->f0;
+    n = fn_0041e167(o->list2);
+    while (n) {
+        it2 = fn_004118e5(n);
+        fn_0043beac(&t2, it2);
+        fn_00411e03(&u, &t2);
+        n = fn_004118d0(n);
     }
-    fn_0041198a(&loc12, *(int *)((char *)&loc24 + 8), *(int *)((char *)&loc24 + 4));
-    loc36.f8 = fn_004117ce((int)p2 + 0x11);
-    if (loc36.f8) {
-        do {
-            loc36.f4 = fn_004118e5(loc36.f8);
-            v1 = fn_0043cef1(loc36.f4);
-            *(int *)&loc24 = v1->f0;
-            if (fn_00411e03(&loc12, &loc24) != 0) {
-                goto L0043c034;
-            }
-            if (loc24.f0 < loc12.f0) {
-                v2 = loc24.f0;
-                loc12.f0 = v2;
-            }
-            if (loc24.f0 <= loc12.f4) {
-                goto L0043c000;
-            }
-            v3 = loc24.f0;
-            loc12.f4 = v3;
-L0043c000:
-            if (loc24.f2 < loc12.f2) {
-                v4 = loc24.f2;
-                loc12.f2 = v4;
-            }
-            if (loc24.f2 > loc12.f6) {
-                v5 = loc24.f2;
-                loc12.f6 = v5;
-            }
-L0043c034:
-            loc36.f8 = fn_004118d0(loc36.f8);
-        } while (loc36.f8 != 0);
-    }
-    v6 = loc12.f0 - 2;
-    loc12.f0 = v6;
-    v7 = loc12.f4 + 2;
-    loc12.f4 = v7;
-    v8 = loc12.f2 - 2;
-    loc12.f2 = v8;
-    v9 = loc12.f6 + 2;
-    loc12.f6 = v9;
-    fn_0041195a(&loc12, loc12.f2 - 1, loc12.f0 - 1, loc12.f6 + 1, loc12.f4 + 1);
-    fn_00411a0f(p1, &loc12);
-    return p1;
+    fn_0041e167(out, &u);
+    return out;
 }

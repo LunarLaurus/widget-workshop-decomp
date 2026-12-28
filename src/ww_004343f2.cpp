@@ -1,14 +1,26 @@
-// OPEN: not yet the target's code. DISTANCE order=16 size=46 slots=11 regs_local=0 regs_eval=0 bytes=29
-// 0x004343f2 OPEN flags=-3 -r- -O1 -Ov size=95
+// OPEN: not yet the target's code. DISTANCE order=63 size=24 slots=16 regs_local=0 regs_eval=0 bytes=68
+// 0x004343f2 OPEN flags=-3 -r- size=95
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct V_004343f2_DAT_004a2848 { virtual int v0(); virtual int v1(int, int, int); };
-extern void fn_004725c3(void *);
-extern int g_004a2848;
-
-void fn_004343f2(int *param_1, unsigned short param_2, int param_3, int param_4)
+// refs: 0x004849b5 0x00484b0b imports, slot 16 of the object's virtual table
+struct Obj;  // GUESS
+struct Vt { void* s[16]; Obj* (*f16)(Obj*, int); };  // GUESS
+struct Obj { Vt* vt; char pad_04[0x18]; int f1c; };  // GUESS
+extern int __stdcall fn_004849b5(int, int);  // GUESS: an import
+extern int __stdcall fn_00484b0b(int, int, int);  // GUESS: an import
+void fn_004343f2(Obj* w, int a, int b)  // GUESS: applies a value to a window, or to its child if it has one
 {
-    if (g_004a2848 != 0) {
-        ((V_004343f2_DAT_004a2848 *)g_004a2848)->v1(param_4, 0, 0);
+    Obj* c;
+    if (a == 3) {
+        fn_004343f2(w, 0, b);
+        fn_004343f2(w, 1, b);
+    } else {
+        if (c = w->vt->f16(w, a)) {
+            int v = b;
+            fn_004849b5(c->f1c, v);
+        } else {
+            int v = b;
+            int k = a;
+            fn_00484b0b(w->f1c, k, v);
+        }
     }
-    fn_004725c3(param_1);
 }

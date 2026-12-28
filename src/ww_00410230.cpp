@@ -1,22 +1,18 @@
-// OPEN: not yet the target's code. DISTANCE order=5 size=9 slots=4 regs_local=0 regs_eval=0 bytes=13
-// 0x00410230 OPEN flags=-3 -r- -O1 -Ov size=94
+// OPEN: not yet the target's code. DISTANCE order=33 size=25 slots=10 regs_local=0 regs_eval=0 bytes=39
+// 0x00410230 OPEN flags=-3 -r- size=94
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-struct S1 { int f0; int unk4[64]; };
-extern int g_00490094;
-extern int g_004a255c;
-extern int g_004a2560;
-int fn_0047be84(S1 *, int);
-int __stdcall fn_00484c43(int, int);
-int __stdcall fn_00484c4f(int, S1 *, int);
-
-void __stdcall fn_00410230(int p1, int p2)
+// refs: 0x00484c4f 0x00484b47 imports, 0x00419ad8 a text test, 0x0047bddc strncpy
+struct Obj { char pad_00[4]; int f4; char pad_08[0x10c]; char f114[1]; };  // GUESS
+extern int __stdcall fn_00484c4f(int, char*, int);  // GUESS: an import (GetWindowText)
+extern int __stdcall fn_00484c43(int, int, int, char*);  // GUESS: an import (SendMessage)
+extern char fn_0047be84(Obj*, char*);  // GUESS: whether the text is acceptable
+extern char* fn_0047bddc(char*, char*, int);  // GUESS: strncpy
+void fn_00410230(Obj* o)  // GUESS: keeps the text when it is acceptable, otherwise puts the saved one back
 {
-    S1 loc260;
-
-    fn_00484c4f(p1, &loc260, 0x100);
-    if (fn_0047be84(&loc260, (int)&g_00490094)) {
-        g_004a255c = p1;
-        g_004a2560 = fn_00484c43(g_004a255c, 0);
-    }
+    char buf[256];
+    fn_00484c4f(o->f4, buf, 0x100);
+    if (!fn_0047be84(o, buf))
+        fn_00484c43(o->f4, 0xc, 0, o->f114);
+    else
+        fn_0047bddc(o->f114, buf, 0x100);
 }

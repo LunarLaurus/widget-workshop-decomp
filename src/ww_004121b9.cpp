@@ -1,51 +1,42 @@
-// OPEN: not yet the target's code. DISTANCE order=9 size=22 slots=4 regs_local=0 regs_eval=1 bytes=115
-// 0x004121b9 OPEN flags=-3 -r- -O1 -Ov size=188
+// OPEN: not yet the target's code. DISTANCE order=89 size=47 slots=26 regs_local=0 regs_eval=0 bytes=132
+// 0x004121b9 OPEN flags=-3 -r- size=188
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { int unk0; S1 *f4; S3 *f8; int unkc[90]; int f174; };
-struct S2 { int f0; };
-struct S3 { int unk0[17]; int f44; };
-extern int g_004904d5;
-extern int g_004934ec;
-extern S2 *g_004a4330;
-int fn_004361a2(int);
-int fn_00469b21(int, int);
-int fn_0047dacc(void);
-int fn_00482850(S1 *);
+// refs: 0x00422a47 releases a table (flags 3), 0x00479be9 closes the handle of one of the three embedded handle objects at +0x56,
+// +0x5e and +0x66 (their inline destructor closes them); the destructor of a class that owns a table and a polymorphic part
 
-int fn_004121b9(S1 *p1, char p2)
+#include "mfcrecords.h"
+struct CWSprite {  // the chain, sizes and the CDC member are from the type record
+    virtual struct CRuntimeClass* GetRuntimeClass() const;  // GUESS
+    virtual ~CWSprite();
+};
+struct CWReadOnlyUnpackedSprite : CWSprite { virtual ~CWReadOnlyUnpackedSprite(); };
+struct CWUnpackedSprite : CWReadOnlyUnpackedSprite { virtual ~CWUnpackedSprite(); };
+struct CWinGDib : CWUnpackedSprite {  // 0x44c bytes
+    char pad004[0x438 - 4];
+    CDC dc;  // +0x438
+    char pad448[0x44c - 0x448];
+    virtual ~CWinGDib();
+};
+extern void fn_00422a47(int* handle, int flags);
+extern int* g_004a4330;
+inline CObject::~CObject() {}
+inline CGdiObject::~CGdiObject() { DeleteObject(); }
+inline CBrush::~CBrush() {}
+struct Holder {  // GUESS
+    char pad[0x2e];
+    CWinGDib* part;
+    char pad2[0x4a - 0x32];
+    int* handle;
+    char pad3[0x56 - 0x4e];
+    CBrush a;
+    CBrush b;
+    CBrush c;
+    ~Holder();
+};
+
+Holder::~Holder()
 {
-    S1 *v0;
-    unsigned short v1;
-    int v2;
-
-    fn_0047dacc();
-    g_004a4330->f0 -= 1;
-    if (!p1) {
-        goto L00412268;
-    }
-    v0 = p1->f4;
-    if (!v0) {
-        goto L00412259;
-    }
-    g_004a4330->f0 += 5;
-    v1 = 0x14;
-    g_004a4330->f0 -= 1;
-    ((int (*)(int))v0->f8->f44)((int)v0 + 8);
-    g_004a4330->f0 -= 1;
-    g_004a4330->f0 -= 1;
-    v0->f174 = (int)&g_004934ec;
-    fn_004361a2((int)v0 + 0x174);
-    fn_00469b21((int)v0 + 8, 2);
-    fn_00482850(v0);
-    v1 = 8;
-L00412259:
-    if (!(p2 & 1)) {
-        goto L00412268;
-    }
-    fn_00482850(p1);
-L00412268:
-    return v2;
+    ++*g_004a4330;
+    fn_00422a47(handle, 3);
+    delete part;
 }

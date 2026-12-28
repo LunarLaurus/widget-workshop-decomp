@@ -1,46 +1,26 @@
-// OPEN: not yet the target's code. DISTANCE order=6 size=0 slots=0 regs_local=0 regs_eval=1 bytes=32
-// 0x0042e046 OPEN flags=-3 -r- -O1 -Ov size=127
+// OPEN: not yet the target's code. DISTANCE order=35 size=22 slots=7 regs_local=0 regs_eval=2 bytes=72
+// 0x0042e046 OPEN flags=-3 -r- size=127
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; };
-struct S2 { int f0; };
-extern int g_004945bc;
-extern S2 *g_004a4330;
-int fn_00461630(int, int);
-int fn_00461b14(int, int);
-int fn_00482850(S1 *);
-
-void fn_0042e046(S1 *p1, char p2)
+// refs: 0x00422a47 releases a shared object, 0x00436fd5 destructor of a member, 0x00482850 operator delete, data 0x004a4330
+#pragma pack(1)
+struct Obj { short f0; char pad_02[8]; int fa; int fe; char f12[1]; };  // GUESS
+#pragma pack()
+extern int* g_004a4330;
+extern void fn_00482850(int, int);  // GUESS: releases a shared object
+extern void fn_00461b14(void*, int);  // GUESS: destructor of a member
+extern void fn_00482850(void*);  // GUESS: operator delete
+void fn_0042e046(Obj* p, int flags)  // GUESS: destructor with a delete flag
 {
-    int v0;
-    int v1;
-
-L0042e046:
-    g_004a4330->f0 -= 1;
-    if (!p1) {
-        goto L0042e0c1;
+    --*g_004a4330;
+    if (p) {
+        ++*g_004a4330;
+        fn_00482850(p->fe, 3);
+        if (p->f0) {
+            ++*g_004a4330;
+            fn_00482850(p->fa, 3);
+        }
+        fn_00461b14(p->f12, 2);
+        if (flags & 1)
+            fn_00482850(p);
     }
-L0042e059:
-    p1->f0 = (int)&g_004945bc;
-    v0 = 0;
-    goto L0042e085;
-L0042e069:
-    v1 = v0;
-    fn_00482850((S1 *)((int *)p1->f1c)[v1]);
-    v0 += 1;
-L0042e085:
-    if (v0 < p1->f20) {
-        goto L0042e069;
-    }
-L0042e090:
-    fn_00461630((int)p1 + 0x18, 2);
-    fn_00461b14((int)p1 + 4, 2);
-    if (!(p2 & 1)) {
-        goto L0042e0c1;
-    }
-L0042e0b8:
-    fn_00482850(p1);
-L0042e0c1:
-    return;
 }

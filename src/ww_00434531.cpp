@@ -1,15 +1,13 @@
-// OPEN: not yet the target's code. DISTANCE order=4 size=12 slots=4 regs_local=0 regs_eval=0 bytes=9
-// 0x00434531 OPEN flags=-3 -r- -O1 -Ov size=31
+// OPEN: not yet the target's code. DISTANCE order=34 size=73 slots=10 regs_local=0 regs_eval=1 bytes=18
+// 0x00434531 OPEN flags=-3 -r- size=31
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-int fn_004725c3(int);
-
-int fn_00434531(int p1, int p2, int p3, int p4)
+// refs: 0x0045e808
+struct Pair { int a; int b; };  // GUESS
+extern void __stdcall fn_004725c3(int, int, Pair*, int);  // GUESS
+void __stdcall fn_00434531(int a, int b, int c, int d)  // GUESS: wraps two values in a pair for the request
 {
-    int v0;
-    int v1;
-
-L00434531:
-    v0 = p3;
-    v1 = p4;
-    return fn_004725c3(p1);
+    Pair p;
+    p.a = c;
+    p.b = d;
+    fn_004725c3(a, b, &p, 2);
 }

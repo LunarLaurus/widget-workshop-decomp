@@ -1,34 +1,51 @@
-// OPEN: not yet the target's code. DISTANCE order=36 size=99 slots=23 regs_local=0 regs_eval=0 bytes=67
-// 0x00416269 OPEN flags=-3 -r- -O1 -Ov size=191
+// OPEN: not yet the target's code. DISTANCE order=96 size=55 slots=35 regs_local=1 regs_eval=0 bytes=125
+// 0x00416269 OPEN flags=-3 -r- size=191
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { S2 *f0; int unk4; int unk8; int unkc; int unk10; };
-struct S2 { int unk0[12]; int f30; };
-extern int g_00490f66;
-int fn_00469a08(S1 *);
-int fn_00469b21(S1 *, int);
-int fn_00469c56(S1 *, int, int, int);
-int fn_0047dacc(void);
+// refs: 0x0046bfd4 constructor and 0x0046c070 destructor of the 12-byte helper object, 0x0047b794 fills it from an id, 0x0047b803
+// stores its text, 0x004763b4 and 0x004761c1 create the window, 0x00484cc7 GetMenu (import thunk), 0x004759e6 and 0x0047438c finish
+// it, g_0049fb70 a class record; creates a window for an id and returns whether it worked
 
-void fn_00416269(int p1, int p2, int p3, int p4)
+struct CString {  // name from the target's exception table (CString); layout GUESS
+    int first, second, third;  // GUESS
+    CString();                  // 0x0046bfd4
+    ~CString();                 // 0x0046c070
+};
+extern int fn_00469a08(CString*, int);
+struct Window;
+struct Holder {
+    char d[4];  // GUESS
+};
+extern void __stdcall fn_00469c56(Holder* holder, int text, int a, int b);  // GUESS: the callee removes its arguments
+extern int fn_004763b4(Window*, int a, int id);
+extern int fn_004761c1(Window*, int r, int holderValue, int a3, char* record, int a4, int id16, int zero, int a5);
+extern "C" int __stdcall GetMenu(int hwnd);
+extern void fn_00410b5b(Window*, int id16);
+extern void __stdcall fn_0047ce07(int hwnd, int cmd, int a, int b, int c, int d);  // GUESS: the callee removes its arguments
+extern char g_0049fb70[];
+#pragma pack(1)
+struct Window {  // GUESS: field names and the unknown bytes
+    char pad[0x1c];
+    int hwnd;
+    char pad2[0x38 - 0x20];
+    int menu;
+    char pad3[0x88 - 0x3c];
+    int f88;
+    char pad4[0xa8 - 0x8c];
+    Holder holder;
+};
+#pragma pack()
+
+int fn_00416269(Window* p, int id, int a3, int a4, int a5)
 {
-    unsigned short v0;
-    int v1;
-    int v2;
-    int v3;
-    S1 loc20;
-
-L00416269:
-    fn_0047dacc();
-    v0 = 8;
-    v0 = 0x14;
-    fn_00469a08(&loc20);
-    fn_00469c56(&loc20, p2, 0x1001, 0);
-    v1 = p4;
-    v2 = p3;
-    ((int (*)(S1 *, int, int))loc20.f0->f30)(&loc20, v2, v1);
-    fn_00469b21(&loc20, 2);
-L00416321:
-    return;
+    p->f88 = id;
+    CString h;
+    if (fn_00469a08(&h, id))
+        fn_00469c56(&p->holder, h.first, 0, 10);
+    if (!fn_004761c1(p, fn_004763b4(p, a3, id), *(int*)&p->holder, a3, g_0049fb70, a4, (unsigned short)id, 0, a5))
+        return 0;
+    p->menu = GetMenu(p->hwnd);
+    fn_00410b5b(p, (unsigned short)id);
+    if (a5 == 0)
+        fn_0047ce07(p->hwnd, 0x364, 0, 0, 1, 1);
+    return 1;
 }

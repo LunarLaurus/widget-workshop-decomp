@@ -1,12 +1,31 @@
-// OPEN: not yet the target's code. DISTANCE order=7 size=2 slots=0 regs_local=0 regs_eval=1 bytes=77
+// OPEN: not yet the target's code. DISTANCE order=34 size=50 slots=12 regs_local=0 regs_eval=0 bytes=37
 // 0x00436841 OPEN flags=-3 -r- -O1 -Ov size=101
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-void fn_00436841(unsigned char *param_1, int param_2)
-{
-    int v0;
-    int local_c;
+struct S_0043601b_iVar1;
+struct S_0043601b_param_1;
+#pragma pack(1)
+struct S_0043601b_iVar1 {
+    char pad0[8];
+    S_0043601b_iVar1 *f8;
+};
+#pragma pack()
 
-    for (v0 = 0; v0 < param_2; *param_1 = local_c = (*param_1 + (param_1[2] * 3 + 6 * param_1[1])) / 10, (param_1[2] = local_c, (v0++, param_1 += 4))) {
-        param_1[1] = 0;
-    }
+#pragma pack(1)
+struct S_0043601b_param_1 {
+    char pad0[4];
+    S_0043601b_iVar1 *f4;
+};
+#pragma pack()
+
+
+int fn_00436841(S_0043601b_param_1 *param_1)
+{
+  int local_8;
+  S_0043601b_iVar1 *iVar1;
+
+  local_8 = 0;
+  for (iVar1 = param_1->f4; iVar1 != 0; iVar1 = iVar1->f8) {
+    local_8++;
+  }
+  return local_8;
 }

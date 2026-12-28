@@ -1,69 +1,51 @@
-// OPEN: not yet the target's code. DISTANCE order=21 size=18 slots=69 regs_local=0 regs_eval=4 bytes=239
-// 0x0045af79 OPEN flags=-3 -r- -O1 -Ov size=388
+// OPEN: not yet the target's code. DISTANCE order=138 size=74 slots=72 regs_local=0 regs_eval=3 bytes=256
+// 0x0045af79 OPEN flags=-3 -r- size=388
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int f18; int f1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; char unk38; unsigned char f39; };
-struct S2 { int f0; int f4; unsigned short f8; unsigned short fa; unsigned short fc; unsigned short fe; int f10; int f14; int f18; int f1c; int f20; int f24; };
-struct S3 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int unk24; int unk28; int unk2c; unsigned short f30; short unk32; int unk34; int unk38; int unk3c; };
-struct S4 { int unk0; int f4; int f8; int unkc; int unk10; };
-extern int g_0049c1f6;
-extern int g_004a2714;
-int fn_0041195a(int, short, short, short, short);
-int fn_0041198a(S2 *, int, int);
-int fn_0041794d(int);
-int fn_00417969(int);
-int fn_0047839c(S4 *);
-int fn_00478413(S4 *, int);
-int fn_004784d9(S4 *, int);
-int fn_00478763(S4 *, int);
-int fn_0047bcd0(int);
-int fn_0047dacc(void);
-int __stdcall fn_00484b77(int, int);
-int __stdcall fn_00484ccd(int);
-int __stdcall fn_00484fa3(int, int, int, S3 *);
+// refs: 0x0046bfd4 constructor and 0x0046c070 destructor of the 12-byte helper object, 0x0047b794 fills it from an id, 0x0047b803
+// stores its text, 0x004763b4 and 0x004761c1 create the window, 0x00484cc7 GetMenu (import thunk), 0x004759e6 and 0x0047438c finish
+// it, g_0049fb70 a class record; creates a window for an id and returns whether it worked
 
-int fn_0045af79(S1 *p1)
+struct CString {  // name from the target's exception table (CString); layout GUESS
+    int first, second, third;  // GUESS
+    CString();                  // 0x0046bfd4
+    ~CString();                 // 0x0046c070
+};
+extern int fn_00478413(CString*, int);
+struct Window;
+struct Holder {
+    char d[4];  // GUESS
+};
+extern void __stdcall fn_0041794d(Holder* holder, int text, int a, int b);  // GUESS: the callee removes its arguments
+extern int fn_004763b4(Window*, int a, int id);
+extern int fn_00484fa3(Window*, int r, int holderValue, int a3, char* record, int a4, int id16, int zero, int a5);
+extern "C" int __stdcall GetMenu(int hwnd);
+extern void fn_004759e6(Window*, int id16);
+extern void __stdcall fn_0041195a(int hwnd, int cmd, int a, int b, int c, int d);  // GUESS: the callee removes its arguments
+extern char g_0049fb70[];
+#pragma pack(1)
+struct Window {  // GUESS: field names and the unknown bytes
+    char pad[0x1c];
+    int hwnd;
+    char pad2[0x38 - 0x20];
+    int menu;
+    char pad3[0x88 - 0x3c];
+    int f88;
+    char pad4[0xa8 - 0x8c];
+    Holder holder;
+};
+#pragma pack()
+
+int fn_0045af79(Window* p, int id, int a3, int a4, int a5)
 {
-    int v0;
-    S2 loc124;
-    S3 loc84;
-    S4 loc20;
-
-    fn_0047dacc();
-    loc84.f1c = (int)p1 + 0x4d;
-    loc84.f30 = 8;
-    fn_0047839c(&loc20);
-    fn_00478413(&loc20, fn_00484ccd(0));
-    if (p1->f39) {
-        v0 = fn_00417969((int)&g_004a2714);
-    } else {
-        v0 = fn_0041794d((int)&g_004a2714);
-    }
-    loc84.f18 = fn_00478763(&loc20, v0);
-    loc84.fc = fn_0047bcd0(loc84.f1c);
-    loc84.f8 = loc84.f1c;
-    fn_00484fa3(loc20.f8, loc84.f8, loc84.fc, &loc84);
-    loc124.f20 = loc84.f0;
-    loc124.f24 = loc84.f4;
-    loc84.f10 = loc124.f20;
-    loc84.f14 = loc124.f24;
-    fn_00478763(&loc20, loc84.f18);
-    loc124.f18 = loc84.f10;
-    loc124.f1c = loc84.f14;
-    loc124.f10 = loc124.f18;
-    loc124.f14 = loc124.f1c;
-    loc124.fe = *(short *)((char *)&loc124 + 16);
-    loc124.fc = *(short *)((char *)&loc124 + 20);
-    loc124.fa = 0;
-    loc124.f8 = 0;
-    fn_0041198a(&loc124, *(int *)((char *)&loc124 + 8), *(int *)((char *)&loc124 + 12));
-    p1->f18 = loc124.f0;
-    p1->f1c = loc124.f4;
-    fn_0041195a((int)p1 + 0x18, *(short *)((char *)p1 + 26) - 6, *(short *)((char *)p1 + 24) - 2, *(short *)((char *)p1 + 30) + 6, *(short *)((char *)p1 + 28) + 2);
-    fn_00484b77(0, loc20.f4);
-    fn_004784d9(&loc20, 2);
-    return loc84.f20;
+    p->f88 = id;
+    CString h;
+    if (fn_00478413(&h, id))
+        fn_0041794d(&p->holder, h.first, 0, 10);
+    if (!fn_00484fa3(p, fn_004763b4(p, a3, id), *(int*)&p->holder, a3, g_0049fb70, a4, (unsigned short)id, 0, a5))
+        return 0;
+    p->menu = GetMenu(p->hwnd);
+    fn_004759e6(p, (unsigned short)id);
+    if (a5 == 0)
+        fn_0041195a(p->hwnd, 0x364, 0, 0, 1, 1);
+    return 1;
 }

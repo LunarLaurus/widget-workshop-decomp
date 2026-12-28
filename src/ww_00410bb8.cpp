@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=4 size=3 slots=0 regs_local=0 regs_eval=2 bytes=23
+// OPEN: not yet the target's code. DISTANCE order=80 size=157 slots=25 regs_local=0 regs_eval=1 bytes=64
 // 0x00410bb8 OPEN flags=-3 -r- size=96
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 // refs: 0x0046bfd4 constructor and 0x0046c070 destructor of a 12-byte helper object, 0x0047b794 fills it from a code, 0x0045f99f uses

@@ -1,32 +1,38 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=1 slots=0 regs_local=0 regs_eval=1 bytes=51
-// 0x004284f1 OPEN flags=-3 -r- -O1 -Ov size=90
+// OPEN: not yet the target's code. DISTANCE order=60 size=91 slots=21 regs_local=0 regs_eval=1 bytes=69
+// 0x004284f1 OPEN flags=-3 -r- size=90
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { int f0; int unk4; int unk8; S3 *fc; };
-struct S2 { int f0; };
-struct S3 { int unk0; int unk4; unsigned char f8; };
-extern int g_00493500;
-extern S2 *g_004a4330;
-int fn_00436fd5(int, int);
-int fn_00482850(S1 *);
-
-void fn_004284f1(S1 *p1, char p2)
+// refs: 0x00478472 detach, 0x004784d9 destructor of a device-context holder, 0x00484ee3 0x00484ddb imports, 0x00482850 operator delete,
+// data 0x004962d4 0x004a4330
+struct Vt { void* s0; };  // GUESS
+struct Holder { int vt; int f4; int f8; int fc; int f10; };  // GUESS: a device-context holder
+struct Obj {  // GUESS
+    Vt* vt;
+    char pad_04[8];
+    int fc;
+    char pad_10[0x428];
+    Holder sub;   // at 0x438
+};
+extern char g_00493500[];
+extern int* g_004a4330;
+extern void fn_00478472(void*);  // GUESS
+extern void fn_00436fd5(void*, int);  // GUESS: destructor with a delete flag
+extern int __stdcall fn_00484ee3(int, int);  // GUESS: an import
+extern void __stdcall fn_00484ddb(int);  // GUESS: an import
+extern void fn_00482850(void*);  // GUESS: operator delete
+void fn_004284f1(Obj* p, int flags)  // GUESS: destructor with a delete flag
 {
-    g_004a4330->f0 -= 1;
-    if (p1) {
-        p1->f0 = (int)&g_00493500;
-        p1->fc->f8 = 1;
-        fn_00436fd5((int)p1 + 0x10, 2);
-        g_004a4330->f0 -= 1;
-        g_004a4330->f0 -= 1;
-        g_004a4330->f0 -= 1;
-        if (!(p2 & 1)) {
-            goto L00428549;
-        }
-        fn_00482850(p1);
+    --*g_004a4330;
+    if (p) {
+        p->vt = (Vt*)g_00493500;
+        if (p->sub.f10)
+            fn_00478472(&p->sub);
+        else
+            fn_00484ddb(fn_00484ee3(p->sub.f4, p->fc));
+        fn_00436fd5(&p->sub, 2);
+        --*g_004a4330;
+        --*g_004a4330;
+        --*g_004a4330;
+        if (flags & 1)
+            fn_00482850(p);
     }
-L00428549:
-    ;
 }
