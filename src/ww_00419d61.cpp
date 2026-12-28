@@ -1,18 +1,12 @@
-// OPEN: not yet the target's code. DISTANCE order=9 size=8 slots=3 regs_local=0 regs_eval=0 bytes=23
-// 0x00419d61 OPEN flags=-3 -r- size=53
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern int fn_0041a49b(int);
-extern int __stdcall fn_0047f514(int, int, int, int, int, int, int, int*, int*);
-extern int __stdcall fn_00485063(int);
+// 0x00419d61 MATCH flags=-3 -r- size=53
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+extern char *fn_0041a49b(int);
+extern "C" int fn_0047f514(const char *, const char *, ...);  // GUESS: sscanf
 
-void fn_00419d61(int root, char name)
+double fn_00419d61(int id)
 {
-    int v0;
-    int key = 0;
-    int base;
-
-    base = v0 = fn_0041a49b(root);
-    if ((short)key != 0) {
-        fn_00485063(base);
-    }
+    double value = 0;
+    char *text = fn_0041a49b(id);
+    fn_0047f514(text, "%lf", &value);
+    return value;
 }

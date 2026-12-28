@@ -3222,6 +3222,14 @@ name = "GetCurrentProcess"
 address = "0x00484931"
 
 [[symbol]]
+name = "GetDC"
+address = "0x00484ccd"
+
+[[symbol]]
+name = "GetDeviceCaps"
+address = "0x00484ffd"
+
+[[symbol]]
 name = "GetLastError"
 address = "0x00484895"
 
@@ -3272,6 +3280,10 @@ address = "0x00484b9b"
 [[symbol]]
 name = "ReleaseCapture"
 address = "0x00484af3"
+
+[[symbol]]
+name = "ReleaseDC"
+address = "0x00484b77"
 
 [[symbol]]
 name = "SendMessageA"
