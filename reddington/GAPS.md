@@ -136,3 +136,21 @@ Cause (measured): the lifter compares through casts, `(char)g != (char)0`, where
 
 Patch: `reddington/patches/0009-lift-write-plain-tests-against-zero.patch`. Still open: loops come out as gotos, and a
 constructor or destructor inside a lifted body writes the object counter by hand.
+
+## 0x0045b51e: a decompiler's output cannot seed candidates
+
+Gate line: none; this is a missing reader, not a refusal.
+
+Gate: Reddington v0.95.0 with patches 0001 to 0009.
+
+Cause (measured): no subcommand takes decompiled C. With Ghidra's output and patch 0010, the first run gave 23 functions
+that the kit's gate calls SAME with no hand editing, apart from one fixed address made a name.
+
+Patch: `reddington/patches/0010-rounds-take-candidates-from-a-decompiler-s-C-drafts.patch`.
+
+Ghidra 12.2 settings that made the output usable: `-processor x86:LE:32:default -cspec windows` (the loader picks
+`borlanddelphi`, which loses the arguments) and the analyzer option `Decompiler Parameter ID`. One `.c` file per
+function, named by its 8 digit address. The output stays outside this repository.
+
+Still open: exception frames, table pointers, partial words, string literals, import calls, and constants that are
+addresses (written as numbers).

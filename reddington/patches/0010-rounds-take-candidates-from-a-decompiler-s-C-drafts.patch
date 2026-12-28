@@ -1,0 +1,695 @@
+From c3300776fa8c8d1d3224a2d74d2d068ffa0d6032 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 01:02:50 +0000
+Subject: [PATCH] rounds: take candidates from a decompiler's C (--drafts)
+
+A new cdraft package converts Ghidra's C for one function to C++: types,
+FUN_ and DAT_ names with declarations from the callees' own signatures,
+offset accesses as members of packed structures (with a variant that types
+the variables as pointers to them), and table calls as virtual calls. It
+refuses what has no honest form. rounds adds the results after the readers'
+candidates and the gate judges them.
+---
+ cmd/reddington-x86gate/draftrounds.go       |  66 +++
+ cmd/reddington-x86gate/rounds.go            |   6 +
+ docs/settings.md                            |   1 +
+ internal/adapters/x86/cdraft/cdraft.go      | 473 ++++++++++++++++++++
+ internal/adapters/x86/cdraft/cdraft_test.go |  62 +++
+ internal/settings/catalog_x86gate.go        |   3 +
+ 6 files changed, 611 insertions(+)
+ create mode 100644 cmd/reddington-x86gate/draftrounds.go
+ create mode 100644 internal/adapters/x86/cdraft/cdraft.go
+ create mode 100644 internal/adapters/x86/cdraft/cdraft_test.go
+
+diff --git a/cmd/reddington-x86gate/draftrounds.go b/cmd/reddington-x86gate/draftrounds.go
+new file mode 100644
+index 0000000..8d2774e
+--- /dev/null
++++ b/cmd/reddington-x86gate/draftrounds.go
+@@ -0,0 +1,66 @@
++package main
++
++import (
++	"bytes"
++	"fmt"
++	"os"
++
++	"reddington/internal/adapters/x86/cdraft"
++	"reddington/internal/adapters/x86/census"
++	"reddington/internal/adapters/x86/gate"
++	"reddington/internal/adapters/x86/seedgen"
++)
++
++// draftEntries adds, for each function still to match that the folder dir has decompiled C for, that C converted to
++// C++ as candidates under each switch set, after the readers' own candidates.
++func draftEntries(entries []roundEntry, dir, table string, fns []gate.Function, flagSets []string) ([]roundEntry, error) {
++	set, err := cdraft.Load(dir)
++	if err != nil {
++		return nil, err
++	}
++	raw, err := os.ReadFile(table) //nolint:gosec // G304: the table the caller names
++	if err != nil {
++		return nil, err
++	}
++	rows, err := census.ReadTable(bytes.NewReader(raw))
++	if err != nil {
++		return nil, fmt.Errorf("%s: %w", table, err)
++	}
++	sets := flagSets
++	if len(sets) == 0 {
++		sets = seedgen.CommonFlags(fns, 3)
++	}
++	at := map[uint32]int{}
++	for i, e := range entries {
++		at[e.row.Address] = i
++	}
++	matched := map[uint32]bool{}
++	for _, f := range fns {
++		matched[f.Address] = true
++	}
++	for _, r := range rows {
++		src, _, ok := set.Source(r.Address)
++		if !ok || matched[r.Address] {
++			continue
++		}
++		var cands []seedgen.Candidate
++		forms := []string{src}
++		if typed, ok := cdraft.Typed(src); ok {
++			forms = []string{typed, src}
++		}
++		for i := range forms {
++			for _, flags := range sets {
++				flags, src := flags, forms[i]
++				cands = append(cands, seedgen.Candidate{Form: "decompiled", Flags: flags, Render: func(address uint32, size int) string {
++					return fmt.Sprintf("// 0x%08x MATCH flags=%s size=%d\n%s", address, flags, size, src)
++				}})
++			}
++		}
++		if i, have := at[r.Address]; have {
++			entries[i].cands = append(entries[i].cands, cands...)
++			continue
++		}
++		entries = append(entries, roundEntry{row: r, kind: "decompiled", cands: cands})
++	}
++	return entries, nil
++}
+diff --git a/cmd/reddington-x86gate/rounds.go b/cmd/reddington-x86gate/rounds.go
+index 119cfd0..9946ccf 100644
+--- a/cmd/reddington-x86gate/rounds.go
++++ b/cmd/reddington-x86gate/rounds.go
+@@ -48,6 +48,7 @@ func runRounds(args []string, stdout, stderr io.Writer, runner gate.Runner) int
+ 	into := c.set.String(settings.X86Into)
+ 	twinning := c.set.Bool(settings.X86Twins)
+ 	donors := c.set.List(settings.X86Donors)
++	drafts := c.set.String(settings.X86Drafts)
+ 	if err := parse(fs, args, c, namedFlag{"--table", table}, namedFlag{"--out", out}); err != nil {
+ 		return usageError(stderr, "rounds: "+err.Error())
+ 	}
+@@ -81,6 +82,11 @@ func runRounds(args []string, stdout, stderr io.Writer, runner gate.Runner) int
+ 	if err != nil {
+ 		return usageError(stderr, "rounds: "+err.Error())
+ 	}
++	if *drafts != "" {
++		if entries, err = draftEntries(entries, *drafts, *table, fns, *flagSets); err != nil {
++			return usageError(stderr, "rounds: "+err.Error())
++		}
++	}
+ 	var sources twinSources
+ 	var image *pe.Image
+ 	var rows []census.Row
+diff --git a/docs/settings.md b/docs/settings.md
+index 965106f..8e70d3b 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -312,6 +312,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.csv | --csv | flag only: a per-run output path | empty | string | also write the gate table, for a repository's progress page |
+ | x86gate.dir | --dir | flag only: a per-run argument | empty | string | the game's folder, as installed (read only) |
+ | x86gate.donor | --donor | flag only: a per-run argument | empty | list | another project's matched functions for the twin passes, as PROJECTDIR=TARGET; repeatable, implies --twins |
++| x86gate.drafts | --drafts | flag only: a per-run argument | empty | string | a folder of a decompiler's C, one <address>.c file per function (Ghidra's form); rounds tries each converted to C++ |
+ | x86gate.end | --end | flag only: a per-run argument | empty | string | open: the address just past the code, 0x...; it bounds the last gap (default: code_end of the record) |
+ | x86gate.exe_name | --exe-name | flag only: a per-run argument | empty | string | the program's file name as the game ships it (default: the --target file's name) |
+ | x86gate.expect_moved | --expect-moved | flag only: a gate strictness: the environment must not loosen a verdict | empty | string | regress: a file of [[moved]] name and address entries whose SAME-MOVED verdict does not make the exit code 4; needs --moved-blocks |
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+new file mode 100644
+index 0000000..c6f162d
+--- /dev/null
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -0,0 +1,473 @@
++// Package cdraft turns a decompiler's C for one function (Ghidra's form: FUN_<address> names, DAT_<address> globals,
++// undefined4 types, field accesses as casts plus offsets) into candidate C++ source. The result is only a candidate:
++// the compiler and the gate judge it. Anything the conversion cannot express honestly is refused.
++package cdraft
++
++import (
++	"errors"
++	"fmt"
++	"os"
++	"path/filepath"
++	"regexp"
++	"sort"
++	"strconv"
++	"strings"
++)
++
++// Set is a folder of decompiled functions, one file per function named by its 8 hex digit address with ".c".
++type Set struct {
++	text map[uint32]string
++	sigs map[uint32]signature
++}
++
++type signature struct {
++	ret    string
++	params []param
++}
++
++type param struct{ typ, name string }
++
++var (
++	comment = regexp.MustCompile(`(?s)/\*.*?\*/`)
++	header  = regexp.MustCompile(`(?m)^([A-Za-z_][\w ]*?[\w ]\**)\s*(?:__cdecl\s+)?\bFUN_([0-9a-f]{8})\(([^)]*)\)`)
++	callee  = regexp.MustCompile(`\bFUN_([0-9a-f]{8})\b`)
++	global  = regexp.MustCompile(`\bDAT_([0-9a-f]{8})\b`)
++	// what has no honest C++ form here: register and stack leftovers, partial words, unnamed data and labels
++	refuse = regexp.MustCompile(`unaff_|extraout_|in_stack_|in_[A-Z]{2,3}\b|\._\d|_DAT_|CONCAT|SUB[0-9]|ZEXT|SEXT|CARRY|BORROW|LAB_|PTR_|switchD|\bs_\w+_[0-9a-f]{8}\b|\bcode\b|__stdcall|__fastcall|__thiscall|__regparm`)
++	// a call of a name that is neither FUN_ nor a keyword is a library or import call
++	called = regexp.MustCompile(`\b([A-Za-z_]\w*)\s*\(`)
++	field  = regexp.MustCompile(`\*\((\w+(?: \*+)?) \*\)\(\(int\)(\w+) \+ (0x[0-9a-f]+|\d+)\)`)
++	fieldI = regexp.MustCompile(`\*\((\w+(?: \*+)?) \*\)\((\w+) \+ (0x[0-9a-f]+|\d+)\)`)
++	member = regexp.MustCompile(`\(\(int\)(\w+) \+ (0x[0-9a-f]+|\d+)\)`)
++)
++
++var types = map[string]string{
++	"undefined": "char", "undefined1": "char", "undefined2": "short", "undefined4": "int",
++	"byte": "unsigned char", "ushort": "unsigned short", "uint": "unsigned int", "ulong": "unsigned long",
++	"bool": "char", "word": "unsigned short", "dword": "unsigned long",
++	// the Windows names a decompiler takes from import signatures
++	"UINT": "unsigned int", "DWORD": "unsigned long", "WORD": "unsigned short", "BYTE": "unsigned char",
++	"LONG": "long", "ULONG": "unsigned long", "BOOL": "int", "SHORT": "short", "INT": "int", "COLORREF": "unsigned long",
++	"LPCSTR": "char *", "LPSTR": "char *", "LPVOID": "void *", "LPCVOID": "void *", "HANDLE": "void *", "HDC": "void *",
++	"HWND": "void *", "HGDIOBJ": "void *", "HBITMAP": "void *", "HPALETTE": "void *", "HINSTANCE": "void *",
++	"HMODULE": "void *", "HCURSOR": "void *", "HMENU": "void *", "HBRUSH": "void *", "HFONT": "void *",
++	"HGLOBAL": "void *", "HRSRC": "void *", "HICON": "void *", "HPEN": "void *", "HRGN": "void *",
++	"WPARAM": "unsigned int", "LPARAM": "long", "LRESULT": "long",
++}
++
++var typeWord = func() *regexp.Regexp {
++	names := make([]string, 0, len(types))
++	for k := range types {
++		names = append(names, k)
++	}
++	sort.Strings(names)
++	return regexp.MustCompile(`\b(` + strings.Join(names, "|") + `)\b`)
++}()
++
++var keywords = map[string]bool{"if": true, "while": true, "for": true, "switch": true, "return": true, "sizeof": true}
++
++func plain(s string) string {
++	s = typeWord.ReplaceAllStringFunc(s, func(w string) string { return types[w] })
++	s = regexp.MustCompile(`\btrue\b`).ReplaceAllString(s, "1")
++	return regexp.MustCompile(`\bfalse\b`).ReplaceAllString(s, "0")
++}
++
++// Load reads every <address>.c file of dir.
++func Load(dir string) (*Set, error) {
++	files, err := os.ReadDir(dir)
++	if err != nil {
++		return nil, err
++	}
++	s := &Set{text: map[uint32]string{}, sigs: map[uint32]signature{}}
++	for _, f := range files {
++		name := f.Name()
++		if filepath.Ext(name) != ".c" || len(name) != 10 {
++			continue
++		}
++		a, err := strconv.ParseUint(name[:8], 16, 32)
++		if err != nil {
++			continue
++		}
++		raw, err := os.ReadFile(filepath.Join(dir, name)) //nolint:gosec // G304: a folder the caller names
++		if err != nil {
++			return nil, err
++		}
++		s.Add(uint32(a), string(raw))
++	}
++	if len(s.text) == 0 {
++		return nil, errors.New(dir + " holds no <address>.c file")
++	}
++	return s, nil
++}
++
++// New is an empty set.
++func New() *Set { return &Set{text: map[uint32]string{}, sigs: map[uint32]signature{}} }
++
++// Add adds the decompiled text of the function at address.
++func (s *Set) Add(address uint32, text string) {
++	text = comment.ReplaceAllString(strings.ReplaceAll(text, "\r", ""), "")
++	s.text[address] = text
++	m := header.FindStringSubmatch(text)
++	if m == nil {
++		return
++	}
++	sig := signature{ret: plain(strings.TrimSpace(m[1]))}
++	if list := strings.TrimSpace(m[3]); list != "" && list != "void" {
++		for _, p := range strings.Split(list, ",") {
++			p = strings.TrimSpace(p)
++			i := strings.LastIndexAny(p, " *")
++			if i < 0 {
++				return
++			}
++			sig.params = append(sig.params, param{plain(strings.TrimSpace(p[:i+1])), p[i+1:]})
++		}
++	}
++	s.sigs[address] = sig
++}
++
++func (g signature) declare(name string, named bool) string {
++	parts := make([]string, len(g.params))
++	for i, p := range g.params {
++		parts[i] = p.typ
++		if named {
++			parts[i] += " " + p.name
++		}
++	}
++	list := strings.Join(parts, ", ")
++	if list == "" {
++		list = "void"
++	}
++	return fmt.Sprintf("%s %s(%s)", g.ret, name, list)
++}
++
++// Source is the candidate for the function at address, without a header line. ok is false, with the reason, when the
++// function is not in the set or holds something with no honest form.
++func (s *Set) Source(address uint32) (src, why string, ok bool) {
++	text, have := s.text[address]
++	sig, parsed := s.sigs[address]
++	if !have || !parsed {
++		return "", "no decompiled function", false
++	}
++	open := strings.Index(text, "{")
++	if open < 0 {
++		return "", "no body", false
++	}
++	body := text[open:]
++	if m := refuse.FindString(virtual.ReplaceAllString(body, "")); m != "" {
++		return "", "holds " + m, false
++	}
++	for _, m := range called.FindAllStringSubmatch(virtual.ReplaceAllString(body, ""), -1) {
++		if n := m[1]; !keywords[n] && !strings.HasPrefix(n, "FUN_") && types[n] == "" && n != "int" && n != "char" && n != "short" && n != "long" {
++			return "", "calls " + n, false
++		}
++	}
++	// field accesses through a parameter or local become members of a packed structure for that name
++	fields := map[string]map[int]string{}
++	note := func(v, off, typ string) (string, bool) {
++		n, err := strconv.ParseInt(off, 0, 32)
++		if err != nil {
++			return "", false
++		}
++		if fields[v] == nil {
++			fields[v] = map[int]string{}
++		}
++		if old := fields[v][int(n)]; old == "" {
++			fields[v][int(n)] = typ
++		}
++		return fmt.Sprintf("((S_%08x_%s*)%s)->f%x", address, v, v, n), true
++	}
++	access := func(re *regexp.Regexp) {
++		body = re.ReplaceAllStringFunc(body, func(at string) string {
++			m := re.FindStringSubmatch(at)
++			if out, ok := note(m[2], m[3], plain(m[1])); ok {
++				return out
++			}
++			return at
++		})
++	}
++	access(field)
++	access(fieldI)
++	body = member.ReplaceAllStringFunc(body, func(at string) string {
++		m := member.FindStringSubmatch(at)
++		if out, ok := note(m[1], m[2], ""); ok {
++			return "(&" + out + ")"
++		}
++		return at
++	})
++
++	var head strings.Builder
++	for _, v := range sortedKeys(fields) {
++		var offs []int
++		for o := range fields[v] {
++			offs = append(offs, o)
++		}
++		sort.Ints(offs)
++		fmt.Fprintf(&head, "#pragma pack(1)\nstruct S_%08x_%s {\n", address, v)
++		at := 0
++		for _, o := range offs {
++			typ := fields[v][o]
++			if typ == "" {
++				typ = "char"
++			}
++			if o < at {
++				return "", "overlapping fields", false
++			}
++			if o > at {
++				fmt.Fprintf(&head, "    char pad%x[%d];\n", at, o-at)
++			}
++			fmt.Fprintf(&head, "    %s f%x;\n", typ, o)
++			at = o + sizeOf(typ)
++		}
++		head.WriteString("};\n#pragma pack()\n\n")
++	}
++	body, vheads := virtuals(address, body)
++	head.WriteString(vheads)
++	body = counters.ReplaceAllStringFunc(body, counter)
++	body = minusNeg.ReplaceAllString(body, "- $1")
++	globals := s.globalTypes(body)
++	seen := map[string]bool{}
++	for _, m := range callee.FindAllStringSubmatch(body, -1) {
++		a, _ := strconv.ParseUint(m[1], 16, 32)
++		if seen[m[1]] || uint32(a) == address {
++			continue
++		}
++		seen[m[1]] = true
++		g, ok := s.sigs[uint32(a)]
++		if !ok {
++			return "", "no signature for a callee", false
++		}
++		fmt.Fprintf(&head, "extern %s;\n", g.declare("fn_"+m[1], false))
++	}
++	for _, m := range global.FindAllStringSubmatch(body, -1) {
++		if !seen["g"+m[1]] {
++			seen["g"+m[1]] = true
++			typ := globals[m[1]]
++			if typ == "" {
++				typ = "int"
++			}
++			fmt.Fprintf(&head, "extern %s g_%s;\n", typ, m[1])
++		}
++	}
++	body = callee.ReplaceAllString(body, "fn_$1")
++	body = global.ReplaceAllString(body, "g_$1")
++	body = plain(body)
++	body = null.ReplaceAllString(body, "0")
++	name := fmt.Sprintf("fn_%08x", address)
++	out := head.String() + "\n" + sig.declare(name, true) + "\n" + strings.TrimSpace(body) + "\n"
++	return structures(out), "", true
++}
++
++func sizeOf(typ string) int {
++	switch {
++	case strings.HasSuffix(typ, "*"):
++		return 4
++	case strings.HasSuffix(typ, "char"):
++		return 1
++	case strings.HasSuffix(typ, "short"):
++		return 2
++	case typ == "double":
++		return 8
++	}
++	return 4
++}
++
++func sortedKeys(m map[string]map[int]string) []string {
++	out := make([]string, 0, len(m))
++	for k := range m {
++		out = append(out, k)
++	}
++	sort.Strings(out)
++	return out
++}
++
++var (
++	counters = regexp.MustCompile(`(?m)^(\s*)(\*?[\w>-]+) = (\*?[\w>-]+) \+ (-?1);`)
++	minusNeg = regexp.MustCompile(`\+ -(\d+|0x[0-9a-f]+)\b`)
++	virtual  = regexp.MustCompile(`\(\*\*\(code \*\*\)(?:\(\*(\w+) \+ (0x[0-9a-f]+|\d+)\)|\*(\w+))\)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)`)
++)
++
++// counter writes "x = x + 1;" as "x++;", which this compiler turns into the one instruction.
++func counter(line string) string {
++	m := counters.FindStringSubmatch(line)
++	if m[2] != m[3] {
++		return line
++	}
++	op := "++"
++	if m[4] == "-1" {
++		op = "--"
++	}
++	if strings.HasPrefix(m[2], "*") {
++		return m[1] + "(" + m[2] + ")" + op + ";"
++	}
++	return m[1] + m[2] + op + ";"
++}
++
++// virtuals writes a call through a table of functions as a call of a virtual function of a structure with enough slots.
++func virtuals(address uint32, body string) (string, string) {
++	slots := map[string]map[int][]string{}
++	body = virtual.ReplaceAllStringFunc(body, func(at string) string {
++		m := virtual.FindStringSubmatch(at)
++		obj, off := m[1], m[2]
++		if obj == "" {
++			obj, off = m[3], "0"
++		}
++		n, err := strconv.ParseInt(off, 0, 32)
++		if err != nil || n%4 != 0 || n > 1024 {
++			return at
++		}
++		args := arguments(m[4])
++		if len(args) == 0 || !strings.HasSuffix(args[0], obj) {
++			return at
++		}
++		types := make([]string, len(args)-1)
++		for i := range types {
++			types[i] = "int"
++		}
++		if slots[obj] == nil {
++			slots[obj] = map[int][]string{}
++		}
++		slots[obj][int(n/4)] = types
++		return fmt.Sprintf("((V_%08x_%s*)%s)->v%d(%s)", address, obj, obj, n/4, strings.Join(args[1:], ", "))
++	})
++	var names []string
++	for k := range slots {
++		names = append(names, k)
++	}
++	sort.Strings(names)
++	var head strings.Builder
++	for _, v := range names {
++		last := 0
++		for n := range slots[v] {
++			last = max(last, n)
++		}
++		fmt.Fprintf(&head, "struct V_%08x_%s {\n", address, v)
++		for n := 0; n <= last; n++ {
++			fmt.Fprintf(&head, "    virtual int v%d(%s);\n", n, strings.Join(slots[v][n], ", "))
++		}
++		head.WriteString("};\n\n")
++	}
++	return body, head.String()
++}
++
++// arguments splits an argument list at its top-level commas.
++func arguments(list string) []string {
++	var out []string
++	depth, from := 0, 0
++	for i, c := range list {
++		switch c {
++		case '(':
++			depth++
++		case ')':
++			depth--
++		case ',':
++			if depth == 0 {
++				out = append(out, strings.TrimSpace(list[from:i]))
++				from = i + 1
++			}
++		}
++	}
++	if last := strings.TrimSpace(list[from:]); last != "" {
++		out = append(out, last)
++	}
++	return out
++}
++
++// globalTypes is what the body's use of each global says of its type: a pointer it is followed through or set to, or
++// the type of the parameter it is passed for.
++func (s *Set) globalTypes(body string) map[string]string {
++	out := map[string]string{}
++	set := func(g, typ string) {
++		if out[g] == "" {
++			out[g] = typ
++		}
++	}
++	for _, m := range regexp.MustCompile(`\*DAT_([0-9a-f]{8})\b`).FindAllStringSubmatch(body, -1) {
++		set(m[1], "int *")
++	}
++	for _, m := range regexp.MustCompile(`\bDAT_([0-9a-f]{8}) = \((\w+ \*+)\)`).FindAllStringSubmatch(body, -1) {
++		set(m[1], plain(m[2]))
++	}
++	for _, m := range regexp.MustCompile(`\bFUN_([0-9a-f]{8})\(((?:[^()]|\([^()]*\))*)\)`).FindAllStringSubmatch(body, -1) {
++		a, _ := strconv.ParseUint(m[1], 16, 32)
++		sig := s.sigs[uint32(a)]
++		for i, arg := range arguments(m[2]) {
++			if g := global.FindStringSubmatch(arg); g != nil && g[0] == arg && i < len(sig.params) {
++				set(g[1], sig.params[i].typ)
++			}
++		}
++	}
++	return out
++}
++
++// structures adds the declaration of each Windows structure the source names.
++func structures(src string) string {
++	var head string
++	for _, w := range []struct{ name, body string }{
++		{"RECT", "struct RECT { long left, top, right, bottom; };\n"},
++		{"POINT", "struct POINT { long x, y; };\n"},
++		{"SIZE", "struct SIZE { long cx, cy; };\n"},
++	} {
++		if regexp.MustCompile(`\b` + w.name + `\b`).MatchString(src) {
++			head += w.body
++		}
++	}
++	return head + src
++}
++
++// Typed rewrites a candidate so that each local or parameter used as a structure is declared as a pointer to it, with no
++// cast at each use. The compiler refuses the result where the name is also used as a number; then only the plain
++// candidate stands. ok is false when there is nothing to rewrite.
++func Typed(src string) (string, bool) {
++	uses := regexp.MustCompile(`\(\((([SV])_[0-9a-f]{8}_(\w+))\*\)(\w+)\)->`)
++	found := map[string]string{} // variable -> structure
++	for _, m := range uses.FindAllStringSubmatch(src, -1) {
++		if m[3] != m[4] || (found[m[4]] != "" && found[m[4]] != m[1]) {
++			return "", false
++		}
++		found[m[4]] = m[1]
++	}
++	if len(found) == 0 {
++		return "", false
++	}
++	var names []string
++	for v := range found {
++		names = append(names, v)
++	}
++	sort.Strings(names)
++	out := uses.ReplaceAllString(src, "$4->")
++	var forward strings.Builder
++	for _, v := range names {
++		st := found[v]
++		fmt.Fprintf(&forward, "struct %s;\n", st)
++		local := regexp.MustCompile(`(?m)^(\s+)(?:unsigned )?\w+ \**` + v + `;$`)
++		out = local.ReplaceAllString(out, "${1}"+st+" *"+v+";")
++		parameter := regexp.MustCompile(`(?m)^([\w ]+\**\s*fn_[0-9a-f]{8}\((?:[^)]*, )?)(?:unsigned )?\w+ \** ?` + v + `([,)])`)
++		out = parameter.ReplaceAllString(out, "${1}"+st+" *"+v+"${2}")
++		// a field read into the name holds a pointer of the name's own type
++		for _, m := range regexp.MustCompile(`\b`+v+` = (\w+)->(f[0-9a-f]+)\b`).FindAllStringSubmatch(out, -1) {
++			if from := found[m[1]]; from != "" {
++				decl := regexp.MustCompile(`(struct ` + from + ` \{\n(?:    .*\n)*?    )(?:unsigned )?\w+ \**` + m[2] + `;`)
++				out = decl.ReplaceAllString(out, "${1}"+st+" *"+m[2]+";")
++			}
++		}
++	}
++	// a declared function takes the structure where the body passes one
++	for _, m := range regexp.MustCompile(`(?m)^extern [\w ]+\** ?(fn_[0-9a-f]{8})\(([^)]*)\);`).FindAllStringSubmatch(out, -1) {
++		params := arguments(m[2])
++		for _, call := range regexp.MustCompile(m[1]+`\(((?:[^()]|\([^()]*\))*)\)`).FindAllStringSubmatch(out, -1) {
++			for i, arg := range arguments(call[1]) {
++				if st := found[arg]; st != "" && i < len(params) {
++					params[i] = st + " *"
++				}
++			}
++		}
++		out = strings.Replace(out, m[0], strings.Replace(m[0], "("+m[2]+")", "("+strings.Join(params, ", ")+")", 1), 1)
++	}
++	out = strings.TrimSuffix(strings.TrimRight(out, "\n"), "  return;\n}")
++	if !strings.HasSuffix(strings.TrimSpace(out), "}") || strings.Count(out, "{") != strings.Count(out, "}") {
++		out += "}"
++	}
++	return forward.String() + out + "\n", true
++}
++
++var null = regexp.MustCompile(`\(\w+ \*+\)0x0\b`)
+diff --git a/internal/adapters/x86/cdraft/cdraft_test.go b/internal/adapters/x86/cdraft/cdraft_test.go
+new file mode 100644
+index 0000000..e9e23e6
+--- /dev/null
++++ b/internal/adapters/x86/cdraft/cdraft_test.go
+@@ -0,0 +1,62 @@
++package cdraft
++
++import (
++	"strings"
++	"testing"
++)
++
++const calleeText = "int __cdecl FUN_00001000(int param_1)\n\n{\n  return param_1;\n}\n"
++
++const walk = `
++/* WARNING: a note */
++void __cdecl FUN_00002000(int param_1,int param_2)
++
++{
++  int iVar1;
++  
++  for (iVar1 = *(int *)(param_2 + 4); iVar1 != 0; iVar1 = *(int *)(iVar1 + 8)) {
++    FUN_00001000(param_1);
++  }
++  *DAT_00003000 = *DAT_00003000 + -1;
++  return;
++}
++`
++
++func TestSourceAndTyped(t *testing.T) {
++	s := New()
++	s.Add(0x1000, calleeText)
++	s.Add(0x2000, walk)
++	src, why, ok := s.Source(0x2000)
++	if !ok {
++		t.Fatal(why)
++	}
++	for _, want := range []string{"extern int fn_00001000(int);", "extern int * g_00003000;", "(*g_00003000)--;",
++		"((S_00002000_param_2*)param_2)->f4", "#pragma pack(1)"} {
++		if !strings.Contains(src, want) {
++			t.Errorf("no %q in\n%s", want, src)
++		}
++	}
++	typed, ok := Typed(src)
++	if !ok {
++		t.Fatal("not typed")
++	}
++	for _, want := range []string{"S_00002000_param_2 *param_2)", "S_00002000_iVar1 *iVar1;", "iVar1 = param_2->f4",
++		"S_00002000_iVar1 *f8;"} {
++		if !strings.Contains(typed, want) {
++			t.Errorf("no %q in\n%s", want, typed)
++		}
++	}
++}
++
++func TestVirtualCallAndRefusal(t *testing.T) {
++	s := New()
++	s.Add(0x2000, "void __cdecl FUN_00002000(int *param_1)\n\n{\n  (**(code **)(*param_1 + 0x10))(param_1);\n}\n")
++	s.Add(0x2100, "void __cdecl FUN_00002100(void)\n\n{\n  SendMessageA(0,0,0,0);\n}\n")
++	src, why, ok := s.Source(0x2000)
++	if !ok || !strings.Contains(src, "->v4()") || !strings.Contains(src, "virtual int v4();") {
++		t.Fatal(why, src)
++	}
++	if _, why, ok = s.Source(0x2100); ok || why != "calls SendMessageA" {
++		t.Fatal("an import call was accepted: ", why)
++	}
++}
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index 76c83d7..93afe46 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -148,6 +148,9 @@ var (
+ 	// X86Lift adds the lifter's candidates to the rounds and seeds.
+ 	X86Lift = define(Spec{Key: "x86gate.lift", Command: "reddington-x86gate", Flag: "lift", Kind: KindBool,
+ 		FlagOnly: "a per-run mode", Help: "also lift whole functions to candidate source (branches, calls, locals); use with a larger --max-rounds"})
++	// X86Drafts is a folder of decompiled C that rounds takes candidates from.
++	X86Drafts = define(Spec{Key: "x86gate.drafts", Command: "reddington-x86gate", Flag: "drafts", FlagOnly: "a per-run argument",
++		Help: "a folder of a decompiler's C, one <address>.c file per function (Ghidra's form); rounds tries each converted to C++"})
+ 	// X86Into is the folder rounds copies accepted sources to.
+ 	X86Into = define(Spec{Key: "x86gate.into", Command: "reddington-x86gate", Flag: "into", FlagOnly: "a per-run argument",
+ 		Help: "a project's source folder to copy the accepted sources into; a file there is never replaced"})
+-- 
+2.43.0
+
