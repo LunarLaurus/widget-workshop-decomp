@@ -3170,6 +3170,10 @@ name = "DeleteDC"
 address = "0x00484de1"
 
 [[symbol]]
+name = "DispatchMessageA"
+address = "0x004849bb"
+
+[[symbol]]
 name = "DuplicateHandle"
 address = "0x004848e3"
 
@@ -3218,6 +3222,10 @@ name = "LoadCursorA"
 address = "0x00484bf5"
 
 [[symbol]]
+name = "PeekMessageA"
+address = "0x00484bbf"
+
+[[symbol]]
 name = "RedrawWindow"
 address = "0x00484b9b"
 
@@ -3240,6 +3248,10 @@ address = "0x00484b35"
 [[symbol]]
 name = "SizeofResource"
 address = "0x00484883"
+
+[[symbol]]
+name = "TranslateMessage"
+address = "0x00484c13"
 
 [[symbol]]
 name = "UpdateWindow"
