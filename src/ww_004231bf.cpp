@@ -1,18 +1,20 @@
-// OPEN: not yet the target's code. DISTANCE order=2 size=9 slots=1 regs_local=0 regs_eval=0 bytes=34
-// 0x004231bf OPEN flags=-3 -r- -O1 -Ov size=55
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; int f4; };
-struct S2 { int f0; };
-extern int g_00492fc4;
-extern S2 *g_004a4330;
-int fn_0041195a(int, int, int, int, int);
+// 0x004231bf MATCH flags=-3 -r- -O1 -Ov size=55
+// Written by hand from the original. Names are guesses.
+// symbol=@cAbstractPane@$bctr$qv
+struct FRect {
+    short a, b, c, d;
+    FRect(int, int, int, int);
+};
+class cAbstractPane {
+public:
+    cAbstractPane();
+    virtual ~cAbstractPane();
+    int f4;
+    FRect rect;
+};
 
-S1 *fn_004231bf(S1 *p1)
+cAbstractPane::cAbstractPane()
+    : rect(0, 0, 0, 0)
 {
-    fn_0041195a((int)p1 + 8, 0, 0, 0, 0);
-    p1->f4 = 0;
-    g_004a4330->f0++;
-    return p1;
+    f4 = 0;
 }

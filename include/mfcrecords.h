@@ -60,6 +60,7 @@ struct CWinThread : CCmdTarget {  // 0x60 bytes
     virtual ~CWinThread();
 };
 struct CWinApp : CWinThread {  // 0xd4 bytes
+    CWinApp(const char* name);                      // 0x0045d97d
     char pad60[0x88 - 0x60];
     void* f88;  // +0x88, names from here on are a GUESS
     void* f8c;

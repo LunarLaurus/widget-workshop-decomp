@@ -730,6 +730,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00413726"
 
 [[function]]
+name = "ww_004139db"
+source = "src/ww_004139db.cpp"
+address = "0x004139db"
+size = 58
+flags = "-3 -r- -O1 -Ov"
+symbol = "@C_004139db@$bdtr$qv"
+
+[[function]]
 name = "ww_00413a7d"
 source = "src/ww_00413a7d.cpp"
 address = "0x00413a7d"
@@ -746,6 +754,14 @@ flags = "-3 -r-"
 symbol = "fn_00413ae9"
 
 [[function]]
+name = "ww_00413b58"
+source = "src/ww_00413b58.cpp"
+address = "0x00413b58"
+size = 58
+flags = "-3 -r- -O1 -Ov"
+symbol = "@C_00413b58@$bdtr$qv"
+
+[[function]]
 name = "ww_00413bfa"
 source = "src/ww_00413bfa.cpp"
 address = "0x00413bfa"
@@ -760,6 +776,14 @@ address = "0x00413c76"
 size = 11
 flags = "-3 -r-"
 symbol = "fn_00413c76"
+
+[[function]]
+name = "ww_00413ce5"
+source = "src/ww_00413ce5.cpp"
+address = "0x00413ce5"
+size = 58
+flags = "-3 -r- -O1 -Ov"
+symbol = "@C_00413ce5@$bdtr$qv"
 
 [[function]]
 name = "ww_00413d83"
@@ -2581,6 +2605,14 @@ flags = "-3"
 symbol = "fn_004231b4"
 
 [[function]]
+name = "ww_004231bf"
+source = "src/ww_004231bf.cpp"
+address = "0x004231bf"
+size = 55
+flags = "-3 -r- -O1 -Ov"
+symbol = "@cAbstractPane@$bctr$qv"
+
+[[function]]
 name = "ww_004231f6"
 source = "src/ww_004231f6.cpp"
 address = "0x004231f6"
@@ -3027,6 +3059,14 @@ address = "0x00428a8b"
 size = 47
 flags = "-3 -r- -O1 -Ov"
 symbol = "@cOffscreenUpdateElement@$bdtr$qv"
+
+[[function]]
+name = "ww_00428edf"
+source = "src/ww_00428edf.cpp"
+address = "0x00428edf"
+size = 58
+flags = "-3 -r- -O1 -Ov"
+symbol = "@C_00428edf@$bdtr$qv"
 
 [[function]]
 name = "ww_004291d9"
@@ -3557,6 +3597,14 @@ flags = "-3"
 symbol = "fn_00433010"
 
 [[function]]
+name = "ww_0043301a"
+source = "src/ww_0043301a.cpp"
+address = "0x0043301a"
+size = 50
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CWidgetApp@$bctr$qv"
+
+[[function]]
 name = "ww_0043304c"
 source = "src/ww_0043304c.cpp"
 address = "0x0043304c"
@@ -3571,6 +3619,14 @@ address = "0x004331ad"
 size = 82
 flags = "-3 -r- -O1 -Ov"
 symbol = "fn_004331ad"
+
+[[function]]
+name = "ww_004331ff"
+source = "src/ww_004331ff.cpp"
+address = "0x004331ff"
+size = 39
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CAboutDlg@$bctr$qv"
 
 [[function]]
 name = "ww_00433226"

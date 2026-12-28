@@ -190,6 +190,10 @@ name = "@$xt$13CCommonDialog"
 address = "0x004709fa"
 
 [[symbol]]
+name = "@$xt$13cAbstractPane"
+address = "0x00434cc9"
+
+[[symbol]]
 name = "@$xt$13cDigitalClock"
 address = "0x004454b2"
 
@@ -434,6 +438,10 @@ name = "@$xt$8cXorGate"
 address = "0x0045d2af"
 
 [[symbol]]
+name = "@$xt$9CAboutDlg"
+address = "0x00433635"
+
+[[symbol]]
 name = "@$xt$9CWinGInfo"
 address = "0x004377df"
 
@@ -584,6 +592,22 @@ address = "0x00428edf"
 [[symbol]]
 name = "@Base_004120ec@$bctr$qii"
 address = "0x004120ec"
+
+[[symbol]]
+name = "@CAboutDlg@$bdtr$qv"
+address = "0x00433689"
+
+[[symbol]]
+name = "@CAboutDlg@3"
+address = "0x004949ac"
+
+[[symbol]]
+name = "@CAboutDlg@v21$qv"
+address = "0x00433226"
+
+[[symbol]]
+name = "@CAboutDlg@v7$qv"
+address = "0x0043322b"
 
 [[symbol]]
 name = "@CArchiveException@$bdtr$qv"
@@ -1006,6 +1030,14 @@ name = "@CWidgetApp@$bdtr$qv"
 address = "0x0043304c"
 
 [[symbol]]
+name = "@CWidgetApp@3"
+address = "0x00494a3c"
+
+[[symbol]]
+name = "@CWinApp@$bctr$qpxc"
+address = "0x0045d97d"
+
+[[symbol]]
 name = "@CWinApp@$bdtr$qv"
 address = "0x0045dacc"
 
@@ -1078,6 +1110,10 @@ name = "@FList@vf01$qv"
 address = "0x004361a2"
 
 [[symbol]]
+name = "@FRect@$bctr$qiiii"
+address = "0x0041195a"
+
+[[symbol]]
 name = "@HWaveOut@$bctr$qv"
 address = "0x0043edce"
 
@@ -1132,6 +1168,14 @@ address = "0x0047dacc"
 [[symbol]]
 name = "@_vector_new_$qpvuiuiuit1"
 address = "0x00482acc"
+
+[[symbol]]
+name = "@cAbstractPane@$bdtr$qv"
+address = "0x0042313a"
+
+[[symbol]]
+name = "@cAbstractPane@3"
+address = "0x00492fb8"
 
 [[symbol]]
 name = "@cAdder@$bdtr$qv"

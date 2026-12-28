@@ -1,25 +1,18 @@
-// OPEN: not yet the target's code. DISTANCE order=2 size=9 slots=1 regs_local=0 regs_eval=0 bytes=18
-// 0x004139db OPEN flags=-3 -r- -O1 -Ov size=58
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; };
-struct S2 { int f0; };
-extern int g_004934ec;
-extern S2 *g_004a4330;
-int fn_004361a2(S1 *);
-int fn_00482850(S1 *);
+// 0x004139db MATCH flags=-3 -r- -O1 -Ov size=58
+// Written by hand from the original. Names are guesses.
+// symbol=@C_004139db@$bdtr$qv
+// The destructor the compiler writes for a list class; the delete below makes the compiler write it.
+class FList {
+public:
+    virtual ~FList() { FList::vf01(); }
+    virtual void vf01();
+    int f4, f8, fc, f10;
+};
+class C_004139db : public FList {
+};
+extern C_004139db *g_owned;
 
-void fn_004139db(S1 *p1, int p2)
+void use()
 {
-    if (!p1) {
-        return;
-    }
-    g_004a4330->f0--;
-    g_004a4330->f0--;
-    fn_004361a2(p1);
-    if (!(1 & p2)) {
-        return;
-    }
-    fn_00482850(p1);
+    delete g_owned;
 }
