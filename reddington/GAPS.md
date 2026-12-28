@@ -299,3 +299,15 @@ Patch: in `reddington/patches/v0.98.0/`, the loose comparison leaves a local's o
 - Gate: Reddington 0.92.0 from kit (name archive); seen on patched v0.98.0.
 - Cause (measured): a callee without a prototype stays undeclared; `bool` and Windows type names reach a compiler that has none.
 - Patch: `reddington/patches/v0.98.0/0030-adopt-declare-missing-callees-Borland-gets-built-in-.patch`.
+
+## 0x0043fb9d: one byte of padding inside the constant pool
+
+Gate line: `DIFFERENT byte 254 (address 0x0043fc9b) differs; DISTANCE order=5 size=0 slots=0 regs_local=0 regs_eval=0 bytes=1`
+
+Gate: Reddington 0.92.0 from the kit.
+
+Cause (measured): the function ends with a 10-byte long double followed by two bytes before the next float. The target holds
+`4f 00` there; the object from the kit's compiler differs in one of those bytes. The code and both neighbouring constants are
+the same. Guess: the compiler leaves whatever was in its buffer in that padding, so no source form controls it.
+
+Patch: none yet. A possible rule is to mask alignment bytes after a long double constant and to say so in the line.
