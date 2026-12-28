@@ -154,6 +154,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00410d4b"
 
 [[function]]
+name = "ww_004110c3"
+source = "src/ww_004110c3.cpp"
+address = "0x004110c3"
+size = 240
+flags = "-3 -r-"
+symbol = "fn_004110c3"
+
+[[function]]
 name = "ww_004111b3"
 source = "src/ww_004111b3.cpp"
 address = "0x004111b3"

@@ -36,6 +36,8 @@ ww_00410d4b.cpp                                          # 0x00410d4b
 ww_00410d8c.cpp                                          # 0x00410d8c
 ww_00410e70.cpp                                          # 0x00410e70
 ww_00410ea3.cpp                                          # 0x00410ea3
+ww_00410f93.cpp                                          # 0x00410f93
+ww_004110c3.cpp                                          # 0x004110c3
 ww_004111b3.cpp                                          # 0x004111b3
 ww_004111d7.cpp                                          # 0x004111d7
 ww_004111e2.cpp                                          # 0x004111e2
@@ -424,6 +426,7 @@ ww_00428b26.cpp                                          # 0x00428b26
 ww_00428c97.cpp                                          # 0x00428c97
 ww_00428e08.cpp                                          # 0x00428e08
 ww_00428edf.cpp                                          # 0x00428edf
+ww_00428f1c.cpp                                          # 0x00428f1c
 ww_00429060.cpp                                          # 0x00429060
 ww_004291d9.cpp                                          # 0x004291d9
 ww_0042932b.cpp                                          # 0x0042932b
@@ -913,6 +916,7 @@ ww_0043f9d4.cpp                                          # 0x0043f9d4
 ww_0043fa74.cpp                                          # 0x0043fa74
 ww_0043fb5b.cpp                                          # 0x0043fb5b
 ww_0043fb89.cpp                                          # 0x0043fb89
+ww_0043fb9d.cpp                                          # 0x0043fb9d
 ww_0043fced.cpp                                          # 0x0043fced
 ww_0043fd1c.cpp                                          # 0x0043fd1c
 ww_0043fd4a.cpp                                          # 0x0043fd4a
