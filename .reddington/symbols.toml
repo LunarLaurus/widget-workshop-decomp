@@ -3062,6 +3062,10 @@ name = "@cTextControl@Type$qv"
 address = "0x0041a51b"
 
 [[symbol]]
+name = "@cTextLabel@DrawAt$qp12cGraphicPort6cPointc"
+address = "0x0045b31c"
+
+[[symbol]]
 name = "@cTotaler@$bdtr$qv"
 address = "0x0045c41c"
 
