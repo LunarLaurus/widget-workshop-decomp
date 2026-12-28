@@ -1,28 +1,23 @@
-// OPEN: not yet the target's code. DISTANCE order=9 size=1 slots=7 regs_local=0 regs_eval=4 bytes=60
+// OPEN: not yet the target's code. DISTANCE order=5 size=9 slots=11 regs_local=0 regs_eval=4 bytes=48
 // 0x00432fbe OPEN flags=-3 -r- -O1 -Ov size=82
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct S_00432fbe_param_1;
-struct RECT { long left, top, right, bottom; };
-#pragma pack(1)
-struct S_00432fbe_param_1 { char pad0[52]; int f34; int f38; unsigned long f3c; };
-#pragma pack()
-extern void fn_00437481(void *, void *, unsigned long);
+typedef struct S1 S1;
+typedef struct S2 S2;
+struct S1 { int unk0[13]; int f34; int f38; int f3c; };
+struct S2 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int unk20; };
+int fn_00437481(int, S2 *, int);
 
-int fn_00432fbe(S_00432fbe_param_1 *param_1, int *param_2, int param_3, int param_4)
+int fn_00432fbe(S1 *p1, int p2, int p3, int p4)
 {
-    int v0;
-    int local_c;
-    int local_10;
-    int local_14;
-    RECT local_24;
+    S2 loc36;
 
-    local_c = param_1->f34;
-    v0 = param_1->f38;
-    local_14 = param_3;
-    local_10 = param_4;
-    local_24.left = param_3;
-    local_24.right = (char)param_3 + local_c;
-    local_24.top = (char)param_4;
-    local_24.bottom = param_4 + v0;
-    fn_00437481(param_2, &local_24, param_1->f3c);
+    loc36.f18 = p1->f34;
+    loc36.f1c = p1->f38;
+    loc36.f10 = p3;
+    loc36.f14 = p4;
+    loc36.f0 = loc36.f10;
+    loc36.f8 = loc36.f10 + loc36.f18;
+    loc36.f4 = loc36.f14;
+    loc36.fc = loc36.f14 + loc36.f1c;
+    return fn_00437481(p2, &loc36, p1->f3c);
 }

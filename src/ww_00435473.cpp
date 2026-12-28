@@ -1,10 +1,21 @@
-// OPEN: not yet the target's code. DISTANCE order=18 size=49 slots=4 regs_local=0 regs_eval=0 bytes=1
-// 0x00435473 OPEN flags=-3 -r- -O1 -Ov size=50
+// 0x00435473 MATCH flags=-3 -r- -O1 -Ov size=50
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct M_00461630 { ~M_00461630(); };
-struct C_00435473 { char pad_0[0x20]; M_00461630 m_20; };
-extern C_00435473 *g_owned;
+typedef struct S1 S1;
+struct S1 { int f0; };
+extern S1 *g_004a4330;
+int fn_00461630(int, int);
+int fn_00482850(int);
 
-int use(void)
+void fn_00435473(int p1, char p2)
 {
+    if (p1) {
+        g_004a4330->f0 -= 1;
+        fn_00461630(p1 + 0x20, 2);
+        if (!(p2 & 1)) {
+            goto L004354a3;
+        }
+        fn_00482850(p1);
+    }
+L004354a3:
+    ;
 }

@@ -1,45 +1,52 @@
-// OPEN: not yet the target's code. DISTANCE order=14 size=34 slots=22 regs_local=0 regs_eval=0 bytes=105
+// OPEN: not yet the target's code. DISTANCE order=4 size=6 slots=22 regs_local=0 regs_eval=0 bytes=83
 // 0x0041642c OPEN flags=-3 -r- -O1 -Ov size=208
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern "C" unsigned int __stdcall SizeofResource(void *, void *);
-extern int * fn_0041082a(void *, short, short, void *);
-extern void fn_00424b27(int);
-extern void fn_004329e0(int);
-extern void * fn_004109a9(int);
-extern int fn_0042503e(void *, void *, unsigned int, char);
-extern void fn_004325e0(int, int);
-extern char * fn_0047bca0(void *, void *);
-extern void fn_00417092(int);
-extern unsigned int * g_004a2848;
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+struct S1 { int unk0[64]; short unk100; unsigned char f102; };
+struct S2 { int f0; int f4; int f8; };
+struct S3 { int f0; int f4; int f8; int fc; int f10; int unk14; };
+struct S4 { int f0; };
+extern int g_004a2848;
 extern int g_004a2864;
-extern int * g_004a4740;
+extern S4 *g_004a4740;
+int fn_0041082a(S2 *, int, int, int);
+int fn_004109a9(S3 *);
+int fn_00417092(S1 *);
+int fn_00424b27(int);
+int fn_0042503e(int, int, int, int);
+int fn_004325e0(int, int);
+int fn_004329e0(int);
+int fn_0047bca0(S1 *, int);
+int __stdcall fn_00484883(int, int);
 
-void fn_0041642c(char * param_1)
+int fn_0041642c(S1 *p1)
 {
-  void * local_24;
-  void * local_20;
-  int local_1c;
-  void * local_18;
-  void * local_14;
-  int local_10;
-  int *local_c;
-  unsigned int local_8;
-  
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  fn_0041082a(&local_24,0x3ff,1,0);
-  local_18 = local_24;
-  local_14 = local_20;
-  local_10 = local_1c;
-  fn_00424b27((int)g_004a2848);
-  fn_004329e0(g_004a2864);
-  local_8 = SizeofResource(local_18,local_14);
-  local_c = (int *)(fn_004109a9((int)&local_18));
-  fn_0042503e(g_004a2848,local_c,local_8,'\0');
-  fn_004325e0(g_004a2864,0);
-  fn_0047bca0(param_1,(char *)*g_004a4740);
-  param_1[0x102] = '\x01';
-  fn_00417092((int)param_1);
-  return;
+    int v0;
+    int v1;
+    int v2;
+    S2 loc36;
+    S3 loc24;
+
+    loc24.f0 = 0;
+    loc24.f4 = 0;
+    loc24.f8 = 0;
+    fn_0041082a(&loc36, 0x3ff, 1, 0);
+    loc24.f0 = loc36.f0;
+    loc24.f4 = loc36.f4;
+    loc24.f8 = loc36.f8;
+    fn_00424b27(g_004a2848);
+    fn_004329e0(g_004a2864);
+    v0 = loc24.f0;
+    v1 = loc24.f4;
+    v2 = loc24.f8;
+    loc24.f10 = fn_00484883(v0, v1);
+    loc24.fc = fn_004109a9(&loc24);
+    fn_0042503e(g_004a2848, loc24.fc, loc24.f10, 0);
+    fn_004325e0(g_004a2864, 0);
+    fn_0047bca0(p1, g_004a4740->f0);
+    p1->f102 = 1;
+    return fn_00417092(p1);
 }

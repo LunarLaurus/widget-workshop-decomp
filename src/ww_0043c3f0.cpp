@@ -1,34 +1,34 @@
-// OPEN: not yet the target's code. DISTANCE order=13 size=19 slots=2 regs_local=0 regs_eval=1 bytes=92
-// 0x0043c3f0 OPEN flags=-3 -r- -O1 -Ov size=128
+// 0x0043c3f0 MATCH flags=-3 -r- -O1 -Ov size=128
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct S_0043c3f0_param_1;
-#pragma pack(1)
-struct S_0043c3f0_param_1 { char pad0[17]; char f11; };
-#pragma pack()
-extern void fn_0043b780(S_0043c3f0_param_1 *);
-extern int fn_004117ce(int *);
-extern int fn_004118e5(int);
-extern int fn_004118d0(void *);
-extern void fn_0041172e(int *, int *);
-extern void fn_0043ceb9(void *, int);
-extern void fn_004118af(void *, char);
-extern int *g_004a4330;
+typedef struct S1 S1;
+struct S1 { int f0; };
+extern S1 *g_004a4330;
+int fn_0041172e(int, int);
+int fn_004117ce(int);
+int fn_004118af(int, int);
+int fn_004118d0(int);
+int fn_004118e5(int);
+int fn_0043b780(int);
+int fn_0043ceb9(int, int);
 
-void fn_0043c3f0(S_0043c3f0_param_1 *param_1, int *param_2)
+int fn_0043c3f0(int p1, int p2)
 {
-    int *piVar1;
-    int *piVar2;
+    int v0;
 
-    fn_0043b780(param_1);
-    piVar1 = (int *)fn_004117ce((int *)&param_1->f11);
-    if (piVar1 != 0) {
-        while ((piVar1 != 0) && (piVar2 = (int *)fn_004118e5((int)piVar1), piVar2 != param_2)) {
-            piVar1 = (int *)fn_004118d0(piVar1);
-        }
+    fn_0043b780(p1);
+    v0 = fn_004117ce(p1 + 0x11);
+    if (v0) {
+        do {
+            if (fn_004118e5(v0) == p2) {
+                goto L0043c433;
+            }
+            v0 = fn_004118d0(v0);
+        } while (v0 != 0);
     }
-    fn_0041172e((int *)&param_1->f11, piVar1);
-    (*g_004a4330)++;
-    fn_0043ceb9(param_2, 3);
-    (*g_004a4330)++;
-    fn_004118af(piVar1, 3);
+L0043c433:
+    fn_0041172e(p1 + 0x11, v0);
+    g_004a4330->f0 += 1;
+    fn_0043ceb9(p2, 3);
+    g_004a4330->f0 += 1;
+    return fn_004118af(v0, 3);
 }

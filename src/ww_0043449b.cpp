@@ -1,14 +1,19 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=2 slots=0 regs_local=0 regs_eval=0 bytes=19
-// 0x0043449b OPEN flags=-3 -r- -O1 -Ov size=55
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
-extern void fn_004238e5(int, char);
-extern void fn_004725c3(void *);
+// 0x0043449b MATCH flags=-3 -r- -O1 -Ov size=55
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+typedef struct S1 S1;
+struct S1 { int unk0[1232]; int f1340; };
 extern int g_004a2848;
+int fn_004238e5(int, char, int);
+int fn_004725c3(S1 *);
 
-void fn_0043449b(int * param_1, char param_2)
+void fn_0043449b(S1 *p1, char p2)
 {
-  if ((g_004a2848 != 0) && (param_1[0x4d0] != 0)) {
-    fn_004238e5(g_004a2848,param_2);
-  }
-  fn_004725c3(param_1);
+    if (g_004a2848) {
+        if (!p1->f1340) {
+            goto L004344c7;
+        }
+        fn_004238e5(g_004a2848, p2, 0);
+    }
+L004344c7:
+    fn_004725c3(p1);
 }

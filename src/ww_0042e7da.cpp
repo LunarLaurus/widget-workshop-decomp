@@ -1,45 +1,47 @@
-// OPEN: not yet the target's code. DISTANCE order=43 size=59 slots=13 regs_local=0 regs_eval=2 bytes=88
+// OPEN: not yet the target's code. DISTANCE order=24 size=10 slots=17 regs_local=1 regs_eval=4 bytes=123
 // 0x0042e7da OPEN flags=-3 -r- -O1 -Ov size=166
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct S_0042e7da_param_1;
-struct RECT { long left, top, right, bottom; };
-struct POINT { long x, y; };
-extern "C" int __stdcall OffsetRect(void *, int, unsigned short);
-extern "C" int __stdcall PtInRect(void *, POINT);
-#pragma pack(1)
-struct S_0042e7da_param_1 { char pad0[8]; int f8; char padc[16]; int f1c; int f20; char pad24[8]; int f2c; };
-#pragma pack()
+#include <string.h>
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+struct S1 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; S3 *f2c; };
+struct S2 { int unk0; int unk4; int unk8; int unkc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int unk30; };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; S4 *f18; };
+struct S4 { int f0; int f4; };
+int __stdcall fn_00484ac9(S2 *, int, int);
+int __stdcall fn_00484bd7(S2 *, int, int);
 
-unsigned int fn_0042e7da(S_0042e7da_param_1 *param_1, long param_2, long param_3)
+void fn_0042e7da(S1 *p1, int p2, int p3)
 {
-    int v2;
-    int v0;
-    long *local_10;
-    RECT *ptVar5;
-    RECT local_34;
-    int local_18;
-    POINT pt;
-    int *piVar1;
+    S2 loc52;
 
-    v2 = 0;
-    if (!1) {
-        goto L;
+L0042e7da:
+    loc52.f2c = 0;
+    goto L0042e868;
+L0042e7e9:
+    loc52.f28 = loc52.f2c;
+    loc52.f24 = ((int *)p1->f1c)[loc52.f28];
+    memcpy((void *)&loc52, (void *)loc52.f24, 0x10);
+    loc52.f1c = p1->f2c->f18->f0;
+    loc52.f20 = p1->f2c->f18->f4;
+    fn_00484ac9(&loc52, loc52.f1c, loc52.f20);
+    loc52.f14 = p2;
+    loc52.f18 = p3;
+    if (!fn_00484bd7(&loc52, loc52.f14, loc52.f18)) {
+        goto L0042e865;
     }
-    do {
-        if (param_1->f20 < 1) {
-            return 0xffffffff;
-        }
-        for (local_10 = *(long **)(param_1->f1c + v2 * 4); 4 != 0; v0 = 4 - 1) {
-            ptVar5 = (RECT *)&(&local_34)->top;
-        }
-        piVar1 = *(int **)(param_1->f2c + 0x18);
-        OffsetRect(&local_34, local_18, piVar1[1]);
-        pt.y = param_3;
-        if (PtInRect(&local_34, pt) != 0) {
-            break;
-        }
-        v2++;
-    } while (1);
-L:
-    return *(unsigned short *)(2 * v2 + param_1->f8);
+L0042e84f:
+    loc52.f10 = loc52.f2c;
+    goto L0042e87a;
+L0042e865:
+    loc52.f2c += 1;
+L0042e868:
+    if (loc52.f2c < p1->f20) {
+        goto L0042e7e9;
+    }
+L0042e877:
+L0042e87a:
+    return;
 }

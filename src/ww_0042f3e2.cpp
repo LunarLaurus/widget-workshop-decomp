@@ -1,20 +1,20 @@
-// OPEN: not yet the target's code. DISTANCE order=9 size=3 slots=3 regs_local=0 regs_eval=0 bytes=34
-// 0x0042f3e2 OPEN flags=-3 -r- -O1 -Ov size=55
+// 0x0042f3e2 MATCH flags=-3 -r- -O1 -Ov size=55
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-#pragma pack(1)
-struct S_0042f3e2_param_1 { char pad0[40]; int f28; };
-#pragma pack()
-#pragma pack(1)
-struct S_0042f3e2_param_2 { char pad0[24]; int f18; };
-#pragma pack()
-extern void fn_004618b8(int, int, int);
+typedef struct S1 S1;
+typedef struct S2 S2;
+struct S1 { int unk0[10]; int f28; };
+struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; S1 *f18; };
+int fn_004618b8(int, int, S2 *);
 
-int fn_0042f3e2(int param_1, int param_2)
+void fn_0042f3e2(S1 *p1, S2 *p2)
 {
-    S_0042f3e2_param_1 *v1;
-    int v0;
+    S2 *v0;
+    int v1;
 
-    ((S_0042f3e2_param_2 *)param_2)->f18 = param_1;
-    v0 = (v1 = (S_0042f3e2_param_1 *)param_1)->f28;
-    fn_004618b8(0x20 + param_1, v0, param_2);
+L0042f3e2:
+    v0 = p2;
+    v1 = p1->f28;
+    fn_004618b8((int)p1 + 0x20, v1, v0);
+    p2->f18 = p1;
+    return;
 }

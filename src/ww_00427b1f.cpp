@@ -1,35 +1,43 @@
-// OPEN: not yet the target's code. DISTANCE order=25 size=40 slots=16 regs_local=0 regs_eval=1 bytes=36
+// OPEN: not yet the target's code. DISTANCE order=18 size=0 slots=48 regs_local=0 regs_eval=4 bytes=59
 // 0x00427b1f OPEN flags=-3 -r- -O1 -Ov size=201
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct S_00427b1f_param_2;
-#pragma pack(1)
-struct S_00427b1f_param_2 { char pad0[20]; int f14; };
-#pragma pack()
-extern int fn_0041e846(int);
-extern int fn_0041e4bd(int);
-extern void fn_00411a0f(void *, void *);
-extern void fn_0041195a(void *, short, short, short, short);
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+struct S1 { int f0; int f4; int f8; int fc; };
+struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; };
+struct S3 { short f0; short f2; short f4; short f6; S3 *f8; S4 *fc; int unk10; };
+struct S4 { unsigned short f0; unsigned short f2; };
+int fn_0041195a(S3 *, short, short, short, short);
+int fn_00411a0f(S3 *, S3 *);
+S3 *fn_0041e4bd(int);
+S4 *fn_0041e846(int);
 
-int *fn_00427b1f(int *param_1, S_00427b1f_param_2 *param_2)
+S1 *fn_00427b1f(S1 *p1, S2 *p2)
 {
-    short *v0;
-    int *local_c;
-    short local_e;
-    short local_10;
-    short local_12;
-    short local_14;
-    short local_16;
-    short local_18;
-    short local_1a;
-    short local_1c;
+    S1 *v0;
+    int v1;
+    int v2;
+    int v3;
+    int v4;
+    S3 loc28;
+    S3 loc20;
 
-    v0 = (short *)fn_0041e846(param_2->f14);
-    local_c = (int *)fn_0041e4bd(param_2->f14);
-    fn_00411a0f((int *)&local_14, local_c);
-    fn_0041195a(&local_14, local_12 + v0[1], local_14 + *v0, local_e + v0[1], local_10 + *v0);
-    fn_00411a0f((int *)&local_1c, (int *)&local_14);
-    param_1[2] = local_16;
-    *param_1 = local_1a;
-    param_1[3] = local_18;
-    return param_1;
+L00427b1f:
+    loc20.fc = fn_0041e846(p2->f14);
+    loc20.f8 = fn_0041e4bd(p2->f14);
+    fn_00411a0f(&loc20, loc20.f8);
+    fn_0041195a(&loc20, loc20.f2 + loc20.fc->f2, loc20.f0 + loc20.fc->f0, loc20.f6 + loc20.fc->f2, loc20.f4 + loc20.fc->f0);
+    fn_00411a0f(&loc28, &loc20);
+    v0 = p1;
+    v1 = loc28.f4;
+    v2 = loc28.f6;
+    v3 = loc28.f0;
+    v4 = loc28.f2;
+    v0->f0 = v4;
+    v0->f4 = v3;
+    v0->f8 = v2;
+    v0->fc = v1;
+    return p1;
 }

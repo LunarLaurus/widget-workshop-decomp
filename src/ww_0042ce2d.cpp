@@ -1,25 +1,27 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=2 slots=0 regs_local=0 regs_eval=0 bytes=18
-// 0x0042ce2d OPEN flags=-3 -r- -O1 -Ov size=66
+// 0x0042ce2d MATCH flags=-3 -r- -O1 -Ov size=66
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern "C" int __stdcall ReleaseCapture(void);
-#pragma pack(1)
-struct S_0042ce2d_DAT_004a2944 { char pad0[4928]; int f1340; };
-#pragma pack()
-extern void fn_00472da0(void *, void *, int);
-extern void fn_00482850(void *);
-extern int *g_004a4330;
-extern int g_004a2944;
+typedef struct S1 S1;
+typedef struct S2 S2;
+struct S1 { int unk0[1232]; int f1340; };
+struct S2 { int f0; };
+extern S1 *g_004a2944;
+extern S2 *g_004a4330;
+int fn_00472da0(int, int);
+int fn_00482850(int);
+int fn_00484af3(void);
 
-void fn_0042ce2d(int *param_1, char param_2)
+void fn_0042ce2d(int p1, char p2)
 {
-    (*g_004a4330)--;
-    if (param_1 == 0) {
-        return;
+    g_004a4330->f0 -= 1;
+    if (p1) {
+        g_004a2944->f1340 = 1;
+        fn_00484af3();
+        fn_00472da0(p1, 2);
+        if (!(p2 & 1)) {
+            goto L0042ce6d;
+        }
+        fn_00482850(p1);
     }
-    ((S_0042ce2d_DAT_004a2944 *)g_004a2944)->f1340 = 1;
-    ReleaseCapture();
-    fn_00472da0(0, param_1, 2);
-    if ((1 & param_2) != 0) {
-        fn_00482850(param_1);
-    }
+L0042ce6d:
+    ;
 }

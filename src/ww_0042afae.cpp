@@ -1,22 +1,30 @@
-// OPEN: not yet the target's code. DISTANCE order=7 size=3 slots=3 regs_local=0 regs_eval=0 bytes=21
-// 0x0042afae OPEN flags=-3 -r- -O1 -Ov size=71
+// 0x0042afae MATCH flags=-3 -r- -O1 -Ov size=71
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern void fn_00436fd5(int *, char);
-extern void fn_00472da0(void *, void *, short);
-extern void fn_00482850(void *);
-extern int *g_004a4330;
+typedef struct S1 S1;
+struct S1 { int f0; };
+extern S1 *g_004a4330;
+int fn_00436fd5(int, int);
+int fn_00472da0(int, int);
+int fn_00482850(int);
 
-void fn_0042afae(int *param_1, unsigned char param_2)
+void fn_0042afae(int p1, char p2)
 {
-    void *this_;
+    int v0;
 
-    if (param_1 == 0) {
-        return;
+L0042afae:
+    if (!p1) {
+        goto L0042aff2;
     }
-    (*g_004a4330)--;
-    fn_00436fd5(param_1 + 0xc, 2);
-    fn_00472da0(this_, param_1, 0);
-    if ((1 & param_2) != 0) {
-        fn_00482850(param_1);
+L0042afb8:
+    g_004a4330->f0 -= 1;
+    fn_00436fd5(p1 + 0x30, 2);
+    fn_00472da0(p1, 0);
+    if (!(p2 & 1)) {
+        goto L0042aff2;
     }
+L0042afe3:
+    v0 = p1;
+    fn_00482850(v0);
+L0042aff2:
+    return;
 }

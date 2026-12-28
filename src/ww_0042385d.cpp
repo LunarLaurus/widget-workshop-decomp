@@ -1,26 +1,43 @@
-// OPEN: not yet the target's code. DISTANCE order=25 size=36 slots=8 regs_local=0 regs_eval=0 bytes=48
+// OPEN: not yet the target's code. DISTANCE order=6 size=2 slots=0 regs_local=0 regs_eval=0 bytes=102
 // 0x0042385d OPEN flags=-3 -r- -O1 -Ov size=136
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern int fn_00423dbd(void);
-extern short fn_00423c2d(char, short);
-extern int fn_00430f63(int, short);
-extern char fn_004326e0(int, short);
-extern short g_00493dde;
-extern int g_004a2868;
+extern unsigned short g_00493dde;
 extern int g_004a2864;
+extern int g_004a2868;
+char fn_00423c2d(int, char, short);
+char fn_00423dbd(int, char, short);
+char fn_00430f63(int, char, short);
+char fn_004326e0(int, char, short);
 
-char fn_0042385d(void *this_, int param_1, int param_2)
+char fn_0042385d(int p1, char p2, short p3)
 {
-    char local_5;
+    unsigned char v0;
 
-    if (g_00493dde == 0) {
-        local_5 = fn_00423dbd();
+L0042385d:
+    if ((unsigned short)(g_00493dde - 1) < 0) {
+        goto L00423888;
     }
-    if (fn_00423c2d(param_1, param_2) == '\0') {
-        local_5 = fn_00430f63(g_004a2868, param_2);
+L0042386d:
+    if (g_00493dde - 1) {
+        goto L0042389f;
     }
-    if (local_5 == '\0') {
-        local_5 = fn_004326e0(g_004a2864, param_2);
+L0042386f:
+    v0 = fn_00423c2d(p1, p2, p3);
+    goto L0042389f;
+L00423888:
+    v0 = fn_00423dbd(p1, p2, p3);
+L0042389f:
+    if (v0 != 0) {
+        goto L004238bf;
     }
-    return local_5;
+L004238a5:
+    v0 = fn_00430f63(g_004a2868, p2, p3);
+L004238bf:
+    if (v0 != 0) {
+        goto L004238df;
+    }
+L004238c5:
+    v0 = fn_004326e0(g_004a2864, p2, p3);
+L004238df:
+    return v0;
 }

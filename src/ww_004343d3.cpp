@@ -1,9 +1,15 @@
-// OPEN: not yet the target's code. DISTANCE order=7 size=17 slots=4 regs_local=0 regs_eval=1 bytes=7
+// OPEN: not yet the target's code. DISTANCE order=4 size=12 slots=4 regs_local=0 regs_eval=0 bytes=9
 // 0x004343d3 OPEN flags=-3 -r- -O1 -Ov size=31
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
-extern void fn_004725c3(void *);
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+int fn_004725c3(int);
 
-void fn_004343d3(int * param_1)
+int fn_004343d3(int p1, int p2, int p3, int p4)
 {
-  fn_004725c3(param_1);
+    int v0;
+    int v1;
+
+L004343d3:
+    v0 = p3;
+    v1 = p4;
+    return fn_004725c3(p1);
 }

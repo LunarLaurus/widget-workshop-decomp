@@ -1,12 +1,13 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=2 slots=0 regs_local=0 regs_eval=0 bytes=4
-// 0x0042e0c5 OPEN flags=-3 -r- -O1 -Ov size=17
+// 0x0042e0c5 MATCH flags=-3 -r- -O1 -Ov size=17
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct S_0042e0c5_param_1;
-#pragma pack(1)
-struct S_0042e0c5_param_1 { char pad0[44]; int f2c; };
-#pragma pack()
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { int unk0[11]; S2 *f2c; };
+struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; S3 *f18; };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int f18; };
 
-int fn_0042e0c5(S_0042e0c5_param_1 *param_1)
+int fn_0042e0c5(S1 *p1)
 {
-    return *(int *)(((int *)param_1->f2c)[6] + 0x18);
+    return p1->f2c->f18->f18;
 }

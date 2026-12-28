@@ -1,37 +1,60 @@
-// OPEN: not yet the target's code. DISTANCE order=24 size=13 slots=1 regs_local=0 regs_eval=1 bytes=102
+// OPEN: not yet the target's code. DISTANCE order=17 size=8 slots=4 regs_local=0 regs_eval=0 bytes=94
 // 0x00415865 OPEN flags=-3 -r- -O1 -Ov size=209
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern char fn_00416134(int);
-extern char fn_0042d5a3(int);
-extern int fn_00416ee2(int);
-extern int fn_00410b24(int, int);
-extern int fn_00415a3b(char *);
-extern void fn_0041616a(int);
-extern void fn_00415471(void *);
-extern void fn_00424b27(int);
-extern void fn_004325e0(int, int);
-extern void fn_004329e0(int);
-extern void fn_0042d518(int);
-extern void fn_00417092(int);
-extern unsigned int g_004a2858;
+typedef struct S1 S1;
+struct S1 { int unk0[64]; char unk100; unsigned char f101; unsigned char f102; };
 extern int g_004a2668;
-extern int *g_004a2704;
+extern int g_004a2704;
 extern int g_004a2848;
+extern int g_004a2858;
 extern int g_004a2864;
+int fn_00410b24(int, int);
+int fn_00415471(int);
+char fn_00415a3b(S1 *);
+char fn_00416134(S1 *);
+int fn_0041616a(S1 *);
+int fn_00416ee2(S1 *);
+int fn_00417092(S1 *);
+int fn_00424b27(int);
+int fn_0042d518(int);
+char fn_0042d5a3(int);
+int fn_004325e0(int, int);
+int fn_004329e0(int);
 
-void fn_00415865(char *param_1)
+void fn_00415865(S1 *p1)
 {
-    short uVar4;
+    unsigned short v0;
 
-    if ((fn_00416134((int)param_1) != '\0') && ((fn_0042d5a3(g_004a2858), fn_00416134((int)param_1) == '\0') && ((fn_00410b24(g_004a2668, fn_00416ee2((int)param_1)) == 2) || ((0 == 6) && (uVar4 = fn_00415a3b(param_1), 0 == '\0'))))) {
+    if (!fn_00416134(p1)) {
+        goto L004158cd;
+    }
+    if (fn_0042d5a3(g_004a2858) != 0) {
+        goto L004158cd;
+    }
+    v0 = (short)fn_00410b24(g_004a2668, fn_00416ee2(p1));
+    if (!(v0 - 2)) {
+        goto L00415933;
+    }
+    if (!(v0 - 2 - 4)) {
+        if (fn_00415a3b(p1) != 0) {
+            goto L004158cd;
+        }
         return;
     }
-    param_1[0x102] = '\0';
-    param_1[0x101] = '\0';
-    fn_00417092((int)param_1);
-    fn_00424b27(g_004a2848);
+    if (!(v0 - 2 - 4 - 1)) {
+        goto L004158cd;
+    }
+    goto L004158cd;
+L004158cd:
+    p1->f102 = 0;
+    p1->f101 = 0;
+    fn_0041616a(p1);
     fn_00415471(g_004a2704);
+    fn_00424b27(g_004a2848);
     fn_004325e0(g_004a2864, 0);
-    fn_0042d518(g_004a2858);
     fn_004329e0(g_004a2864);
+    fn_0042d518(g_004a2858);
+    fn_00417092(p1);
+L00415933:
+    ;
 }

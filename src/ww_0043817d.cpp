@@ -1,111 +1,126 @@
-// OPEN: not yet the target's code. DISTANCE order=230 size=179 slots=64 regs_local=0 regs_eval=36 bytes=512
-// 0x0043817d OPEN flags=-3 -r- size=801
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
-extern int * fn_004380fd(void *, int, int, int, int, int);
-extern int * fn_0043813d(void *, int, int, int, int, int);
+// OPEN: not yet the target's code. DISTANCE order=205 size=74 slots=64 regs_local=0 regs_eval=32 bytes=650
+// 0x0043817d OPEN flags=-3 -r- -O1 -Ov size=801
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { int f0; int f4; };
+struct S2 { int f0; int f4; S1 *f8; S1 *fc; };
+struct S3 { int f0; int f4; S1 *f8; S1 *fc; };
+int fn_004380fd(S3 *, int, int, int, int, int);
+int fn_0043813d(S2 *, int, int, int, int, int);
 
-int fn_0043817d(int * param_1, int * param_2, int param_3, int param_4, int param_5, int param_6)
+int fn_0043817d(S1 *p1, S1 *p2, int p3, int p4, int p5, int p6)
 {
-  int local_8;
-  int local_c;
-  int *local_10;
-  int *local_14;
-  int local_18;
-  int local_1c;
-  int *local_20;
-  int *local_24;
-  int local_28;
-  int local_2c;
-  int *local_30;
-  int *local_34;
-  int local_38;
-  int local_3c;
-  int *local_40;
-  int *local_44;
-  int local_48;
-  int local_4c;
-  int *local_50;
-  int *local_54;
-  int local_58;
-  int local_5c;
-  int *local_60;
-  int *local_64;
-  int local_68;
-  int local_6c;
-  int *local_70;
-  int *local_74;
-  int local_78;
-  int local_7c;
+    int v2;
+    S2 loc124;
+    S2 loc108;
+    S2 loc92;
+    S2 loc76;
+    S3 loc60;
+    S3 loc44;
+    S3 loc28;
+    S3 loc12;
 
-  if (*param_1 < param_3) {
-    if (*param_2 < param_3) {
-      return 0;
+    if (p1->f0 >= p3) {
+        goto L004381ed;
     }
-    local_14 = param_2;
-    local_10 = param_1;
-    fn_004380fd(&local_c,*param_1,param_1[1],*param_2,param_2[1],param_3);
-    *param_1 = local_c;
-    param_1[1] = local_8;
-  }
-  else if (*param_2 < param_3) {
-    local_24 = param_1;
-    local_20 = param_2;
-    fn_004380fd(&local_1c,*param_2,param_2[1],*param_1,param_1[1],param_3);
-    *param_2 = local_1c;
-    param_2[1] = local_18;
-  }
-  if (*param_1 < param_5) {
-    if (param_5 <= *param_2) {
-      local_44 = param_2;
-      local_40 = param_1;
-      fn_004380fd(&local_3c,*param_1,param_1[1],*param_2,param_2[1],param_5 - 1);
-      *param_2 = local_3c;
-      param_2[1] = local_38;
+    if (p2->f0 >= p3) {
+        goto L0043819e;
     }
-  }
-  else {
-    if (param_5 <= *param_2) {
-      return 0;
+    v2 = 0;
+    goto L0043849a;
+L0043819e:
+    loc28.f8 = p2;
+    loc28.fc = p1;
+    fn_004380fd(&loc12, loc28.fc->f0, loc28.fc->f4, loc28.f8->f0, loc28.f8->f4, p3);
+    p1->f0 = loc12.f0;
+    p1->f4 = loc12.f4;
+    goto L00438244;
+L004381ed:
+    if (p2->f0 >= p3) {
+        goto L00438244;
     }
-    local_34 = param_1;
-    local_30 = param_2;
-    fn_004380fd(&local_2c,*param_2,param_2[1],*param_1,param_1[1],param_5 - 1);
-    *param_1 = local_2c;
-    param_1[1] = local_28;
-  }
-  if (param_1[1] < param_4) {
-    if (param_2[1] < param_4) {
-      return 0;
+    loc44.f8 = p1;
+    loc44.fc = p2;
+    fn_004380fd(&loc28, loc44.fc->f0, loc44.fc->f4, loc44.f8->f0, loc44.f8->f4, p3);
+    p2->f0 = loc28.f0;
+    p2->f4 = loc28.f4;
+L00438244:
+    if (p1->f0 < p5) {
+        goto L004382b0;
     }
-    local_54 = param_2;
-    local_50 = param_1;
-    fn_0043813d(&local_4c,*param_1,param_1[1],*param_2,param_2[1],param_4);
-    *param_1 = local_4c;
-    param_1[1] = local_48;
-  }
-  else if (param_2[1] < param_4) {
-    local_64 = param_1;
-    local_60 = param_2;
-    fn_0043813d(&local_5c,*param_2,param_2[1],*param_1,param_1[1],param_4);
-    *param_2 = local_5c;
-    param_2[1] = local_58;
-  }
-  if (param_1[1] < param_6) {
-    if (param_6 <= param_2[1]) {
-      fn_0043813d(&local_7c,*param_1,param_1[1],*param_2,param_2[1],param_6 - 1);
-      *param_2 = local_7c;
-      param_2[1] = local_78;
+    if (p2->f0 < p5) {
+        goto L0043825f;
     }
-  }
-  else {
-    if (param_6 <= param_2[1]) {
-      return 0;
+    v2 = 0;
+    goto L0043849a;
+L0043825f:
+    loc60.f8 = p1;
+    loc60.fc = p2;
+    fn_004380fd(&loc44, loc60.fc->f0, loc60.fc->f4, loc60.f8->f0, loc60.f8->f4, p5 - 1);
+    p1->f0 = loc44.f0;
+    p1->f4 = loc44.f4;
+    goto L00438309;
+L004382b0:
+    if (p2->f0 < p5) {
+        goto L00438309;
     }
-    local_74 = param_1;
-    local_70 = param_2;
-    fn_0043813d(&local_6c,*param_2,param_2[1],*param_1,param_1[1],param_6 - 1);
-    *param_1 = local_6c;
-    param_1[1] = local_68;
-  }
-  return 1;
+    loc76.f8 = p2;
+    loc76.fc = p1;
+    fn_004380fd(&loc60, loc76.fc->f0, loc76.fc->f4, loc76.f8->f0, loc76.f8->f4, p5 - 1);
+    p2->f0 = loc60.f0;
+    p2->f4 = loc60.f4;
+L00438309:
+    if (p1->f4 >= p4) {
+        goto L00438375;
+    }
+    if (p2->f4 >= p4) {
+        goto L00438326;
+    }
+    v2 = 0;
+    goto L0043849a;
+L00438326:
+    loc92.f8 = p2;
+    loc92.fc = p1;
+    fn_0043813d(&loc76, loc92.fc->f0, loc92.fc->f4, loc92.f8->f0, loc92.f8->f4, p4);
+    p1->f0 = loc76.f0;
+    p1->f4 = loc76.f4;
+    goto L004383cd;
+L00438375:
+    if (p2->f4 >= p4) {
+        goto L004383cd;
+    }
+    loc108.f8 = p1;
+    loc108.fc = p2;
+    fn_0043813d(&loc92, loc108.fc->f0, loc108.fc->f4, loc108.f8->f0, loc108.f8->f4, p4);
+    p2->f0 = loc92.f0;
+    p2->f4 = loc92.f4;
+L004383cd:
+    if (p1->f4 < p6) {
+        goto L0043843b;
+    }
+    if (p2->f4 < p6) {
+        goto L004383ea;
+    }
+    v2 = 0;
+    goto L0043849a;
+L004383ea:
+    loc124.f8 = p1;
+    loc124.fc = p2;
+    fn_0043813d(&loc108, loc124.fc->f0, loc124.fc->f4, loc124.f8->f0, loc124.f8->f4, p6 - 1);
+    p1->f0 = loc108.f0;
+    p1->f4 = loc108.f4;
+    goto L00438495;
+L0043843b:
+    if (p2->f4 < p6) {
+        goto L00438495;
+    }
+    fn_0043813d(&loc124, p1->f0, p1->f4, p2->f0, p2->f4, p6 - 1);
+    p2->f0 = loc124.f0;
+    p2->f4 = loc124.f4;
+L00438495:
+    v2 = 1;
+L0043849a:
+    return v2;
 }

@@ -1,27 +1,41 @@
-// OPEN: not yet the target's code. DISTANCE order=22 size=16 slots=6 regs_local=6 regs_eval=0 bytes=46
-// 0x0043339e OPEN flags=-3 size=87
+// OPEN: not yet the target's code. DISTANCE order=15 size=19 slots=9 regs_local=0 regs_eval=1 bytes=73
+// 0x0043339e OPEN flags=-3 -r- -O1 -Ov size=87
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-#pragma pack(1)
-struct S_0043339e_iVar1 { char pad0[28]; int f1c; };
-#pragma pack()
-struct V_0043339e_piVar2 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); };
-extern int fn_0045dcca(int, void *);
-extern int fn_0046c933(void);
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+typedef struct S5 S5;
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S2 { S5 *f0; };
+struct S3 { int f0; int f4; };
+struct S4 { S2 *fn_0046c933(void); };
+struct S5 { int unk0[19]; int f4c; };
+int fn_0045dcca(int, S3 *);
 
-int fn_0043339e(int param_1, int *param_2)
+int fn_0043339e(int p1, S3 *p2)
 {
-    int iVar1;
-    int *v2;
+    S4 *v0;
+    S2 *v1;
+    S1 *v2;
 
-    if ((param_2[1] != 0x466) || (*param_2 != 0)) {
-        return fn_0045dcca(param_1, param_2);
+    if (p2->f4 != 0x466) {
+        goto L004333e4;
     }
-    if (fn_0046c933() != 0) {
-        v2 = (int *)fn_0046c933();
-        iVar1 = ((V_0043339e_piVar2 *)v2)->v19();
-    } else {
-        iVar1 = 0;
+    if (p2->f0 != 0) {
+        goto L004333e4;
     }
-    *param_2 = ((S_0043339e_iVar1 *)iVar1)->f1c;
+    if (!v0->fn_0046c933()) {
+        goto L004333d5;
+    }
+    v1 = v0->fn_0046c933();
+    v2 = ((S1 * (*)(S2 *))v1->f0->f4c)(v1);
+    goto L004333d7;
+L004333d5:
+    v2 = 0;
+L004333d7:
+    p2->f0 = v2->f1c;
     return 0;
+L004333e4:
+    return fn_0045dcca(p1, p2);
 }

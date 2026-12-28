@@ -1,24 +1,24 @@
-// OPEN: not yet the target's code. DISTANCE order=10 size=2 slots=1 regs_local=0 regs_eval=0 bytes=27
-// 0x004363b2 OPEN flags=-3 -r- -O1 -Ov size=62
+// 0x004363b2 MATCH flags=-3 -r- -O1 -Ov size=62
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-#pragma pack(1)
-struct S_004363b2_param_1 { char pad0[4]; int *f4; };
-#pragma pack()
-struct V_004363b2_piVar1 { virtual int v0(); virtual int v1(); };
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { S3 *f0; int unk4; S1 *f8; };
+struct S2 { int unk0; S1 *f4; };
+struct S3 { int unk0; int f4; };
 
-int *fn_004363b2(int param_1, int param_2)
+S1 *fn_004363b2(S2 *p1, int p2)
 {
-    int *v0;
+    S1 *v0;
 
-    v0 = ((S_004363b2_param_1 *)param_1)->f4;
-    for (; 1; v0 = (int *)v0[2]) {
-        if (v0 != 0) {
-            if (param_2 == ((V_004363b2_piVar1 *)v0)->v1()) {
-                break;
+    v0 = p1->f4;
+    if (v0) {
+        do {
+            if (((int (*)(S1 *))v0->f0->f4)(v0) == p2) {
+                return v0;
             }
-        } else {
-            return 0;
-        }
+            v0 = v0->f8;
+        } while (v0 != 0);
     }
-    return v0;
+    return 0;
 }

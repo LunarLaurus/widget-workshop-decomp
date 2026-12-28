@@ -1,24 +1,24 @@
-// OPEN: not yet the target's code. DISTANCE order=4 size=8 slots=2 regs_local=0 regs_eval=1 bytes=47
-// 0x0043cb40 OPEN flags=-3 -r- -O1 -Ov size=66
+// 0x0043cb40 MATCH flags=-3 -r- -O1 -Ov size=66
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-#pragma pack(1)
-struct S_0043cb40_param_1 {
-    char pad0[2];
-    short f2;
-    char pad4[4];
-    char f8;
-};
-#pragma pack()
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { unsigned short f0; unsigned short f2; int f4; unsigned char f8; };
+struct S2 { int f0; };
+struct S3 { int f0; };
+extern S3 *g_004a4330;
 
-extern int * g_004a4330;
-
-int * fn_0043cb40(int * param_1, int * param_2, int param_3)
+S1 *fn_0043cb40(S1 *p1, S2 *p2, int p3)
 {
-  ((S_0043cb40_param_1*)param_1)->f2 = 0;
-  *(short *)param_1 = 0;
-  *param_1 = *param_2;
-  param_1[1] = param_3;
-  ((S_0043cb40_param_1*)param_1)->f8 = 1;
-  (*g_004a4330)++;
-  return param_1;
+    S2 *v0;
+
+L0043cb40:
+    p1->f2 = 0;
+    p1->f0 = 0;
+    v0 = p2;
+    *(int *)p1 = v0->f0;
+    p1->f4 = p3;
+    p1->f8 = 1;
+    g_004a4330->f0 += 1;
+    return p1;
 }

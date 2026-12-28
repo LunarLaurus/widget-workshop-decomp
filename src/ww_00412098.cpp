@@ -1,18 +1,25 @@
-// OPEN: not yet the target's code. DISTANCE order=8 size=1 slots=3 regs_local=0 regs_eval=0 bytes=50
-// 0x00412098 OPEN flags=-3 -r- -O1 -Ov size=84
+// 0x00412098 MATCH flags=-3 -r- -O1 -Ov size=84
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct V_00412098_param_1;
-struct V_00412098_param_1 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual unsigned int v8(int, int); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(void *, int); };
+typedef struct S1 S1;
+typedef struct S2 S2;
+struct S1 { S2 *f0; };
+struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24; int unk28; int unk2c; int f30; };
 extern int g_00490494;
 
-void fn_00412098(V_00412098_param_1 *param_1, int param_2)
+void fn_00412098(S1 *p1, int p2)
 {
-    int uVar1;
-    unsigned int local_c;
+    int v0;
+    int v1;
 
-    if ((param_1->v8(0, 1) % param_2) != 0) {
-        for (local_c = 0; local_c < (param_2 - uVar1 % param_2); local_c += 1) {
-            param_1->v12(&g_00490494, 1);
-        }
+    v0 = (unsigned int)((int (*)(S1 *, int, int))p1->f0->f20)(p1, 0, 1) % p2;
+    if (v0) {
+        v1 = 0;
+        goto L004120dd;
+        do {
+            ((int (*)(S1 *, int, int))p1->f0->f30)(p1, (int)&g_00490494, 1);
+            v1 = v1 + 1;
+L004120dd:
+            ;
+        } while ((unsigned int)(p2 - v0) > (unsigned int)v1);
     }
 }
