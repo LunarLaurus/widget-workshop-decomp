@@ -306,6 +306,8 @@ code only.
 
 ## Now
 
+Decomp work is paused since 2026-12-28 while the tooling catches up: `docs/HANDOVER.md`.
+
 Settle the compiler release (4.5 is the best fit, not proven) while matching the next size band (33 to 64 bytes; 3 of them still open).
 
 ## Next
