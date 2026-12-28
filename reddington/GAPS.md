@@ -197,3 +197,9 @@ Gate: Reddington 0.92.0 from kit
 Cause (measured): the converter for decompiled C read `param + 1` on a `short *` as one byte, and did not take a field that
 is itself a pointer to a pointer. Fixing both gave six functions that the kit gate calls SAME.
 Patch: in `reddington/patches/v0.98.0/`.
+
+## 0x00410ac8: a decompiler's endless loop with a break is not tried as a plain `while`
+
+Gate: `SAME` from the kit gate for this function and 0x0043c8c6 once written as `while` loops
+Cause (measured): no rewrite moved the leaving test of an endless loop into its head.
+Patch: `reddington/patches/v0.98.0/`, the `while-break` rewrite.
