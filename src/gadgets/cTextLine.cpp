@@ -31,8 +31,8 @@ void fn_0045b6e0(void* dialog)
         fn_0041c728(dialog, n, "");
 }
 
-// OPEN: the code is the same. The gate masks the address of fn_0045b6e0 in the module's own code: see reddington/GAPS.md.
-// 0x0045b70a OPEN flags=-3 -r- -O1 -Ov size=204
+// cTextLine::Init at 45b70a: the same code as here, but the gate masks the address of fn_0045b6e0 in the module's own code
+// (reddington/GAPS.md). Its match is src/ww_0045b70a.cpp.
 void cTextLine::Init()
 {
     if (sCount == 0)

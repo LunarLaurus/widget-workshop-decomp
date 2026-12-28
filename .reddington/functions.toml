@@ -9357,6 +9357,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045b6e0"
 
 [[function]]
+name = "ww_0045b70a"
+source = "src/ww_0045b70a.cpp"
+address = "0x0045b70a"
+size = 204
+flags = "-3 -r-"
+symbol = "fn_0045b70a"
+
+[[function]]
 name = "cTextLine_0045b7d6"
 source = "src/gadgets/cTextLine.cpp"
 address = "0x0045b7d6"
