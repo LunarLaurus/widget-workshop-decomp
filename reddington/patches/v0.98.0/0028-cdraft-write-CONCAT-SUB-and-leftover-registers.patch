@@ -1,7 +1,7 @@
 From e6ade960b6c5f6a27f9ab5d12a50c071bd10ad55 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 10:04:36 +0000
-Subject: [PATCH 28/32] cdraft: write CONCAT, SUB and leftover registers
+Subject: [PATCH 28/33] cdraft: write CONCAT, SUB and leftover registers
 
 ---
  internal/adapters/x86/cdraft/cdraft.go      | 65 ++++++++++++++++++++-

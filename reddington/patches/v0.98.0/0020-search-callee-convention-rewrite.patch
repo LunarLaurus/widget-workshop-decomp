@@ -1,7 +1,7 @@
 From a6b77e141985c9e40fdd0f8a98117f274265ce5a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 05:45:26 +0000
-Subject: [PATCH 20/32] search: callee-convention rewrite
+Subject: [PATCH 20/33] search: callee-convention rewrite
 
 ---
  docs/GENERATORS.md                |  1 +

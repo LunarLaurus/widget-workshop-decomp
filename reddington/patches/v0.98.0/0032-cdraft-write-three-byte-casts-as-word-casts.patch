@@ -1,7 +1,7 @@
 From a66ed5ed8781b3980300963ff4e685a3490282e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 11:37:59 +0000
-Subject: [PATCH 32/32] cdraft: write three-byte casts as word casts
+Subject: [PATCH 32/33] cdraft: write three-byte casts as word casts
 
 ---
  internal/adapters/x86/cdraft/cdraft.go     |  4 +++-

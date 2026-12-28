@@ -1,0 +1,157 @@
+From a4b4d54e5260ef815d5324d44123059d5e3b7d63 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 12:04:21 +0000
+Subject: [PATCH 33/33] permute: search tries every declaration swap before it
+ leaves things to chance
+
+---
+ internal/permute/rewrites.go   | 23 ++++++++++++++-----
+ internal/permute/search.go     | 32 +++++++++++++++++++++++++++
+ internal/permute/sweep_test.go | 40 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 89 insertions(+), 6 deletions(-)
+ create mode 100644 internal/permute/sweep_test.go
+
+diff --git a/internal/permute/rewrites.go b/internal/permute/rewrites.go
+index 5c80788..0d0c485 100644
+--- a/internal/permute/rewrites.go
++++ b/internal/permute/rewrites.go
+@@ -462,10 +462,10 @@ func swapStatements(c *change) bool {
+ 
+ // swapDeclarations: two locals are declared in the other order. One with a first value may only pass its neighbour, and only
+ // when neither value reads the other variable.
+-func swapDeclarations(c *change) bool {
+-	type pair struct{ a, b place }
++// declarationSwaps lists every two declarations that may change places.
++func declarationSwaps(c *change) [][2]place {
+ 	var plain []place
+-	var pairs []pair
++	var pairs [][2]place
+ 	for _, p := range c.places() {
+ 		s, n := p.stmt(), p.next()
+ 		if s.Kind != csrc.Decl {
+@@ -475,19 +475,30 @@ func swapDeclarations(c *change) bool {
+ 			plain = append(plain, p)
+ 		}
+ 		if n != nil && n.Kind == csrc.Decl && (s.E != nil || n.E != nil) && (s.E == nil || !uses(s.E, n.Label)) && (n.E == nil || !uses(n.E, s.Label)) {
+-			pairs = append(pairs, pair{p, place{p.list, p.at + 1}})
++			pairs = append(pairs, [2]place{p, {p.list, p.at + 1}})
+ 		}
+ 	}
+ 	for i, a := range plain {
+ 		for _, b := range plain[i+1:] {
+-			pairs = append(pairs, pair{a, b})
++			pairs = append(pairs, [2]place{a, b})
+ 		}
+ 	}
++	return pairs
++}
++
++// swapped swaps the two declarations.
++func swapped(p [2]place) {
++	a, b := p[0], p[1]
++	(*a.list)[a.at], (*b.list)[b.at] = (*b.list)[b.at], (*a.list)[a.at]
++}
++
++func swapDeclarations(c *change) bool {
++	pairs := declarationSwaps(c)
+ 	if len(pairs) == 0 {
+ 		return false
+ 	}
+ 	p := pairs[c.r.Intn(len(pairs))]
+-	(*p.a.list)[p.a.at], (*p.b.list)[p.b.at] = (*p.b.list)[p.b.at], (*p.a.list)[p.a.at]
++	swapped(p)
+ 	return true
+ }
+ 
+diff --git a/internal/permute/search.go b/internal/permute/search.go
+index 8497f62..1d3915a 100644
+--- a/internal/permute/search.go
++++ b/internal/permute/search.go
+@@ -287,6 +287,38 @@ func Search(o Options, drafts []*csrc.File, compile Compile) (Result, error) {
+ 		return res, nil
+ 	}
+ 	res.First = pool[0].far
++	// The order of declarations sets where the compiler puts the locals. Chance seldom makes the few swaps that fit a frame,
++	// and there are few enough to make each of them: from the nearest spelling, for as long as one comes nearer.
++	for {
++		base := pool[0]
++		var sweep []entry
++		for i := range declarationSwaps(&change{f: base.file}) {
++			f := base.file.Clone()
++			swapped(declarationSwaps(&change{f: f})[i])
++			if t := f.String(); !seen[t] && len(t) <= longest {
++				seen[t] = true
++				by := []string{"reorder-decls"}
++				sweep = append(sweep, entry{text: t, file: f, was: base.far, by: by, path: append(slices.Clone(base.path), by...)})
++			}
++		}
++		for len(sweep) > 0 {
++			n := min(o.Batch, len(sweep))
++			text, err := run(sweep[:n])
++			if errors.Is(err, ErrStop) {
++				break
++			}
++			if err != nil {
++				return res, err
++			}
++			if text != "" {
++				return found(text)
++			}
++			sweep = sweep[n:]
++		}
++		if pool[0].far >= base.far {
++			break
++		}
++	}
+ 	// What came nearer can lead nowhere: a statement that was dropped does not come back. Half way through its patience the
+ 	// search therefore starts again from the drafts, with the nearest spelling put aside.
+ 	origin, nearest := append([]entry(nil), pool...), pool[0]
+diff --git a/internal/permute/sweep_test.go b/internal/permute/sweep_test.go
+new file mode 100644
+index 0000000..e451c0c
+--- /dev/null
++++ b/internal/permute/sweep_test.go
+@@ -0,0 +1,40 @@
++package permute
++
++import (
++	"strings"
++	"testing"
++
++	"reddington/internal/csrc"
++)
++
++// misplaced measures a source by how many of its lines are not where the target has them.
++type misplaced struct{ have, want []string }
++
++func (m misplaced) Distance() float64 {
++	n := 0
++	for i, l := range m.want {
++		if i >= len(m.have) || m.have[i] != l {
++			n++
++		}
++	}
++	return float64(n)
++}
++func (m misplaced) Same() bool             { return m.Distance() == 0 }
++func (m misplaced) Wrong() map[int]float64 { return nil }
++
++func TestTheSearchTriesEveryDeclarationOrderFirst(t *testing.T) {
++	draft := parsed(t, "void f(void) { int a; int b; int c; int d; int e; int g; int h; int i; i = a; }")
++	want := parsed(t, "void f(void) { int i; int b; int h; int d; int e; int g; int c; int a; i = a; }").String()
++	compile := func(texts []string) ([]Compiled, error) {
++		out := make([]Compiled, len(texts))
++		for n, s := range texts {
++			out[n] = Compiled{Index: n, Code: misplaced{strings.Split(s, "\n"), strings.Split(want, "\n")},
++				Equal: func() bool { return s == want }}
++		}
++		return out, nil
++	}
++	r, err := Search(Options{Seed: 1, Tries: 1, Batch: 1, Furthest: 100}, []*csrc.File{draft}, compile)
++	if err != nil || !r.Found || r.Source != want {
++		t.Fatalf("found %v (%v) after %d\n%s", r.Found, err, r.Tried, r.Source)
++	}
++}
+-- 
+2.43.0
+

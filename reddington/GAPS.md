@@ -322,3 +322,15 @@ Gate: Reddington 0.92.0 from the kit.
 Cause (measured): `(int3)` and `(uint3)` casts stayed in adopt's output and the compiler read them as calls.
 
 Patch: reddington/patches/v0.98.0/0032-cdraft-write-three-byte-casts-as-word-casts.patch
+
+## 0x00423b59: search rarely makes the declaration swaps a frame needs
+
+Gate line: `DISTANCE order=0 size=0 slots=20 regs_local=0 regs_eval=0 bytes=21`
+
+Gate: Reddington 0.92.0 from the kit.
+
+Cause (measured): only local declarations were in the wrong order. Swapping pairs by script reached `SAME`. The search picks
+this rewrite by chance among many and had left the function open. With the patch it first makes every swap and follows the
+nearer ones; the patched tool found it in 14 spellings (patched tool's line, not a committed result).
+
+Patch: reddington/patches/v0.98.0/0033-permute-search-tries-every-declaration-swap-before-i.patch

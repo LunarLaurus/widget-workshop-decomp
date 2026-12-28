@@ -1,7 +1,7 @@
 From a1b50028cb5e5a437446d41542af865a24971279 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:59:16 +0000
-Subject: [PATCH 23/32] draft: read a signed halving and the low half of a
+Subject: [PATCH 23/33] draft: read a signed halving and the low half of a
  product
 
 ---

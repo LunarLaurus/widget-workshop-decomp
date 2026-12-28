@@ -1,7 +1,7 @@
 From 524c82813a7306f54790e2e2d7e08414b5c5fd0c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 04:03:59 +0000
-Subject: [PATCH 16/32] search: while-break rewrite
+Subject: [PATCH 16/33] search: while-break rewrite
 
 ---
  docs/GENERATORS.md                |  1 +
