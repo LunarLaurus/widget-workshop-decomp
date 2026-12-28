@@ -1,7 +1,7 @@
 From f339f18b1dea78bc2fb9d412c5b52ff067da4fa5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 03:09:54 +0000
-Subject: [PATCH 14/27] search: pass-pair rewrite for two arguments that are
+Subject: [PATCH 14/31] search: pass-pair rewrite for two arguments that are
  one structure passed by value
 
 ---

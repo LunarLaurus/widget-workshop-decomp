@@ -1,18 +1,17 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=1 slots=0 regs_local=0 regs_eval=1 bytes=14
-// 0x00432d65 OPEN flags=-3 -r- -O1 -Ov size=34
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int f10; };
-struct S2 { int f0; };
-extern int g_004950e4;
-extern S2 *g_004a4330;
-int fn_0042db7c(S1 *);
-
-S1 *fn_00432d65(S1 *p1)
+// OPEN: not yet the target's code. DISTANCE order=2 size=1 slots=0 regs_local=0 regs_eval=0 bytes=9
+// 0x00432d65 OPEN flags=-3 -r- size=34
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+struct Obj;  // GUESS
+struct Vt { void* s0; };  // GUESS
+struct Obj { Vt* vt; };  // GUESS
+extern char g_00494bcc[];
+extern int* g_004a4330;
+extern void fn_0042db7c(Obj*);
+// refs: call 0x0041d076, data 0x00499a88, data 0x004a4330
+Obj* fn_00432d65(Obj* p)
 {
-    fn_0042db7c(p1);
-    p1->f10 = (int)&g_004950e4;
-    g_004a4330->f0 += 1;
-    return p1;
+    fn_0042db7c(p);
+    p->vt = (Vt*)g_00494bcc;
+    ++*g_004a4330;
+    return p;
 }

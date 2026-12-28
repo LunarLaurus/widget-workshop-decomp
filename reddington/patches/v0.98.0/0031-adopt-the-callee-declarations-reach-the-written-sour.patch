@@ -1,0 +1,82 @@
+From 2677fbfd4e12e62a0dcb5115b6de36f88c08450d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 10:08:46 +0000
+Subject: [PATCH 31/31] adopt: the callee declarations reach the written
+ source; CHAR
+
+---
+ cmd/reddington-x86gate/adopt.go        |  4 ++--
+ cmd/reddington-x86gate/adopt_test.go   | 31 ++++++++++++++++++++++++++
+ internal/adapters/x86/cdraft/cdraft.go |  2 +-
+ 3 files changed, 34 insertions(+), 3 deletions(-)
+
+diff --git a/cmd/reddington-x86gate/adopt.go b/cmd/reddington-x86gate/adopt.go
+index 03150ca..c8f54a1 100644
+--- a/cmd/reddington-x86gate/adopt.go
++++ b/cmd/reddington-x86gate/adopt.go
+@@ -194,8 +194,8 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 		fn.Flags = flags
+ 		// The source again with what the project's matched sources declare of the same functions and globals.
+ 		own := len(sources)
+-		for _, src := range sources[:own] {
+-			src.text = cdraft.Declare(src.text)
++		for i := range sources[:own] {
++			sources[i].text = cdraft.Declare(sources[i].text)
+ 		}
+ 		for _, src := range sources[:own] {
+ 			if taught, changed := learned.Teach(src.text); changed {
+diff --git a/cmd/reddington-x86gate/adopt_test.go b/cmd/reddington-x86gate/adopt_test.go
+index fb7feb1..68bbdb7 100644
+--- a/cmd/reddington-x86gate/adopt_test.go
++++ b/cmd/reddington-x86gate/adopt_test.go
+@@ -115,3 +115,34 @@ func TestAdoptAlsoWritesASourceWithWhatAMatchedOneDeclares(t *testing.T) {
+ 		t.Errorf("own %v, taught %v, in %v", own, taught, found)
+ 	}
+ }
++
++// A callee nothing declares must still compile.
++func TestAdoptDeclaresACalleeWithoutAPrototype(t *testing.T) {
++	t.Chdir(t.TempDir())
++	for name, text := range map[string]string{
++		"T.EXE":         string(x86fixture.PE(0x400000, []byte{0xb8, 1, 0, 0, 0, 0xc3})),
++		"functions.csv": "address,end,size,kind\n0x00401000,0x00401006,6,program\n",
++		"t.h":           "int __cdecl f(int a);\n",
++		"other/f.c":     "int __cdecl f(int a)\n{\n  return FUN_00409999(a);\n}\n",
++	} {
++		if err := os.MkdirAll(filepath.Dir(name), 0o750); err != nil {
++			t.Fatal(err)
++		}
++		if err := os.WriteFile(name, []byte(text), 0o600); err != nil {
++			t.Fatal(err)
++		}
++	}
++	args := []string{"adopt", "--target", "T.EXE", "--table", "functions.csv", "--from", "other", "--types", "t.h", "--flags", "/O2", "--out", "out"}
++	var stdout, stderr bytes.Buffer
++	if c := run(args, &stdout, &stderr, callStub{}); c != 0 {
++		t.Fatalf("exit %d: %s", c, stderr.String())
++	}
++	found, err := filepath.Glob("out/src/*.cpp")
++	if err != nil || len(found) == 0 {
++		t.Fatalf("no source: %v %s", err, stdout.String())
++	}
++	got, err := os.ReadFile(found[0])
++	if err != nil || !strings.Contains(string(got), "extern int fn_00409999(...);") {
++		t.Errorf("%v\n%s", err, got)
++	}
++}
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index 729ee92..16f9de8 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -53,7 +53,7 @@ var types = map[string]string{
+ 	"bool": "char", "word": "unsigned short", "dword": "unsigned long",
+ 	// the Windows names a decompiler takes from import signatures
+ 	"UINT": "unsigned int", "DWORD": "unsigned long", "WORD": "unsigned short", "BYTE": "unsigned char",
+-	"LONG": "long", "ULONG": "unsigned long", "BOOL": "int", "SHORT": "short", "INT": "int", "COLORREF": "unsigned long",
++	"CHAR": "char", "UCHAR": "unsigned char", "LONG": "long", "ULONG": "unsigned long", "BOOL": "int", "SHORT": "short", "INT": "int", "COLORREF": "unsigned long",
+ 	"LPCSTR": "char *", "LPSTR": "char *", "LPVOID": "void *", "LPCVOID": "void *", "HANDLE": "void *", "HDC": "void *",
+ 	"HWND": "void *", "HGDIOBJ": "void *", "HBITMAP": "void *", "HPALETTE": "void *", "HINSTANCE": "void *",
+ 	"HMODULE": "void *", "HCURSOR": "void *", "HMENU": "void *", "HBRUSH": "void *", "HFONT": "void *",
+-- 
+2.43.0
+

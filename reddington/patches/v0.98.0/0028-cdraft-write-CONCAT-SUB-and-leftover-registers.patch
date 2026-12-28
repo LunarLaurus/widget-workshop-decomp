@@ -1,0 +1,152 @@
+From e6ade960b6c5f6a27f9ab5d12a50c071bd10ad55 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 10:04:36 +0000
+Subject: [PATCH 28/31] cdraft: write CONCAT, SUB and leftover registers
+
+---
+ internal/adapters/x86/cdraft/cdraft.go      | 65 ++++++++++++++++++++-
+ internal/adapters/x86/cdraft/cdraft_test.go | 37 ++++++++++++
+ 2 files changed, 100 insertions(+), 2 deletions(-)
+
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index 2ae7dd3..fa7ed7c 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -39,7 +39,7 @@ var (
+ 	callee  = regexp.MustCompile(`\bFUN_([0-9a-f]{8})\b`)
+ 	global  = regexp.MustCompile(`\bDAT_([0-9a-f]{8})\b`)
+ 	// what has no honest C++ form here: register and stack leftovers, partial words, unnamed data and labels
+-	refuse = regexp.MustCompile(`unaff_|extraout_|in_stack_|in_[A-Z]{2,3}\b|\._\d|_DAT_|CONCAT|SUB[0-9]|ZEXT|SEXT|CARRY|BORROW|PTR_|switchD|\bcode\b|__stdcall|__fastcall|__regparm`)
++	refuse = regexp.MustCompile(`\._\d|_DAT_|CONCAT|SUB[0-9]|ZEXT|SEXT|CARRY|BORROW|PTR_|switchD|\bcode\b|__stdcall|__fastcall|__regparm`)
+ 	// a call of a name that is neither FUN_ nor a keyword is a library or import call
+ 	called = regexp.MustCompile(`\b([A-Za-z_]\w*)\s*\(`)
+ 	field  = regexp.MustCompile(`\*\((\w+(?: \*+)?) ?\*\)\(\(int\)(\w+) \+ (0x[0-9a-f]+|\d+)\)`)
+@@ -167,7 +167,7 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 	if open < 0 {
+ 		return "", "no body", false
+ 	}
+-	body := text[open:]
++	body := words(text[open:])
+ 	if m := refuse.FindString(stripTables(body)); m != "" {
+ 		return "", "holds " + m, false
+ 	}
+@@ -252,6 +252,7 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 		}
+ 		head.WriteString("};\n#pragma pack()\n\n")
+ 	}
++	body = leftovers(body)
+ 	body, vheads := virtuals(address, body)
+ 	head.WriteString(plain(vheads))
+ 	body = counters.ReplaceAllStringFunc(body, counter)
+@@ -829,3 +830,63 @@ func Typed(src string) (string, bool) {
+ }
+ 
+ var null = regexp.MustCompile(`\(\w+ \*+\)0x0\b`)
++
++var (
++	joined   = regexp.MustCompile(`\b(CONCAT|SUB)([1-4])([1-4])\(`)
++	leftover = regexp.MustCompile(`\b(?:unaff_\w+|extraout_\w+|in_stack_\w+|in_[A-Z]{2,3})\b`)
++	wordOf   = map[int]string{1: "unsigned char", 2: "unsigned short", 3: "unsigned int", 4: "unsigned int"}
++)
++
++// words writes the decompiler's CONCATxy (x bytes above y bytes) and SUBxy (y bytes of x, counted from the low one) as
++// the shifts they are. What does not fit in 32 bits stays as it is, to be refused.
++func words(body string) string {
++	for from := 0; ; {
++		m := joined.FindStringSubmatchIndex(body[from:])
++		if m == nil {
++			return body
++		}
++		start, open := from+m[0], from+m[1]-1
++		op, x, y := body[from+m[2]:from+m[3]], int(body[from+m[4]]-'0'), int(body[from+m[6]]-'0')
++		list, end, ok := group(body, open)
++		args := arguments(list)
++		from = open
++		if !ok || len(args) != 2 {
++			continue
++		}
++		var out string
++		if op == "CONCAT" {
++			if x+y > 4 {
++				continue
++			}
++			out = fmt.Sprintf("(((unsigned int)(%s)(%s) << %d) | (%s)(%s))", wordOf[x], words(args[0]), 8*y, wordOf[y], words(args[1]))
++		} else {
++			n, err := strconv.ParseInt(args[1], 0, 32)
++			if err != nil || x > 4 || y == 3 {
++				continue
++			}
++			out = fmt.Sprintf("(%s)(%s)", wordOf[y], words(args[0]))
++			if n != 0 {
++				out = fmt.Sprintf("(%s)((unsigned int)(%s) >> %d)", wordOf[y], words(args[0]), 8*n)
++			}
++		}
++		body = body[:start] + out + body[end:]
++		from = start + 1
++	}
++}
++
++// leftovers declares each register or stack leftover the decompiler named, as a variable that nothing sets.
++func leftovers(body string) string {
++	names := leftover.FindAllString(body, -1)
++	open := strings.Index(body, "{")
++	if names == nil || open < 0 {
++		return body
++	}
++	slices.Sort(names)
++	var decls strings.Builder
++	for _, n := range slices.Compact(names) {
++		if !regexp.MustCompile(`(?m)^\s*[\w ]+[ *]` + n + `;`).MatchString(body) {
++			fmt.Fprintf(&decls, "\n  int %s;", n)
++		}
++	}
++	return body[:open+1] + decls.String() + body[open+1:]
++}
+diff --git a/internal/adapters/x86/cdraft/cdraft_test.go b/internal/adapters/x86/cdraft/cdraft_test.go
+index 393db40..5207c7b 100644
+--- a/internal/adapters/x86/cdraft/cdraft_test.go
++++ b/internal/adapters/x86/cdraft/cdraft_test.go
+@@ -119,3 +119,40 @@ func TestOffsetsCountElementsAndPointerFieldsAreMembers(t *testing.T) {
+ 		t.Fatal(why, src)
+ 	}
+ }
++
++// Ghidra's CONCAT and SUB are exact joins and cuts of words, so they have a C form.
++func TestWordsTheDecompilerJoinsAndCuts(t *testing.T) {
++	s := New()
++	s.Add(0x2000, "int __cdecl FUN_00002000(int param_1,short param_2)\n\n{\n  return CONCAT22((short)param_1,param_2) + SUB42(param_1,2) + SUB41(param_1,0);\n}\n")
++	src, why, ok := s.Source(0x2000)
++	if !ok {
++		t.Fatal(why)
++	}
++	for _, want := range []string{
++		"(((unsigned int)(unsigned short)((short)param_1) << 16) | (unsigned short)(param_2))",
++		"(unsigned short)((unsigned int)(param_1) >> 16)",
++		"(unsigned char)(param_1)",
++	} {
++		if !strings.Contains(src, want) {
++			t.Errorf("no %q in\n%s", want, src)
++		}
++	}
++	// wider than a register has no type here
++	s.Add(0x2100, "int __cdecl FUN_00002100(int param_1)\n\n{\n  return CONCAT44(param_1,param_1);\n}\n")
++	if _, why, ok := s.Source(0x2100); ok || why != "holds CONCAT" {
++		t.Errorf("%v %q", ok, why)
++	}
++}
++
++// A register or stack leftover is a variable that nothing sets, as draft writes it.
++func TestALeftoverRegisterIsAVariableThatNothingSets(t *testing.T) {
++	s := New()
++	s.Add(0x2000, "void __cdecl FUN_00002000(int *param_1)\n\n{\n  *param_1 = unaff_FS_OFFSET + in_stack_00000004;\n}\n")
++	src, why, ok := s.Source(0x2000)
++	if !ok {
++		t.Fatal(why)
++	}
++	if !strings.Contains(src, "{\n  int in_stack_00000004;\n  int unaff_FS_OFFSET;\n") {
++		t.Errorf("not declared:\n%s", src)
++	}
++}
+-- 
+2.43.0
+

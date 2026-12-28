@@ -1,7 +1,7 @@
 From 4e719eb2cdb7fb9664d717e2258b53e7ca0bca1e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 01:24:18 +0000
-Subject: [PATCH 12/27] cdraft: table calls through any object expression,
+Subject: [PATCH 12/31] cdraft: table calls through any object expression,
  reserved names, used results
 
 ---

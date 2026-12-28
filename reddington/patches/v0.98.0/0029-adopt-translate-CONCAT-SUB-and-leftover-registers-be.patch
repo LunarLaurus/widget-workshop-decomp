@@ -1,0 +1,153 @@
+From 1d2c1bf8ad977eb9be52b1d77d440bfa10398af3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 10:05:25 +0000
+Subject: [PATCH 29/31] adopt: translate CONCAT, SUB and leftover registers
+ before conversion
+
+---
+ cmd/reddington-x86gate/adopt.go        |  3 ++-
+ cmd/reddington-x86gate/adopt_test.go   |  2 +-
+ internal/adapters/x86/cdraft/cdraft.go | 18 +++++++++---------
+ internal/foreign/convert.go            |  2 +-
+ internal/foreign/foreign_test.go       | 10 +++++++++-
+ 5 files changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/cmd/reddington-x86gate/adopt.go b/cmd/reddington-x86gate/adopt.go
+index f28893c..2c925aa 100644
+--- a/cmd/reddington-x86gate/adopt.go
++++ b/cmd/reddington-x86gate/adopt.go
+@@ -11,6 +11,7 @@ import (
+ 	"sort"
+ 	"strings"
+ 
++	"reddington/internal/adapters/x86/cdraft"
+ 	"reddington/internal/adapters/x86/census"
+ 	"reddington/internal/adapters/x86/draft"
+ 	"reddington/internal/adapters/x86/gate"
+@@ -113,7 +114,7 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 			return err
+ 		}
+ 		rel, _ := filepath.Rel(*from, path)
+-		f, err := foreign.NewFile(string(src))
++		f, err := foreign.NewFile(cdraft.Leftovers(cdraft.Words(string(src))))
+ 		if err == nil && where[f.Name] != "" {
+ 			err = fmt.Errorf("the function has another file")
+ 		}
+diff --git a/cmd/reddington-x86gate/adopt_test.go b/cmd/reddington-x86gate/adopt_test.go
+index a818320..fb7feb1 100644
+--- a/cmd/reddington-x86gate/adopt_test.go
++++ b/cmd/reddington-x86gate/adopt_test.go
+@@ -22,7 +22,7 @@ func TestAdoptWritesSourcesAndFindsTheirFunctions(t *testing.T) {
+ 		"other/t.h":     "int __cdecl top(void);\nint __cdecl leaf(void);\n",
+ 		"other/a/top.c": "int __cdecl top(void)\n{\n  int i;\n  i = leaf();\nLAB_00401015:\n  return i + 1;\n}\n",
+ 		"other/leaf.c":  "int __cdecl leaf(void)\n{\n  return 0x7b;\n}\n",
+-		"other/bad.c":   "int __cdecl bad(int a)\n{\n  return CONCAT31(a,1);\n}\n",
++		"other/bad.c":   "int __cdecl bad(int a)\n{\n  return CONCAT44(a,a);\n}\n",
+ 	} {
+ 		if err := os.MkdirAll(filepath.Dir(name), 0o750); err != nil {
+ 			t.Fatal(err)
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index fa7ed7c..5309bd1 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -167,7 +167,7 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 	if open < 0 {
+ 		return "", "no body", false
+ 	}
+-	body := words(text[open:])
++	body := Words(text[open:])
+ 	if m := refuse.FindString(stripTables(body)); m != "" {
+ 		return "", "holds " + m, false
+ 	}
+@@ -252,7 +252,7 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 		}
+ 		head.WriteString("};\n#pragma pack()\n\n")
+ 	}
+-	body = leftovers(body)
++	body = Leftovers(body)
+ 	body, vheads := virtuals(address, body)
+ 	head.WriteString(plain(vheads))
+ 	body = counters.ReplaceAllStringFunc(body, counter)
+@@ -837,9 +837,9 @@ var (
+ 	wordOf   = map[int]string{1: "unsigned char", 2: "unsigned short", 3: "unsigned int", 4: "unsigned int"}
+ )
+ 
+-// words writes the decompiler's CONCATxy (x bytes above y bytes) and SUBxy (y bytes of x, counted from the low one) as
++// Words writes the decompiler's CONCATxy (x bytes above y bytes) and SUBxy (y bytes of x, counted from the low one) as
+ // the shifts they are. What does not fit in 32 bits stays as it is, to be refused.
+-func words(body string) string {
++func Words(body string) string {
+ 	for from := 0; ; {
+ 		m := joined.FindStringSubmatchIndex(body[from:])
+ 		if m == nil {
+@@ -858,15 +858,15 @@ func words(body string) string {
+ 			if x+y > 4 {
+ 				continue
+ 			}
+-			out = fmt.Sprintf("(((unsigned int)(%s)(%s) << %d) | (%s)(%s))", wordOf[x], words(args[0]), 8*y, wordOf[y], words(args[1]))
++			out = fmt.Sprintf("(((unsigned int)(%s)(%s) << %d) | (%s)(%s))", wordOf[x], Words(args[0]), 8*y, wordOf[y], Words(args[1]))
+ 		} else {
+ 			n, err := strconv.ParseInt(args[1], 0, 32)
+ 			if err != nil || x > 4 || y == 3 {
+ 				continue
+ 			}
+-			out = fmt.Sprintf("(%s)(%s)", wordOf[y], words(args[0]))
++			out = fmt.Sprintf("(%s)(%s)", wordOf[y], Words(args[0]))
+ 			if n != 0 {
+-				out = fmt.Sprintf("(%s)((unsigned int)(%s) >> %d)", wordOf[y], words(args[0]), 8*n)
++				out = fmt.Sprintf("(%s)((unsigned int)(%s) >> %d)", wordOf[y], Words(args[0]), 8*n)
+ 			}
+ 		}
+ 		body = body[:start] + out + body[end:]
+@@ -874,8 +874,8 @@ func words(body string) string {
+ 	}
+ }
+ 
+-// leftovers declares each register or stack leftover the decompiler named, as a variable that nothing sets.
+-func leftovers(body string) string {
++// Leftovers declares each register or stack leftover the decompiler named, as a variable that nothing sets.
++func Leftovers(body string) string {
+ 	names := leftover.FindAllString(body, -1)
+ 	open := strings.Index(body, "{")
+ 	if names == nil || open < 0 {
+diff --git a/internal/foreign/convert.go b/internal/foreign/convert.go
+index 2e1278b..c915837 100644
+--- a/internal/foreign/convert.go
++++ b/internal/foreign/convert.go
+@@ -214,7 +214,7 @@ func (h *Header) rewrite(l []token, locals map[string]bool) ([]token, error) {
+ 				continue
+ 			}
+ 		}
+-		if leftover.MatchString(t.text) {
++		if leftover.MatchString(t.text) && !locals[t.text] {
+ 			return nil, fmt.Errorf("the decompiler's %s has no C", strings.TrimRight(t.text, "0123456789abcdef"))
+ 		}
+ 		if m := placed.FindStringSubmatch(t.text); m != nil {
+diff --git a/internal/foreign/foreign_test.go b/internal/foreign/foreign_test.go
+index ffa1ac5..dfa1d10 100644
+--- a/internal/foreign/foreign_test.go
++++ b/internal/foreign/foreign_test.go
+@@ -118,7 +118,7 @@ func TestAFunctionBecomesASourceOfItsOwn(t *testing.T) {
+ }
+ 
+ func TestWhatHasNoCIsRefused(t *testing.T) {
+-	f, err := NewFile("int __cdecl f(int a)\n{\n  return CONCAT31(a,1);\n}\n")
++	f, err := NewFile("int __cdecl f(int a)\n{\n  return CONCAT44(a,a);\n}\n")
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+@@ -169,3 +169,11 @@ func TestPairsSpreadFromALabel(t *testing.T) {
+ 		t.Errorf("globals %x, want %x", globals, want)
+ 	}
+ }
++
++// A leftover register that the source declares is a variable like any other.
++func TestADeclaredLeftoverIsAVariable(t *testing.T) {
++	got := converted(t, "int __cdecl f(int a)\n{\n  int unaff_EDI;\n  return a + unaff_EDI;\n}\n")
++	if !strings.Contains(got, "return a + unaff_EDI;") {
++		t.Errorf("%s", got)
++	}
++}
+-- 
+2.43.0
+

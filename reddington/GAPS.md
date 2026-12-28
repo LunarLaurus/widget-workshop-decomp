@@ -284,3 +284,18 @@ Patch: in `reddington/patches/v0.98.0/`, the loose comparison leaves a local's o
 - Gate: Reddington 0.92.0 from kit (name archive).
 - Cause (measured): `draft` appends `/Zp1` for a packed structure whatever the dialect. Every such draft was refused unread.
 - Patch: `reddington/patches/v0.98.0/0027-reddington-x86gate-draft-adds-no-Zp1-to-Borland-swit.patch`.
+
+## 0x00410f93: adopt refuses CONCAT, SUB and leftover registers
+
+- Gate line: none; `adopt` wrote `the decompiler's CONCAT has no C` (also `SUB`, `unaff_FS_OFFSET`, `unaff_DI`) in refused.csv.
+- Gate: Reddington 0.92.0 from kit (name archive); seen on patched v0.98.0.
+- Cause (measured): ten functions of the program had no source from any tool for this reason alone or with others.
+- Patch: `reddington/patches/v0.98.0/0028-cdraft-write-CONCAT-SUB-and-leftover-registers.patch`. The joins and cuts are exact up to 32 bits; a leftover register is an unset
+  variable, as `draft` writes it.
+
+## 0x00439e3d: adopt writes sources that Borland cannot compile
+
+- Gate line: `COMPILE-FAILED` (`Call to undefined function 'FUN_00480ec4'`, `Undefined symbol 'bool'`).
+- Gate: Reddington 0.92.0 from kit (name archive); seen on patched v0.98.0.
+- Cause (measured): a callee without a prototype stays undeclared; `bool` and Windows type names reach a compiler that has none.
+- Patch: `reddington/patches/v0.98.0/0030-adopt-declare-missing-callees-Borland-gets-built-in-.patch`.

@@ -35,6 +35,7 @@ ww_00410c84.cpp                                          # 0x00410c84
 ww_00410d4b.cpp                                          # 0x00410d4b
 ww_00410d8c.cpp                                          # 0x00410d8c
 ww_00410e70.cpp                                          # 0x00410e70
+ww_00410ea3.cpp                                          # 0x00410ea3
 ww_004111b3.cpp                                          # 0x004111b3
 ww_004111d7.cpp                                          # 0x004111d7
 ww_004111e2.cpp                                          # 0x004111e2
@@ -780,6 +781,7 @@ ww_00439d44.cpp                                          # 0x00439d44
 ww_00439d73.cpp                                          # 0x00439d73
 ww_00439da1.cpp                                          # 0x00439da1
 ww_00439dfc.cpp                                          # 0x00439dfc
+ww_00439e3d.cpp                                          # 0x00439e3d
 ww_00439e88.cpp                                          # 0x00439e88
 ww_00439ee3.cpp                                          # 0x00439ee3
 ww_00439f58.cpp                                          # 0x00439f58
@@ -1085,8 +1087,10 @@ ww_0045b70a.cpp                                          # 0x0045b70a
 ww_0045b7d6.cpp                                          # 0x0045b7d6
 ww_0045b9a5.cpp                                          # 0x0045b9a5
 ww_0045b9ec.cpp                                          # 0x0045b9ec
+ww_0045bb9b.cpp                                          # 0x0045bb9b
 ww_0045bcf1.cpp                                          # 0x0045bcf1
 ww_0045bd57.cpp                                          # 0x0045bd57
+ww_0045bd72.cpp                                          # 0x0045bd72
 gadgets/cTotaler.cpp                                     # 0x0045be1c
 ww_0045c635.cpp                                          # 0x0045c635
 ww_0045c663.cpp                                          # 0x0045c663

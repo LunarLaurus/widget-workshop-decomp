@@ -1,0 +1,101 @@
+From c4d3639ea01bf2da61a96c10c3fe765a00b6636b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 10:08:02 +0000
+Subject: [PATCH 30/31] adopt: declare missing callees; Borland gets built-in
+ type names
+
+---
+ cmd/reddington-x86gate/adopt.go             | 13 +++++++++-
+ internal/adapters/x86/cdraft/cdraft.go      | 27 +++++++++++++++++++++
+ internal/adapters/x86/cdraft/cdraft_test.go |  8 ++++++
+ 3 files changed, 47 insertions(+), 1 deletion(-)
+
+diff --git a/cmd/reddington-x86gate/adopt.go b/cmd/reddington-x86gate/adopt.go
+index 2c925aa..03150ca 100644
+--- a/cmd/reddington-x86gate/adopt.go
++++ b/cmd/reddington-x86gate/adopt.go
+@@ -114,7 +114,7 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 			return err
+ 		}
+ 		rel, _ := filepath.Rel(*from, path)
+-		f, err := foreign.NewFile(cdraft.Leftovers(cdraft.Words(string(src))))
++		f, err := foreign.NewFile(spelt(dialect, cdraft.Leftovers(cdraft.Words(string(src)))))
+ 		if err == nil && where[f.Name] != "" {
+ 			err = fmt.Errorf("the function has another file")
+ 		}
+@@ -194,6 +194,9 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 		fn.Flags = flags
+ 		// The source again with what the project's matched sources declare of the same functions and globals.
+ 		own := len(sources)
++		for _, src := range sources[:own] {
++			src.text = cdraft.Declare(src.text)
++		}
+ 		for _, src := range sources[:own] {
+ 			if taught, changed := learned.Teach(src.text); changed {
+ 				src.text = taught
+@@ -255,3 +258,11 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 	_, _ = fmt.Fprintf(stdout, "%d functions read, %d sources written, %d found in the target, %d of them open; %d globals found\n", len(files), written, paired, still, len(globals))
+ 	return 0
+ }
++
++// spelt gives a compiler that has neither bool nor the Windows type names the built-in types.
++func spelt(dialect lift.Dialect, src string) string {
++	if strings.HasPrefix(dialect.Name, "borland") {
++		return cdraft.Plain(src)
++	}
++	return src
++}
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index 5309bd1..729ee92 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -890,3 +890,30 @@ func Leftovers(body string) string {
+ 	}
+ 	return body[:open+1] + decls.String() + body[open+1:]
+ }
++
++var (
++	anyFunction = regexp.MustCompile(`\bFUN_([0-9a-f]{8})\b`)
++	calledOne   = regexp.MustCompile(`\b(fn_[0-9a-f]{8})\s*\(`)
++)
++
++// Declare names each FUN_ by its address and declares each called function that the source says nothing of.
++func Declare(src string) string {
++	src = anyFunction.ReplaceAllString(src, "fn_$1")
++	var head strings.Builder
++	seen := map[string]bool{}
++	for _, m := range calledOne.FindAllStringSubmatch(src, -1) {
++		n := m[1]
++		if seen[n] {
++			continue
++		}
++		seen[n] = true
++		// a declaration or the definition: a type, then the name, at the start of a line
++		if !regexp.MustCompile(`(?m)^[A-Za-z_][\w ]*[ *]` + n + `\s*\(`).MatchString(src) {
++			fmt.Fprintf(&head, "extern int %s(...);\n", n)
++		}
++	}
++	return head.String() + src
++}
++
++// Plain spells the decompiler's and Windows' type names as the built-in types.
++func Plain(src string) string { return plain(src) }
+diff --git a/internal/adapters/x86/cdraft/cdraft_test.go b/internal/adapters/x86/cdraft/cdraft_test.go
+index 5207c7b..f92ee84 100644
+--- a/internal/adapters/x86/cdraft/cdraft_test.go
++++ b/internal/adapters/x86/cdraft/cdraft_test.go
+@@ -156,3 +156,11 @@ func TestALeftoverRegisterIsAVariableThatNothingSets(t *testing.T) {
+ 		t.Errorf("not declared:\n%s", src)
+ 	}
+ }
++
++// A callee that no prototype covers would not compile: it is declared as a function that takes anything.
++func TestACalledFunctionWithoutAPrototypeIsDeclared(t *testing.T) {
++	got := Declare("extern int fn_00001000(int);\nvoid fn_00002000(void)\n{\n  fn_00001000(1);\n  FUN_00003000(FUN_00003000(2));\n  fn_00002000();\n}\n")
++	if want := "extern int fn_00003000(...);\nextern int fn_00001000(int);\n"; !strings.HasPrefix(got, want) || strings.Contains(got, "FUN_") {
++		t.Errorf("%s", got)
++	}
++}
+-- 
+2.43.0
+

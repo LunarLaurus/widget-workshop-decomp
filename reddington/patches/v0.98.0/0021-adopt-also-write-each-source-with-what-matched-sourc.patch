@@ -1,7 +1,7 @@
 From 1ee833d8d9f6cbac7e46a88d801edf0d02bd108d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 06:51:20 +0000
-Subject: [PATCH 21/27] adopt: also write each source with what matched sources
+Subject: [PATCH 21/31] adopt: also write each source with what matched sources
  declare (--learn)
 
 ---
