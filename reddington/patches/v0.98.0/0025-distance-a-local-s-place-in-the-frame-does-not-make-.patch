@@ -1,7 +1,7 @@
 From 840191ab3fc4dca556da53bc45d8048869df4aaf Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 08:07:32 +0000
-Subject: [PATCH 25/26] distance: a local's place in the frame does not make an
+Subject: [PATCH 25/27] distance: a local's place in the frame does not make an
  instruction wrong
 
 ---

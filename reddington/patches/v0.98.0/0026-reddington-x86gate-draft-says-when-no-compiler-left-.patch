@@ -1,7 +1,7 @@
 From 76ae68b498d7ac6c72afec711aae912257503c4e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 08:38:42 +0000
-Subject: [PATCH 26/26] reddington-x86gate: draft says when no --compiler left
+Subject: [PATCH 26/27] reddington-x86gate: draft says when no --compiler left
  it in the generic dialect
 
 ---

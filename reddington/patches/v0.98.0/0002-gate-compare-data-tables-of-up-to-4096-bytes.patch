@@ -1,7 +1,7 @@
 From 827cb2be9771f87cda83382be7d4ff2cc0164228 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 20:50:53 +0000
-Subject: [PATCH 02/26] gate: compare data tables of up to 4096 bytes
+Subject: [PATCH 02/27] gate: compare data tables of up to 4096 bytes
 
 A table of a few hundred bytes, such as an array of records holding doubles, was refused although every byte
 of it is in the file and is compared. A larger extent than the cap is still refused, not truncated.

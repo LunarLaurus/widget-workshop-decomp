@@ -1,7 +1,7 @@
 From 481c0d6b1f6ac481188ececa15f9439ebcd36bf5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 01:17:32 +0000
-Subject: [PATCH 11/26] rounds --drafts: strings, addresses, imports, loops,
+Subject: [PATCH 11/27] rounds --drafts: strings, addresses, imports, loops,
  declaration order, nearest drafts
 
 String names become the target's literals and data addresses become named

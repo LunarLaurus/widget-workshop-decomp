@@ -1,7 +1,7 @@
 From b0cd4e56c64eaa1addcaef5acb8e6b72b896dcf6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 18:13:47 +0000
-Subject: [PATCH 01/26] gate: check the address of another function of the same
+Subject: [PATCH 01/27] gate: check the address of another function of the same
  segment
 
 An absolute reference into the function's own code segment, outside the

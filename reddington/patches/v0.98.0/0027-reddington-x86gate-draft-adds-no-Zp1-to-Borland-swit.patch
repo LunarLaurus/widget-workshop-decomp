@@ -1,0 +1,72 @@
+From 173a3b6a8c7828b69c08a7349b5d48737147f22a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 09:26:16 +0000
+Subject: [PATCH 27/27] reddington-x86gate: draft adds no /Zp1 to Borland
+ switches
+
+---
+ cmd/reddington-x86gate/draft.go      | 13 +++++++++++--
+ cmd/reddington-x86gate/draft_test.go | 15 +++++++++++++++
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/cmd/reddington-x86gate/draft.go b/cmd/reddington-x86gate/draft.go
+index a2dd5ba..76a243b 100644
+--- a/cmd/reddington-x86gate/draft.go
++++ b/cmd/reddington-x86gate/draft.go
+@@ -127,8 +127,8 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
+ 		}
+ 		drafted++
+ 		flags := (*switches)[0]
+-		if files[0].Packed() && !strings.Contains(flags, "/Zp") {
+-			flags += " /Zp1" // the source packed its structure; the drafts spell out every gap, so nothing else moves
++		if files[0].Packed() {
++			flags = packingSwitch(dialect, flags)
+ 		}
+ 		var code []byte
+ 		if read, err := img.ReadAt(r.Address, int(r.Size)); err == nil {
+@@ -305,3 +305,12 @@ func withStructure(files []*csrc.File) []string {
+ 	}
+ 	return out
+ }
++
++// packingSwitch adds what a packed structure needs. The drafts spell out every gap, so nothing else moves. Borland packs by
++// bytes unless told otherwise.
++func packingSwitch(dialect lift.Dialect, flags string) string {
++	if strings.HasPrefix(dialect.Name, "borland") || strings.Contains(flags, "/Zp") {
++		return flags
++	}
++	return flags + " /Zp1"
++}
+diff --git a/cmd/reddington-x86gate/draft_test.go b/cmd/reddington-x86gate/draft_test.go
+index c6bd48c..d2c975d 100644
+--- a/cmd/reddington-x86gate/draft_test.go
++++ b/cmd/reddington-x86gate/draft_test.go
+@@ -9,6 +9,7 @@ import (
+ 	"testing"
+ 
+ 	"reddington/internal/adapters/x86/gate"
++	"reddington/internal/adapters/x86/lift"
+ )
+ 
+ func TestDraftWritesAListThatSearchTakes(t *testing.T) {
+@@ -86,3 +87,17 @@ func TestDraftWithNoCompilerSaysWhichDialectItUsed(t *testing.T) {
+ 		t.Errorf("a note although the compiler is named:\n%s", stderr.String())
+ 	}
+ }
++
++// /Zp1 is Microsoft's switch. Borland packs by bytes by default and refuses it.
++func TestAPackedDraftGetsNoMicrosoftSwitchForBorland(t *testing.T) {
++	const flags = "-3 -O1"
++	if got := packingSwitch(lift.DialectFor("borland-4.52"), flags); got != flags {
++		t.Errorf("borland: %q", got)
++	}
++	if got := packingSwitch(lift.DialectFor("msvc-7.1"), "/O2"); got != "/O2 /Zp1" {
++		t.Errorf("msvc: %q", got)
++	}
++	if got := packingSwitch(lift.DialectFor(""), "/O2 /Zp4"); got != "/O2 /Zp4" {
++		t.Errorf("a switch already given: %q", got)
++	}
++}
+-- 
+2.43.0
+

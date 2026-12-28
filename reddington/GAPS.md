@@ -277,3 +277,10 @@ Patch: in `reddington/patches/v0.98.0/`, the loose comparison leaves a local's o
   copy constructor on it, so the object becomes the next call's argument. `draft` only knows frame addresses. 15 of the 20
   refusals of this kind have it.
 - Patch: none yet.
+
+## 0x00427e91: draft gives Borland the Microsoft switch /Zp1
+
+- Gate line: `ERROR compiler switch "/Zp1" is not on the allowed list for this compiler`
+- Gate: Reddington 0.92.0 from kit (name archive).
+- Cause (measured): `draft` appends `/Zp1` for a packed structure whatever the dialect. Every such draft was refused unread.
+- Patch: `reddington/patches/v0.98.0/0027-reddington-x86gate-draft-adds-no-Zp1-to-Borland-swit.patch`.
