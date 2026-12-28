@@ -786,6 +786,22 @@ name = "@CCmdTarget@$bdtr$qv"
 address = "0x00464808"
 
 [[symbol]]
+name = "@CCmdTarget@v10$qv"
+address = "0x00464b9a"
+
+[[symbol]]
+name = "@CCmdTarget@v11$qv"
+address = "0x00464ba4"
+
+[[symbol]]
+name = "@CCmdTarget@v8$qv"
+address = "0x00464b2c"
+
+[[symbol]]
+name = "@CCmdTarget@v9$qv"
+address = "0x00464b36"
+
+[[symbol]]
 name = "@CCommonDialog@$bdtr$qv"
 address = "0x00470a52"
 
@@ -1038,6 +1054,82 @@ name = "@CFrameWnd@$bdtr$qv"
 address = "0x00475905"
 
 [[symbol]]
+name = "@CFrameWnd@v18$qv"
+address = "0x00475c9d"
+
+[[symbol]]
+name = "@CFrameWnd@v22$qv"
+address = "0x00475a57"
+
+[[symbol]]
+name = "@CFrameWnd@v25$qv"
+address = "0x00475aff"
+
+[[symbol]]
+name = "@CFrameWnd@v27$qv"
+address = "0x0047551f"
+
+[[symbol]]
+name = "@CFrameWnd@v28$qv"
+address = "0x0047643d"
+
+[[symbol]]
+name = "@CFrameWnd@v29$qv"
+address = "0x00476ed6"
+
+[[symbol]]
+name = "@CFrameWnd@v30$qv"
+address = "0x00477d74"
+
+[[symbol]]
+name = "@CFrameWnd@v31$qv"
+address = "0x00477337"
+
+[[symbol]]
+name = "@CFrameWnd@v32$qv"
+address = "0x00477d7c"
+
+[[symbol]]
+name = "@CFrameWnd@v34$qv"
+address = "0x004779d9"
+
+[[symbol]]
+name = "@CFrameWnd@v35$qv"
+address = "0x00476284"
+
+[[symbol]]
+name = "@CFrameWnd@v36$qv"
+address = "0x0047746c"
+
+[[symbol]]
+name = "@CFrameWnd@v37$qv"
+address = "0x00477853"
+
+[[symbol]]
+name = "@CFrameWnd@v38$qv"
+address = "0x00476550"
+
+[[symbol]]
+name = "@CFrameWnd@v39$qv"
+address = "0x00475a13"
+
+[[symbol]]
+name = "@CFrameWnd@v40$qv"
+address = "0x00477ca7"
+
+[[symbol]]
+name = "@CFrameWnd@v41$qv"
+address = "0x00477ec8"
+
+[[symbol]]
+name = "@CFrameWnd@v42$qv"
+address = "0x00475b59"
+
+[[symbol]]
+name = "@CFrameWnd@v5$qv"
+address = "0x0047677e"
+
+[[symbol]]
 name = "@CGdiObject@$bdtr$qv"
 address = "0x0047b0fc"
 
@@ -1074,12 +1166,52 @@ name = "@CMainFrame@$bdtr$qv"
 address = "0x00435805"
 
 [[symbol]]
+name = "@CMainFrame@3"
+address = "0x00495474"
+
+[[symbol]]
+name = "@CMainFrame@v0$qv"
+address = "0x00435782"
+
+[[symbol]]
+name = "@CMainFrame@v14$qv"
+address = "0x0043586e"
+
+[[symbol]]
+name = "@CMainFrame@v33$qv"
+address = "0x00435881"
+
+[[symbol]]
+name = "@CMainFrame@v7$qv"
+address = "0x0043578c"
+
+[[symbol]]
 name = "@CMainTbar@$bdtr$qv"
 address = "0x0043568e"
 
 [[symbol]]
 name = "@CMenu@$bdtr$qv"
 address = "0x0047b73e"
+
+[[symbol]]
+name = "@CMenu@3"
+address = "0x004a08dc"
+
+[[symbol]]
+name = "@CMenu@DestroyMenu$qv"
+address = "0x0047b5ae"
+
+[[symbol]]
+name = "@CMenu@v0$qv"
+address = "0x0047b63e"
+
+[[symbol]]
+name = "@CMenu@v5$qv"
+address = "0x0047b5cf"
+
+[[symbol]]
+name = "@CMenu@v6$qv"
+address = "0x0047b5d4"
 
 [[symbol]]
 name = "@CNewTypeDlg@$bdtr$qv"
@@ -1420,6 +1552,54 @@ address = "0x00479a30"
 [[symbol]]
 name = "@CWnd@$bdtr$qv"
 address = "0x00472da0"
+
+[[symbol]]
+name = "@CWnd@v12$qv"
+address = "0x00472d44"
+
+[[symbol]]
+name = "@CWnd@v13$qv"
+address = "0x00472eda"
+
+[[symbol]]
+name = "@CWnd@v15$qv"
+address = "0x00474939"
+
+[[symbol]]
+name = "@CWnd@v16$qv"
+address = "0x00474434"
+
+[[symbol]]
+name = "@CWnd@v17$qv"
+address = "0x004733b1"
+
+[[symbol]]
+name = "@CWnd@v19$qv"
+address = "0x0047404c"
+
+[[symbol]]
+name = "@CWnd@v20$qv"
+address = "0x00472faa"
+
+[[symbol]]
+name = "@CWnd@v21$qv"
+address = "0x00478273"
+
+[[symbol]]
+name = "@CWnd@v23$qv"
+address = "0x004734a4"
+
+[[symbol]]
+name = "@CWnd@v24$qv"
+address = "0x00472f3a"
+
+[[symbol]]
+name = "@CWnd@v26$qv"
+address = "0x00474d44"
+
+[[symbol]]
+name = "@CWnd@v6$qv"
+address = "0x00472eb2"
 
 [[symbol]]
 name = "@CWorksheetDragTool@$bdtr$qv"

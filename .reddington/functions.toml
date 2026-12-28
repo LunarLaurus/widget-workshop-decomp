@@ -4274,6 +4274,14 @@ flags = "-3"
 symbol = "fn_0043578c"
 
 [[function]]
+name = "ww_00435805"
+source = "src/ww_00435805.cpp"
+address = "0x00435805"
+size = 105
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CMainFrame@$bdtr$qv"
+
+[[function]]
 name = "ww_0043586e"
 source = "src/ww_0043586e.cpp"
 address = "0x0043586e"
