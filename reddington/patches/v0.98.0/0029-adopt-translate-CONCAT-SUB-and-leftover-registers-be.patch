@@ -1,7 +1,7 @@
 From 1d2c1bf8ad977eb9be52b1d77d440bfa10398af3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 10:05:25 +0000
-Subject: [PATCH 29/31] adopt: translate CONCAT, SUB and leftover registers
+Subject: [PATCH 29/32] adopt: translate CONCAT, SUB and leftover registers
  before conversion
 
 ---

@@ -1,7 +1,7 @@
 From c4d3639ea01bf2da61a96c10c3fe765a00b6636b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 10:08:02 +0000
-Subject: [PATCH 30/31] adopt: declare missing callees; Borland gets built-in
+Subject: [PATCH 30/32] adopt: declare missing callees; Borland gets built-in
  type names
 
 ---

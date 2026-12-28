@@ -1,7 +1,7 @@
 From 173a3b6a8c7828b69c08a7349b5d48737147f22a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 09:26:16 +0000
-Subject: [PATCH 27/31] reddington-x86gate: draft adds no /Zp1 to Borland
+Subject: [PATCH 27/32] reddington-x86gate: draft adds no /Zp1 to Borland
  switches
 
 ---

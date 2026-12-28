@@ -1,7 +1,7 @@
 From fb629aec96b46ffeb5ee056e7f018655e43aa711 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 08:00:01 +0000
-Subject: [PATCH 24/31] draft: keep only the low half of a one-operand imul
+Subject: [PATCH 24/32] draft: keep only the low half of a one-operand imul
 
 ---
  internal/adapters/x86/draft/step.go | 4 ++--

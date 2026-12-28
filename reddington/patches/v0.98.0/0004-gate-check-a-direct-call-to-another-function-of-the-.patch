@@ -1,7 +1,7 @@
 From 9a9a5c5edce25725b3bdb412dcfc27e0af3ee96e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 22:26:34 +0000
-Subject: [PATCH 04/31] gate: check a direct call to another function of the
+Subject: [PATCH 04/32] gate: check a direct call to another function of the
  same segment by its address
 
 ---

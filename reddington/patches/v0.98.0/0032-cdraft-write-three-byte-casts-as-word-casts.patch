@@ -1,0 +1,52 @@
+From a66ed5ed8781b3980300963ff4e685a3490282e7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 11:37:59 +0000
+Subject: [PATCH 32/32] cdraft: write three-byte casts as word casts
+
+---
+ internal/adapters/x86/cdraft/cdraft.go     |  4 +++-
+ internal/adapters/x86/cdraft/words_test.go | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 internal/adapters/x86/cdraft/words_test.go
+
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index 16f9de8..612c1fd 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -838,8 +838,10 @@ var (
+ )
+ 
+ // Words writes the decompiler's CONCATxy (x bytes above y bytes) and SUBxy (y bytes of x, counted from the low one) as
+-// the shifts they are. What does not fit in 32 bits stays as it is, to be refused.
++// the shifts they are, and its three-byte casts as word casts. What does not fit in 32 bits stays as it is, to be refused.
+ func Words(body string) string {
++	// Three-byte types have no name in C: the word they sit in is what the compiler moves.
++	body = strings.ReplaceAll(strings.ReplaceAll(body, "(uint3)", "(unsigned int)"), "(int3)", "(int)")
+ 	for from := 0; ; {
+ 		m := joined.FindStringSubmatchIndex(body[from:])
+ 		if m == nil {
+diff --git a/internal/adapters/x86/cdraft/words_test.go b/internal/adapters/x86/cdraft/words_test.go
+new file mode 100644
+index 0000000..8942b6e
+--- /dev/null
++++ b/internal/adapters/x86/cdraft/words_test.go
+@@ -0,0 +1,16 @@
++package cdraft
++
++import (
++	"strings"
++	"testing"
++)
++
++func TestWordsWritesThreeByteCasts(t *testing.T) {
++	got := Words("return CONCAT31((int3)((uint)p >> 8),1) + (uint3)q;")
++	if strings.Contains(got, "int3") {
++		t.Errorf("a three-byte type is left in the text: %s", got)
++	}
++	if !strings.Contains(got, "(int)((uint)p >> 8)") || !strings.Contains(got, "(unsigned int)q") {
++		t.Errorf("the casts were not kept as word casts: %s", got)
++	}
++}
+-- 
+2.43.0
+

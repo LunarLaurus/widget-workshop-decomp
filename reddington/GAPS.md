@@ -311,3 +311,14 @@ Cause (measured): the function ends with a 10-byte long double followed by two b
 the same. Guess: the compiler leaves whatever was in its buffer in that padding, so no source form controls it.
 
 Patch: none yet. A possible rule is to mask alignment bytes after a long double constant and to say so in the line.
+
+## 0x0043b7ca: adopt leaves the decompiler's three-byte casts
+
+Gate line: `Call to undefined function 'int3' in function fn_0043b7ca(int *,int,short *)` (the compiler's line, since the file
+never reached the gate).
+
+Gate: Reddington 0.92.0 from the kit.
+
+Cause (measured): `(int3)` and `(uint3)` casts stayed in adopt's output and the compiler read them as calls.
+
+Patch: reddington/patches/v0.98.0/0032-cdraft-write-three-byte-casts-as-word-casts.patch
