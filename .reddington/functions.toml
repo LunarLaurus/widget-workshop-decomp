@@ -3189,6 +3189,14 @@ flags = "-3 -r-"
 symbol = "fn_0043304c"
 
 [[function]]
+name = "ww_004331ad"
+source = "src/ww_004331ad.cpp"
+address = "0x004331ad"
+size = 82
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_004331ad"
+
+[[function]]
 name = "ww_00433226"
 source = "src/ww_00433226.cpp"
 address = "0x00433226"

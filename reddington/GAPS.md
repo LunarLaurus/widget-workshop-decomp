@@ -218,3 +218,10 @@ Gate: Reddington 0.92.0 from kit
 Cause (measured): the gate resolves an `__imp_` name to its import table slot. Borland calls a jump through the slot and
 names the function itself, so the call stays masked until a matched source has taught the symbol map that address.
 Patch: the last patch of `reddington/patches/v0.98.0/` names each such jump after its import.
+
+## 0x004331ad: a frame slot that nothing uses is not tried
+
+Gate: `SAME` from the kit gate once the function declares a local set to 0 that nothing reads
+Cause (measured): Borland keeps a slot for such a local and writes nothing to it, and no rewrite declared one. The
+clean-up after a rewrite would also have removed it.
+Patch: `reddington/patches/v0.98.0/`, the `unused-local` rewrite.
