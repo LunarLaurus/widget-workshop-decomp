@@ -1038,6 +1038,14 @@ name = "@FList@$bdtr$qv"
 address = "0x00427c2c"
 
 [[symbol]]
+name = "@FList@3"
+address = "0x004934e0"
+
+[[symbol]]
+name = "@FList@vf01$qv"
+address = "0x004361a2"
+
+[[symbol]]
 name = "@HWaveOut@$bctr$qv"
 address = "0x0043edce"
 
