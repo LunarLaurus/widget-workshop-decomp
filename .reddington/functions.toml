@@ -2973,6 +2973,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0042d7cc"
 
 [[function]]
+name = "ww_0042d7ed"
+source = "src/ww_0042d7ed.cpp"
+address = "0x0042d7ed"
+size = 64
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0042d7ed"
+
+[[function]]
 name = "ww_0042dbbb"
 source = "src/ww_0042dbbb.cpp"
 address = "0x0042dbbb"
