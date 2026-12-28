@@ -210,3 +210,11 @@ Gate: `SAME` from the kit gate for this function once the read is written as `((
 Cause (measured): the converter for decompiled C writes a read at a fixed byte offset as a cast of pointer arithmetic, and
 the compiler then loads through a different addressing form. No rewrite tried the indexed spelling.
 Patch: `reddington/patches/v0.98.0/`, the `offset-to-index` rewrite.
+
+## 0x0042aff5: a call through an import's thunk has no known address
+
+Gate: `DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x0042b00b to "GetStockObject", which the symbol map does not hold; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0`
+Gate: Reddington 0.92.0 from kit
+Cause (measured): the gate resolves an `__imp_` name to its import table slot. Borland calls a jump through the slot and
+names the function itself, so the call stays masked until a matched source has taught the symbol map that address.
+Patch: the last patch of `reddington/patches/v0.98.0/` names each such jump after its import.

@@ -1,0 +1,139 @@
+From d9268c0cd9463ae86933b562ba0a51b599214f1f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:37:09 +0000
+Subject: [PATCH 18/18] gate: name an import's thunk under --symbols-from-names
+
+---
+ internal/adapters/x86/gate/check.go        |  3 ++
+ internal/adapters/x86/gate/imports_test.go | 23 +++++++++++
+ internal/adapters/x86/gate/symbols.go      | 46 ++++++++++++++++++++++
+ 3 files changed, 72 insertions(+)
+
+diff --git a/internal/adapters/x86/gate/check.go b/internal/adapters/x86/gate/check.go
+index 4575bab..b0754ba 100644
+--- a/internal/adapters/x86/gate/check.go
++++ b/internal/adapters/x86/gate/check.go
+@@ -55,6 +55,9 @@ func (c Config) resolverFor(img *pe.Image) symbolResolver {
+ 	r := c.resolver()
+ 	if slots, err := img.Imports(); err == nil && len(slots) > 0 {
+ 		r.imports = importAddresses(slots)
++		if c.SymbolsFromNames {
++			r.thunks = thunkAddresses(img, slots)
++		}
+ 	}
+ 	return r
+ }
+diff --git a/internal/adapters/x86/gate/imports_test.go b/internal/adapters/x86/gate/imports_test.go
+index 1ea0006..527530d 100644
+--- a/internal/adapters/x86/gate/imports_test.go
++++ b/internal/adapters/x86/gate/imports_test.go
+@@ -87,3 +87,26 @@ func TestAnImportExportedUnderItsDecoratedNameResolves(t *testing.T) {
+ 		t.Errorf("__imp__MREFClose@8 = 0x%x, %v; want 0x1000", got, ok)
+ 	}
+ }
++
++// A linker may call an import through a jump of its own, so the object names the function and not its table slot.
++func TestACallToAnImportsThunkIsResolvedByItsName(t *testing.T) {
++	cfg := workspace(t, []byte{0xc3}, "void f() {}")
++	// call thunk; ret; thunk: jmp dword ptr [slot].
++	prog := x86fixture.PEProgram(0x400000, 12, 0, "USER32.dll", []string{"GetVersion"}, func(slots []uint32) []byte {
++		code := []byte{0xe8, 1, 0, 0, 0, 0xc3, 0xff, 0x25, 0, 0, 0, 0}
++		binary.LittleEndian.PutUint32(code[8:], slots[0])
++		return code
++	})
++	if err := os.WriteFile("target.exe", prog, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	cfg.Function.Size = 6
++	object := x86fixture.OMF([]x86fixture.Func{{
++		Name: "@f$qv", Code: []byte{0xe8, 0, 0, 0, 0, 0xc3}, Refs: []x86fixture.Ref{{Offset: 1, Symbol: "GetVersion", Rel: true}},
++	}})
++	cfg.SymbolsFromNames = true
++	v, err := Check(context.Background(), cfg, &stubRunner{object: object})
++	if err != nil || !v.Same || v.Resolved != 1 {
++		t.Fatalf("verdict = %+v, err = %v", v, err)
++	}
++}
+diff --git a/internal/adapters/x86/gate/symbols.go b/internal/adapters/x86/gate/symbols.go
+index e5abfaa..9ce0d6e 100644
+--- a/internal/adapters/x86/gate/symbols.go
++++ b/internal/adapters/x86/gate/symbols.go
+@@ -1,8 +1,11 @@
+ package gate
+ 
+ import (
++	"encoding/binary"
+ 	"strings"
+ 
++	"reddington/internal/adapters/x86/pe"
++
+ 	"reddington/internal/adapters/x86/family"
+ )
+ 
+@@ -15,6 +18,8 @@ type symbolResolver struct {
+ 	names func(string) (uint32, bool)
+ 	// imports resolves an __imp_ name to the target's import table slot; nil when the target has none.
+ 	imports func(string) (uint32, bool)
++	// thunks resolves an import's own name to the jump through its import table slot, as Borland's linker calls it.
++	thunks func(string) (uint32, bool)
+ 	// absolute gives the value of a symbol the family's run-time library defines as an absolute number; nil when it has none.
+ 	absolute func(string) (uint32, bool)
+ }
+@@ -59,6 +64,42 @@ func importAddresses(slots map[uint32]string) func(string) (uint32, bool) {
+ 	}
+ }
+ 
++// thunkAddresses finds the jumps through the import table (jmp dword ptr [slot]) in the code of a program and names each
++// after its import. A linker that calls an import through such a jump leaves the object naming the function itself, with a
++// leading underscore for a __cdecl one. A name with two jumps, or two DLLs, is left out rather than guessed.
++func thunkAddresses(img *pe.Image, slots map[uint32]string) func(string) (uint32, bool) {
++	const executable = 0x20000000
++	byName := map[string]uint32{}
++	seen := map[string]int{}
++	for _, s := range img.Sections {
++		if s.Characteristics&executable == 0 {
++			continue
++		}
++		code, err := img.ReadAt(s.VA, int(min(s.RawSize, s.VirtualSize)))
++		if err != nil {
++			continue
++		}
++		for i := 0; i+6 <= len(code); i++ {
++			if code[i] != 0xff || code[i+1] != 0x25 {
++				continue
++			}
++			if imp, ok := slots[binary.LittleEndian.Uint32(code[i+2:])]; ok {
++				name := imp[strings.Index(imp, "!")+1:]
++				byName[name] = s.VA + uint32(i)
++				seen[name]++
++			}
++		}
++	}
++	return func(sym string) (uint32, bool) {
++		for _, name := range []string{sym, strings.TrimPrefix(sym, "_")} {
++			if at, ok := byName[name]; ok && seen[name] == 1 {
++				return at, true
++			}
++		}
++		return 0, false
++	}
++}
++
+ // resolve looks the name up in the explicit map first, then (when enabled) in the name itself, by the family's rules. A name
+ // that spells two different addresses stays unresolved.
+ func (r symbolResolver) resolve(name string) (uint32, bool) {
+@@ -70,6 +111,11 @@ func (r symbolResolver) resolve(name string) (uint32, bool) {
+ 			return a, true
+ 		}
+ 	}
++	if r.thunks != nil {
++		if a, ok := r.thunks(name); ok {
++			return a, true
++		}
++	}
+ 	if r.absolute != nil {
+ 		if a, ok := r.absolute(name); ok {
+ 			return a, true
+-- 
+2.43.0
+

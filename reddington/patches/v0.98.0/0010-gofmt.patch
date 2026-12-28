@@ -1,7 +1,7 @@
 From 78989fd623f147f3438f83be0b87239e8d799453 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 01:59:42 +0000
-Subject: [PATCH 10/17] gofmt
+Subject: [PATCH 10/18] gofmt
 
 ---
  cmd/reddington-x86gate/search.go | 2 +-
