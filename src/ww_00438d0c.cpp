@@ -1,5 +1,5 @@
 // OPEN: not yet the target's code. DISTANCE order=7 size=11 slots=0 regs_local=0 regs_eval=0 bytes=73
-// 0x00438d0c OPEN flags=-3 -r- -O1 -Ov size=169
+// 0x00438d0c OPEN flags=-3 -r- -O1 -Ov -k- size=169
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 extern int g_00496370;
 extern int g_00496374;

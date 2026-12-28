@@ -65,5 +65,5 @@ L0043c3e1:
     p3->f0 = loc20.f4;
     v1 = loc40.ff;
 L0043c3ec:
-    return v1;
+    return v1; goto dead0; dead0:;
 }

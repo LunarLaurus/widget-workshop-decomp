@@ -1,16 +1,14 @@
-// OPEN: not yet the target's code. DISTANCE order=37 size=67 slots=46 regs_local=0 regs_eval=0 bytes=272
-// 0x00415a3b OPEN flags=-3 -r- size=484
+// OPEN: not yet the target's code. DISTANCE order=33 size=79 slots=48 regs_local=0 regs_eval=0 bytes=256
+// 0x00415a3b OPEN flags=-3 -r- -O1 -Ov size=484
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
-typedef struct S5 S5;
 struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
-struct S2 { S5 *f0; };
+struct S2 { S4 *f0; };
 struct S3 { int unk0[64]; char unk100; unsigned char f101; unsigned char f102; };
-struct S4 { S2 *fn_0046c933(void); };
-struct S5 { int unk0[19]; int f4c; };
+struct S4 { int unk0[19]; int f4c; };
 extern int g_00490ded;
 extern int g_00490e5e;
 extern int g_004a2704;
@@ -30,6 +28,7 @@ int fn_0042d518(int);
 char fn_0042d5a3(int);
 int fn_004329e0(int);
 int __stdcall fn_0045f99f(int, int, int);
+S2 *fn_0046c933(void);
 int fn_0047dacc(void);
 int fn_00482850(int);
 int fn_004829b0(int);
@@ -47,10 +46,9 @@ void fn_00415a3b(S3 *p1)
     int v6;
     unsigned char v7;
     int v8;
-    S4 *v9;
-    S2 *v10;
+    S2 *v9;
+    S1 *v10;
     S1 *v11;
-    S1 *v12;
 
 L00415a3b:
     fn_0047dacc();
@@ -119,18 +117,18 @@ L00415b89:
     }
 L00415bb8:
     fn_0045f99f((int)&g_00490ded, 0, 0);
-    if (!v9->fn_0046c933()) {
+    if (!fn_0046c933()) {
         goto L00415be5;
     }
 L00415bcf:
-    v10 = v9->fn_0046c933();
-    v11 = ((S1 * (*)(S2 *))v10->f0->f4c)(v10);
+    v9 = fn_0046c933();
+    v10 = ((S1 * (*)(S2 *))v9->f0->f4c)(v9);
     goto L00415be7;
 L00415be5:
-    v11 = 0;
+    v10 = 0;
 L00415be7:
-    v12 = v11;
-    fn_00484bb3(v12->f1c, 0xe141, 0, 0);
+    v11 = v10;
+    fn_00484bb3(v11->f1c, 0xe141, 0, 0);
 L00415bfe:
     goto L00415c18;
 L00415c0c:

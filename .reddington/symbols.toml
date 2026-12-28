@@ -1014,6 +1014,10 @@ name = "@CWnd@$bdtr$qv"
 address = "0x00472da0"
 
 [[symbol]]
+name = "@CWorksheetDragTool@3"
+address = "0x004964b4"
+
+[[symbol]]
 name = "@D_0041505b@$bdtr$qv"
 address = "0x0041505b"
 

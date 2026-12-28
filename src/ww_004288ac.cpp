@@ -1,38 +1,21 @@
-// OPEN: not yet the target's code. DISTANCE order=21 size=28 slots=1 regs_local=0 regs_eval=0 bytes=57
+// OPEN: not yet the target's code. DISTANCE order=15 size=46 slots=4 regs_local=0 regs_eval=0 bytes=23
 // 0x004288ac OPEN flags=-3 -r- size=109
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00478472 detach, 0x004784d9 destructor of a device-context holder, 0x00484ee3 0x00484ddb imports, 0x00482850 operator delete,
-// data 0x004962d4 0x004a4330
-struct Vt { void* s0; };  // GUESS
-struct Holder { int vt; int f4; int f8; int fc; int f10; };  // GUESS: a device-context holder
-struct Obj {  // GUESS
-    Vt* vt;
-    char pad_04[8];
-    int fc;
-    char pad_10[0x428];
-    Holder sub;   // at 0x438
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+struct FElement {
+    virtual ~FElement() {};
+    char unk4[8];
 };
-extern char g_00493520[];
-extern int* g_004a4330;
-extern void fn_0043aa5f(void*);  // GUESS
-extern void fn_00482850(void*, int);  // GUESS: destructor with a delete flag
-extern int __stdcall fn_00484ee3(int, int);  // GUESS: an import
-extern void __stdcall fn_0043b780(int);  // GUESS: an import
-extern void fn_00482850(void*);  // GUESS: operator delete
-void fn_004288ac(Obj* p, int flags)  // GUESS: destructor with a delete flag
+template<class T> struct FTElement : public FElement {
+    virtual ~FTElement() {};
+};
+struct cOffscreenUpdateElement : public FTElement<cOffscreenUpdateElement> {
+    virtual ~cOffscreenUpdateElement() {};
+};
+struct cConnectionSegmentUpdateElement : public cOffscreenUpdateElement {
+    virtual ~cConnectionSegmentUpdateElement();
+    char unkc[10];
+};
+
+cConnectionSegmentUpdateElement::~cConnectionSegmentUpdateElement()
 {
-    --*g_004a4330;
-    if (p) {
-        p->vt = (Vt*)g_00493520;
-        if (p->sub.f10)
-            fn_0043aa5f(&p->sub);
-        else
-            fn_0043b780(fn_00484ee3(p->sub.f4, p->fc));
-        fn_00482850(&p->sub, 2);
-        --*g_004a4330;
-        --*g_004a4330;
-        --*g_004a4330;
-        if (flags & 1)
-            fn_00482850(p);
-    }
 }

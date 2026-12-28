@@ -1,5 +1,5 @@
 // OPEN: not yet the target's code. DISTANCE order=18 size=19 slots=0 regs_local=0 regs_eval=0 bytes=129
-// 0x0043e97c OPEN flags=-3 -r- -O1 -Ov size=220
+// 0x0043e97c OPEN flags=-3 -r- -O1 -Ov -k- size=220
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 typedef struct S1 S1;
 typedef struct S2 S2;

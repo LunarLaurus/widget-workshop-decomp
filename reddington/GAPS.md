@@ -268,3 +268,12 @@ Patch: in `reddington/patches/v0.98.0/`, the loose comparison leaves a local's o
 - Cause (measured): with no --compiler, `draft` takes the generic dialect while the gate compiles with the Borland default,
   so a method's object is not treated as a stack argument. With `--compiler borland-4.52` this refusal is gone.
 - Patch: `reddington/patches/v0.98.0/0026-reddington-x86gate-draft-says-when-no-compiler-left-.patch` (says so on stderr; the default is unchanged).
+
+## 0x00418c05: draft refuses an object passed by value through a copy constructor
+
+- Gate line: none; `draft` wrote the refusal `an address outside the frame` in refused.csv.
+- Gate: Reddington 0.92.0 from kit (name archive); seen on patched v0.98.0.
+- Cause (measured from the code): the caller reserves stack space, takes its address with `lea eax,[esp+N]` and calls the
+  copy constructor on it, so the object becomes the next call's argument. `draft` only knows frame addresses. 15 of the 20
+  refusals of this kind have it.
+- Patch: none yet.

@@ -1,23 +1,37 @@
-// OPEN: not yet the target's code. DISTANCE order=5 size=13 slots=1 regs_local=0 regs_eval=0 bytes=31
-// 0x0043a3d2 OPEN flags=-3 -r- size=82
+// OPEN: not yet the target's code. DISTANCE order=6 size=2 slots=0 regs_local=0 regs_eval=2 bytes=42
+// 0x0043a3d2 OPEN flags=-3 -r- -O1 -Ov size=82
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00482860 operator delete[], 0x00482850 operator delete, data 0x0049cd5c 0x004a4330
-struct Obj { void* vt; void* f4; };  // GUESS
-extern char g_004965ec[];
-extern int* g_004a4330;
-extern void fn_00479be9(void*);  // GUESS: operator delete[]
-extern void fn_00482850(void*);  // GUESS: operator delete
-void fn_0043a3d2(Obj* p, int flags)  // GUESS: destructor with a delete flag
+typedef struct S1 S1;
+typedef struct S2 S2;
+struct S1 { int f0; };
+struct S2 { int f0; };
+extern int g_004965ec;
+extern int g_004a0808;
+extern S2 *g_004a4330;
+int fn_00479be9(S1 *);
+int fn_00482850(S1 *);
+
+void fn_0043a3d2(S1 *p1, char p2)
 {
-    void* t;
-    --*g_004a4330;
-    if (p) {
-        p->vt = g_004965ec;
-        fn_00479be9(p->f4);
-        --*g_004a4330;
-        if (flags & 1) {
-            t = p;
-            fn_00482850(t);
-        }
+    S1 *v0;
+
+L0043a3d2:
+    g_004a4330->f0 -= 1;
+    if (!p1) {
+        goto L0043a421;
     }
+L0043a3e3:
+    p1->f0 = (int)&g_004965ec;
+    g_004a4330->f0 -= 1;
+    p1->f0 = (int)&g_004a0808;
+    fn_00479be9(p1);
+    g_004a4330->f0 -= 1;
+    if (!(p2 & 1)) {
+        goto L0043a421;
+    }
+L0043a412:
+    v0 = p1;
+    fn_00482850(v0);
+L0043a421:
+    return;
 }
