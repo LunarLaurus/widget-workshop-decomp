@@ -1,0 +1,78 @@
+From 71e4fb25075250faec8ae93e38e8f3c5dbdc7b8d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 14:18:44 +0000
+Subject: [PATCH] adopt: write the shift spelling of an absolute value as
+ Borland's intrinsic
+
+---
+ cmd/reddington-x86gate/adopt.go          |  3 +++
+ internal/adapters/x86/cdraft/abs.go      | 17 +++++++++++++++++
+ internal/adapters/x86/cdraft/abs_test.go | 18 ++++++++++++++++++
+ 3 files changed, 38 insertions(+)
+ create mode 100644 internal/adapters/x86/cdraft/abs.go
+ create mode 100644 internal/adapters/x86/cdraft/abs_test.go
+
+diff --git a/cmd/reddington-x86gate/adopt.go b/cmd/reddington-x86gate/adopt.go
+index c8f54a1..c0600da 100644
+--- a/cmd/reddington-x86gate/adopt.go
++++ b/cmd/reddington-x86gate/adopt.go
+@@ -196,6 +196,9 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 		own := len(sources)
+ 		for i := range sources[:own] {
+ 			sources[i].text = cdraft.Declare(sources[i].text)
++			if abs := cdraft.Absolute(sources[i].text); abs != sources[i].text && strings.HasPrefix(*compiler, "borland") {
++				sources[i].text = "#include <stdlib.h>\n" + abs // __abs__ is Borland's intrinsic
++			}
+ 		}
+ 		for _, src := range sources[:own] {
+ 			if taught, changed := learned.Teach(src.text); changed {
+diff --git a/internal/adapters/x86/cdraft/abs.go b/internal/adapters/x86/cdraft/abs.go
+new file mode 100644
+index 0000000..2355c6c
+--- /dev/null
++++ b/internal/adapters/x86/cdraft/abs.go
+@@ -0,0 +1,17 @@
++package cdraft
++
++import "regexp"
++
++// shifted is how a decompiler writes an absolute value: (x ^ x >> 31) - (x >> 31), with or without the inner brackets.
++var shifted = regexp.MustCompile(`\((\w+) \^ \(?(\w+) >> (?:0x1f|31)\)?\) - \((\w+) >> (?:0x1f|31)\)`)
++
++// Absolute writes those as Borland's intrinsic, which compiles to the same three instructions where the shifts do not.
++func Absolute(body string) string {
++	return shifted.ReplaceAllStringFunc(body, func(s string) string {
++		m := shifted.FindStringSubmatch(s)
++		if m[1] != m[2] || m[1] != m[3] {
++			return s
++		}
++		return "__abs__(" + m[1] + ")"
++	})
++}
+diff --git a/internal/adapters/x86/cdraft/abs_test.go b/internal/adapters/x86/cdraft/abs_test.go
+new file mode 100644
+index 0000000..22e6bc3
+--- /dev/null
++++ b/internal/adapters/x86/cdraft/abs_test.go
+@@ -0,0 +1,18 @@
++package cdraft
++
++import "testing"
++
++func TestTheShiftSpellingOfAnAbsoluteValueIsTheIntrinsic(t *testing.T) {
++	for in, want := range map[string]string{
++		"a = (v ^ (v >> 0x1f)) - (v >> 0x1f);":     "a = __abs__(v);",
++		"a = (v ^ v >> 0x1f) - (v >> 0x1f);":       "a = __abs__(v);",
++		"f(x, (p1 ^ p1 >> 31) - (p1 >> 31), y);":   "f(x, __abs__(p1), y);",
++		"a = (v ^ (w >> 0x1f)) - (v >> 0x1f);":     "a = (v ^ (w >> 0x1f)) - (v >> 0x1f);",
++		"a = (v ^ v >> 0x1f) - (w >> 0x1f);":       "a = (v ^ v >> 0x1f) - (w >> 0x1f);",
++		"a = (v ^ (v >> 0x1f)) - (v >> 0x1f) - 1;": "a = __abs__(v) - 1;",
++	} {
++		if got := Absolute(in); got != want {
++			t.Errorf("Absolute(%q) = %q, want %q", in, got, want)
++		}
++	}
++}
+-- 
+2.43.0
+
