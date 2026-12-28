@@ -1,15 +1,28 @@
-// OPEN: not yet the target's code. DISTANCE order=8 size=7 slots=3 regs_local=0 regs_eval=0 bytes=32
-// 0x004132eb OPEN flags=-3 -r- -O1 -Ov size=46
+// 0x004132eb MATCH flags=-3 -r- -O1 -Ov size=46
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+struct S_00413319_iVar1;
+struct S_00413319_param_1;
 #pragma pack(1)
-struct S_004132eb_pvVar1 { char pad0[8]; char f8; };
+struct S_00413319_iVar1 {
+    char pad0[8];
+    S_00413319_iVar1 *f8;
+};
 #pragma pack()
-extern void fn_00413693(void *, int);
 
-void fn_004132eb(void *this_, int param_1)
+#pragma pack(1)
+struct S_00413319_param_1 {
+    char pad0[40];
+    S_00413319_iVar1 *f28;
+};
+#pragma pack()
+
+extern void fn_00413693(S_00413319_iVar1 *);
+
+void fn_004132eb(S_00413319_param_1 *param_1)
 {
-    void *pvVar2;
+  S_00413319_iVar1 *iVar1;
 
-    for (pvVar2 = *(void **)(param_1 + 0x28); pvVar2 != 0; pvVar2 = *(void **)&((S_004132eb_pvVar1 *)pvVar2)->f8) {
-    }
+  for (iVar1 = param_1->f28; iVar1 != 0; iVar1 = iVar1->f8) {
+    fn_00413693(iVar1);
+  }
 }
