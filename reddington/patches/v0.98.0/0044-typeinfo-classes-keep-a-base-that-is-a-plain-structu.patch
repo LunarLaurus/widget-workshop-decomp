@@ -1,0 +1,87 @@
+From 695d2a12739aed54f7087566f223f8c00a1bf042 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 15:33:50 +0000
+Subject: [PATCH] typeinfo --classes: keep a base that is a plain structure
+
+---
+ internal/adapters/x86/typeinfo/class.go      | 18 ++++++++++++++++--
+ internal/adapters/x86/typeinfo/class_test.go | 18 ++++++++++++++++++
+ 2 files changed, 34 insertions(+), 2 deletions(-)
+
+diff --git a/internal/adapters/x86/typeinfo/class.go b/internal/adapters/x86/typeinfo/class.go
+index 59e8f7c..1ae82cb 100644
+--- a/internal/adapters/x86/typeinfo/class.go
++++ b/internal/adapters/x86/typeinfo/class.go
+@@ -15,6 +15,7 @@ import (
+ const (
+ 	classMask       = 0x0002
+ 	arrayMask       = 0x0400
++	structMask      = 0x0001
+ 	flagDestructor  = 0x0002
+ 	flagConstructor = 0x0001
+ 	vptrAt          = 8
+@@ -218,6 +219,15 @@ func (d *declarer) virtuals(record uint32) []uint32 {
+ 	return out
+ }
+ 
++// structure writes a plain structure that a class is built from: its record gives the name and the size alone.
++func (d *declarer) structure(s Descriptor) {
++	if d.done[s.Address] {
++		return
++	}
++	d.done[s.Address] = true
++	fmt.Fprintf(&d.header, "// 0x%08x size 0x%02x\nstruct %s {\n    char pad00[0x%02x - 0x00];\n};\n", s.Address, s.Size, s.Name, s.Size)
++}
++
+ // declare writes one class after what it is built from.
+ func (d *declarer) declare(record uint32) {
+ 	if d.done[record] {
+@@ -251,10 +261,14 @@ func (d *declarer) declare(record uint32) {
+ 				if aerr != nil {
+ 					continue
+ 				}
+-				if a.Mask&arrayMask == 0 || len(a.Fields) < 2 {
++				switch {
++				case i == 0 && a.Mask == structMask && identifier(a.Name):
++					d.structure(a)
++				case a.Mask&arrayMask != 0 && len(a.Fields) >= 2:
++					d.declare(a.Fields[0]) // the element's record; the count is the next word
++				default:
+ 					continue
+ 				}
+-				d.declare(a.Fields[0]) // the element's record; the count is the next word
+ 				pc = Class{Descriptor: a, VptrOffset: noVptr}
+ 			} else {
+ 				d.declare(p.Descriptor)
+diff --git a/internal/adapters/x86/typeinfo/class_test.go b/internal/adapters/x86/typeinfo/class_test.go
+index b2cc357..267da93 100644
+--- a/internal/adapters/x86/typeinfo/class_test.go
++++ b/internal/adapters/x86/typeinfo/class_test.go
+@@ -137,6 +137,24 @@ func TestDeclarationsDeclareAConstructorTheRecordNames(t *testing.T) {
+ 	}
+ }
+ 
++// A base that is a plain structure has a structure record, not a class record. The derived record still names it, so the
++// declaration has to.
++func TestDeclarationsKeepAPlainStructureBase(t *testing.T) {
++	m := hierarchy()
++	m.words(0x1800, 0x10, 1|16<<16, 0xffffffff, 0) // size, mask and name offset, the structure record's two words
++	copy(m[0x1810-testBase:], "tagBox")
++	m.record(0x1900, 0x10, "Box", 0xffffffff, 0x1090, [][2]uint32{{0x1800, 0}}, nil)
++	header, _ := Declarations(m.read, []uint32{0x1900}, nil, func(uint32) bool { return false })
++	for _, want := range []string{"struct tagBox {\n    char pad00[0x10 - 0x00];\n};", "class Box : public tagBox {"} {
++		if !strings.Contains(header, want) {
++			t.Errorf("header lacks %q:\n%s", want, header)
++		}
++	}
++	if strings.Contains(header, "char pad00[0x10 - 0x00];\n    ~Box") {
++		t.Errorf("the base is padded twice:\n%s", header)
++	}
++}
++
+ func TestAVirtualTableEndsAtAnyTypeDescriptor(t *testing.T) {
+ 	m := hierarchy()
+ 	// a pointer type's descriptor lies in the code and follows the derived class's table
+-- 
+2.43.0
+

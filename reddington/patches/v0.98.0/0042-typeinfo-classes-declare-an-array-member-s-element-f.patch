@@ -1,0 +1,93 @@
+From d6b6f593dce76b3a1e1f6a64080245c495568cc4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 15:33:06 +0000
+Subject: [PATCH] typeinfo --classes: declare an array member's element from
+ the array record
+
+---
+ internal/adapters/x86/typeinfo/class.go      | 15 ++++-----------
+ internal/adapters/x86/typeinfo/class_test.go | 10 +++++-----
+ 2 files changed, 9 insertions(+), 16 deletions(-)
+
+diff --git a/internal/adapters/x86/typeinfo/class.go b/internal/adapters/x86/typeinfo/class.go
+index 8b1fa00..9d7d00b 100644
+--- a/internal/adapters/x86/typeinfo/class.go
++++ b/internal/adapters/x86/typeinfo/class.go
+@@ -14,6 +14,7 @@ import (
+ // virtual base list come the members that have a destructor, 8 bytes an entry (record, offset), ending in a zero word.
+ const (
+ 	classMask      = 0x0002
++	arrayMask      = 0x0400
+ 	flagDestructor = 0x0002
+ 	vptrAt         = 8
+ 	flagsAt        = 12
+@@ -160,7 +161,6 @@ type declarer struct {
+ 	code    func(uint32) bool
+ 	tables  map[uint32]VTable
+ 	classes map[string]uint32
+-	records map[string]uint32 // every class record given, by name: an array names its element
+ 	done    map[uint32]bool
+ 	entries map[uint32][]uint32
+ 	header  strings.Builder
+@@ -173,17 +173,12 @@ type declarer struct {
+ // A class is declared after its bases and members. Names of member functions and of members are placeholders.
+ func Declarations(read Reader, records []uint32, tables []VTable, code func(uint32) bool) (header, symbols string) {
+ 	d := &declarer{read: read, code: code, tables: map[uint32]VTable{}, classes: map[string]uint32{},
+-		done: map[uint32]bool{}, entries: map[uint32][]uint32{}, named: map[string]bool{}, records: map[string]uint32{}}
++		done: map[uint32]bool{}, entries: map[uint32][]uint32{}, named: map[string]bool{}}
+ 	for _, t := range tables {
+ 		d.tables[t.Record] = t
+ 	}
+ 	d.header.WriteString("// Written by reddington-x86gate typeinfo from the program's class records. Class names, sizes, bases and\n" +
+ 		"// members with a destructor are the records'; the names of functions and members are placeholders.\n#pragma pack(1)\n")
+-	for _, r := range records {
+-		if c, err := DecodeClass(read, r); err == nil {
+-			d.records[c.Name] = r
+-		}
+-	}
+ 	for _, r := range records {
+ 		d.declare(r)
+ 	}
+@@ -252,12 +247,10 @@ func (d *declarer) declare(record uint32) {
+ 				if aerr != nil {
+ 					continue
+ 				}
+-				name, n := element(a.Name)
+-				r, ok := d.records[name]
+-				if n == 0 || !ok {
++				if a.Mask&arrayMask == 0 || len(a.Fields) < 2 {
+ 					continue
+ 				}
+-				d.declare(r)
++				d.declare(a.Fields[0]) // the element's record; the count is the next word
+ 				pc = Class{Descriptor: a, VptrOffset: noVptr}
+ 			} else {
+ 				d.declare(p.Descriptor)
+diff --git a/internal/adapters/x86/typeinfo/class_test.go b/internal/adapters/x86/typeinfo/class_test.go
+index 6f7dae7..44c88d3 100644
+--- a/internal/adapters/x86/typeinfo/class_test.go
++++ b/internal/adapters/x86/typeinfo/class_test.go
+@@ -103,15 +103,15 @@ func TestDeclarationsPutBasesAndMembersFirstAndKeepTheLayout(t *testing.T) {
+ 	}
+ }
+ 
+-// A member that is an array has an array record, not a class record. Its element is declared even when no other member
+-// names that class on its own.
++// A member that is an array has an array record, not a class record. The record holds the element's record and the count,
++// so the element is declared even when nothing else names its class.
+ func TestDeclarationsKeepAnArrayMember(t *testing.T) {
+ 	m := hierarchy()
+ 	m.record(0x1400, 0x0c, "Item", 0xffffffff, 0x1070, nil, nil)
+-	m.words(0x1600, 0x24, 0x400|8<<16) // an array of three: size, mask and name offset, the name
+-	copy(m[0x1608-testBase:], "Item[3]")
++	m.words(0x1600, 0x24, 0x400|16<<16, 0x1400, 3) // an array of three: size, mask and name offset, element, count
++	copy(m[0x1610-testBase:], "Item[3]")
+ 	m.record(0x1700, 0x30, "Holder", 0xffffffff, 0x1080, nil, [][2]uint32{{0x1600, 0x04}})
+-	header, _ := Declarations(m.read, []uint32{0x1700, 0x1400}, nil, func(uint32) bool { return false })
++	header, _ := Declarations(m.read, []uint32{0x1700}, nil, func(uint32) bool { return false })
+ 	for _, want := range []string{"class Item {", "char pad00[0x04 - 0x00];", "Item m04[3];", "char pad28[0x30 - 0x28];"} {
+ 		if !strings.Contains(header, want) {
+ 			t.Errorf("header lacks %q:\n%s", want, header)
+-- 
+2.43.0
+

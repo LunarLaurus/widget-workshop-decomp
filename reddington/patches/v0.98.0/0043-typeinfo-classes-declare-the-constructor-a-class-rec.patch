@@ -1,0 +1,103 @@
+From 3934ec66578dbd0b50f666b1da84f9200d6e8a75 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 15:33:23 +0000
+Subject: [PATCH] typeinfo --classes: declare the constructor a class record
+ names
+
+---
+ internal/adapters/x86/typeinfo/class.go      | 31 ++++++++++++--------
+ internal/adapters/x86/typeinfo/class_test.go | 15 ++++++++++
+ 2 files changed, 34 insertions(+), 12 deletions(-)
+
+diff --git a/internal/adapters/x86/typeinfo/class.go b/internal/adapters/x86/typeinfo/class.go
+index 9d7d00b..59e8f7c 100644
+--- a/internal/adapters/x86/typeinfo/class.go
++++ b/internal/adapters/x86/typeinfo/class.go
+@@ -13,16 +13,17 @@ import (
+ // The base list is 12 bytes an entry (record, offset, flags) and ends in a zero word. After the zero word that ends the
+ // virtual base list come the members that have a destructor, 8 bytes an entry (record, offset), ending in a zero word.
+ const (
+-	classMask      = 0x0002
+-	arrayMask      = 0x0400
+-	flagDestructor = 0x0002
+-	vptrAt         = 8
+-	flagsAt        = 12
+-	listsAt        = 16
+-	deleteAt       = 20
+-	destructorAt   = 40
+-	noVptr         = 0xffffffff
+-	maxParts       = 64
++	classMask       = 0x0002
++	arrayMask       = 0x0400
++	flagDestructor  = 0x0002
++	flagConstructor = 0x0001
++	vptrAt          = 8
++	flagsAt         = 12
++	listsAt         = 16
++	deleteAt        = 20
++	destructorAt    = 40
++	noVptr          = 0xffffffff
++	maxParts        = 64
+ )
+ 
+ // Part is a base class or a member of a class: its own record and where it lies.
+@@ -37,8 +38,10 @@ type Class struct {
+ 	VptrOffset uint32
+ 	Delete     uint32
+ 	Destructor uint32
+-	Bases      []Part
+-	Members    []Part
++	// Constructor says the class declares a constructor.
++	Constructor bool
++	Bases       []Part
++	Members     []Part
+ }
+ 
+ // VTable is one virtual table of the program: the address of its header and the class record the header names.
+@@ -72,6 +75,7 @@ func DecodeClass(read Reader, va uint32) (Class, error) {
+ 		return d.Fields[(at-8)/4]
+ 	}
+ 	c.VptrOffset = field(vptrAt)
++	c.Constructor = field(flagsAt)&flagConstructor != 0
+ 	if field(flagsAt)&flagDestructor != 0 {
+ 		c.Delete, c.Destructor = field(deleteAt), field(destructorAt)
+ 	}
+@@ -313,6 +317,9 @@ func (d *declarer) declare(record uint32) {
+ 		pad(at, c.VptrOffset)
+ 		at = c.VptrOffset + 4
+ 	}
++	if c.Constructor {
++		fmt.Fprintf(&d.header, "    %s();\n", strings.SplitN(plain, "<", 2)[0])
++	}
+ 	virtualDtor := c.Destructor != 0 && slices.Contains(entries, c.Destructor)
+ 	for i, v := range entries {
+ 		switch {
+diff --git a/internal/adapters/x86/typeinfo/class_test.go b/internal/adapters/x86/typeinfo/class_test.go
+index 44c88d3..b2cc357 100644
+--- a/internal/adapters/x86/typeinfo/class_test.go
++++ b/internal/adapters/x86/typeinfo/class_test.go
+@@ -122,6 +122,21 @@ func TestDeclarationsKeepAnArrayMember(t *testing.T) {
+ 	}
+ }
+ 
++// The record's flags say whether the class has a constructor. The compiler writes that bit into the class's record again,
++// so a declaration without one gives another record.
++func TestDeclarationsDeclareAConstructorTheRecordNames(t *testing.T) {
++	m := hierarchy()
++	header, _ := Declarations(m.read, []uint32{0x1100}, nil, func(uint32) bool { return false })
++	if !strings.Contains(header, "    Text();") {
++		t.Errorf("header lacks the constructor:\n%s", header)
++	}
++	m.words(0x110c, 0x12) // the same flags without the constructor's bit
++	header, _ = Declarations(m.read, []uint32{0x1100}, nil, func(uint32) bool { return false })
++	if strings.Contains(header, "    Text();") {
++		t.Errorf("header gives a constructor the record does not name:\n%s", header)
++	}
++}
++
+ func TestAVirtualTableEndsAtAnyTypeDescriptor(t *testing.T) {
+ 	m := hierarchy()
+ 	// a pointer type's descriptor lies in the code and follows the derived class's table
+-- 
+2.43.0
+

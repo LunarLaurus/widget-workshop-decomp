@@ -34,8 +34,16 @@ name = "@$xt$10CGdiObject"
 address = "0x0047b0a8"
 
 [[symbol]]
+name = "@$xt$10CMainFrame"
+address = "0x00435c02"
+
+[[symbol]]
 name = "@$xt$10CWidgetApp"
 address = "0x004335e1"
+
+[[symbol]]
+name = "@$xt$10CWidgetDoc"
+address = "0x00433838"
 
 [[symbol]]
 name = "@$xt$10CWinThread"
@@ -102,6 +110,14 @@ name = "@$xt$11CWInputTool"
 address = "0x00439a4f"
 
 [[symbol]]
+name = "@$xt$11CWidgetTbar"
+address = "0x0043505a"
+
+[[symbol]]
+name = "@$xt$11CWidgetView"
+address = "0x004355a6"
+
+[[symbol]]
 name = "@$xt$11cAreaVolume"
 address = "0x0044213b"
 
@@ -166,6 +182,14 @@ name = "@$xt$12CPrintDialog"
 address = "0x00470a88"
 
 [[symbol]]
+name = "@$xt$12CWStaticText"
+address = "0x00434d7d"
+
+[[symbol]]
+name = "@$xt$12CWTrayFolder"
+address = "0x004354a5"
+
+[[symbol]]
 name = "@$xt$12cAnimalSound"
 address = "0x00441a33"
 
@@ -196,6 +220,10 @@ address = "0x0041cc5a"
 [[symbol]]
 name = "@$xt$13CCommonDialog"
 address = "0x004709fa"
+
+[[symbol]]
+name = "@$xt$13CWTrayToolbar"
+address = "0x00434e60"
 
 [[symbol]]
 name = "@$xt$13cAbstractPane"
@@ -232,6 +260,10 @@ address = "0x0044dbb5"
 [[symbol]]
 name = "@$xt$15CRecentFileList"
 address = "0x0046aaca"
+
+[[symbol]]
+name = "@$xt$15CWBmpPushButton"
+address = "0x00434ec0"
 
 [[symbol]]
 name = "@$xt$15CWHInstanceInit"
@@ -326,8 +358,16 @@ name = "@$xt$5CFont"
 address = "0x00434bdf"
 
 [[symbol]]
+name = "@$xt$5CMenu"
+address = "0x0047b6ee"
+
+[[symbol]]
 name = "@$xt$5CRect"
 address = "0x004353f3"
+
+[[symbol]]
+name = "@$xt$5CView"
+address = "0x00472099"
 
 [[symbol]]
 name = "@$xt$5FList"
@@ -344,6 +384,10 @@ address = "0x0043cafa"
 [[symbol]]
 name = "@$xt$6CBrush"
 address = "0x0047a27b"
+
+[[symbol]]
+name = "@$xt$6CWTbar"
+address = "0x004352f7"
 
 [[symbol]]
 name = "@$xt$6cAdder"
@@ -482,6 +526,26 @@ name = "@$xt$9CAboutDlg"
 address = "0x00433635"
 
 [[symbol]]
+name = "@$xt$9CDocument"
+address = "0x00468dc6"
+
+[[symbol]]
+name = "@$xt$9CFrameWnd"
+address = "0x00478320"
+
+[[symbol]]
+name = "@$xt$9CGroupBox"
+address = "0x00434f46"
+
+[[symbol]]
+name = "@$xt$9CMainTbar"
+address = "0x00435612"
+
+[[symbol]]
+name = "@$xt$9CPtrArray"
+address = "0x00461a7b"
+
+[[symbol]]
 name = "@$xt$9CWinGInfo"
 address = "0x004377df"
 
@@ -554,8 +618,28 @@ name = "@$xt$9cTextLine"
 address = "0x0045bdc5"
 
 [[symbol]]
+name = "@$xt$a7$12CWTrayFolder"
+address = "0x00435453"
+
+[[symbol]]
+name = "@$xt$a7$16CWBmpRadioButton"
+address = "0x0043542f"
+
+[[symbol]]
 name = "@$xt$p10CException"
 address = "0x004756e3"
+
+[[symbol]]
+name = "@$xt$p10CMainFrame"
+address = "0x00435be9"
+
+[[symbol]]
+name = "@$xt$p10CWidgetDoc"
+address = "0x0043381f"
+
+[[symbol]]
+name = "@$xt$p11CWidgetView"
+address = "0x00435511"
 
 [[symbol]]
 name = "@$xt$p11cConnection"
@@ -862,6 +946,10 @@ name = "@CDocTemplate@$bdtr$qv"
 address = "0x00468fc3"
 
 [[symbol]]
+name = "@CDocument@$bdtr$qv"
+address = "0x00467768"
+
+[[symbol]]
 name = "@CException@$bctr$qv"
 address = "0x004695bc"
 
@@ -946,6 +1034,10 @@ name = "@CFont@v0$qv"
 address = "0x00479ef8"
 
 [[symbol]]
+name = "@CFrameWnd@$bdtr$qv"
+address = "0x00475905"
+
+[[symbol]]
 name = "@CGdiObject@$bdtr$qv"
 address = "0x0047b0fc"
 
@@ -968,6 +1060,26 @@ address = "0x00479eda"
 [[symbol]]
 name = "@CGdiObject@v0$qv"
 address = "0x00479eda"
+
+[[symbol]]
+name = "@CGroupBox@$bdtr$qv"
+address = "0x00434f9a"
+
+[[symbol]]
+name = "@CMainFrame@$bctr$qv"
+address = "0x00435796"
+
+[[symbol]]
+name = "@CMainFrame@$bdtr$qv"
+address = "0x00435805"
+
+[[symbol]]
+name = "@CMainTbar@$bdtr$qv"
+address = "0x0043568e"
+
+[[symbol]]
+name = "@CMenu@$bdtr$qv"
+address = "0x0047b73e"
 
 [[symbol]]
 name = "@CNewTypeDlg@$bdtr$qv"
@@ -1046,6 +1158,10 @@ name = "@CPrintDialog@$bdtr$qv"
 address = "0x00470ae0"
 
 [[symbol]]
+name = "@CPtrArray@$bdtr$qv"
+address = "0x00461630"
+
+[[symbol]]
 name = "@CPtrList@$bdtr$qv"
 address = "0x0046b412"
 
@@ -1074,6 +1190,10 @@ name = "@CString@make$qiiii"
 address = "0x0046c2b7"
 
 [[symbol]]
+name = "@CView@$bdtr$qv"
+address = "0x0046d343"
+
+[[symbol]]
 name = "@CWBmpButton@$bctr$qv"
 address = "0x0042db7c"
 
@@ -1092,6 +1212,10 @@ address = "0x0042dcb0"
 [[symbol]]
 name = "@CWBmpButton@v2$qv"
 address = "0x0042dd17"
+
+[[symbol]]
+name = "@CWBmpPushButton@$bdtr$qv"
+address = "0x00434f18"
 
 [[symbol]]
 name = "@CWBmpRadioButton@$bdtr$qv"
@@ -1190,6 +1314,14 @@ name = "@CWSprite@$bdtr$qv"
 address = "0x00438fe4"
 
 [[symbol]]
+name = "@CWStaticText@$bdtr$qv"
+address = "0x00434df0"
+
+[[symbol]]
+name = "@CWTbar@$bdtr$qv"
+address = "0x0042fab2"
+
+[[symbol]]
 name = "@CWToolbarElement@3"
 address = "0x004945dc"
 
@@ -1200,6 +1332,14 @@ address = "0x00434de5"
 [[symbol]]
 name = "@CWToolbarElement@v2$qv"
 address = "0x00432fb9"
+
+[[symbol]]
+name = "@CWTrayFolder@$bdtr$qv"
+address = "0x0042ec53"
+
+[[symbol]]
+name = "@CWTrayToolbar@$bdtr$qv"
+address = "0x00435473"
 
 [[symbol]]
 name = "@CWUnpackedSprite@$bdtr$qv"
@@ -1216,6 +1356,26 @@ address = "0x0043304c"
 [[symbol]]
 name = "@CWidgetApp@3"
 address = "0x00494a3c"
+
+[[symbol]]
+name = "@CWidgetDoc@$bctr$qv"
+address = "0x0043371a"
+
+[[symbol]]
+name = "@CWidgetDoc@$bdtr$qv"
+address = "0x0043373b"
+
+[[symbol]]
+name = "@CWidgetTbar@$bdtr$qv"
+address = "0x0043511e"
+
+[[symbol]]
+name = "@CWidgetView@$bctr$qv"
+address = "0x004338e6"
+
+[[symbol]]
+name = "@CWidgetView@$bdtr$qv"
+address = "0x00433afa"
 
 [[symbol]]
 name = "@CWinApp@$bctr$qpxc"
