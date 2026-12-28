@@ -1,25 +1,35 @@
-// OPEN: not yet the target's code. DISTANCE order=5 size=13 slots=1 regs_local=0 regs_eval=0 bytes=26
-// 0x00434c2f OPEN flags=-3 -r- size=82
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct Obj { void *vt; void *f4; };
-extern char g_004950a4[];
-extern int *g_004a4330;
-extern void fn_00479be9(void*);
-extern void fn_00482850(void*);
+// 0x00434c2f MATCH flags=-3 -r- -O1 -Ov size=82
+// symbol=@CFont@$bdtr$qv
+#pragma pack(1)
+// 0x0047b65b size 0x04
+class CObject {
+public:
+    virtual void v0();
+    virtual ~CObject() {}
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    void operator delete(void* p) { ::operator delete(p); }
+};
+// 0x0047b0a8 size 0x08
+class CGdiObject : public CObject {
+public:
+    int DeleteObject();                 // 0x00479be9
+    virtual void v0();
+    virtual ~CGdiObject() { DeleteObject(); }
+    char pad04[0x08 - 0x04];
+};
+// 0x00434bdf size 0x08
+class CFont : public CGdiObject {
+public:
+    virtual void v0();
+    virtual ~CFont() {}
+};
+#pragma pack()
 
-void fn_00434c2f(Obj *p, int flags)
+extern CFont* g_owned;
+
+void use()
 {
-    void *t;
-
-    --*g_004a4330;
-    if (!p) {
-        return;
-    }
-    p->vt = g_004950a4;
-    --*g_004a4330;
-    fn_00479be9(p->f4);
-    if (flags & 1) {
-        t = p;
-        fn_00482850(t);
-    }
+    delete g_owned;
 }

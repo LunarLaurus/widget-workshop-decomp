@@ -1,23 +1,35 @@
-// OPEN: not yet the target's code. DISTANCE order=5 size=13 slots=1 regs_local=0 regs_eval=0 bytes=31
-// 0x0043a3d2 OPEN flags=-3 -r- size=82
-// Drafted by tooling. Names are guesses from addresses or come from the class type records.
-// refs: 0x00482860 operator delete[], 0x00482850 operator delete, data 0x0049cd5c 0x004a4330
-struct Obj { void* vt; void* f4; };  // GUESS
-extern char g_004965ec[];
-extern int* g_004a4330;
-extern void fn_00479be9(void*);  // GUESS: operator delete[]
-extern void fn_00482850(void*);  // GUESS: operator delete
-void fn_0043a3d2(Obj* p, int flags)  // GUESS: destructor with a delete flag
+// 0x0043a3d2 MATCH flags=-3 -r- -O1 -Ov size=82
+// symbol=@CBitmap@$bdtr$qv
+#pragma pack(1)
+// 0x0047b65b size 0x04
+class CObject {
+public:
+    virtual void v0();
+    virtual ~CObject() {}
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    void operator delete(void* p) { ::operator delete(p); }
+};
+// 0x0047b0a8 size 0x08
+class CGdiObject : public CObject {
+public:
+    int DeleteObject();                 // 0x00479be9
+    virtual void v0();
+    virtual ~CGdiObject() { DeleteObject(); }
+    char pad04[0x08 - 0x04];
+};
+// 0x0043a382 size 0x08
+class CBitmap : public CGdiObject {
+public:
+    virtual void v0();
+    virtual ~CBitmap() {}
+};
+#pragma pack()
+
+extern CBitmap* g_owned;
+
+void use()
 {
-    void* t;
-    --*g_004a4330;
-    if (p) {
-        p->vt = g_004965ec;
-        fn_00479be9(p->f4);
-        --*g_004a4330;
-        if (flags & 1) {
-            t = p;
-            fn_00482850(t);
-        }
-    }
+    delete g_owned;
 }

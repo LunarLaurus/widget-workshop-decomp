@@ -4170,6 +4170,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00434bcc"
 
 [[function]]
+name = "ww_00434c2f"
+source = "src/ww_00434c2f.cpp"
+address = "0x00434c2f"
+size = 82
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CFont@$bdtr$qv"
+
+[[function]]
 name = "ww_00434de5"
 source = "src/ww_00434de5.cpp"
 address = "0x00434de5"
@@ -5024,6 +5032,14 @@ address = "0x0043a226"
 size = 348
 flags = "-3 -r-"
 symbol = "fn_0043a226"
+
+[[function]]
+name = "ww_0043a3d2"
+source = "src/ww_0043a3d2.cpp"
+address = "0x0043a3d2"
+size = 82
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CBitmap@$bdtr$qv"
 
 [[function]]
 name = "ww_0043a424"
@@ -8401,6 +8417,14 @@ address = "0x0045155d"
 size = 102
 flags = "-3 -r-"
 symbol = "fn_0045155d"
+
+[[function]]
+name = "ww_0045166f"
+source = "src/ww_0045166f.cpp"
+address = "0x0045166f"
+size = 80
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CDitheredBrush@$bdtr$qv"
 
 [[function]]
 name = "cSlider_004516c0"

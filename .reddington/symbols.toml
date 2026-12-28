@@ -322,6 +322,10 @@ name = "@$xt$5CFile"
 address = "0x0046a300"
 
 [[symbol]]
+name = "@$xt$5CFont"
+address = "0x00434bdf"
+
+[[symbol]]
 name = "@$xt$5CRect"
 address = "0x004353f3"
 
@@ -678,6 +682,10 @@ name = "@CBitmap@GetRuntimeClass$xqv"
 address = "0x00479f02"
 
 [[symbol]]
+name = "@CBitmap@v0$qv"
+address = "0x00479f02"
+
+[[symbol]]
 name = "@CBrush@$bdtr$qv"
 address = "0x0047a2cb"
 
@@ -924,6 +932,18 @@ address = "0x0046b2b4"
 [[symbol]]
 name = "@CFileException@describe$qv"
 address = "0x0047b69f"
+
+[[symbol]]
+name = "@CFont@$bdtr$qv"
+address = "0x00434c2f"
+
+[[symbol]]
+name = "@CFont@3"
+address = "0x00495098"
+
+[[symbol]]
+name = "@CFont@v0$qv"
+address = "0x00479ef8"
 
 [[symbol]]
 name = "@CGdiObject@$bdtr$qv"
