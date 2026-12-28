@@ -502,6 +502,10 @@ name = "@$xt$9cSticker9"
 address = "0x0045755b"
 
 [[symbol]]
+name = "@$xt$9cTextLine"
+address = "0x0045bdc5"
+
+[[symbol]]
 name = "@$xt$p10CException"
 address = "0x004756e3"
 
@@ -3080,6 +3084,26 @@ address = "0x0041a51b"
 [[symbol]]
 name = "@cTextLabel@DrawAt$qp12cGraphicPort6cPointc"
 address = "0x0045b31c"
+
+[[symbol]]
+name = "@cTextLine@$bdtr$qv"
+address = "0x0045bcf1"
+
+[[symbol]]
+name = "@cTextLine@3"
+address = "0x0049c2d4"
+
+[[symbol]]
+name = "@cTextLine@Draw$qp12cGraphicPortp5cRect"
+address = "0x0045bb9b"
+
+[[symbol]]
+name = "@cTextLine@Unknown08$qv"
+address = "0x0045bd57"
+
+[[symbol]]
+name = "@cTextLine@Update$qv"
+address = "0x0045bd72"
 
 [[symbol]]
 name = "@cTotaler@$bdtr$qv"

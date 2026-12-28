@@ -9349,44 +9349,54 @@ flags = "-3 -r-"
 symbol = "fn_0045b6b2"
 
 [[function]]
-name = "ww_0045b6e0"
-source = "src/ww_0045b6e0.cpp"
+name = "cTextLine_0045b6e0"
+source = "src/gadgets/cTextLine.cpp"
 address = "0x0045b6e0"
 size = 42
 flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045b6e0"
 
 [[function]]
-name = "ww_0045b70a"
-source = "src/ww_0045b70a.cpp"
-address = "0x0045b70a"
-size = 204
-flags = "-3 -r-"
-symbol = "fn_0045b70a"
+name = "cTextLine_0045b7d6"
+source = "src/gadgets/cTextLine.cpp"
+address = "0x0045b7d6"
+size = 463
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045b9a5"
-source = "src/ww_0045b9a5.cpp"
+name = "cTextLine_0045b9a5"
+source = "src/gadgets/cTextLine.cpp"
 address = "0x0045b9a5"
 size = 71
-flags = "-3 -r-"
-symbol = "fn_0045b9a5"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045bcf1"
-source = "src/ww_0045bcf1.cpp"
+name = "cTextLine_0045bb9b"
+source = "src/gadgets/cTextLine.cpp"
+address = "0x0045bb9b"
+size = 342
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cTextLine_0045bcf1"
+source = "src/gadgets/cTextLine.cpp"
 address = "0x0045bcf1"
 size = 102
-flags = "-3 -r-"
-symbol = "fn_0045bcf1"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
-name = "ww_0045bd57"
-source = "src/ww_0045bd57.cpp"
+name = "cTextLine_0045bd57"
+source = "src/gadgets/cTextLine.cpp"
 address = "0x0045bd57"
 size = 27
 flags = "-3 -r- -O1 -Ov"
-symbol = "fn_0045bd57"
+
+[[function]]
+name = "cTextLine_0045bd72"
+source = "src/gadgets/cTextLine.cpp"
+address = "0x0045bd72"
+size = 83
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cTotaler_0045be1c"

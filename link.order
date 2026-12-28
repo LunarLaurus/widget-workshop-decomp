@@ -1093,15 +1093,7 @@ ww_0045b51e.cpp                                          # 0x0045b51e
 ww_0045b611.cpp                                          # 0x0045b611
 ww_0045b645.cpp                                          # 0x0045b645
 ww_0045b6b2.cpp                                          # 0x0045b6b2
-ww_0045b6e0.cpp                                          # 0x0045b6e0
-ww_0045b70a.cpp                                          # 0x0045b70a
-ww_0045b7d6.cpp                                          # 0x0045b7d6
-ww_0045b9a5.cpp                                          # 0x0045b9a5
-ww_0045b9ec.cpp                                          # 0x0045b9ec
-ww_0045bb9b.cpp                                          # 0x0045bb9b
-ww_0045bcf1.cpp                                          # 0x0045bcf1
-ww_0045bd57.cpp                                          # 0x0045bd57
-ww_0045bd72.cpp                                          # 0x0045bd72
+gadgets/cTextLine.cpp                                    # 0x0045b6e0
 gadgets/cTotaler.cpp                                     # 0x0045be1c
 ww_0045c635.cpp                                          # 0x0045c635
 ww_0045c663.cpp                                          # 0x0045c663
