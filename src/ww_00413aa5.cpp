@@ -1,25 +1,24 @@
-// OPEN: not yet the target's code. DISTANCE order=2 size=9 slots=1 regs_local=0 regs_eval=0 bytes=24
-// 0x00413aa5 OPEN flags=-3 -r- -O1 -Ov size=68
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; S1 *f24; };
-struct S2 { int f0; };
-extern int g_004907a4;
-extern S2 *g_004a4330;
-int fn_00482850(S1 *);
+// 0x00413aa5 MATCH flags=-3 -r- -O1 -Ov size=68
+// Written by hand from the original. Names are guesses.
+// symbol=@CWResourceElement@$bdtr$qv
+struct FElement {
+    virtual ~FElement() {}
+    virtual void v1();
+    FElement *prev, *next;
+};
+template <class T> struct FTElement : FElement {
+};
+class CWResourceElement : public FTElement<CWResourceElement> {
+public:
+    virtual ~CWResourceElement() { ::operator delete(data); }
+    virtual void v1();
+    virtual void v2();
+    char pad0c[0x24 - 0x0c];
+    void *data;
+};
+extern CWResourceElement *g_owned;
 
-void fn_00413aa5(S1 *p1, char p2)
+void use()
 {
-    g_004a4330->f0--;
-    if (!p1) {
-        return;
-    }
-    fn_00482850(p1->f24);
-    g_004a4330->f0--;
-    g_004a4330->f0--;
-    if (!(p2 & 1)) {
-        return;
-    }
-    fn_00482850(p1);
+    delete g_owned;
 }

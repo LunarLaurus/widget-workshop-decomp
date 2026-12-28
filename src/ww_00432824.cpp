@@ -1,16 +1,19 @@
-// OPEN: not yet the target's code. DISTANCE order=4 size=9 slots=1 regs_local=0 regs_eval=0 bytes=50
-// 0x00432824 OPEN flags=-3 -r- -O1 -Ov size=67
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-struct S1 { int unk0[777]; int fc24; };
-int fn_004325e0(S1 *, int);
+// 0x00432824 MATCH flags=-3 -r- -O1 -Ov size=67
+// Written by hand from the original. Names are guesses.
+struct Button {
+    char pad0[0xc24];
+    int state;
+};
+void fn_004325e0(Button *b, int state);
 
-char fn_00432824(S1 *p1, char p2)
+char fn_00432824(Button *b, char key)
 {
-    if ((unsigned char)(p2 - 0x10 - 2) < 0) {
-        if (p1->fc24 != 3) {
-            fn_004325e0(p1, p1->fc24);
-            p1->fc24 = 3;
+    switch (key) {
+    case 0x10:
+    case 0x11:
+        if (b->state != 3) {
+            fn_004325e0(b, b->state);
+            b->state = 3;
         }
         return 1;
     }

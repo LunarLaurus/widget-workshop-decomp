@@ -1,15 +1,33 @@
-// OPEN: not yet the target's code. DISTANCE order=4 size=20 slots=2 regs_local=0 regs_eval=0 bytes=28
-// 0x0042db7c OPEN flags=-3 -r- -O1 -Ov size=63
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern char g_004945cc[];
-extern int g_004945e8;
-extern int *g_004a4330;
+// 0x0042db7c MATCH flags=-3 -r- -O1 -Ov size=63
+// Written by hand from the original. Names are guesses.
+// symbol=@CWBmpButton@$bctr$qv
+struct tagRECT {
+    int left, top, right, bottom;
+};
+struct CRect : tagRECT {
+    CRect() {}
+};
+class CWToolbarElement : public CRect {
+public:
+    CWToolbarElement() { f14 = -1; }
+    virtual void v0();
+    virtual void v1() = 0;
+    virtual void v2();
+    int f14, f18;
+};
+class CWBmpButton : public CWToolbarElement {
+public:
+    CWBmpButton();
+    virtual void v1();
+    virtual void v2();
+    virtual ~CWBmpButton();
+    int f1c;
+    char pad20[0x6c - 0x20];
+    int f6c;
+};
 
-int __cdecl fn_0042db7c(int param_1)
+CWBmpButton::CWBmpButton()
 {
-    ((int *)param_1)[5] = 0xffffffff;
-    ((int *)param_1)[7] = 0;
-    ((int *)param_1)[27] = 1;
-    (*g_004a4330)++;
-    return param_1;
+    f1c = 0;
+    f6c = 1;
 }

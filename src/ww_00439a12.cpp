@@ -1,25 +1,28 @@
-// OPEN: not yet the target's code. DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// 0x00439a12 OPEN flags=-3 -r- -O1 -Ov size=61
-// Drafted by tooling. Names are guesses from addresses or come from the class type records.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; };
-struct S2 { int f0; };
-extern int g_004964c0;
-int fn_00482850(S1 *);
-int __stdcall fn_004849df(int);
-int fn_00484af3(void);
-
-struct CWInputTool {
-    virtual ~CWInputTool() {};
-    char unk4[4];
+// 0x00439a12 MATCH flags=-3 -r- -O1 -Ov size=61
+// Written by hand from the original. Names are guesses.
+// symbol=@CWorksheetDragTool@$bdtr$qv
+extern "C" void __stdcall fn_004849df(int code);
+extern "C" void __stdcall fn_00484af3(void);
+struct CWInputTool {  // names of the virtual functions are guesses
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual ~CWInputTool() {}
+    int f4;
 };
-struct CWorksheetDragTool : public CWInputTool {
-    virtual ~CWorksheetDragTool();
+class CWorksheetDragTool : public CWInputTool {
+public:
+    virtual void v0() = 0;
+    virtual void v2();
+    virtual void v8();
+    virtual ~CWorksheetDragTool()
+    {
+        fn_004849df(0);
+        fn_00484af3();
+    }
 };
+extern CWorksheetDragTool *g_owned;
 
-CWorksheetDragTool::~CWorksheetDragTool()
+void use()
 {
-    fn_004849df(0);
-    fn_00484af3();
+    delete g_owned;
 }

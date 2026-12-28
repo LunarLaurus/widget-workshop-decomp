@@ -94,6 +94,14 @@ name = "@$xt$11CNewTypeDlg"
 address = "0x0045e733"
 
 [[symbol]]
+name = "@$xt$11CWBmpButton"
+address = "0x00435357"
+
+[[symbol]]
+name = "@$xt$11CWInputTool"
+address = "0x00439a4f"
+
+[[symbol]]
 name = "@$xt$11cAreaVolume"
 address = "0x0044213b"
 
@@ -234,6 +242,14 @@ name = "@$xt$15cNumberCruncher"
 address = "0x004597f8"
 
 [[symbol]]
+name = "@$xt$16CWBmpRadioButton"
+address = "0x00434fd0"
+
+[[symbol]]
+name = "@$xt$16CWToolbarElement"
+address = "0x004353ab"
+
+[[symbol]]
 name = "@$xt$16CWUnpackedSprite"
 address = "0x004376e2"
 
@@ -246,12 +262,20 @@ name = "@$xt$17CArchiveException"
 address = "0x0046103c"
 
 [[symbol]]
+name = "@$xt$17CWResourceElement"
+address = "0x004137fb"
+
+[[symbol]]
 name = "@$xt$17cGraphicProjector"
 address = "0x004487e5"
 
 [[symbol]]
 name = "@$xt$17cSoundTransformer"
 address = "0x004537bd"
+
+[[symbol]]
+name = "@$xt$18CWorksheetDragTool"
+address = "0x004399b6"
 
 [[symbol]]
 name = "@$xt$18cOneNumberCruncher"
@@ -268,6 +292,10 @@ address = "0x00450d7b"
 [[symbol]]
 name = "@$xt$24CWReadOnlyUnpackedSprite"
 address = "0x00438f10"
+
+[[symbol]]
+name = "@$xt$32%FTElement$t17CWResourceElement%"
+address = "0x00413a15"
 
 [[symbol]]
 name = "@$xt$35%FTList$t23cOffscreenUpdateElement%"
@@ -292,6 +320,10 @@ address = "0x00448f98"
 [[symbol]]
 name = "@$xt$5CFile"
 address = "0x0046a300"
+
+[[symbol]]
+name = "@$xt$5CRect"
+address = "0x004353f3"
 
 [[symbol]]
 name = "@$xt$5FList"
@@ -360,6 +392,10 @@ address = "0x0045274a"
 [[symbol]]
 name = "@$xt$7cSwitch"
 address = "0x00459d45"
+
+[[symbol]]
+name = "@$xt$7tagRECT"
+address = "0x004354f9"
 
 [[symbol]]
 name = "@$xt$8CPtrList"
@@ -584,6 +620,10 @@ address = "0x00436484"
 [[symbol]]
 name = "@$xt$p9cFrameSet"
 address = "0x0045d20b"
+
+[[symbol]]
+name = "@%FTElement$t17CWResourceElement%@$bdtr$qv"
+address = "0x00413a7d"
 
 [[symbol]]
 name = "@%FTList$t23cOffscreenUpdateElement%@$bdtr$qv"
@@ -994,6 +1034,38 @@ name = "@CString@make$qiiii"
 address = "0x0046c2b7"
 
 [[symbol]]
+name = "@CWBmpButton@$bctr$qv"
+address = "0x0042db7c"
+
+[[symbol]]
+name = "@CWBmpButton@$bdtr$qv"
+address = "0x0042dbbb"
+
+[[symbol]]
+name = "@CWBmpButton@3"
+address = "0x004945c0"
+
+[[symbol]]
+name = "@CWBmpButton@v1$qv"
+address = "0x0042dcb0"
+
+[[symbol]]
+name = "@CWBmpButton@v2$qv"
+address = "0x0042dd17"
+
+[[symbol]]
+name = "@CWBmpRadioButton@$bdtr$qv"
+address = "0x0043502c"
+
+[[symbol]]
+name = "@CWBmpRadioButton@3"
+address = "0x004950d8"
+
+[[symbol]]
+name = "@CWBmpRadioButton@v2$qv"
+address = "0x0042dd8c"
+
+[[symbol]]
 name = "@CWCursor@$bctr$qv"
 address = "0x00439c53"
 
@@ -1010,12 +1082,84 @@ name = "@CWHInstanceInit@$bdtr$qv"
 address = "0x0041036e"
 
 [[symbol]]
+name = "@CWInputTool@$bdtr$qv"
+address = "0x00439ac6"
+
+[[symbol]]
+name = "@CWInputTool@3"
+address = "0x004964e8"
+
+[[symbol]]
+name = "@CWInputTool@v0$qv"
+address = "0x00439af0"
+
+[[symbol]]
+name = "@CWInputTool@v1$qv"
+address = "0x00439a97"
+
+[[symbol]]
+name = "@CWInputTool@v2$qv"
+address = "0x00439af5"
+
+[[symbol]]
+name = "@CWInputTool@v3$qv"
+address = "0x00439ab2"
+
+[[symbol]]
+name = "@CWInputTool@v4$qv"
+address = "0x00439ab7"
+
+[[symbol]]
+name = "@CWInputTool@v5$qv"
+address = "0x00439abc"
+
+[[symbol]]
+name = "@CWInputTool@v6$qv"
+address = "0x00439ac1"
+
+[[symbol]]
+name = "@CWInputTool@v7$qv"
+address = "0x004390d5"
+
+[[symbol]]
+name = "@CWInputTool@v8$qv"
+address = "0x0043920f"
+
+[[symbol]]
 name = "@CWReadOnlyUnpackedSprite@$bdtr$qv"
 address = "0x00438f74"
 
 [[symbol]]
+name = "@CWResourceElement@$bdtr$qv"
+address = "0x00413aa5"
+
+[[symbol]]
+name = "@CWResourceElement@3"
+address = "0x00490798"
+
+[[symbol]]
+name = "@CWResourceElement@v1$qv"
+address = "0x00413ae9"
+
+[[symbol]]
+name = "@CWResourceElement@v2$qv"
+address = "0x00413af4"
+
+[[symbol]]
 name = "@CWSprite@$bdtr$qv"
 address = "0x00438fe4"
+
+[[symbol]]
+name = "@CWToolbarElement@3"
+address = "0x004945dc"
+
+[[symbol]]
+name = "@CWToolbarElement@v0$qv"
+address = "0x00434de5"
+
+[[symbol]]
+name = "@CWToolbarElement@v2$qv"
+address = "0x00432fb9"
 
 [[symbol]]
 name = "@CWUnpackedSprite@$bdtr$qv"
@@ -1078,8 +1222,20 @@ name = "@CWnd@$bdtr$qv"
 address = "0x00472da0"
 
 [[symbol]]
+name = "@CWorksheetDragTool@$bdtr$qv"
+address = "0x00439a12"
+
+[[symbol]]
 name = "@CWorksheetDragTool@3"
 address = "0x004964b4"
+
+[[symbol]]
+name = "@CWorksheetDragTool@v2$qv"
+address = "0x00439a9c"
+
+[[symbol]]
+name = "@CWorksheetDragTool@v8$qv"
+address = "0x00439223"
 
 [[symbol]]
 name = "@D_0041505b@$bdtr$qv"
@@ -1096,6 +1252,10 @@ address = "0x0043645a"
 [[symbol]]
 name = "@FElement@3"
 address = "0x0049579c"
+
+[[symbol]]
+name = "@FElement@v1$qv"
+address = "0x0043640b"
 
 [[symbol]]
 name = "@FList@$bdtr$qv"
