@@ -232,3 +232,10 @@ Gate: `DISTANCE order=1 size=3 slots=0 regs_local=0 regs_eval=0 bytes=8` with th
 Cause (measured): the caller of a `__stdcall` function does not move esp back, and a draft declares every callee
 `__cdecl`. No rewrite changed it.
 Patch: `reddington/patches/v0.98.0/`, the `callee-convention` rewrite.
+
+## 0x00410188: `adopt` does not use the declarations of matched sources
+
+Gate: none (`adopt` compiles nothing)
+Cause (measured): `adopt` takes types from one header and writes the decompiler's guess for every function and global,
+also where a matched source declares it.
+Patch: `reddington/patches/v0.98.0/`, `adopt --learn DIR`, which writes each source a second time with those declarations.

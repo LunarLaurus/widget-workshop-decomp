@@ -1,0 +1,154 @@
+From 1ee833d8d9f6cbac7e46a88d801edf0d02bd108d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 06:51:20 +0000
+Subject: [PATCH 21/21] adopt: also write each source with what matched sources
+ declare (--learn)
+
+---
+ cmd/reddington-x86gate/adopt.go      | 18 +++++++++--
+ cmd/reddington-x86gate/adopt_test.go | 45 ++++++++++++++++++++++++++++
+ docs/settings.md                     |  2 +-
+ internal/settings/catalog_x86gate.go |  2 +-
+ 4 files changed, 63 insertions(+), 4 deletions(-)
+
+diff --git a/cmd/reddington-x86gate/adopt.go b/cmd/reddington-x86gate/adopt.go
+index 69e0df0..f28893c 100644
+--- a/cmd/reddington-x86gate/adopt.go
++++ b/cmd/reddington-x86gate/adopt.go
+@@ -18,6 +18,7 @@ import (
+ 	"reddington/internal/adapters/x86/pe"
+ 	"reddington/internal/csrc"
+ 	"reddington/internal/foreign"
++	"reddington/internal/learn"
+ 	"reddington/internal/settings"
+ )
+ 
+@@ -39,6 +40,7 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 	out := set.String(settings.X86Out)
+ 	prefix := set.String(settings.ScaffoldPrefix)
+ 	switches := set.List(settings.X86SwitchSets)
++	learnFrom := set.List(settings.X86Learn)
+ 	compiler := set.String(settings.X86Compiler)
+ 	fail := func(err error) int { return usageError(stderr, "adopt: "+err.Error()) }
+ 	if err := set.Parse(args); err != nil {
+@@ -89,6 +91,10 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 		return fail(err)
+ 	}
+ 	header := foreign.NewHeader(string(declared))
++	learned, err := learn.Load(*learnFrom)
++	if err != nil {
++		return fail(err)
++	}
+ 	var refused strings.Builder
+ 	refused.WriteString("file,reason\n")
+ 	why := map[string]int{}
+@@ -185,9 +191,17 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 		}
+ 		sources, flags := dialectSources(dialect, fn.Flags, bytesInTarget, withStructure([]*csrc.File{file}))
+ 		fn.Flags = flags
++		// The source again with what the project's matched sources declare of the same functions and globals.
++		own := len(sources)
++		for _, src := range sources[:own] {
++			if taught, changed := learned.Teach(src.text); changed {
++				src.text = taught
++				sources = append(sources, src)
++			}
++		}
+ 		for i, src := range sources {
+ 			asCame := src.raw == plain && src.ext == ".cpp" // a C source is another language, not the source as it came
+-			if i > 0 && !asCame && !take {
++			if i > 0 && i < own && !asCame && !take {
+ 				continue // the port tries the source as it came and its best form
+ 			}
+ 			entry := fmt.Sprintf("%s_%08x", name, fn.Address)
+@@ -203,7 +217,7 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 			row := gate.FunctionRow(gate.Function{Name: entry, Symbol: fmt.Sprintf("fn_%08x", fn.Address),
+ 				Source: "src/" + entry + src.ext, Address: fn.Address, Size: fn.Size, Flags: fn.Flags},
+ 				gate.RowSymbol|gate.RowFlags)
+-			if i == 0 || asCame {
++			if i == 0 || asCame || i >= own {
+ 				all.WriteString(row)
+ 			}
+ 			if take {
+diff --git a/cmd/reddington-x86gate/adopt_test.go b/cmd/reddington-x86gate/adopt_test.go
+index 2389bbe..a818320 100644
+--- a/cmd/reddington-x86gate/adopt_test.go
++++ b/cmd/reddington-x86gate/adopt_test.go
+@@ -70,3 +70,48 @@ func TestAdoptWritesSourcesAndFindsTheirFunctions(t *testing.T) {
+ 		t.Errorf("a second run into the same folder: exit %d, %s", c, stderr.String())
+ 	}
+ }
++
++func TestAdoptAlsoWritesASourceWithWhatAMatchedOneDeclares(t *testing.T) {
++	t.Chdir(t.TempDir())
++	code := bytes.Repeat([]byte{0x90}, 0x60)
++	copy(code[0x10:], []byte{0xe8, 0x1b, 0, 0, 0, 0x40, 0xc3}) // 0x401010: call 0x401030; inc eax; ret
++	copy(code[0x30:], []byte{0xb8, 0x7b, 0, 0, 0, 0xc3})       // 0x401030: mov eax,123; ret
++	for name, text := range map[string]string{
++		"T.EXE":         string(x86fixture.PE(0x400000, code)),
++		"functions.csv": "address,end,size,kind\n0x00401010,0x00401017,7,program\n0x00401030,0x00401036,6,program\n",
++		"have.toml":     "[[function]]\nname = \"x_00401030\"\nsource = \"src/x.cpp\"\naddress = \"0x00401030\"\nsize = 6\nflags = \"/O2\"\n",
++		"other/t.h":     "int __cdecl top(void);\nint __cdecl leaf(void);\n",
++		"other/top.c":   "int __cdecl top(void)\n{\n  int i;\n  i = leaf();\nLAB_00401015:\n  return i + 1;\n}\n",
++		"other/leaf.c":  "int __cdecl leaf(void)\n{\n  return 0x7b;\n}\n",
++		"ours/a.cpp":    "// 0x00401050 MATCH\nextern unsigned char fn_00401030();\n",
++	} {
++		if err := os.MkdirAll(filepath.Dir(name), 0o750); err != nil {
++			t.Fatal(err)
++		}
++		if err := os.WriteFile(name, []byte(text), 0o600); err != nil {
++			t.Fatal(err)
++		}
++	}
++	args := []string{"adopt", "--target", "T.EXE", "--table", "functions.csv", "--from", "other", "--types", "other/t.h",
++		"--functions", "have.toml", "--flags", "/O2", "--learn", "ours", "--out", "out"}
++	var stdout, stderr bytes.Buffer
++	if c := run(args, &stdout, &stderr, callStub{}); c != 0 {
++		t.Fatalf("exit %d: %s", c, stderr.String())
++	}
++	found, err := filepath.Glob("out/src/fn_00401010*")
++	if err != nil {
++		t.Fatal(err)
++	}
++	var own, taught bool
++	for _, f := range found {
++		b, err := os.ReadFile(f) //nolint:gosec // G304: a file of the test
++		if err != nil {
++			t.Fatal(err)
++		}
++		own = own || !strings.Contains(string(b), "unsigned char __cdecl fn_00401030")
++		taught = taught || strings.Contains(string(b), "unsigned char __cdecl fn_00401030")
++	}
++	if !own || !taught {
++		t.Errorf("own %v, taught %v, in %v", own, taught, found)
++	}
++}
+diff --git a/docs/settings.md b/docs/settings.md
+index 0d75303..a16e514 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -343,7 +343,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.label | --label | flag only: a per-run argument | run-time library | string | libmatch: what the library is called in the summary line, such as MFC |
+ | x86gate.last | --last | flag only: a per-run argument | empty | string | open: a file of addresses (0x... first on a line, or a CSV with an address column) to list after all others |
+ | x86gate.last_note | --last-note | flag only: a per-run argument | empty | string | open: a file with the comment to put above the first of the --last entries; {count} and {bytes} are filled in |
+-| x86gate.learn | --learn | flag only: it depends on the program | empty | list | search: a folder of the project's sources; every draft is also tried with the declarations that its MATCH files make of the same functions and globals; repeat for several |
++| x86gate.learn | --learn | flag only: it depends on the program | empty | list | search, adopt: a folder of the project's sources; every draft is also tried with the declarations that its MATCH files make of the same functions and globals; repeat for several |
+ | x86gate.lib | --lib | flag only: a per-run argument | empty | list | a library; give it once per library (COFF archives or OMF libraries; for a 16-bit program, OMF) |
+ | x86gate.lift | --lift | flag only: a per-run mode | empty | boolean | also lift whole functions to candidate source (branches, calls, locals); use with a larger --max-rounds |
+ | x86gate.matched | --matched | flag only: a per-run argument | empty | list | open: a function list of matched functions to leave out, such as .reddington/functions.toml; repeat for several |
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index a1e1de8..60b9f27 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -111,7 +111,7 @@ var (
+ 		Help: "search: another switch set some of the program's files were built with; a function is searched under the one its drafts come nearest with; repeat for several"})
+ 	// X86Learn names folders of matched sources whose declarations the search also tries.
+ 	X86Learn = define(Spec{Key: "x86gate.learn", Command: "reddington-x86gate", Flag: "learn", Kind: KindList, FlagOnly: "it depends on the program",
+-		Help: "search: a folder of the project's sources; every draft is also tried with the declarations that its MATCH files make of the same functions and globals; repeat for several"})
++		Help: "search, adopt: a folder of the project's sources; every draft is also tried with the declarations that its MATCH files make of the same functions and globals; repeat for several"})
+ 	// X86Seed starts the random choices of the search.
+ 	X86Seed = define(Spec{Key: "x86gate.seed", Command: "reddington-x86gate", Flag: "seed", Kind: KindInt, Default: "1", FlagOnly: "a per-run argument",
+ 		Help: "search: starts the random choices; the same seed and drafts give the same result"})
+-- 
+2.43.0
+

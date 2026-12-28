@@ -1,7 +1,7 @@
 From d9268c0cd9463ae86933b562ba0a51b599214f1f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 05:37:09 +0000
-Subject: [PATCH 18/20] gate: name an import's thunk under --symbols-from-names
+Subject: [PATCH 18/21] gate: name an import's thunk under --symbols-from-names
 
 ---
  internal/adapters/x86/gate/check.go        |  3 ++
