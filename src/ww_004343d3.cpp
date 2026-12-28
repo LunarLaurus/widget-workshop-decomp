@@ -1,12 +1,9 @@
-// OPEN: not yet the target's code. DISTANCE order=4 size=5 slots=4 regs_local=0 regs_eval=0 bytes=16
-// 0x004343d3 OPEN flags=-3 -r- -O1 -Ov size=31
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+// 0x004343d3 MATCH flags=-3 -r- -O1 -Ov size=31
+// Written by hand from the original. Names are guesses.
+struct Point { int x, y; };
 extern void fn_004725c3(void *);
-
-int fn_004343d3(int *param_1)
+void fn_004343d3(void *window, int flags, Point point)
 {
-    int v1;
-    int unused = v1 = (char)v1;
-
-    fn_004725c3(param_1);
+    Point where = point;
+    fn_004725c3(window);
 }

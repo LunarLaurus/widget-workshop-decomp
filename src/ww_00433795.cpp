@@ -1,12 +1,8 @@
-// OPEN: not yet the target's code. DISTANCE order=1 size=2 slots=0 regs_local=0 regs_eval=0 bytes=2
-// 0x00433795 OPEN flags=-3 -r- -O1 -Ov size=20
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-struct S_00433795_param_2;
-#pragma pack(1)
-struct S_00433795_param_2 { char pad0[12]; char fc; };
-#pragma pack()
-
-int fn_00433795(int param_1, S_00433795_param_2 *param_2)
+// 0x00433795 MATCH flags=-3 -r- -O1 -Ov size=20
+// Written by hand from the original. Names are guesses.
+struct S { char pad[12]; char flags; };
+inline int isClear(S *s) { return (s->flags & 1) == 0; }
+void fn_00433795(int unused, S *s)
 {
-    return (param_2->fc & 1) == 0;
+    if (isClear(s)) {}
 }
