@@ -3210,6 +3210,10 @@ name = "LoadCursorA"
 address = "0x00484bf5"
 
 [[symbol]]
+name = "RedrawWindow"
+address = "0x00484b9b"
+
+[[symbol]]
 name = "ReleaseCapture"
 address = "0x00484af3"
 

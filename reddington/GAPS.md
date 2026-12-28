@@ -167,3 +167,12 @@ refused; a near-miss was thrown away, and `search` had nothing to start from.
 Patch: `reddington/patches/0011-rounds-drafts-strings-addresses-imports-loops-declar.patch`. Then `rounds --drafts`
 followed by `search` on `nearest/list.toml`. `search` takes that list only from a folder outside the tree, with the
 sources relative to the folder it runs in; `rounds` writes absolute paths, so they have to be rewritten first. Still open.
+
+## 0x00435894: rewrites and converter patterns found through the decompiler drafts
+
+Gate: Reddington 0.92.0 from kit
+Cause (measured): the converter refused table calls whose object is not a plain name, and `search` had no rewrite for the
+types a declared function takes. Separately measured: `search` stops at once on a draft further than `--furthest`, so most
+drafts were not being searched until that setting was raised.
+Patch: `reddington/patches/0012-cdraft-table-calls-through-any-object-expression-res.patch`,
+`reddington/patches/0013-search-argument-type-rewrite-for-the-types-a-declare.patch`

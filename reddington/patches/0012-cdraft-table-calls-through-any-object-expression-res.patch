@@ -1,0 +1,316 @@
+From 570299f3ee898deb2a04372ba6359d8ef6b0ae5e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 01:24:18 +0000
+Subject: [PATCH 12/13] cdraft: table calls through any object expression,
+ reserved names, used results
+
+---
+ internal/adapters/x86/cdraft/cdraft.go      | 186 ++++++++++++++++----
+ internal/adapters/x86/cdraft/cdraft_test.go |  10 ++
+ 2 files changed, 162 insertions(+), 34 deletions(-)
+
+diff --git a/internal/adapters/x86/cdraft/cdraft.go b/internal/adapters/x86/cdraft/cdraft.go
+index 5213fe5..26acced 100644
+--- a/internal/adapters/x86/cdraft/cdraft.go
++++ b/internal/adapters/x86/cdraft/cdraft.go
+@@ -58,7 +58,9 @@ var types = map[string]string{
+ 	"HWND": "void *", "HGDIOBJ": "void *", "HBITMAP": "void *", "HPALETTE": "void *", "HINSTANCE": "void *",
+ 	"HMODULE": "void *", "HCURSOR": "void *", "HMENU": "void *", "HBRUSH": "void *", "HFONT": "void *",
+ 	"HGLOBAL": "void *", "HRSRC": "void *", "HICON": "void *", "HPEN": "void *", "HRGN": "void *",
+-	"WPARAM": "unsigned int", "LPARAM": "long", "LRESULT": "long",
++	"WPARAM": "unsigned int", "LPRECT": "RECT *", "LPCRECT": "RECT *", "LPPOINT": "POINT *", "HDROP": "void *",
++	"tagRECT": "RECT", "tagPOINT": "POINT", "tagSIZE": "SIZE", "tagMSG": "MSG", "LPMSG": "MSG *",
++	"tagPAINTSTRUCT": "PAINTSTRUCT", "HACCEL": "void *", "LPARAM": "long", "LRESULT": "long",
+ }
+ 
+ var typeWord = func() *regexp.Regexp {
+@@ -112,6 +114,8 @@ func New() *Set { return &Set{text: map[uint32]string{}, sigs: map[uint32]signat
+ // Add adds the decompiled text of the function at address.
+ func (s *Set) Add(address uint32, text string) {
+ 	text = comment.ReplaceAllString(strings.ReplaceAll(text, "\r", ""), "")
++	// names C leaves free and C++ does not
++	text = reserved.ReplaceAllString(text, "${1}_")
+ 	// the decompiler guesses thiscall where this compiler pushes every argument
+ 	text = strings.ReplaceAll(text, "__thiscall ", "")
+ 	s.text[address] = text
+@@ -164,11 +168,11 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 		return "", "no body", false
+ 	}
+ 	body := text[open:]
+-	if m := refuse.FindString(virtual.ReplaceAllString(body, "")); m != "" {
++	if m := refuse.FindString(stripTables(body)); m != "" {
+ 		return "", "holds " + m, false
+ 	}
+ 	var imports []string
+-	for _, m := range called.FindAllStringSubmatch(virtual.ReplaceAllString(body, ""), -1) {
++	for _, m := range called.FindAllStringSubmatch(stripTables(body), -1) {
+ 		if n := m[1]; !keywords[n] && !strings.HasPrefix(n, "FUN_") && types[n] == "" && n != "int" && n != "char" && n != "short" && n != "long" {
+ 			if !imported.MatchString(n) {
+ 				return "", "calls " + n, false
+@@ -238,7 +242,7 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 		head.WriteString("};\n#pragma pack()\n\n")
+ 	}
+ 	body, vheads := virtuals(address, body)
+-	head.WriteString(vheads)
++	head.WriteString(plain(vheads))
+ 	body = counters.ReplaceAllStringFunc(body, counter)
+ 	body = minusNeg.ReplaceAllString(body, "- $1")
+ 	globals := s.globalTypes(body)
+@@ -271,7 +275,7 @@ func (s *Set) Source(address uint32) (src, why string, ok bool) {
+ 	body = null.ReplaceAllString(body, "0")
+ 	name := fmt.Sprintf("fn_%08x", address)
+ 	out := head.String() + "\n" + sig.declare(name, true) + "\n" + strings.TrimSpace(body) + "\n"
+-	out = pointers(out)
++	out = values(pointers(out))
+ 	out, why = s.literals(out)
+ 	if why != "" {
+ 		return "", why, false
+@@ -414,6 +418,11 @@ func importDecls(out string, sig signature, names []string) string {
+ 
+ // typeOf is the type of an argument as the source shows it: a string, a cast, an address, or a declared name.
+ func typeOf(src, arg string) string {
++	if m := memberOf.FindStringSubmatch(arg); m != nil {
++		if d := regexp.MustCompile(`(?m)^    ([\w ]+?[ *]+)` + m[1] + `;`).FindStringSubmatch(src); d != nil {
++			return plain(strings.TrimSpace(d[1]))
++		}
++	}
+ 	switch {
+ 	case strings.HasPrefix(arg, `"`):
+ 		return "const char *"
+@@ -473,6 +482,20 @@ func Reorder(src string) (string, bool) {
+ 
+ var locals = regexp.MustCompile(`(?m)^\{\n((?:  [\w ]+[ *]\w+(?:\[\d+\])?;\n)+)[ ]*\n`)
+ 
++var reserved = regexp.MustCompile(`\b(this|new|delete|class|template|operator|private|public|friend|virtual_)\b`)
++
++// values gives a declared function that returns nothing an int where the body uses its result.
++func values(out string) string {
++	for _, m := range regexp.MustCompile(`(?m)^extern void (?:__stdcall )?(fn_[0-9a-f]{8})\(`).FindAllStringSubmatch(out, -1) {
++		if regexp.MustCompile(`(?:[^=!<>]=|return|\()\s*(?:\([\w ]+\**\))?` + m[1] + `\(`).MatchString(strings.Replace(out, m[0], "", 1)) {
++			out = strings.Replace(out, m[0], strings.Replace(m[0], "extern void ", "extern int ", 1), 1)
++		}
++	}
++	return out
++}
++
++var memberOf = regexp.MustCompile(`^(?:\(\([\w ]+\*\)\w+\)|\w+)->(f[0-9a-f]+)$`)
++
+ func sizeOf(typ string) int {
+ 	switch {
+ 	case strings.HasSuffix(typ, "*"):
+@@ -499,9 +522,22 @@ func sortedKeys(m map[string]map[int]string) []string {
+ var (
+ 	counters = regexp.MustCompile(`(?m)^(\s*)(\*?[\w>-]+) = (\*?[\w>-]+) \+ (-?1);`)
+ 	minusNeg = regexp.MustCompile(`\+ -(\d+|0x[0-9a-f]+)\b`)
+-	virtual  = regexp.MustCompile(`\(\*\*\(code \*\*\)(?:\(\*(\w+) \+ (0x[0-9a-f]+|\d+)\)|\*(\w+))\)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)`)
+ )
+ 
++// stripTables is body without its table calls, for the checks that would read their casts as something else.
++func stripTables(body string) string {
++	calls := tableCalls(body)
++	var out strings.Builder
++	at := 0
++	for _, c := range calls {
++		out.WriteString(body[at:c.from])
++		out.WriteString("(" + c.object + ")(" + strings.Join(c.args, ",") + ")")
++		at = c.to
++	}
++	out.WriteString(body[at:])
++	return out.String()
++}
++
+ // counter writes "x = x + 1;" as "x++;", which this compiler turns into the one instruction.
+ func counter(line string) string {
+ 	m := counters.FindStringSubmatch(line)
+@@ -518,53 +554,134 @@ func counter(line string) string {
+ 	return m[1] + m[2] + op + ";"
+ }
+ 
+-// virtuals writes a call through a table of functions as a call of a virtual function of a structure with enough slots.
+-func virtuals(address uint32, body string) (string, string) {
+-	slots := map[string]map[int][]string{}
+-	body = virtual.ReplaceAllStringFunc(body, func(at string) string {
+-		m := virtual.FindStringSubmatch(at)
+-		obj, off := m[1], m[2]
+-		if obj == "" {
+-			obj, off = m[3], "0"
++// tableCall is a call through a table of functions found in the text.
++type tableCall struct {
++	from, to int
++	object   string // the expression the call passes as this
++	slot     int
++	args     []string
++}
++
++// group is the text inside the parentheses that open at i, and the position after them.
++func group(s string, i int) (string, int, bool) {
++	if i >= len(s) || s[i] != '(' {
++		return "", 0, false
++	}
++	depth := 0
++	for j := i; j < len(s); j++ {
++		switch s[j] {
++		case '(':
++			depth++
++		case ')':
++			if depth--; depth == 0 {
++				return s[i+1 : j], j + 1, true
++			}
+ 		}
+-		n, err := strconv.ParseInt(off, 0, 32)
+-		if err != nil || n%4 != 0 || n > 1024 {
+-			return at
++	}
++	return "", 0, false
++}
++
++const through = "(**(code **)"
++
++// tableCalls finds each (**(code **)(*E + n))(E, ...) whose first argument is the object the table is read from.
++func tableCalls(body string) []tableCall {
++	var out []tableCall
++	for at := 0; ; {
++		i := strings.Index(body[at:], through)
++		if i < 0 {
++			return out
+ 		}
+-		args := arguments(m[4])
+-		if len(args) == 0 || !strings.HasSuffix(args[0], obj) {
+-			return at
++		from := at + i
++		at = from + len(through)
++		rest := body[from:]
++		whole, end, ok := group(rest, 0)
++		if !ok {
++			continue
+ 		}
+-		types := make([]string, len(args)-1)
+-		for i := range types {
+-			types[i] = "int"
++		list, stop, ok := group(rest, end)
++		if !ok {
++			continue
+ 		}
+-		if slots[obj] == nil {
+-			slots[obj] = map[int][]string{}
++		target := strings.TrimSpace(strings.TrimPrefix(whole, "**(code **)"))
++		if inner, n, ok := group(target, 0); ok && n == len(target) {
++			target = inner
+ 		}
+-		slots[obj][int(n/4)] = types
+-		return fmt.Sprintf("((V_%08x_%s*)%s)->v%d(%s)", address, obj, obj, n/4, strings.Join(args[1:], ", "))
+-	})
++		slot := int64(0)
++		if m := offset.FindStringSubmatch(target); m != nil {
++			var err error
++			if slot, err = strconv.ParseInt(m[2], 0, 32); err != nil {
++				continue
++			}
++			target = m[1]
++		}
++		args := arguments(list)
++		if len(args) == 0 || slot%4 != 0 || slot < 0 || slot > 1024 || target != "*"+args[0] {
++			continue
++		}
++		out = append(out, tableCall{from, from + stop, args[0], int(slot / 4), args[1:]})
++		at = from + stop
++	}
++}
++
++var offset = regexp.MustCompile(`^(.*) \+ (0x[0-9a-f]+|\d+)$`)
++
++// virtuals writes a call through a table of functions as a call of a virtual function of a structure with enough slots.
++func virtuals(address uint32, body string) (string, string) {
++	calls := tableCalls(body)
++	if len(calls) == 0 {
++		return body, ""
++	}
+ 	var names []string
+-	for k := range slots {
+-		names = append(names, k)
++	slots := map[string]map[int]string{} // structure -> slot -> declaration
++	var out strings.Builder
++	at := 0
++	for _, c := range calls {
++		name := fmt.Sprintf("V_%08x_%d", address, len(names))
++		if word.MatchString(c.object) {
++			name = fmt.Sprintf("V_%08x_%s", address, c.object)
++		}
++		if slots[name] == nil {
++			slots[name] = map[int]string{}
++			names = append(names, name)
++		}
++		types := make([]string, len(c.args))
++		for i, a := range c.args {
++			types[i] = typeOf(body, a)
++		}
++		ret := "int"
++		if m := assigned.FindStringSubmatch(body[:c.from]); m != nil {
++			ret = typeOf(body, m[1])
++		}
++		slots[name][c.slot] = fmt.Sprintf("virtual %s v%d(%s);", ret, c.slot, strings.Join(types, ", "))
++		out.WriteString(body[at:c.from])
++		fmt.Fprintf(&out, "((%s*)%s)->v%d(%s)", name, c.object, c.slot, strings.Join(c.args, ", "))
++		at = c.to
+ 	}
+-	sort.Strings(names)
++	out.WriteString(body[at:])
+ 	var head strings.Builder
+ 	for _, v := range names {
+ 		last := 0
+ 		for n := range slots[v] {
+ 			last = max(last, n)
+ 		}
+-		fmt.Fprintf(&head, "struct V_%08x_%s {\n", address, v)
++		fmt.Fprintf(&head, "struct %s {\n", v)
+ 		for n := 0; n <= last; n++ {
+-			fmt.Fprintf(&head, "    virtual int v%d(%s);\n", n, strings.Join(slots[v][n], ", "))
++			decl := slots[v][n]
++			if decl == "" {
++				decl = fmt.Sprintf("virtual int v%d();", n)
++			}
++			fmt.Fprintf(&head, "    %s\n", decl)
+ 		}
+ 		head.WriteString("};\n\n")
+ 	}
+-	return body, head.String()
++	return out.String(), head.String()
+ }
+ 
++var (
++	word     = regexp.MustCompile(`^\w+$`)
++	assigned = regexp.MustCompile(`\b(\w+) = (?:\([\w ]+\**\))?$`)
++)
++
+ // arguments splits an argument list at its top-level commas.
+ func arguments(list string) []string {
+ 	var out []string
+@@ -620,6 +737,7 @@ func structures(src string) string {
+ 	var head string
+ 	for _, w := range []struct{ name, body string }{
+ 		{"RECT", "struct RECT { long left, top, right, bottom; };\n"},
++		{"MSG", "struct MSG { void *hwnd; unsigned int message, wParam; long lParam; unsigned long time; long x, y; };\n"},
+ 		{"POINT", "struct POINT { long x, y; };\n"},
+ 		{"SIZE", "struct SIZE { long cx, cy; };\n"},
+ 	} {
+diff --git a/internal/adapters/x86/cdraft/cdraft_test.go b/internal/adapters/x86/cdraft/cdraft_test.go
+index 15a3a9a..b8b1884 100644
+--- a/internal/adapters/x86/cdraft/cdraft_test.go
++++ b/internal/adapters/x86/cdraft/cdraft_test.go
+@@ -100,3 +100,13 @@ func TestReorder(t *testing.T) {
+ 		t.Fatal(got)
+ 	}
+ }
++
++func TestTableCallThroughAMemberAndAUsedResult(t *testing.T) {
++	s := New()
++	s.Add(0x2300, "void __cdecl FUN_00002300(int *param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = (**(code **)(*(int *)param_1[2] + 8))((int *)param_1[2],3);\n  FUN_00002000(iVar1);\n}\n")
++	s.Add(0x2000, "void __cdecl FUN_00002000(int param_1)\n\n{\n  return;\n}\n")
++	src, why, ok := s.Source(0x2300)
++	if !ok || !strings.Contains(src, "->v2(3)") || !strings.Contains(src, "virtual int v2(int);") {
++		t.Fatal(why, src)
++	}
++}
+-- 
+2.43.0
+

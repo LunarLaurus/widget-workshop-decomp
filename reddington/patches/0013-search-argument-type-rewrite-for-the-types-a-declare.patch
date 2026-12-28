@@ -1,0 +1,133 @@
+From 001e876500d26cdb621676e4206b800d23f96af6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 01:24:19 +0000
+Subject: [PATCH 13/13] search: argument-type rewrite for the types a declared
+ function takes
+
+---
+ docs/GENERATORS.md                |  1 +
+ internal/permute/rewrites.go      | 42 +++++++++++++++++++++++++++++++
+ internal/permute/rewrites_test.go | 18 +++++++++++++
+ internal/permute/table.go         |  1 +
+ 4 files changed, 62 insertions(+)
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index 6930dd8..128698f 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -92,6 +92,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `unwrap-else` | an `else` behind an arm that leaves, taken away or added |
+ | `share-tail` | the last statement of both arms moves behind the `if`, or back |
+ | `change-type` | another type for a local, parameter, member or result |
++| `argument-type` | another type for an argument of a declared function |
+ | `return-directly` | `v = 1; goto out;` -> `return 1;` |
+ | `return-shared` | the other way round |
+ | `return-truth` | `return x;` -> `return x != 0;` |
+diff --git a/internal/permute/rewrites.go b/internal/permute/rewrites.go
+index 00e9db2..2fc107b 100644
+--- a/internal/permute/rewrites.go
++++ b/internal/permute/rewrites.go
+@@ -848,6 +848,48 @@ func changeType(c *change) bool {
+ 	return true
+ }
+ 
++// argumentType: a declared function takes one of its arguments as another plain type. A decompiler cannot tell a char or
++// a short that is pushed from an int, and the compiler loads each differently.
++func argumentType(c *change) bool {
++	type spot struct {
++		item *csrc.Item
++		n    int
++	}
++	var spots []spot
++	params := func(it *csrc.Item) (string, []string, string, bool) {
++		open, end := strings.Index(it.Text, "("), strings.LastIndex(it.Text, ")")
++		if open < 0 || end < open {
++			return "", nil, "", false
++		}
++		return it.Text[:open+1], strings.Split(it.Text[open+1:end], ","), it.Text[end:], true
++	}
++	for _, it := range c.f.Items {
++		if it.Kind != csrc.Proto || it.V.Name == c.f.Func.Name {
++			continue
++		}
++		if _, list, _, ok := params(it); ok {
++			for n, p := range list {
++				if plain(strings.TrimSpace(p)) {
++					spots = append(spots, spot{it, n})
++				}
++			}
++		}
++	}
++	if len(spots) == 0 {
++		return false
++	}
++	s := spots[c.r.Intn(len(spots))]
++	head, list, tail, _ := params(s.item)
++	old := strings.TrimSpace(list[s.n])
++	now := plainTypes[c.r.Intn(len(plainTypes))]
++	if now == old {
++		return false
++	}
++	list[s.n] = strings.Replace(list[s.n], old, now, 1)
++	s.item.Text = head + strings.Join(list, ",") + tail
++	return true
++}
++
+ // changeCast: a value is read as another type, one is no longer, or the value a local starts with or is given is written with
+ // the local's own type before it.
+ func changeCast(c *change) bool {
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index 897241f..974def7 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -72,6 +72,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"step-inside":       {"int v0; v0 = g_00410000; g_00410000 += 1; if (v0 > 0) { return 1; } return 0;", "if (g_00410000++ > 0) { return 1; } return 0;"},
+ 		"assign-inside":     {"int v0; v0 = fn_00402000(a); if (v0 == 0) { return 1; } return v0;", "int v0; if ((v0 = fn_00402000(a)) == 0) { return 1; } return v0;"},
+ 		"fold-tail":         {"if (a) { p->f4 = 1; g_00410000 = 2; return 0; } g_00410000 = 2; return 0;", "if (a) { p->f4 = 1; } g_00410000 = 2; return 0;"},
++		"argument-type":     {"fn_00402000(a); return 0;", "CharArgument fn_00402000(a); return 0;"},
+ 		"empty-branch":      {"if (a) { } else { p->f4 = 1; } return 0;", "if (!a) { p->f4 = 1; } return 0;"},
+ 	}
+ 	for _, w := range table {
+@@ -91,6 +92,9 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 			if strings.Contains(b, "f8_") {
+ 				h = strings.Replace(h, "unsigned char f8;", "unsigned char f8_0 : 3; unsigned char f8_3 : 1; unsigned char f8_4 : 2; unsigned char f8_6 : 2;", 1)
+ 			}
++			if strings.HasPrefix(b, "CharArgument ") {
++				h, b = strings.Replace(h, "int fn_00402000(int);", "int fn_00402000(char);", 1), strings.TrimPrefix(b, "CharArgument ")
++			}
+ 			return h + "int fn_00401000(int a, S1 *p) { " + b + " }"
+ 		}
+ 		from, want := parsed(t, wrap(c[0])), parsed(t, wrap(c[1])).String()
+@@ -312,3 +316,17 @@ func TestTheOtherWaysToSayAStep(t *testing.T) {
+ 		t.Errorf("a step moved into a loop: %s", x.f.String())
+ 	}
+ }
++
++func TestAnArgumentOfADeclaredFunctionChangesType(t *testing.T) {
++	f := parsed(t, "extern void fn_00402000(int, int); int f(int a) { fn_00402000(a, a); return 0; }")
++	for seed := int64(0); seed < 50; seed++ {
++		c := &change{f: f.Clone(), r: rand.New(rand.NewSource(seed))}
++		if argumentType(c) {
++			if got := c.f.String(); got == f.String() || !strings.Contains(got, "fn_00402000(") {
++				t.Fatalf("seed %d left\n%s", seed, got)
++			}
++			return
++		}
++	}
++	t.Fatal("never applied")
++}
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index fae3893..0dd0593 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -59,6 +59,7 @@ var table = []rewrite{
+ 	{name: "unwrap-else", tree: unwrapElse, weight: 2},
+ 	{name: "share-tail", tree: shareTail, weight: 2},
+ 	{name: "change-type", tree: changeType, weight: 6},
++	{name: "argument-type", tree: argumentType, weight: 3},
+ 	{name: "return-directly", tree: returnDirectly, weight: 2},
+ 	{name: "return-shared", tree: returnShared, weight: 1},
+ 	{name: "return-truth", tree: returnTruth, weight: 1},
+-- 
+2.43.0
+
