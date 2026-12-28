@@ -1,0 +1,25 @@
+From 78989fd623f147f3438f83be0b87239e8d799453 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 01:59:42 +0000
+Subject: [PATCH 10/13] gofmt
+
+---
+ cmd/reddington-x86gate/search.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/cmd/reddington-x86gate/search.go b/cmd/reddington-x86gate/search.go
+index 55116ee..c168bd4 100644
+--- a/cmd/reddington-x86gate/search.go
++++ b/cmd/reddington-x86gate/search.go
+@@ -207,7 +207,7 @@ type drafts struct {
+ 	fn     gate.Function
+ 	texts  []string
+ 	faults []string
+-	other  *drafts // the drafts in the other language, which compile differently
++	other  *drafts  // the drafts in the other language, which compile differently
+ 	known  []string // the type names of the project's headers
+ }
+ 
+-- 
+2.43.0
+

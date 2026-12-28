@@ -1,0 +1,328 @@
+From a0484dc3b6ba2855e55776ee912d1b4a3ad91d37 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 02:26:13 +0000
+Subject: [PATCH 13/13] search --learn: also try each draft with the
+ declarations matched sources make
+
+---
+ cmd/reddington-x86gate/search.go     |  25 ++++
+ docs/X86-GATE.md                     |   3 +
+ docs/settings.md                     |   1 +
+ internal/learn/learn.go              | 175 +++++++++++++++++++++++++++
+ internal/learn/learn_test.go         |  24 ++++
+ internal/settings/catalog_x86gate.go |   3 +
+ 6 files changed, 231 insertions(+)
+ create mode 100644 internal/learn/learn.go
+ create mode 100644 internal/learn/learn_test.go
+
+diff --git a/cmd/reddington-x86gate/search.go b/cmd/reddington-x86gate/search.go
+index c168bd4..b2efdef 100644
+--- a/cmd/reddington-x86gate/search.go
++++ b/cmd/reddington-x86gate/search.go
+@@ -21,6 +21,7 @@ import (
+ 	"reddington/internal/adapters/x86/object"
+ 	"reddington/internal/adapters/x86/pe"
+ 	"reddington/internal/csrc"
++	"reddington/internal/learn"
+ 	"reddington/internal/permute"
+ 	"reddington/internal/settings"
+ )
+@@ -46,6 +47,7 @@ func runSearch(args []string, stdout, stderr io.Writer, runner gate.Runner) int
+ 	shake := c.set.Int(settings.X86Shake)
+ 	near := c.set.Int(settings.X86Close)
+ 	shard := c.set.String(settings.X86Shard)
++	learnFrom := c.set.List(settings.X86Learn)
+ 	fail := func(err error) int { return usageError(stderr, "search: "+err.Error()) }
+ 	if err := parse(fs, args, c, namedFlag{"--out", out}); err != nil {
+ 		return fail(err)
+@@ -80,6 +82,13 @@ func runSearch(args []string, stdout, stderr io.Writer, runner gate.Runner) int
+ 	}
+ 	// The sources and headers are read before the working directory changes.
+ 	work := draftsOf(fns)
++	if len(*learnFrom) > 0 {
++		learned, err := learn.Load(*learnFrom)
++		if err != nil {
++			return fail(err)
++		}
++		teach(work, learned)
++	}
+ 	headers, err := readHeaders(*c.includeDirs)
+ 	if err != nil {
+ 		return fail(err)
+@@ -254,6 +263,22 @@ func draftsOf(fns []gate.Function) []*drafts {
+ 	return out
+ }
+ 
++// teach adds, to every function's drafts, each draft again with the declarations that matched sources make.
++func teach(work []*drafts, learned *learn.Set) {
++	for _, w := range work {
++		for _, d := range []*drafts{w, w.other} {
++			if d == nil {
++				continue
++			}
++			for _, t := range d.texts {
++				if taught, changed := learned.Teach(t); changed {
++					d.texts = append(d.texts, taught)
++				}
++			}
++		}
++	}
++}
++
+ // lineOf says which line the instruction at an offset comes from: the last line that begins at or before it.
+ func lineOf(lines []object.Line) func(int) int {
+ 	if len(lines) == 0 {
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index e203c81..0d9e717 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -559,6 +559,9 @@ Some habits of a compiler are not spellings of a value. Borland writes a jump to
+ dead code behind it, so when the nearest spelling still differs, `search` tries it with that ending on each return and on
+ all of them, for Borland only. It then tries the `permute` generator's line rewrites of that spelling, and the same
+ source under the other switch sets common for the compiler: a function need not be built as its neighbours were.
++`--learn DIR` also tries every draft with the declarations that the MATCH files under `DIR` make of the same functions and
++globals: a matched signature is better evidence than a decompiler's guess.
++
+ ## `nearmiss`: gather the near misses
+ 
+ Every search leaves its nearest spellings behind. `nearmiss` reads the folders of any number of searches and makes one list of what is
+diff --git a/docs/settings.md b/docs/settings.md
+index 98ade45..0d75303 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -343,6 +343,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.label | --label | flag only: a per-run argument | run-time library | string | libmatch: what the library is called in the summary line, such as MFC |
+ | x86gate.last | --last | flag only: a per-run argument | empty | string | open: a file of addresses (0x... first on a line, or a CSV with an address column) to list after all others |
+ | x86gate.last_note | --last-note | flag only: a per-run argument | empty | string | open: a file with the comment to put above the first of the --last entries; {count} and {bytes} are filled in |
++| x86gate.learn | --learn | flag only: it depends on the program | empty | list | search: a folder of the project's sources; every draft is also tried with the declarations that its MATCH files make of the same functions and globals; repeat for several |
+ | x86gate.lib | --lib | flag only: a per-run argument | empty | list | a library; give it once per library (COFF archives or OMF libraries; for a 16-bit program, OMF) |
+ | x86gate.lift | --lift | flag only: a per-run mode | empty | boolean | also lift whole functions to candidate source (branches, calls, locals); use with a larger --max-rounds |
+ | x86gate.matched | --matched | flag only: a per-run argument | empty | list | open: a function list of matched functions to leave out, such as .reddington/functions.toml; repeat for several |
+diff --git a/internal/learn/learn.go b/internal/learn/learn.go
+new file mode 100644
+index 0000000..f253e5b
+--- /dev/null
++++ b/internal/learn/learn.go
+@@ -0,0 +1,175 @@
++// Package learn reads what a project's matched sources declare about functions and globals, and writes it into
++// candidate sources that declare the same names differently. A matched source is the best witness there is for a
++// signature: the gate has accepted the code that it compiles to.
++//
++// Only declarations made of plain types are learned, because a candidate does not have another source's structures.
++package learn
++
++import (
++	"io/fs"
++	"os"
++	"path/filepath"
++	"regexp"
++	"sort"
++	"strings"
++)
++
++var (
++	matched = regexp.MustCompile(`(?m)^// 0x[0-9a-fA-F]{8} MATCH\b`)
++	comment = regexp.MustCompile(`//[^\n]*`)
++	// ret, calling convention, name, parameters, and what follows them
++	function = regexp.MustCompile(`(?m)^(extern[ \t]+)?([A-Za-z_][\w \t]*?[ \t*]+)((?:__\w+[ \t]+)?)(fn_[0-9a-f]{8})\(([^()]*)\)[ \t\n]*([;{])`)
++	global   = regexp.MustCompile(`(?m)^extern[ \t]+([A-Za-z_][\w \t]*?[ \t*]+)(g_[0-9a-f]{8})(\[\d*\])?;`)
++	word     = regexp.MustCompile(`[A-Za-z_]\w*`)
++)
++
++var plainWords = map[string]bool{"void": true, "char": true, "short": true, "int": true, "long": true, "unsigned": true,
++	"signed": true, "float": true, "double": true, "const": true}
++
++type signature struct {
++	ret, conv string
++	params    []string // types only
++	defined   bool
++}
++
++// Set is what has been learned.
++type Set struct {
++	functions map[string]signature
++	globals   map[string]map[string]int // name -> declaration -> how often
++}
++
++// New is an empty set.
++func New() *Set { return &Set{functions: map[string]signature{}, globals: map[string]map[string]int{}} }
++
++// Load reads every matched source under the folders.
++func Load(dirs []string) (*Set, error) {
++	s := New()
++	for _, dir := range dirs {
++		err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
++			if err != nil || d.IsDir() || filepath.Ext(path) != ".cpp" && filepath.Ext(path) != ".c" {
++				return err
++			}
++			raw, err := os.ReadFile(path) //nolint:gosec // G304: a file of the folder the caller names
++			if err != nil {
++				return err
++			}
++			s.Add(string(raw))
++			return nil
++		})
++		if err != nil {
++			return nil, err
++		}
++	}
++	return s, nil
++}
++
++// Add learns from one source, if it says that it matches.
++func (s *Set) Add(text string) {
++	text = strings.ReplaceAll(text, "\r", "")
++	if !matched.MatchString(text) {
++		return
++	}
++	text = comment.ReplaceAllString(text, "")
++	for _, m := range function.FindAllStringSubmatch(text, -1) {
++		sig := signature{ret: strings.TrimSpace(m[2]), conv: strings.TrimSpace(m[3]), defined: m[6] == "{"}
++		ok := plain(sig.ret)
++		for _, p := range split(m[5]) {
++			t := typeOfParam(p)
++			ok = ok && plain(t)
++			sig.params = append(sig.params, t)
++		}
++		if old, have := s.functions[m[4]]; ok && (!have || sig.defined && !old.defined) {
++			s.functions[m[4]] = sig
++		}
++	}
++	for _, m := range global.FindAllStringSubmatch(text, -1) {
++		t := strings.TrimSpace(m[1])
++		if !plain(t) {
++			continue
++		}
++		if s.globals[m[2]] == nil {
++			s.globals[m[2]] = map[string]int{}
++		}
++		s.globals[m[2]][t+" "+m[2]+m[3]]++
++	}
++}
++
++func plain(t string) bool {
++	words := word.FindAllString(t, -1)
++	for _, w := range words {
++		if !plainWords[w] {
++			return false
++		}
++	}
++	return len(words) > 0
++}
++
++func split(list string) []string {
++	list = strings.TrimSpace(list)
++	if list == "" || list == "void" {
++		return nil
++	}
++	return strings.Split(list, ",")
++}
++
++// typeOfParam is a parameter without its name.
++func typeOfParam(p string) string {
++	p = strings.TrimSpace(p)
++	if i := strings.LastIndexAny(p, " \t*"); i >= 0 {
++		if last := p[i+1:]; last != "" && !plainWords[last] {
++			p = p[:i+1]
++		}
++	}
++	return strings.TrimSpace(p)
++}
++
++// Teach is the source with what has been learned in place of its own declarations of functions and globals, and
++// whether that changed anything. A function the source defines keeps the names of its parameters, and is changed only
++// when it has as many as the learned one.
++func (s *Set) Teach(text string) (string, bool) {
++	out := function.ReplaceAllStringFunc(text, func(at string) string {
++		m := function.FindStringSubmatch(at)
++		sig, ok := s.functions[m[4]]
++		if !ok {
++			return at
++		}
++		params := sig.params
++		if m[6] == "{" {
++			own := split(m[5])
++			if len(own) != len(sig.params) {
++				return at
++			}
++			params = make([]string, len(own))
++			for i, p := range own {
++				p = strings.TrimSpace(p)
++				params[i] = sig.params[i] + " " + strings.TrimSpace(p[len(typeOfParam(p)):])
++			}
++		}
++		conv := m[3]
++		if sig.conv != "" {
++			conv = sig.conv + " "
++		}
++		list := strings.Join(params, ", ")
++		tail := at[strings.LastIndex(at, ")"):]
++		return m[1] + sig.ret + " " + conv + m[4] + "(" + list + tail
++	})
++	out = global.ReplaceAllStringFunc(out, func(at string) string {
++		m := global.FindStringSubmatch(at)
++		var best []string
++		for d := range s.globals[m[2]] {
++			best = append(best, d)
++		}
++		if len(best) == 0 {
++			return at
++		}
++		sort.Slice(best, func(i, j int) bool {
++			a, b := s.globals[m[2]][best[i]], s.globals[m[2]][best[j]]
++			return a > b || a == b && best[i] < best[j]
++		})
++		return "extern " + best[0] + ";"
++	})
++	return out, out != text
++}
++
++// Len counts the learned functions and globals.
++func (s *Set) Len() (int, int) { return len(s.functions), len(s.globals) }
+diff --git a/internal/learn/learn_test.go b/internal/learn/learn_test.go
+new file mode 100644
+index 0000000..8f8b639
+--- /dev/null
++++ b/internal/learn/learn_test.go
+@@ -0,0 +1,24 @@
++package learn
++
++import (
++	"strings"
++	"testing"
++)
++
++func TestTeachUsesWhatMatchedSourcesDeclare(t *testing.T) {
++	s := New()
++	s.Add("// 0x00401000 MATCH flags=-3 size=5\nchar fn_00401000(char* s)\n{\n  return *s;\n}\nextern short g_00402000;\nextern S* fn_00401100(int);\n")
++	s.Add("// 0x00403000 OPEN flags=-3 size=5\nextern long fn_00401200(int);\n")
++	got, changed := s.Teach("extern int fn_00401000(int);\nextern int g_00402000;\nextern int fn_00401200(int);\nextern int fn_00401100(int);\n")
++	want := "extern char fn_00401000(char*);\nextern short g_00402000;\nextern int fn_00401200(int);\nextern int fn_00401100(int);\n"
++	if !changed || got != want {
++		t.Errorf("got\n%s", got)
++	}
++	own, _ := s.Teach("int fn_00401000(int param_1)\n{\n  return 0;\n}\n")
++	if !strings.HasPrefix(own, "char fn_00401000(char* param_1)\n{") {
++		t.Errorf("own definition: %s", own)
++	}
++	if _, changed := s.Teach("int fn_00401000(int a, int b)\n{\n  return 0;\n}\n"); changed {
++		t.Error("a definition with another number of parameters was changed")
++	}
++}
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index 22fd2de..a1e1de8 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -109,6 +109,9 @@ var (
+ 	// X86Also names further switch sets that the search measures a function's drafts under.
+ 	X86Also = define(Spec{Key: "x86gate.also", Command: "reddington-x86gate", Flag: "also", Kind: KindList, FlagOnly: "it depends on the program",
+ 		Help: "search: another switch set some of the program's files were built with; a function is searched under the one its drafts come nearest with; repeat for several"})
++	// X86Learn names folders of matched sources whose declarations the search also tries.
++	X86Learn = define(Spec{Key: "x86gate.learn", Command: "reddington-x86gate", Flag: "learn", Kind: KindList, FlagOnly: "it depends on the program",
++		Help: "search: a folder of the project's sources; every draft is also tried with the declarations that its MATCH files make of the same functions and globals; repeat for several"})
+ 	// X86Seed starts the random choices of the search.
+ 	X86Seed = define(Spec{Key: "x86gate.seed", Command: "reddington-x86gate", Flag: "seed", Kind: KindInt, Default: "1", FlagOnly: "a per-run argument",
+ 		Help: "search: starts the random choices; the same seed and drafts give the same result"})
+-- 
+2.43.0
+

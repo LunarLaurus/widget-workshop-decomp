@@ -1,0 +1,103 @@
+From 9a9a5c5edce25725b3bdb412dcfc27e0af3ee96e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 22:26:34 +0000
+Subject: [PATCH 04/13] gate: check a direct call to another function of the
+ same segment by its address
+
+---
+ internal/adapters/x86/gate/compare.go        | 35 ++++++++++++++++++++
+ internal/adapters/x86/gate/localcall_test.go | 29 ++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 internal/adapters/x86/gate/localcall_test.go
+
+diff --git a/internal/adapters/x86/gate/compare.go b/internal/adapters/x86/gate/compare.go
+index 9fe86fb..9dcc122 100644
+--- a/internal/adapters/x86/gate/compare.go
++++ b/internal/adapters/x86/gate/compare.go
+@@ -104,6 +104,34 @@ func moduleTarget(obj *object.Object, f object.Function, fx object.Fixup, fn Fun
+ 	return 0, false
+ }
+ 
++// localCall looks for a direct call without a fixup whose displacement holds the byte at offset i of f: a call to another
++// function of the same code segment. The object's layout gives its displacement, and that is the target's only when every
++// function between the two is in the file. It returns the offset of the displacement when the object's callee is a public whose
++// address the symbol map gives and the target calls exactly that address.
++func localCall(obj *object.Object, f object.Function, i int, fn Function, target []byte, syms symbolResolver) (int, bool) {
++	for at := i; at > 0 && at > i-4; at-- {
++		if at+4 > len(f.Bytes) || at+4 > len(target) || f.Bytes[at-1] != 0xE8 || target[at-1] != 0xE8 ||
++			f.Mask[at] || f.Mask[at+1] || f.Mask[at+2] || f.Mask[at+3] {
++			continue
++		}
++		to := f.Offset + uint32(at) + 4 + binary.LittleEndian.Uint32(f.Bytes[at:]) //nolint:gosec // G115: at is inside the function
++		if to >= f.Offset && uint64(to) < uint64(f.Offset)+uint64(len(f.Bytes)) {
++			continue
++		}
++		for _, p := range obj.Publics {
++			if p.Segment != f.Segment || p.Offset != to {
++				continue
++			}
++			address, known := syms.resolve(p.Name)
++			//nolint:gosec // G115: at is inside the function
++			if known && binary.LittleEndian.Uint32(target[at:]) == address-(fn.Address+uint32(at)+4) {
++				return at, true
++			}
++		}
++	}
++	return 0, false
++}
++
+ // compareFunction compares one function of obj with the target's bytes.
+ func compareFunction(obj *object.Object, f object.Function, fn Function, img imageReader, target []byte, maxMasked int,
+ 	syms symbolResolver) (Verdict, error) {
+@@ -240,6 +268,13 @@ func compareFunction(obj *object.Object, f object.Function, fn Function, img ima
+ 			continue
+ 		}
+ 		if b != target[i] {
++			if at, ok := localCall(obj, f, i, fn, target, syms); ok {
++				for k := 0; k < 4; k++ {
++					resolvedByte[at+k] = true
++				}
++				selfSegment++
++				continue
++			}
+ 			pos := i
+ 			return miss(Verdict{Resolved: resolved, SelfSegment: selfSegment, DataBytes: dataBytes, Masked: masked, FirstDiff: &pos,
+ 				Reason: fmt.Sprintf("byte %d (address 0x%08x) differs", i, fn.Address+uint32(i))})
+diff --git a/internal/adapters/x86/gate/localcall_test.go b/internal/adapters/x86/gate/localcall_test.go
+new file mode 100644
+index 0000000..bf0882d
+--- /dev/null
++++ b/internal/adapters/x86/gate/localcall_test.go
+@@ -0,0 +1,29 @@
++package gate
++
++import (
++	"testing"
++
++	"reddington/internal/adapters/x86/object"
++)
++
++// A compiler may write a call to another function of the same file with no fixup, so the displacement is that of the object's
++// layout. While the file does not hold every function between the two, that layout is not the target's.
++func TestDirectCallToAFunctionOfTheSameSegment(t *testing.T) {
++	const gName = "@g$qv"
++	code := []byte{0x55, 0x8b, 0xec, 0xe8, 8, 0, 0, 0, 0x5d, 0xc3, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0xc3}
++	obj := &object.Object{Format: "omf", Segments: []*object.Segment{{
++		Name: "_TEXT", Class: "CODE", Code: true, Length: uint32(len(code)), Data: code, Mask: make([]bool, len(code)),
++	}}, Publics: []object.Public{{Name: "@f$qv", Segment: 0, Offset: 0}, {Name: gName, Segment: 0, Offset: 16}}}
++	img, target := targetImage(t, dtorBytes, baseBytes) // the target's f calls the address tDtorAt
++
++	v, err := compare(obj, inlineFunction(), img, target, 0, symbolResolver{explicit: map[string]uint32{gName: tDtorAt}})
++	if err != nil || !v.Same {
++		t.Fatalf("the callee is where the map says: same=%v reason=%q err=%v", v.Same, v.Reason, err)
++	}
++	for name, syms := range map[string]map[string]uint32{"no address": {}, "another address": {gName: tBaseAt}} {
++		v, err = compare(obj, inlineFunction(), img, target, 0, symbolResolver{explicit: syms})
++		if err != nil || v.Same {
++			t.Fatalf("%s: same=%v reason=%q err=%v", name, v.Same, v.Reason, err)
++		}
++	}
++}
+-- 
+2.43.0
+

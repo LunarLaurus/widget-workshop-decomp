@@ -1,0 +1,102 @@
+From 85e218126258bd2fa8bbc780889422c34c625fbd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:57:08 +0000
+Subject: [PATCH 06/13] lift: write a test of a variable against zero as the
+ plain test
+
+A lifted condition cast a variable to its own type to compare it with zero, which a person does not write. The cast and the
+comparison are dropped, and negations no longer stack.
+---
+ internal/adapters/x86/lift/casts_test.go | 23 +++++++++++++++++
+ internal/adapters/x86/lift/tidy.go       | 33 +++++++++++++++++++++++-
+ 2 files changed, 55 insertions(+), 1 deletion(-)
+ create mode 100644 internal/adapters/x86/lift/casts_test.go
+
+diff --git a/internal/adapters/x86/lift/casts_test.go b/internal/adapters/x86/lift/casts_test.go
+new file mode 100644
+index 0000000..d1d1ee5
+--- /dev/null
++++ b/internal/adapters/x86/lift/casts_test.go
+@@ -0,0 +1,23 @@
++package lift
++
++import "testing"
++
++// A test of a variable against zero through a cast to its own type says nothing a plain test does not.
++func TestPlainTestsDropTheCastToTheVariablesOwnType(t *testing.T) {
++	in := "extern char g_a;\nextern int g_b;\nif ((char)g_a != (char)0) goto L1;\nif (!((char)g_a != (char)0)) {\n" +
++		"if ((char)g_a == (char)0) goto L1;\nif ((char)g_b != (char)0) goto L1;"
++	want := "extern char g_a;\nextern int g_b;\nif (g_a) goto L1;\nif (!g_a) {\n" +
++		"if (!g_a) goto L1;\nif ((char)g_b != (char)0) goto L1;"
++	if got := plainTests(in); got != want {
++		t.Errorf("plainTests =\n%s\nwant\n%s", got, want)
++	}
++}
++
++func TestNegateDoesNotStackNots(t *testing.T) {
++	if got := negate("!g_a"); got != "g_a" {
++		t.Errorf("negate = %q", got)
++	}
++	if got := negate("!g_a && b"); got != "!(!g_a && b)" {
++		t.Errorf("negate = %q", got)
++	}
++}
+diff --git a/internal/adapters/x86/lift/tidy.go b/internal/adapters/x86/lift/tidy.go
+index 4899eaf..757c603 100644
+--- a/internal/adapters/x86/lift/tidy.go
++++ b/internal/adapters/x86/lift/tidy.go
+@@ -24,7 +24,7 @@ func (d Dialect) tidy(text string) string {
+ 		text = arguments(text)
+ 	}
+ 	if d.Blocks {
+-		text = blocks(text)
++		text = plainTests(blocks(plainTests(text)))
+ 	}
+ 	return text
+ }
+@@ -86,11 +86,42 @@ func blocks(text string) string {
+ 	return strings.Join(lines, "\n")
+ }
+ 
++var (
++	zeroTest = regexp.MustCompile(`\((char|short)\)(\w+) (!=|==) \((char|short)\)0\b`)
++	notNot   = regexp.MustCompile(`!\((\w+)\)|!\((!\w+)\)`)
++	oneNot   = regexp.MustCompile(`^!(\w+)$`)
++)
++
++// plainTests writes a test of a variable against zero, cast to the variable's own type, as the plain test.
++func plainTests(text string) string {
++	out := zeroTest.ReplaceAllStringFunc(text, func(found string) string {
++		m := zeroTest.FindStringSubmatch(found)
++		kind, name := m[1], m[2]
++		if m[4] != kind || !regexp.MustCompile(`\b`+kind+` `+name+`\b`).MatchString(text) {
++			return found
++		}
++		if m[3] == "==" {
++			return "!" + name
++		}
++		return name
++	})
++	return notNot.ReplaceAllStringFunc(out, func(found string) string {
++		m := notNot.FindStringSubmatch(found)
++		if m[1] != "" {
++			return "!" + m[1]
++		}
++		return found[len("!(!") : len(found)-1]
++	})
++}
++
+ // negate writes the opposite of a condition, without doubling a "!(...)".
+ func negate(cond string) string {
+ 	if rest, ok := strings.CutPrefix(cond, "!("); ok && strings.HasSuffix(rest, ")") && balanced(rest[:len(rest)-1]) {
+ 		return rest[:len(rest)-1]
+ 	}
++	if m := oneNot.FindStringSubmatch(cond); m != nil {
++		return m[1]
++	}
+ 	return "!(" + cond + ")"
+ }
+ 
+-- 
+2.43.0
+

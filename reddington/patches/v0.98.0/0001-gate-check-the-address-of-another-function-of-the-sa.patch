@@ -1,0 +1,105 @@
+From b0cd4e56c64eaa1addcaef5acb8e6b72b896dcf6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 18:13:47 +0000
+Subject: [PATCH 01/13] gate: check the address of another function of the same
+ segment
+
+An absolute reference into the function's own code segment, outside the
+function, was always masked. When a public starts exactly there and the
+symbol map places it, compare the target with that address.
+---
+ internal/adapters/x86/gate/selfseg.go      | 28 +++++++++++++++++---
+ internal/adapters/x86/gate/selfseg_test.go | 30 ++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 3 deletions(-)
+
+diff --git a/internal/adapters/x86/gate/selfseg.go b/internal/adapters/x86/gate/selfseg.go
+index 0e42888..2d55639 100644
+--- a/internal/adapters/x86/gate/selfseg.go
++++ b/internal/adapters/x86/gate/selfseg.go
+@@ -56,8 +56,9 @@ type selfResult struct {
+ // A reference into the module's exception code (.text$x) is compared with the target too, see checkExceptionCode.
+ //
+ // A reference to initialised data that is not a string (an exception table, a table of pointers) is compared by content, see
+-// checkDataTable. A reference to a data segment that supplies no bytes (the BSS), to other code, past the function, or of
+-// another width stays masked.
++// checkDataTable. A reference to a data segment that supplies no bytes (the BSS), to other code the symbol map does not place, or of
++// another width stays masked. A reference to another function of the same segment is compared with the address the
++// symbol map gives it, see checkOtherFunction.
+ func checkSelfSegment(obj *object.Object, f object.Function, fx object.Fixup, fn Function, img imageReader, target []byte,
+ 	syms symbolResolver, dt *dataTables) selfResult {
+ 	if fx.Symbol != "" || fx.TargetSegment < 1 || fx.TargetSegment > len(obj.Segments) || fx.Width != 4 || fx.Relative {
+@@ -78,7 +79,7 @@ func checkSelfSegment(obj *object.Object, f object.Function, fx object.Fixup, fn
+ 		}
+ 		rel := int64(stored) - int64(f.Offset)
+ 		if rel < 0 || rel >= int64(len(f.Bytes)) {
+-			return selfResult{} // outside the function
++			return checkOtherFunction(obj, f.Segment, stored, found, site, syms) // outside the function
+ 		}
+ 		want := fn.Address + uint32(rel) //nolint:gosec // G115: rel is inside the function, which is at most MaxFunctionSize bytes
+ 		if found != want {
+@@ -156,3 +157,24 @@ func trimAlignment(code []byte) []byte {
+ 	}
+ 	return code
+ }
++
++// checkOtherFunction judges a reference to code of the function's own segment that lies outside the function, such as
++// the address of another function of the file. It is checked when a public symbol starts exactly there and the symbol
++// map places that symbol; any other reference stays masked.
++func checkOtherFunction(obj *object.Object, seg int, stored, found, site uint32, syms symbolResolver) selfResult {
++	for _, p := range obj.Publics {
++		if p.Segment != seg || p.Offset != stored {
++			continue
++		}
++		address, known := syms.resolve(p.Name)
++		if !known {
++			continue
++		}
++		if found != address {
++			return selfResult{outcome: selfBad, detail: fmt.Sprintf("self-segment reference at 0x%08x: the function refers to %q "+
++				"(address 0x%08x), the target refers to address 0x%08x", site, p.Name, address, found)}
++		}
++		return selfResult{outcome: selfOK}
++	}
++	return selfResult{}
++}
+diff --git a/internal/adapters/x86/gate/selfseg_test.go b/internal/adapters/x86/gate/selfseg_test.go
+index a444abd..9539521 100644
+--- a/internal/adapters/x86/gate/selfseg_test.go
++++ b/internal/adapters/x86/gate/selfseg_test.go
+@@ -249,3 +249,33 @@ func TestAConstantAlignedAfterTheRetStillRelaxesTheRule(t *testing.T) {
+ 		t.Fatalf("too much padding: %+v", v)
+ 	}
+ }
++
++func TestAReferenceToAnotherFunctionOfTheSegmentIsCheckedByTheSymbolMap(t *testing.T) {
++	obj := &object.Object{
++		Segments: []*object.Segment{{Name: "_TEXT", Code: true}},
++		Publics:  []object.Public{{Name: "@f$qv", Segment: 0, Offset: 0}, {Name: "@g$qv", Segment: 0, Offset: 16}},
++	}
++	code := cat([]byte{0xb8}, le32(16), []byte{0xc3})
++	f := object.Function{Segment: 0, Offset: 0, Bytes: code}
++	fx := object.Fixup{Offset: 1, Width: 4, TargetSegment: 1}
++	fn := Function{Address: 0x401000}
++	target := cat([]byte{0xb8}, le32(0x402000), []byte{0xc3})
++	check := func(syms symbolResolver, fix object.Fixup) selfOutcome {
++		return checkSelfSegment(obj, f, fix, fn, nil, target, syms, newDataTables()).outcome
++	}
++	if got := check(symbolResolver{explicit: map[string]uint32{"@g$qv": 0x402000}}, fx); got != selfOK {
++		t.Fatalf("the placed function: outcome = %v, want selfOK", got)
++	}
++	if got := check(symbolResolver{explicit: map[string]uint32{"@g$qv": 0x402010}}, fx); got != selfBad {
++		t.Fatalf("another address: outcome = %v, want selfBad", got)
++	}
++	if got := check(symbolResolver{}, fx); got != selfSkip {
++		t.Fatalf("a function the map does not hold: outcome = %v, want selfSkip", got)
++	}
++	// Inside another function, where no public starts.
++	inside := fx
++	inside.Displacement = 4
++	if got := check(symbolResolver{explicit: map[string]uint32{"@g$qv": 0x402000}}, inside); got != selfSkip {
++		t.Fatalf("no public at the offset: outcome = %v, want selfSkip", got)
++	}
++}
+-- 
+2.43.0
+

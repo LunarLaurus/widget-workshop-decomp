@@ -176,3 +176,11 @@ types a declared function takes. Separately measured: `search` stops at once on 
 drafts were not being searched until that setting was raised.
 Patch: `reddington/patches/0012-cdraft-table-calls-through-any-object-expression-res.patch`,
 `reddington/patches/0013-search-argument-type-rewrite-for-the-types-a-declare.patch`
+
+## 0x00410188: declarations from matched sources are not given to other candidates
+
+Gate: Reddington 0.92.0 from kit
+Cause (measured): `adopt` and `rounds --drafts` write the decompiler's guessed types for a function or global even where a
+matched source declares it. Upstream is at 0.98.0 and `adopt` takes types only from one header.
+Patch: `reddington/patches/v0.98.0/` is the whole local series on upstream v0.98.0; its last patch adds `search --learn`.
+The patches beside that folder are the earlier series on 0.92.0 and 0.95.0.
