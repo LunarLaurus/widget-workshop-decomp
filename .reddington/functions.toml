@@ -802,6 +802,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "@C_00413bfa@$bdtr$qv"
 
 [[function]]
+name = "ww_00413c22"
+source = "src/ww_00413c22.cpp"
+address = "0x00413c22"
+size = 84
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CWResourceLangDir@$bdtr$qv"
+
+[[function]]
 name = "ww_00413c76"
 source = "src/ww_00413c76.cpp"
 address = "0x00413c76"
@@ -824,6 +832,14 @@ address = "0x00413d83"
 size = 40
 flags = "-3 -r- -O1 -Ov"
 symbol = "@C_00413d83@$bdtr$qv"
+
+[[function]]
+name = "ww_00413dab"
+source = "src/ww_00413dab.cpp"
+address = "0x00413dab"
+size = 84
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CWResourceDir@$bdtr$qv"
 
 [[function]]
 name = "ww_00413dff"
@@ -4139,6 +4155,14 @@ address = "0x00434de5"
 size = 11
 flags = "-3 -r-"
 symbol = "fn_00434de5"
+
+[[function]]
+name = "ww_00434df0"
+source = "src/ww_00434df0.cpp"
+address = "0x00434df0"
+size = 112
+flags = "-3 -r- -O1 -Ov"
+symbol = "@CWStaticText@$bdtr$qv"
 
 [[function]]
 name = "ww_00434f18"
@@ -8203,6 +8227,13 @@ size = 113
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
+name = "cPlanet_0044feec"
+source = "src/gadgets/cPlanet.cpp"
+address = "0x0044feec"
+size = 180
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "cPlanet_0044ffa0"
 source = "src/gadgets/cPlanet.cpp"
 address = "0x0044ffa0"
@@ -8217,6 +8248,13 @@ size = 59
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
+name = "cPlanet_00450152"
+source = "src/gadgets/cPlanet.cpp"
+address = "0x00450152"
+size = 676
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "cPlanet_004503f6"
 source = "src/gadgets/cPlanet.cpp"
 address = "0x004503f6"
@@ -8224,10 +8262,24 @@ size = 240
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
+name = "cPlanet_004504e6"
+source = "src/gadgets/cPlanet.cpp"
+address = "0x004504e6"
+size = 102
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "cPlanet_0045054c"
 source = "src/gadgets/cPlanet.cpp"
 address = "0x0045054c"
 size = 7
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
+name = "cPlanet_00450553"
+source = "src/gadgets/cPlanet.cpp"
+address = "0x00450553"
+size = 310
 flags = "-3 -r- -O1 -Ov"
 
 [[function]]
@@ -9316,6 +9368,13 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_00458b74"
 
 [[function]]
+name = "cStripChart_00458b9f"
+source = "src/gadgets/cStripChart.cpp"
+address = "0x00458b9f"
+size = 263
+flags = "-3 -r- -O1 -Ov"
+
+[[function]]
 name = "cStripChart_00458ca6"
 source = "src/gadgets/cStripChart.cpp"
 address = "0x00458ca6"
@@ -9587,6 +9646,13 @@ address = "0x0045a7e8"
 size = 25
 flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045a7e8"
+
+[[function]]
+name = "cTextBox_0045a801"
+source = "src/gadgets/cTextBox.cpp"
+address = "0x0045a801"
+size = 211
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cTextBox_0045a8d4"

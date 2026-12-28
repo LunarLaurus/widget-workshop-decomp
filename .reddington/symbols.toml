@@ -946,6 +946,10 @@ name = "@CGdiObject@GetRuntimeClass$xqv"
 address = "0x00479eda"
 
 [[symbol]]
+name = "@CGdiObject@v0$qv"
+address = "0x00479eda"
+
+[[symbol]]
 name = "@CNewTypeDlg@$bdtr$qv"
 address = "0x0045e787"
 
@@ -980,6 +984,22 @@ address = "0x0046bdb8"
 [[symbol]]
 name = "@CObject@Serialize$qv"
 address = "0x0047b69f"
+
+[[symbol]]
+name = "@CObject@v0$qv"
+address = "0x0046bdb8"
+
+[[symbol]]
+name = "@CObject@v2$qv"
+address = "0x0047b69f"
+
+[[symbol]]
+name = "@CObject@v3$qv"
+address = "0x0047b6a4"
+
+[[symbol]]
+name = "@CObject@v4$qv"
+address = "0x0047b6a9"
 
 [[symbol]]
 name = "@CPen@$bctr$qiiul"
@@ -1264,6 +1284,10 @@ address = "0x00427c2c"
 [[symbol]]
 name = "@FList@3"
 address = "0x004934e0"
+
+[[symbol]]
+name = "@FList@v1$qv"
+address = "0x004361a2"
 
 [[symbol]]
 name = "@FList@vf01$qv"

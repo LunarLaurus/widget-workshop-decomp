@@ -1,0 +1,581 @@
+From 4500206217f308f286826205f915e1cdf8ed3d6b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 15:01:38 +0000
+Subject: [PATCH] typeinfo --classes: write C++ class declarations and symbols
+ from the program's class records
+
+---
+ cmd/reddington-x86gate/typeinfo.go           |  55 ++-
+ internal/adapters/x86/typeinfo/class.go      | 356 +++++++++++++++++++
+ internal/adapters/x86/typeinfo/class_test.go | 104 ++++++
+ 3 files changed, 514 insertions(+), 1 deletion(-)
+ create mode 100644 internal/adapters/x86/typeinfo/class.go
+ create mode 100644 internal/adapters/x86/typeinfo/class_test.go
+
+diff --git a/cmd/reddington-x86gate/typeinfo.go b/cmd/reddington-x86gate/typeinfo.go
+index e9469d2..864cade 100644
+--- a/cmd/reddington-x86gate/typeinfo.go
++++ b/cmd/reddington-x86gate/typeinfo.go
+@@ -1,11 +1,13 @@
+ package main
+ 
+ import (
++	"encoding/binary"
+ 	"flag"
+ 	"fmt"
+ 	"io"
+ 	"os"
+ 	"strconv"
++	"strings"
+ 
+ 	"reddington/internal/adapters/x86/pe"
+ 	"reddington/internal/adapters/x86/typeinfo"
+@@ -21,10 +23,12 @@ func runTypeinfo(args []string, stdout, stderr io.Writer) int {
+ 	fs.SetOutput(io.Discard)
+ 	set := settings.New(fs, settings.ProcessEnv)
+ 	target := set.String(settings.Target)
++	header := fs.String("classes", "", "write C++ declarations of every class the program's records describe to this file")
++	symbols := fs.String("class-symbols", "", "with --classes, write the symbol map entries of those classes to this file")
+ 	if err := set.Parse(args); err != nil {
+ 		return usageError(stderr, "typeinfo: "+err.Error())
+ 	}
+-	if *target == "" || fs.NArg() == 0 {
++	if *target == "" || (fs.NArg() == 0 && *header == "") {
+ 		return usageError(stderr, "typeinfo needs --target and one or more addresses")
+ 	}
+ 	data, err := os.ReadFile(*target)
+@@ -35,6 +39,9 @@ func runTypeinfo(args []string, stdout, stderr io.Writer) int {
+ 	if err != nil {
+ 		return usageError(stderr, "typeinfo: "+err.Error())
+ 	}
++	if *header != "" {
++		return writeClasses(img, *header, *symbols, stdout, stderr)
++	}
+ 	code := 0
+ 	for _, arg := range fs.Args() {
+ 		va, err := strconv.ParseUint(arg, 0, 32)
+@@ -56,3 +63,49 @@ func runTypeinfo(args []string, stdout, stderr io.Writer) int {
+ 	}
+ 	return code
+ }
++
++// executableSection is IMAGE_SCN_MEM_EXECUTE.
++const executableSection = 0x20000000
++
++// writeClasses finds the class records through the virtual tables, whose headers are a record's address and two zero
++// words, and writes the declarations and symbols of every class found and of what each is built from.
++func writeClasses(img *pe.Image, header, symbols string, stdout, stderr io.Writer) int {
++	code := func(va uint32) bool {
++		for _, s := range img.Sections {
++			if s.Characteristics&executableSection != 0 && va >= s.VA && va < s.VA+s.VirtualSize {
++				return true
++			}
++		}
++		return false
++	}
++	var tables []typeinfo.VTable
++	var records []uint32
++	for _, s := range img.Sections {
++		start := s.VA
++		for va := start; va+16 <= start+s.VirtualSize; va += 4 {
++			b, err := img.ReadAt(va, 16)
++			if err != nil {
++				continue
++			}
++			record := binary.LittleEndian.Uint32(b)
++			if !code(record) || binary.LittleEndian.Uint64(b[4:]) != 0 || !code(binary.LittleEndian.Uint32(b[12:])) {
++				continue
++			}
++			if _, err := typeinfo.DecodeClass(img.ReadAt, record); err == nil {
++				tables = append(tables, typeinfo.VTable{Address: va, Record: record})
++				records = append(records, record)
++			}
++		}
++	}
++	declared, mapped := typeinfo.Declarations(img.ReadAt, records, tables, code)
++	for path, text := range map[string]string{header: declared, symbols: mapped} {
++		if path == "" {
++			continue
++		}
++		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
++			return usageError(stderr, "typeinfo: "+err.Error())
++		}
++	}
++	_, _ = fmt.Fprintf(stdout, "%d virtual tables, %d classes declared\n", len(tables), strings.Count(declared, "\nclass ")+strings.Count(declared, "\ntemplate "))
++	return 0
++}
+diff --git a/internal/adapters/x86/typeinfo/class.go b/internal/adapters/x86/typeinfo/class.go
+new file mode 100644
+index 0000000..46479c1
+--- /dev/null
++++ b/internal/adapters/x86/typeinfo/class.go
+@@ -0,0 +1,356 @@
++package typeinfo
++
++import (
++	"encoding/binary"
++	"fmt"
++	"slices"
++	"strconv"
++	"strings"
++)
++
++// A class record holds, past the common 8 bytes: the offset of the virtual table pointer (all ones without one), the
++// class flags, the offsets of the base list and of the virtual base list, and for a class with a destructor its address.
++// The base list is 12 bytes an entry (record, offset, flags) and ends in a zero word. After the zero word that ends the
++// virtual base list come the members that have a destructor, 8 bytes an entry (record, offset), ending in a zero word.
++const (
++	classMask      = 0x0002
++	flagDestructor = 0x0002
++	vptrAt         = 8
++	flagsAt        = 12
++	listsAt        = 16
++	deleteAt       = 20
++	destructorAt   = 40
++	noVptr         = 0xffffffff
++	maxParts       = 64
++)
++
++// Part is a base class or a member of a class: its own record and where it lies.
++type Part struct {
++	Descriptor uint32
++	Offset     uint32
++}
++
++// Class is a decoded class record.
++type Class struct {
++	Descriptor
++	VptrOffset uint32
++	Delete     uint32
++	Destructor uint32
++	Bases      []Part
++	Members    []Part
++}
++
++// VTable is one virtual table of the program: the address of its header and the class record the header names.
++type VTable struct {
++	Address uint32
++	Record  uint32
++}
++
++func word(read Reader, va uint32) (uint32, error) {
++	b, err := read(va, 4)
++	if err != nil {
++		return 0, err
++	}
++	return binary.LittleEndian.Uint32(b), nil
++}
++
++// DecodeClass reads the class record at va.
++func DecodeClass(read Reader, va uint32) (Class, error) {
++	d, err := Decode(read, va)
++	if err != nil {
++		return Class{}, err
++	}
++	if d.Mask&classMask == 0 || d.NameOffset < listsAt+4 {
++		return Class{}, fmt.Errorf("typeinfo: 0x%08x is not a class record", va)
++	}
++	c := Class{Descriptor: d}
++	field := func(at uint32) uint32 {
++		if at+4 > uint32(d.NameOffset) {
++			return 0
++		}
++		return d.Fields[(at-8)/4]
++	}
++	c.VptrOffset = field(vptrAt)
++	if field(flagsAt)&flagDestructor != 0 {
++		c.Delete, c.Destructor = field(deleteAt), field(destructorAt)
++	}
++	lists := field(listsAt)
++	bases, virtuals := lists&0xffff, lists>>16
++	for at := va + bases; len(c.Bases) < maxParts; at += 12 {
++		record, err := word(read, at)
++		if err != nil || record == 0 {
++			break
++		}
++		offset, err := word(read, at+4)
++		if err != nil {
++			break
++		}
++		c.Bases = append(c.Bases, Part{record, offset})
++	}
++	if c.Destructor == 0 {
++		return c, nil
++	}
++	at := va + virtuals
++	for i := 0; i < maxParts; i++ { // past the virtual bases
++		record, err := word(read, at)
++		if err != nil || record == 0 {
++			break
++		}
++		at += 12
++	}
++	for at += 4; len(c.Members) < maxParts; at += 8 {
++		record, err := word(read, at)
++		if err != nil || record == 0 {
++			break
++		}
++		if _, err := Decode(read, record); err != nil {
++			break
++		}
++		offset, err := word(read, at+4)
++		if err != nil || offset >= c.Size {
++			break
++		}
++		c.Members = append(c.Members, Part{record, offset})
++	}
++	return c, nil
++}
++
++// element splits the record name of an array member, such as Thing[7].
++func element(name string) (string, int) {
++	if open := strings.LastIndexByte(name, '['); open > 0 && strings.HasSuffix(name, "]") {
++		if n, err := strconv.Atoi(name[open+1 : len(name)-1]); err == nil {
++			return name[:open], n
++		}
++	}
++	return name, 0
++}
++
++// template splits Name<Argument> with one plain argument.
++func template(name string) (string, string, bool) {
++	open := strings.IndexByte(name, '<')
++	if open <= 0 || !strings.HasSuffix(name, ">") {
++		return name, "", false
++	}
++	arg := name[open+1 : len(name)-1]
++	return name[:open], arg, identifier(arg) && identifier(name[:open])
++}
++
++func identifier(s string) bool {
++	for i, c := range s {
++		if c != '_' && (c < 'A' || c > 'Z') && (c < 'a' || c > 'z') && (i == 0 || c < '0' || c > '9') {
++			return false
++		}
++	}
++	return s != ""
++}
++
++// mangled is the class name as Borland writes it inside a symbol.
++func mangled(name string) (string, bool) {
++	if identifier(name) {
++		return name, true
++	}
++	if base, arg, ok := template(name); ok {
++		return fmt.Sprintf("%%%s$t%d%s%%", base, len(arg), arg), true
++	}
++	return "", false
++}
++
++type declarer struct {
++	read    Reader
++	code    func(uint32) bool
++	tables  map[uint32]VTable
++	classes map[string]uint32
++	done    map[uint32]bool
++	entries map[uint32][]uint32
++	header  strings.Builder
++	symbols strings.Builder
++	named   map[string]bool
++}
++
++// Declarations writes C++ declarations for the classes at the records given and every class they are built from, and
++// the symbol map entries their records, virtual tables and functions need. code tells whether an address is in the code.
++// A class is declared after its bases and members. Names of member functions and of members are placeholders.
++func Declarations(read Reader, records []uint32, tables []VTable, code func(uint32) bool) (header, symbols string) {
++	d := &declarer{read: read, code: code, tables: map[uint32]VTable{}, classes: map[string]uint32{},
++		done: map[uint32]bool{}, entries: map[uint32][]uint32{}, named: map[string]bool{}}
++	for _, t := range tables {
++		d.tables[t.Record] = t
++	}
++	d.header.WriteString("// Written by reddington-x86gate typeinfo from the program's class records. Class names, sizes, bases and\n" +
++		"// members with a destructor are the records'; the names of functions and members are placeholders.\n#pragma pack(1)\n")
++	for _, r := range records {
++		d.declare(r)
++	}
++	d.header.WriteString("#pragma pack()\n")
++	return d.header.String(), d.symbols.String()
++}
++
++func (d *declarer) symbol(name string, va uint32) {
++	if va == 0 || d.named[name] {
++		return
++	}
++	d.named[name] = true
++	fmt.Fprintf(&d.symbols, "[[symbol]]\nname = %q\naddress = \"0x%08x\"\n\n", name, va)
++}
++
++// virtuals are the entries of a class's virtual table: the code addresses up to the first word that is something else.
++func (d *declarer) virtuals(record uint32) []uint32 {
++	t, ok := d.tables[record]
++	if !ok {
++		return nil
++	}
++	var out []uint32
++	for at := t.Address + 12; len(out) < 512; at += 4 {
++		v, err := word(d.read, at)
++		if err != nil || !d.code(v) {
++			break
++		}
++		if _, err := DecodeClass(d.read, v); err == nil {
++			break
++		}
++		out = append(out, v)
++	}
++	return out
++}
++
++// declare writes one class after what it is built from.
++func (d *declarer) declare(record uint32) {
++	if d.done[record] {
++		return
++	}
++	d.done[record] = true
++	c, err := DecodeClass(d.read, record)
++	if err != nil {
++		return
++	}
++	plain, count := element(c.Name)
++	if count > 0 {
++		return
++	}
++	m, ok := mangled(plain)
++	if !ok {
++		fmt.Fprintf(&d.header, "// 0x%08x: the name %q is not written\n", record, c.Name)
++		return
++	}
++	type part struct {
++		Part
++		class Class
++	}
++	var bases, members []part
++	for i, list := range [][]Part{c.Bases, c.Members} {
++		for _, p := range list {
++			pc, err := DecodeClass(d.read, p.Descriptor)
++			if err != nil {
++				continue
++			}
++			if name, n := element(pc.Name); n > 0 {
++				// the array's own record names the element; declare the element when it is known
++				if r, ok := d.classes[name]; ok {
++					d.declare(r)
++				}
++			} else {
++				d.declare(p.Descriptor)
++			}
++			if i == 0 {
++				bases = append(bases, part{p, pc})
++			} else {
++				members = append(members, part{p, pc})
++			}
++		}
++	}
++	d.classes[plain] = record
++	entries := d.virtuals(record)
++	d.entries[record] = entries
++	var inherited []uint32
++	var parents []string
++	start, baseVptr, baseDelete := uint32(0), false, uint32(0)
++	for _, b := range bases {
++		parents = append(parents, "public "+b.class.Name)
++		if end := b.Offset + b.class.Size; end > start {
++			start = end
++		}
++		if b.class.VptrOffset != noVptr {
++			baseVptr = true
++		}
++		if b.class.Delete != 0 {
++			baseDelete = b.class.Delete
++		}
++	}
++	if len(bases) > 0 {
++		inherited = d.entries[bases[0].Part.Descriptor]
++	}
++	d.symbol(fmt.Sprintf("@$xt$%d%s", len(m), m), record)
++	if t, ok := d.tables[record]; ok {
++		d.symbol("@"+m+"@3", t.Address)
++	}
++
++	if tname, arg, isTemplate := template(plain); isTemplate {
++		fmt.Fprintf(&d.header, "class %s;\n", arg)
++		if d.named["template "+tname] {
++			return
++		}
++		d.named["template "+tname] = true
++		fmt.Fprintf(&d.header, "template <class T> class %s", tname)
++	} else {
++		fmt.Fprintf(&d.header, "// 0x%08x size 0x%02x\nclass %s", record, c.Size, plain)
++	}
++	if len(parents) > 0 {
++		d.header.WriteString(" : " + strings.Join(parents, ", "))
++	}
++	d.header.WriteString(" {\npublic:\n")
++
++	pad := func(from, to uint32) {
++		if to > from {
++			fmt.Fprintf(&d.header, "    char pad%02x[0x%02x - 0x%02x];\n", from, to, from)
++		}
++	}
++	at := start
++	if c.VptrOffset != noVptr && !baseVptr && c.VptrOffset >= at {
++		pad(at, c.VptrOffset)
++		at = c.VptrOffset + 4
++	}
++	virtualDtor := c.Destructor != 0 && slices.Contains(entries, c.Destructor)
++	for i, v := range entries {
++		switch {
++		case v == c.Destructor && virtualDtor:
++			d.symbol("@"+m+"@$bdtr$qv", v)
++			if i >= len(inherited) {
++				fmt.Fprintf(&d.header, "    virtual ~%s();  // 0x%08x\n", plain, v)
++			}
++		case i >= len(inherited) || inherited[i] != v:
++			d.symbol(fmt.Sprintf("@%s@v%d$qv", m, i), v)
++			fmt.Fprintf(&d.header, "    virtual void v%d();  // 0x%08x\n", i, v)
++		}
++	}
++	if c.Destructor != 0 {
++		d.symbol("@"+m+"@$bdtr$qv", c.Destructor)
++		if !virtualDtor || slices.Index(entries, c.Destructor) < len(inherited) {
++			prefix := ""
++			if virtualDtor {
++				prefix = "virtual "
++			}
++			fmt.Fprintf(&d.header, "    %s~%s();  // 0x%08x\n", prefix, strings.SplitN(plain, "<", 2)[0], c.Destructor)
++		}
++	}
++	if c.Delete != 0 && c.Delete != baseDelete {
++		d.symbol("@"+m+"@$bdele$qpv", c.Delete)
++		d.header.WriteString("    void operator delete(void* p) { ::operator delete(p); }\n")
++	}
++	slices.SortFunc(members, func(a, b part) int { return int(a.Offset) - int(b.Offset) })
++	for _, p := range members {
++		if p.Offset < at {
++			continue
++		}
++		name, n := element(p.class.Name)
++		size := p.class.Size
++		pad(at, p.Offset)
++		if n > 0 {
++			fmt.Fprintf(&d.header, "    %s m%02x[%d];\n", name, p.Offset, n)
++		} else {
++			fmt.Fprintf(&d.header, "    %s m%02x;\n", name, p.Offset)
++		}
++		at = p.Offset + size
++	}
++	pad(at, c.Size)
++	d.header.WriteString("};\n")
++}
+diff --git a/internal/adapters/x86/typeinfo/class_test.go b/internal/adapters/x86/typeinfo/class_test.go
+new file mode 100644
+index 0000000..66307cf
+--- /dev/null
++++ b/internal/adapters/x86/typeinfo/class_test.go
+@@ -0,0 +1,104 @@
++package typeinfo
++
++import (
++	"encoding/binary"
++	"fmt"
++	"strings"
++	"testing"
++)
++
++const testBase = 0x1000
++
++// synthetic is synthetic memory: records and tables are written at fixed addresses.
++type synthetic []byte
++
++func (m synthetic) read(va uint32, n int) ([]byte, error) {
++	at := int(va) - testBase
++	if at < 0 || at+n > len(m) {
++		return nil, fmt.Errorf("out of synthetic")
++	}
++	return m[at : at+n], nil
++}
++
++func (m synthetic) words(va uint32, w ...uint32) {
++	for i, v := range w {
++		binary.LittleEndian.PutUint32(m[int(va)-testBase+4*i:], v)
++	}
++}
++
++// record writes a class record with a destructor: header of 48 bytes, the name, then the base and member lists.
++func (m synthetic) record(va, size uint32, name string, vptr, dtor uint32, bases, members [][2]uint32) {
++	nameAt := uint32(48)
++	baseAt := (nameAt + uint32(len(name)) + 4) &^ 3
++	virtualAt := baseAt + 12*uint32(len(bases)) + 4
++	flags := uint32(0x13)
++	if len(bases) > 0 {
++		flags |= 4
++	}
++	m.words(va, size, 3|nameAt<<16, vptr, flags, baseAt|virtualAt<<16, 0, 0, 0, 1, 1, dtor, 0)
++	copy(m[int(va+nameAt)-testBase:], name)
++	at := va + baseAt
++	for _, b := range bases {
++		m.words(at, b[0], b[1], 3)
++		at += 12
++	}
++	at = va + virtualAt + 4
++	for _, f := range members {
++		m.words(at, f[0], f[1])
++		at += 8
++	}
++}
++
++// hierarchy is a base with two virtual functions and a derived class that overrides the second, adds a destructor slot
++// of its own and holds a member with a destructor.
++func hierarchy() synthetic {
++	m := make(synthetic, 0x1000)
++	m.record(0x1100, 0x0c, "Text", 0xffffffff, 0x1010, nil, nil)
++	m.record(0x1200, 0x0c, "Base", 0, 0x1020, nil, nil)
++	m.record(0x1300, 0x20, "Derived", 0, 0x1030, [][2]uint32{{0x1200, 0}}, [][2]uint32{{0x1100, 0x10}})
++	// vtables: the record, two zero words, the entries
++	m.words(0x1500, 0x1200, 0, 0, 0x1020, 0x1040)
++	m.words(0x1520, 0x1300, 0, 0, 0x1030, 0x1050, 0x1060)
++	m.words(0x1540, 0x1100) // the next table's record ends the one above
++	return m
++}
++
++func TestAClassRecordGivesItsBasesMembersAndDestructor(t *testing.T) {
++	c, err := DecodeClass(hierarchy().read, 0x1300)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if c.Name != "Derived" || c.Size != 0x20 || c.Destructor != 0x1030 {
++		t.Fatalf("got %+v", c)
++	}
++	if len(c.Bases) != 1 || c.Bases[0] != (Part{Descriptor: 0x1200}) {
++		t.Fatalf("bases %+v", c.Bases)
++	}
++	if len(c.Members) != 1 || c.Members[0] != (Part{Descriptor: 0x1100, Offset: 0x10}) {
++		t.Fatalf("members %+v", c.Members)
++	}
++}
++
++func TestDeclarationsPutBasesAndMembersFirstAndKeepTheLayout(t *testing.T) {
++	header, symbols := Declarations(hierarchy().read, []uint32{0x1300}, []VTable{{0x1500, 0x1200}, {0x1520, 0x1300}},
++		func(va uint32) bool { return va >= 0x1000 && va < 0x1100 })
++	for _, want := range []string{
++		"class Base {", "class Derived : public Base {", "virtual ~Derived();", "virtual void v1();",
++		"virtual void v2();", "char pad0c[0x10 - 0x0c];", "Text m10;", "char pad1c[0x20 - 0x1c];",
++	} {
++		if !strings.Contains(header, want) {
++			t.Errorf("header lacks %q:\n%s", want, header)
++		}
++	}
++	if strings.Index(header, "class Text {") > strings.Index(header, "class Derived :") {
++		t.Errorf("a member's class comes after its user:\n%s", header)
++	}
++	for _, want := range []string{
++		`name = "@$xt$7Derived"` + "\n" + `address = "0x00001300"`, `name = "@Derived@3"` + "\n" + `address = "0x00001520"`,
++		`name = "@Derived@v1$qv"` + "\n" + `address = "0x00001050"`, `name = "@Derived@$bdtr$qv"`,
++	} {
++		if !strings.Contains(symbols, want) {
++			t.Errorf("symbols lack %q:\n%s", want, symbols)
++		}
++	}
++}
+-- 
+2.43.0
+

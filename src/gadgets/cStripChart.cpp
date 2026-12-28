@@ -31,12 +31,7 @@ void fn_00458b74(void* dialog)
     fn_0041c728(dialog, 1, "100");
 }
 
-// OPEN: the same gap as 0x0045a801 (reddington/GAPS.md): the kit's gate never checks the address of fn_00458b74, another
-// function of this file. Gate line:
-// DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x00458c85 into the
-// module's segment _TEXT;
-// DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// 0x00458b9f OPEN flags=-3 -r- -O1 -Ov size=263
+// 0x00458b9f MATCH flags=-3 -r- -O1 -Ov size=263
 void cStripChart::Init()
 {
     if (sCount == 0)

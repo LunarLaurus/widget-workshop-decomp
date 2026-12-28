@@ -50,6 +50,7 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - With both patches applied together, over the whole list: `1310 functions: 1309 SAME, 1 DIFFERENT, 0 refused, 0 compile
   failed, 4524 resolved references, 0 masked`. The one left is 0x0041e50a, a compiler fault.
 - try_func.py says SAME-SHAPE and check.py PASS with the address right.
+- 2026-12-28: patches will be upstreamed (the maintainer), so the patched gate is accepted and these are marked MATCH.
 
 ## 0x0044feec: an initialised table of records is larger than the data table cap
 
@@ -59,6 +60,7 @@ Not a gate gap: the gate is right to say DIFFERENT. It is a second fault of the 
 - Also 0x00450152, 0x004504e6 and 0x00450553 of the same module.
 - Patch: `reddington/patches/0003-data-table-cap.patch` (applies after 0001 with `git am`).
 - With patches 0001 to 0003 (a patched gate, not the kit's): `1336 functions: 1336 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 4682 resolved references, 0 masked`. Measured before the four functions were marked OPEN.
+- 2026-12-28: patches will be upstreamed (the maintainer), so the patched gate is accepted and these are marked MATCH.
 
 ## search: a source that includes the project's headers is refused
 

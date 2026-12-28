@@ -20,11 +20,7 @@ cPlanetData cPlanet::sPlanets[9] =
 
 cFrameSet* cPlanet::sFrames;
 
-// OPEN: the code is the same. The kit's gate refuses the planet table, which is larger than its limit:
-// see reddington/GAPS.md, 0x0044feec. Gate line:
-// DIFFERENT data table referenced at 0x0044feff: its extent in the object is 724 bytes, which exceeds the cap of 256 bytes;
-// DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// 0x0044feec OPEN flags=-3 -r- -O1 -Ov size=180
+// 0x0044feec MATCH flags=-3 -r- -O1 -Ov size=180
 void cPlanet::Init()
 {
     if (sCount == 0)
@@ -53,11 +49,7 @@ cPlanet::cPlanet(GadgetFile* file) : cGadget(file)
     Redraw();
 }
 
-// OPEN: the code is the same. The kit's gate refuses the planet table, which is larger than its limit:
-// see reddington/GAPS.md, 0x0044feec. Gate line:
-// DIFFERENT data table referenced at 0x0045032d: its extent in the object is 722 bytes, which exceeds the cap of 256 bytes;
-// DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// 0x00450152 OPEN flags=-3 -r- -O1 -Ov size=676
+// 0x00450152 MATCH flags=-3 -r- -O1 -Ov size=676
 void cPlanet::DrawAt(cGraphicPort* port, cRect* clip, cPoint at)
 {
     cRect r;
@@ -91,11 +83,7 @@ void cPlanet::Draw(cGraphicPort* port, cRect* clip)
         DrawAt(port, clip, fPos);
 }
 
-// OPEN: the code is the same. The kit's gate refuses the planet table, which is larger than its limit:
-// see reddington/GAPS.md, 0x0044feec. Gate line:
-// DIFFERENT data table referenced at 0x00450502: its extent in the object is 724 bytes, which exceeds the cap of 256 bytes;
-// DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// 0x004504e6 OPEN flags=-3 -r- -O1 -Ov size=102
+// 0x004504e6 MATCH flags=-3 -r- -O1 -Ov size=102
 cPlanet::~cPlanet()
 {
     sCount--;
@@ -112,11 +100,7 @@ char cPlanet::HasNumber(unsigned short output)
     return 1;
 }
 
-// OPEN: the code is the same. The kit's gate refuses the planet table, which is larger than its limit:
-// see reddington/GAPS.md, 0x0044feec. Gate line:
-// DIFFERENT data table referenced at 0x00450560: its extent in the object is 722 bytes, which exceeds the cap of 256 bytes;
-// DISTANCE order=36 size=0 slots=2 regs_local=0 regs_eval=0 bytes=0
-// 0x00450553 OPEN flags=-3 -r- -O1 -Ov size=310
+// 0x00450553 MATCH flags=-3 -r- -O1 -Ov size=310
 void cPlanet::Update()
 {
     cPlanetData* planet = &sPlanets[fSettings.fUnknown08[0]];

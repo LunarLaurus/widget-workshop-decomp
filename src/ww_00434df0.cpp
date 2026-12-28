@@ -1,33 +1,70 @@
-// OPEN: not yet the target's code. DISTANCE order=3 size=1 slots=0 regs_local=0 regs_eval=1 bytes=56
-// 0x00434df0 OPEN flags=-3 -r- -O1 -Ov size=112
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int unk0[34]; int f88; };
-struct S2 { int f0; };
-extern int g_004a0808;
-extern S2 *g_004a4330;
-int fn_0042dbbb(S1 *, int);
-int fn_0046c070(int, int);
-int fn_00479be9(int);
-int fn_00482850(S1 *);
+// 0x00434df0 MATCH flags=-3 -r- -O1 -Ov size=112
+// Written by hand from the original. Names are guesses.
+// symbol=@CWStaticText@$bdtr$qv
+#pragma pack(1)
+// 0x0047b65b size 0x04
+class CObject {
+public:
+    virtual void v0();
+    virtual ~CObject() {}
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    void operator delete(void* p) { ::operator delete(p); }
+};
+// 0x004353f3 size 0x10
+class CRect {
+public:
+    char pad00[0x10 - 0x00];
+};
+// 0x004353ab size 0x1c
+class CWToolbarElement : public CRect {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    char pad14[0x1c - 0x14];
+};
+// 0x00435357 size 0x70
+class CWBmpButton : public CWToolbarElement {
+public:
+    virtual void v1();
+    virtual void v2();
+    virtual ~CWBmpButton();
+    char pad1c[0x70 - 0x1c];
+};
+// 0x004781df size 0x0c
+class CString {
+public:
+    ~CString();
+    char pad00[0x0c - 0x00];
+};
+// 0x0047b0a8 size 0x08
+class CGdiObject : public CObject {
+public:
+    virtual void v0();
+    int DeleteObject();
+    virtual ~CGdiObject() { DeleteObject(); }
+    char pad04[0x08 - 0x04];
+};
+// 0x00434bdf size 0x08
+class CFont : public CGdiObject {
+public:
+    virtual void v0();
+};
+// 0x00434d7d size 0x90
+class CWStaticText : public CWBmpButton {
+public:
+    virtual void v1();
+    virtual void v2();
+    char pad70[0x7c - 0x70];
+    CString m7c;
+    CFont m88;
+};
+#pragma pack()
+extern CWStaticText* g_owned;
 
-void fn_00434df0(S1 *p1, char p2)
+void use()
 {
-    if (p1) {
-        g_004a4330->f0 -= 1;
-        g_004a4330->f0 -= 1;
-        g_004a4330->f0 -= 1;
-        p1->f88 = (int)&g_004a0808;
-        fn_00479be9((int)p1 + 0x88);
-        g_004a4330->f0 -= 1;
-        fn_0046c070((int)p1 + 0x7c, 2);
-        fn_0042dbbb(p1, 0);
-        if (!(p2 & 1)) {
-            goto L00434e5e;
-        }
-        fn_00482850(p1);
-    }
-L00434e5e:
-    ;
+    delete g_owned;
 }
