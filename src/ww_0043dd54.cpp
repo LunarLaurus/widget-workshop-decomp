@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=26 size=28 slots=66 regs_local=1 regs_eval=0 bytes=314
+// OPEN: not yet the target's code. DISTANCE order=26 size=13 slots=38 regs_local=1 regs_eval=0 bytes=301
 // 0x0043dd54 OPEN flags=-3 -r- -O1 -Ov size=390
 // Drafted by tooling. Names are guesses from addresses or come from the class type records.
 #include <string.h>
@@ -34,14 +34,14 @@ int __stdcall fn_00484dab(S6 *);
 
 void fn_0043dd54(int p1, int p2, int p3, int p4, int p5)
 {
-    S1 *v0;
-    int v1;
-    S3 loc1112;
-    S4 loc856;
+    S8 loc11;
     S5 loc600;
     S6 loc344;
+    S4 loc856;
+    S1 *v0;
+    S3 loc1112;
     S7 loc268;
-    S8 loc11;
+    int v1;
 
 L0043dd54:
     memcpy((void *)&loc268, (void *)(int)&g_00496884, 0x100);

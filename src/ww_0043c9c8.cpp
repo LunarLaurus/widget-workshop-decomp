@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=12 size=40 slots=34 regs_local=0 regs_eval=0 bytes=84
+// OPEN: not yet the target's code. DISTANCE order=12 size=40 slots=32 regs_local=0 regs_eval=0 bytes=84
 // 0x0043c9c8 OPEN flags=-3 -r- -O1 -Ov size=171
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 typedef struct S1 S1;
@@ -14,9 +14,9 @@ int fn_00480ec4(void);
 
 void fn_0043c9c8(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8)
 {
-    int v0;
-    unsigned short v4;
     unsigned short v8;
+    unsigned short v4;
+    int v0;
     S1 loc24;
 
     loc24.f10 = fn_004117ce(p1 + 0x11);
