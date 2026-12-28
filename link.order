@@ -82,9 +82,11 @@ ww_0041218a.cpp                                          # 0x0041218a
 ww_004121aa.cpp                                          # 0x004121aa
 ww_00412275.cpp                                          # 0x00412275
 ww_004127ab.cpp                                          # 0x004127ab
+ww_00413258.cpp                                          # 0x00413258
 ww_004132eb.cpp                                          # 0x004132eb
 ww_00413319.cpp                                          # 0x00413319
 ww_00413347.cpp                                          # 0x00413347
+ww_00413693.cpp                                          # 0x00413693
 ww_00413726.cpp                                          # 0x00413726
 ww_00413a7d.cpp                                          # 0x00413a7d
 ww_00413ae9.cpp                                          # 0x00413ae9
@@ -93,6 +95,7 @@ ww_00413c76.cpp                                          # 0x00413c76
 ww_00413d83.cpp                                          # 0x00413d83
 ww_00413dff.cpp                                          # 0x00413dff
 ww_004140d2.cpp                                          # 0x004140d2
+ww_00414729.cpp                                          # 0x00414729
 ww_004149b6.cpp                                          # 0x004149b6
 ww_004149be.cpp                                          # 0x004149be
 ww_004149c8.cpp                                          # 0x004149c8
@@ -144,6 +147,7 @@ ww_00416328.cpp                                          # 0x00416328
 ww_00416341.cpp                                          # 0x00416341
 ww_00416348.cpp                                          # 0x00416348
 ww_00416416.cpp                                          # 0x00416416
+ww_0041642c.cpp                                          # 0x0041642c
 ww_00416be0.cpp                                          # 0x00416be0
 ww_00416be7.cpp                                          # 0x00416be7
 ww_00416bee.cpp                                          # 0x00416bee
@@ -181,6 +185,7 @@ game/cTextControl.cpp                                    # 0x0041a3ec
 ww_0041a528.cpp                                          # 0x0041a528
 ww_0041a532.cpp                                          # 0x0041a532
 ww_0041a58a.cpp                                          # 0x0041a58a
+ww_0041abc2.cpp                                          # 0x0041abc2
 ww_0041c0d4.cpp                                          # 0x0041c0d4
 ww_0041c12b.cpp                                          # 0x0041c12b
 ww_0041c179.cpp                                          # 0x0041c179
@@ -245,6 +250,7 @@ ww_0042385d.cpp                                          # 0x0042385d
 ww_004238e5.cpp                                          # 0x004238e5
 ww_00423901.cpp                                          # 0x00423901
 ww_0042391d.cpp                                          # 0x0042391d
+ww_0042397d.cpp                                          # 0x0042397d
 ww_00423b59.cpp                                          # 0x00423b59
 ww_00423c2d.cpp                                          # 0x00423c2d
 ww_00423dbd.cpp                                          # 0x00423dbd
@@ -583,6 +589,7 @@ ww_0043c281.cpp                                          # 0x0043c281
 ww_0043c298.cpp                                          # 0x0043c298
 ww_0043c2a3.cpp                                          # 0x0043c2a3
 ww_0043c2d5.cpp                                          # 0x0043c2d5
+ww_0043c30a.cpp                                          # 0x0043c30a
 ww_0043c3f0.cpp                                          # 0x0043c3f0
 ww_0043c470.cpp                                          # 0x0043c470
 ww_0043c8a4.cpp                                          # 0x0043c8a4

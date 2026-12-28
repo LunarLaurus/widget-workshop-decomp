@@ -1,6 +1,6 @@
-// OPEN: not yet the target's code. DISTANCE order=82 size=25 slots=23 regs_local=0 regs_eval=0 bytes=299
+// OPEN: not yet the target's code. DISTANCE order=78 size=19 slots=31 regs_local=0 regs_eval=0 bytes=294
 // 0x00423c2d OPEN flags=-3 -r- -O1 -Ov size=400
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 struct S_00423c2d_param_1;
 #pragma pack(1)
 struct S_00423c2d_param_1 {
@@ -30,12 +30,12 @@ extern int g_004a2864;
 
 char fn_00423c2d(S_00423c2d_param_1 *param_1, char param_2)
 {
-  char local_5;
-  short sVar4;
-  unsigned int uVar3;
-  int iVar2;
   char cVar1;
-
+  int iVar2;
+  unsigned int uVar3;
+  short sVar4;
+  char local_5;
+  
   if (param_2 == '.') {
     if (((param_1->f35 == 0) && (param_1->f3b == 0)) &&
        (param_1->f3f == 0)) {
@@ -55,13 +55,13 @@ LAB_00423cd1:
       fn_004154b4(g_004a2704);
       fn_00416142(g_004a270c);
       cVar1 = fn_0041ed78(param_1->f3b);
-      fn_0041ed83(*(int **)(param_1 + 0x3b),cVar1 == '\0');
+      fn_0041ed83((int *)(param_1->f3b),cVar1 == '\0');
     }
     if (param_1->f35 != 0) {
       fn_004154b4(g_004a2704);
       fn_00416142(g_004a270c);
       cVar1 = fn_0043c8a4(param_1->f35);
-      fn_0043c8af(*(int **)(param_1 + 0x35),cVar1 == '\0');
+      fn_0043c8af((int *)(param_1->f35),cVar1 == '\0');
       local_5 = 1;
     }
   }
