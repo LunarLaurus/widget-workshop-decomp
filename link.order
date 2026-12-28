@@ -262,6 +262,7 @@ ww_0041a58a.cpp                                          # 0x0041a58a
 ww_0041a686.cpp                                          # 0x0041a686
 ww_0041a912.cpp                                          # 0x0041a912
 ww_0041abc2.cpp                                          # 0x0041abc2
+ww_0041acb9.cpp                                          # 0x0041acb9
 ww_0041baac.cpp                                          # 0x0041baac
 ww_0041bb8b.cpp                                          # 0x0041bb8b
 ww_0041c0d4.cpp                                          # 0x0041c0d4
@@ -304,6 +305,7 @@ gadgets/cGadget.cpp                                      # 0x0041cef4
 ww_0041cf8a.cpp                                          # 0x0041cf8a
 ww_0041d076.cpp                                          # 0x0041d076
 ww_0041d2bd.cpp                                          # 0x0041d2bd
+ww_0041d4b5.cpp                                          # 0x0041d4b5
 ww_0041dbfd.cpp                                          # 0x0041dbfd
 ww_0041df70.cpp                                          # 0x0041df70
 ww_0041f189.cpp                                          # 0x0041f189
