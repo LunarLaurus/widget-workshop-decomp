@@ -260,3 +260,11 @@ Patch: in `reddington/patches/v0.98.0/`, both read by `draft`.
 Gate: none (this ranks drafts and does not change a verdict)
 Cause (measured): the distance that `search` steers by compared each frame offset as part of the instruction.
 Patch: in `reddington/patches/v0.98.0/`, the loose comparison leaves a local's offset out; the exact one keeps it.
+
+## 0x00414aa8: draft without --compiler uses the generic dialect
+
+- Gate line: none; `draft` wrote the refusal `an object is not set` in refused.csv.
+- Gate: Reddington 0.92.0 from kit (name archive); seen on patched v0.98.0.
+- Cause (measured): with no --compiler, `draft` takes the generic dialect while the gate compiles with the Borland default,
+  so a method's object is not treated as a stack argument. With `--compiler borland-4.52` this refusal is gone.
+- Patch: `reddington/patches/v0.98.0/0026-reddington-x86gate-draft-says-when-no-compiler-left-.patch` (says so on stderr; the default is unchanged).

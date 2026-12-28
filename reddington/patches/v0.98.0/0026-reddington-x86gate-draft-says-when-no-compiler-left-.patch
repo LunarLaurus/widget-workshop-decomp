@@ -1,0 +1,58 @@
+From 76ae68b498d7ac6c72afec711aae912257503c4e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:38:42 +0000
+Subject: [PATCH 26/26] reddington-x86gate: draft says when no --compiler left
+ it in the generic dialect
+
+---
+ cmd/reddington-x86gate/draft.go      |  3 +++
+ cmd/reddington-x86gate/draft_test.go | 22 ++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/cmd/reddington-x86gate/draft.go b/cmd/reddington-x86gate/draft.go
+index 55fd6d0..a2dd5ba 100644
+--- a/cmd/reddington-x86gate/draft.go
++++ b/cmd/reddington-x86gate/draft.go
+@@ -92,6 +92,9 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
+ 	fast := fastcallSet((*switches)[0])
+ 	starts, parts := draft.Functions(img, starts)
+ 	dialect := lift.DialectFor(*compiler)
++	if *compiler == "" {
++		fmt.Fprintln(stderr, "draft: no --compiler, so the drafts are in the generic dialect; name it, for example --compiler borland-4.52")
++	}
+ 	var options []draft.Option
+ 	if dialect.StackThis {
+ 		options = append(options, draft.StackThis())
+diff --git a/cmd/reddington-x86gate/draft_test.go b/cmd/reddington-x86gate/draft_test.go
+index dacf9da..c6bd48c 100644
+--- a/cmd/reddington-x86gate/draft_test.go
++++ b/cmd/reddington-x86gate/draft_test.go
+@@ -64,3 +64,25 @@ func TestDraftWritesAListThatSearchTakes(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestDraftWithNoCompilerSaysWhichDialectItUsed(t *testing.T) {
++	dir, _ := seedsFixture(t)
++	t.Chdir(dir)
++	args := []string{"draft", "--target", "T.EXE", "--table", "functions.csv", "--flags", "/O2", "--out", "plain"}
++	var stdout, stderr bytes.Buffer
++	if c := run(args, &stdout, &stderr, copyStub{}); c != 0 {
++		t.Fatalf("exit %d: %s", c, stderr.String())
++	}
++	const note = "draft: no --compiler, so the drafts are in the generic dialect"
++	if !strings.Contains(stderr.String(), note) {
++		t.Errorf("no note:\n%s", stderr.String())
++	}
++	stderr.Reset()
++	args[len(args)-1] = "named"
++	if c := run(append(args, "--compiler", "msvc-7.1"), &stdout, &stderr, copyStub{}); c != 0 {
++		t.Fatalf("exit %d: %s", c, stderr.String())
++	}
++	if strings.Contains(stderr.String(), note) {
++		t.Errorf("a note although the compiler is named:\n%s", stderr.String())
++	}
++}
+-- 
+2.43.0
+

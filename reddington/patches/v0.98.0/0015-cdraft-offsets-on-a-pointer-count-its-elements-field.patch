@@ -1,7 +1,7 @@
 From 76f1fd9ab05ae4da7e1d7f576bbdbad24966c432 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 03:18:14 +0000
-Subject: [PATCH 15/25] cdraft: offsets on a pointer count its elements; fields
+Subject: [PATCH 15/26] cdraft: offsets on a pointer count its elements; fields
  that are pointers to pointers
 
 ---
