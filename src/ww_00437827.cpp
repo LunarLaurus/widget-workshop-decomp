@@ -1,6 +1,6 @@
-// OPEN: not yet the target's code. DISTANCE order=2 size=2 slots=0 regs_local=0 regs_eval=3 bytes=41
-// 0x00437827 OPEN flags=-3 -r- -O1 -Ov size=59
-// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
+// 0x00437827 MATCH flags=-3 -r- -O1 -Ov size=59
+// Drafted by tooling. Names are guesses from addresses or come from the class type records.
+#include <stdlib.h>
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int f0; int f4; };
@@ -13,7 +13,7 @@ S1 *fn_00437827(S1 *p1, S2 *p2)
     int v2;
 
     v0 = p2->f18;
-    v1 = (0 ^ (0 >> 0x1f)) - (v0 >> 0x1f);
+    v1 = __abs__(v0);
     v2 = p2->f14;
     p1->f0 = v2;
     p1->f4 = v1;

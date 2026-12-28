@@ -4157,6 +4157,14 @@ flags = "-3 -r-"
 symbol = "fn_00436fd5"
 
 [[function]]
+name = "ww_004370cb"
+source = "src/ww_004370cb.cpp"
+address = "0x004370cb"
+size = 76
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_004370cb"
+
+[[function]]
 name = "ww_00437117"
 source = "src/ww_00437117.cpp"
 address = "0x00437117"
@@ -4235,6 +4243,14 @@ address = "0x0043773e"
 size = 47
 flags = "-3 -r- -O1 -Ov"
 symbol = "@CWUnpackedSprite@$bdtr$qv"
+
+[[function]]
+name = "ww_00437827"
+source = "src/ww_00437827.cpp"
+address = "0x00437827"
+size = 59
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_00437827"
 
 [[function]]
 name = "ww_00437862"
