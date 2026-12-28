@@ -314,12 +314,20 @@ name = "@$xt$18cOneNumberCruncher"
 address = "0x0044e406"
 
 [[symbol]]
+name = "@$xt$20cGadgetUpdateElement"
+address = "0x004283e0"
+
+[[symbol]]
 name = "@$xt$20cOffscreenUpdateList"
 address = "0x00428095"
 
 [[symbol]]
 name = "@$xt$22cRandomNumberGenerator"
 address = "0x00450d7b"
+
+[[symbol]]
+name = "@$xt$23cOffscreenUpdateElement"
+address = "0x00428a2b"
 
 [[symbol]]
 name = "@$xt$24CWReadOnlyUnpackedSprite"
@@ -332,6 +340,10 @@ address = "0x00413a15"
 [[symbol]]
 name = "@$xt$35%FTList$t23cOffscreenUpdateElement%"
 address = "0x00428489"
+
+[[symbol]]
+name = "@$xt$38%FTElement$t23cOffscreenUpdateElement%"
+address = "0x00428997"
 
 [[symbol]]
 name = "@$xt$3CDC"
@@ -712,6 +724,10 @@ address = "0x0045d20b"
 [[symbol]]
 name = "@%FTElement$t17CWResourceElement%@$bdtr$qv"
 address = "0x00413a7d"
+
+[[symbol]]
+name = "@%FTElement$t23cOffscreenUpdateElement%@$bdtr$qv"
+address = "0x00428a03"
 
 [[symbol]]
 name = "@%FTList$t23cOffscreenUpdateElement%@$bdtr$qv"
@@ -1444,6 +1460,18 @@ address = "0x00413af4"
 [[symbol]]
 name = "@CWSprite@$bdtr$qv"
 address = "0x00438fe4"
+
+[[symbol]]
+name = "@CWSprite@3"
+address = "0x00496414"
+
+[[symbol]]
+name = "@CWSprite@v0$qv"
+address = "0x00482cb8"
+
+[[symbol]]
+name = "@CWSprite@v2$qv"
+address = "0x00482cb8"
 
 [[symbol]]
 name = "@CWStaticText@$bdtr$qv"
@@ -2386,6 +2414,26 @@ name = "@cGadgetPort@Where$qv"
 address = "0x0043d020"
 
 [[symbol]]
+name = "@cGadgetUpdateElement@$bdtr$qv"
+address = "0x00428aba"
+
+[[symbol]]
+name = "@cGadgetUpdateElement@3"
+address = "0x00493568"
+
+[[symbol]]
+name = "@cGadgetUpdateElement@v2$qv"
+address = "0x00428b26"
+
+[[symbol]]
+name = "@cGadgetUpdateElement@v3$qv"
+address = "0x00428c97"
+
+[[symbol]]
+name = "@cGadgetUpdateElement@v4$qv"
+address = "0x00428e08"
+
+[[symbol]]
 name = "@cGate@$bctr$q6cPoint"
 address = "0x00447d38"
 
@@ -2856,6 +2904,10 @@ address = "0x004a3282"
 [[symbol]]
 name = "@cNumericKeyPad@sPoints"
 address = "0x004a327c"
+
+[[symbol]]
+name = "@cOffscreenUpdateElement@$bdtr$qv"
+address = "0x00428a8b"
 
 [[symbol]]
 name = "@cOffscreenUpdateList@$bdtr$qv"

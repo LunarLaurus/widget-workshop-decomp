@@ -3138,6 +3138,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "@cOffscreenUpdateElement@$bdtr$qv"
 
 [[function]]
+name = "ww_00428aba"
+source = "src/ww_00428aba.cpp"
+address = "0x00428aba"
+size = 108
+flags = "-3 -r- -O1 -Ov"
+symbol = "@cGadgetUpdateElement@$bdtr$qv"
+
+[[function]]
 name = "ww_00428edf"
 source = "src/ww_00428edf.cpp"
 address = "0x00428edf"
