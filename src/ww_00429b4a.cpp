@@ -1,16 +1,16 @@
-// OPEN: not yet the target's code. DISTANCE order=16 size=4 slots=4 regs_local=0 regs_eval=0 bytes=88
+// OPEN: not yet the target's code. DISTANCE order=16 size=3 slots=4 regs_local=0 regs_eval=0 bytes=70
 // 0x00429b4a OPEN flags=-3 -r- -O1 -Ov size=121
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-extern "C" long __stdcall SendDlgItemMessageA(void *, int, int, int, short);
+extern "C" long __stdcall SendDlgItemMessageA(void *, int, int, int, char);
 extern "C" int __stdcall EndDialog(void *, unsigned int);
-extern int fn_00473f7a(void *, unsigned int, unsigned int);
+extern int fn_00473f7a(void *, unsigned int, int);
 extern int g_004a284c;
 
-void fn_00429b4a(int *param_1, unsigned int param_2, unsigned int param_3)
+void fn_00429b4a(int *param_1, unsigned int param_2, int param_3)
 {
     long LVar1;
 
-    if (!((param_2 == 2) || ((param_2 - 6) < 2))) {
+    if (!(((short)param_2 == 2) || ((param_2 - 6) < 2))) {
         goto L;
     }
     if ((LVar1 = SendDlgItemMessageA((void *)param_1[7], 0xd, 0xf0, 0, 0)) == 1) {

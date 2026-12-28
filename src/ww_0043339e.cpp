@@ -1,4 +1,4 @@
-// OPEN: not yet the target's code. DISTANCE order=28 size=16 slots=6 regs_local=6 regs_eval=0 bytes=47
+// OPEN: not yet the target's code. DISTANCE order=22 size=16 slots=6 regs_local=6 regs_eval=0 bytes=46
 // 0x0043339e OPEN flags=-3 size=87
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 #pragma pack(1)
@@ -10,18 +10,17 @@ extern int fn_0046c933(void);
 
 int fn_0043339e(int param_1, int *param_2)
 {
-    int *v0;
     int iVar1;
+    int *v2;
 
     if ((param_2[1] != 0x466) || (*param_2 != 0)) {
         return fn_0045dcca(param_1, param_2);
     }
-    iVar1 = fn_0046c933();
-    if (iVar1 == 0) {
-        iVar1 = 0;
+    if (fn_0046c933() != 0) {
+        v2 = (int *)fn_0046c933();
+        iVar1 = ((V_0043339e_piVar2 *)v2)->v19();
     } else {
-        v0 = (int *)fn_0046c933();
-        iVar1 = (int)((V_0043339e_piVar2 *)v0)->v19();
+        iVar1 = 0;
     }
     *param_2 = ((S_0043339e_iVar1 *)iVar1)->f1c;
     return 0;

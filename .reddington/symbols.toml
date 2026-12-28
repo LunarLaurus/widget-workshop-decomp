@@ -1046,10 +1046,6 @@ name = "@LoadSound$qs"
 address = "0x004407eb"
 
 [[symbol]]
-name = "@M_00461630@$bdtr$qv"
-address = "0x00461630"
-
-[[symbol]]
 name = "@PlaySound$qsi"
 address = "0x004402cc"
 
@@ -3210,6 +3206,10 @@ name = "GlobalLock"
 address = "0x0048492b"
 
 [[symbol]]
+name = "InvalidateRect"
+address = "0x00484c2b"
+
+[[symbol]]
 name = "IsWindowEnabled"
 address = "0x00484aab"
 
@@ -3240,6 +3240,10 @@ address = "0x00484b35"
 [[symbol]]
 name = "SizeofResource"
 address = "0x00484883"
+
+[[symbol]]
+name = "UpdateWindow"
+address = "0x00484cfd"
 
 [[symbol]]
 name = "__DestructorCountPtr"
