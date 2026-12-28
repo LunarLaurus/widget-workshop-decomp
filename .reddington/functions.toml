@@ -3106,6 +3106,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "@cKnotUpdateElement@$bdtr$qv"
 
 [[function]]
+name = "ww_004288ac"
+source = "src/ww_004288ac.cpp"
+address = "0x004288ac"
+size = 109
+flags = "-3 -r- -O1 -Ov"
+symbol = "@cConnectionSegmentUpdateElement@$bdtr$qv"
+
+[[function]]
 name = "ww_00428919"
 source = "src/ww_00428919.cpp"
 address = "0x00428919"
