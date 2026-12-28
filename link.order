@@ -385,6 +385,7 @@ ww_004284f1.cpp                                          # 0x004284f1
 ww_0042854b.cpp                                          # 0x0042854b
 ww_0042868e.cpp                                          # 0x0042868e
 ww_004287d1.cpp                                          # 0x004287d1
+ww_004288ac.cpp                                          # 0x004288ac
 ww_00428919.cpp                                          # 0x00428919
 ww_00428945.cpp                                          # 0x00428945
 ww_00428971.cpp                                          # 0x00428971
@@ -655,6 +656,7 @@ ww_00436cc6.cpp                                          # 0x00436cc6
 ww_00436dd4.cpp                                          # 0x00436dd4
 ww_00436e58.cpp                                          # 0x00436e58
 ww_00436fd5.cpp                                          # 0x00436fd5
+ww_0043705e.cpp                                          # 0x0043705e
 ww_00437117.cpp                                          # 0x00437117
 ww_00437152.cpp                                          # 0x00437152
 ww_0043718f.cpp                                          # 0x0043718f
@@ -806,6 +808,7 @@ ww_0043d0b3.cpp                                          # 0x0043d0b3
 ww_0043d182.cpp                                          # 0x0043d182
 ww_0043d1a0.cpp                                          # 0x0043d1a0
 ww_0043d8c8.cpp                                          # 0x0043d8c8
+ww_0043daca.cpp                                          # 0x0043daca
 ww_0043db8c.cpp                                          # 0x0043db8c
 ww_0043db97.cpp                                          # 0x0043db97
 ww_0043dc4a.cpp                                          # 0x0043dc4a
@@ -1002,6 +1005,7 @@ gadgets/cSubtracter.cpp                                  # 0x00459718
 ww_00459850.cpp                                          # 0x00459850
 gadgets/cSwitch.cpp                                      # 0x00459880
 ww_00459d98.cpp                                          # 0x00459d98
+ww_00459fe8.cpp                                          # 0x00459fe8
 gadgets/cTapePlayer.cpp                                  # 0x0045a057
 ww_0045a753.cpp                                          # 0x0045a753
 ww_0045a781.cpp                                          # 0x0045a781
