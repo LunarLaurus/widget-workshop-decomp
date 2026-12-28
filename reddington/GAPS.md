@@ -239,3 +239,11 @@ Gate: none (`adopt` compiles nothing)
 Cause (measured): `adopt` takes types from one header and writes the decompiler's guess for every function and global,
 also where a matched source declares it.
 Patch: `reddington/patches/v0.98.0/`, `adopt --learn DIR`, which writes each source a second time with those declarations.
+
+## 0x00438dfa: `search` has no line numbers for Borland objects
+
+Gate: none (this steers `search` and does not change a verdict)
+Cause (measured): the OMF reader skipped LINNUM records and the Borland dialect asked for no line numbers, so every change
+was aimed at random. With `-y`, 1,292 sources compiled to the same code and fixups as without it.
+Effect (measured, small sample): of 11 functions both runs reached, 2 ended nearer with line numbers, 1 farther, 8 the same.
+Patch: `reddington/patches/v0.98.0/`, reads LINNUM and passes `-y` during a search.

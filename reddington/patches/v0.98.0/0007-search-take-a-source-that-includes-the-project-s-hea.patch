@@ -1,7 +1,7 @@
 From 4da2d801f1c584448af3081add1a578b1546ee16 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 21:42:05 +0000
-Subject: [PATCH 07/21] search: take a source that includes the project's
+Subject: [PATCH 07/22] search: take a source that includes the project's
  headers
 
 The search refused --include-dir. It now copies the include directories into its working folder, gives the parser the type

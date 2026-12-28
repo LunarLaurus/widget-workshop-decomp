@@ -1,0 +1,149 @@
+From 7e6d964e2b6f8503cbb3430fb5e86533a3f741c9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 07:12:53 +0000
+Subject: [PATCH 22/22] search: read a Borland object's line numbers, and ask
+ for them with -y
+
+---
+ internal/adapters/x86/lift/dialect.go         |  2 +-
+ .../x86/lift/dialect_profiles_test.go         |  9 ++++--
+ internal/adapters/x86/omf/linnum_test.go      | 32 +++++++++++++++++++
+ internal/adapters/x86/omf/omf.go              | 28 ++++++++++++++++
+ 4 files changed, 67 insertions(+), 4 deletions(-)
+ create mode 100644 internal/adapters/x86/omf/linnum_test.go
+
+diff --git a/internal/adapters/x86/lift/dialect.go b/internal/adapters/x86/lift/dialect.go
+index dbab899..2ddca9f 100644
+--- a/internal/adapters/x86/lift/dialect.go
++++ b/internal/adapters/x86/lift/dialect.go
+@@ -47,7 +47,7 @@ var (
+ 	msvcSets    = []string{"/O2", "/O1", "/O2 /Oy-", "/O1 /Oy-", "/Od"}
+ 
+ 	borland = Dialect{Name: "borland", DeadJump: true, Arguments: true, Blocks: true, AlsoC: true, StackThis: true,
+-		Frameless: "-k-", SwitchSets: borlandSets}
++		Frameless: "-k-", LineInfo: "-y", SwitchSets: borlandSets}
+ 	msc  = Dialect{Name: "msc", Blocks: true, NoBool: true, Intrinsics: "/Oi", SwitchSets: mscSets}
+ 	msvc = Dialect{Name: "msvc", Blocks: true, LineInfo: "/Zd", Batches: true, SwitchSets: msvcSets}
+ )
+diff --git a/internal/adapters/x86/lift/dialect_profiles_test.go b/internal/adapters/x86/lift/dialect_profiles_test.go
+index ee6cbad..70bee8e 100644
+--- a/internal/adapters/x86/lift/dialect_profiles_test.go
++++ b/internal/adapters/x86/lift/dialect_profiles_test.go
+@@ -96,8 +96,8 @@ func TestEveryCatalogProfileHasItsPinnedDialect(t *testing.T) {
+ }
+ 
+ // The gate asks the dialect for line numbers and for batches of spellings, where it once asked the family: every
+-// profile a compiler can run with has them when it is a Visual C++ profile, and no other does, the 16-bit and 386
+-// Microsoft C profiles included, which are not known to take either.
++// profile a compiler can run with has both when it is a Visual C++ profile, a Borland C++ one has line numbers only, and
++// no other has either, the 16-bit and 386 Microsoft C profiles included, which are not known to take them.
+ func TestLineInfoAndBatchesBelongToTheVisualCPlusPlusProfilesThatRun(t *testing.T) {
+ 	for _, p := range family.Profiles {
+ 		if !p.Runnable {
+@@ -105,8 +105,11 @@ func TestLineInfoAndBatchesBelongToTheVisualCPlusPlusProfilesThatRun(t *testing.
+ 		}
+ 		d := DialectFor(p.ID)
+ 		wantLine := ""
+-		if p.Family == "msvc" {
++		switch p.Family {
++		case "msvc":
+ 			wantLine = "/Zd"
++		case "borland":
++			wantLine = "-y"
+ 		}
+ 		if d.LineInfo != wantLine || d.Batches != (p.Family == "msvc") {
+ 			t.Errorf("%s (family %s): line info %q, batches %v", p.ID, p.Family, d.LineInfo, d.Batches)
+diff --git a/internal/adapters/x86/omf/linnum_test.go b/internal/adapters/x86/omf/linnum_test.go
+new file mode 100644
+index 0000000..a7ad481
+--- /dev/null
++++ b/internal/adapters/x86/omf/linnum_test.go
+@@ -0,0 +1,32 @@
++package omf
++
++import (
++	"reflect"
++	"testing"
++
++	"reddington/internal/adapters/x86/object"
++	"reddington/internal/adapters/x86/x86fixture"
++)
++
++// Borland writes a LINNUM record for the code of a segment when it is asked for line numbers.
++func TestLineNumbersOfASegmentAreRead(t *testing.T) {
++	data := x86fixture.OMF([]x86fixture.Func{{Name: "@f$qv", Code: []byte{0x40, 0x40, 0xc3}}})
++	// group 0, segment 1; line 4 at offset 0, line 6 at offset 1, and line 0, which names no line.
++	record := x86fixture.OMFRecord(0x95, []byte{0, 1, 4, 0, 0, 0, 0, 0, 6, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0})
++	end := 0
++	for end < len(data) && data[end] != 0x8a {
++		end += 3 + int(data[end+1]) + int(data[end+2])<<8
++	}
++	data = append(data[:end:end], append(record, data[end:]...)...)
++	obj, err := Parse(data)
++	if err != nil {
++		t.Fatal(err)
++	}
++	fns, err := obj.Functions()
++	if err != nil || len(fns) != 1 {
++		t.Fatalf("functions: %v, %v", fns, err)
++	}
++	if want := []object.Line{{Offset: 0, Line: 4}, {Offset: 1, Line: 6}}; !reflect.DeepEqual(fns[0].Lines, want) {
++		t.Errorf("lines = %v, want %v", fns[0].Lines, want)
++	}
++}
+diff --git a/internal/adapters/x86/omf/omf.go b/internal/adapters/x86/omf/omf.go
+index 08200d2..ca74f4b 100644
+--- a/internal/adapters/x86/omf/omf.go
++++ b/internal/adapters/x86/omf/omf.go
+@@ -38,6 +38,7 @@ const (
+ 	recBAKPAT  = 0xB2
+ 	recLCOMDEF = 0xB8
+ 	recCEXTDEF = 0xBC
++	recLINNUM  = 0x94
+ 	recCOMDAT  = 0xC2
+ 	recNBKPAT  = 0xC8
+ 	recLibHdr  = 0xF0
+@@ -249,6 +250,9 @@ func (p *parser) record(typ byte, b []byte) error {
+ 		p.ledata(r, big)
+ 	case recLIDATA &^ 1:
+ 		p.lidata(r, big)
++	case recLINNUM &^ 1:
++		p.linnum(r, big)
++		return nil // a line table only guides a search: one that cannot be read is left out, not an error
+ 	case recFIXUPP &^ 1:
+ 		p.fixupp(r, big)
+ 	case recMODEND &^ 1:
+@@ -272,6 +276,30 @@ func (p *parser) record(typ byte, b []byte) error {
+ 	return nil
+ }
+ 
++// linnum reads the line numbers of a segment: the group and the segment they belong to, then pairs of a line and the
++// offset its code begins at. Line 0 marks the end of a function's code and names no line.
++func (p *parser) linnum(r *rec, big bool) {
++	r.index() // group
++	seg := r.index()
++	if r.err != nil || seg < 1 || seg >= len(p.segdefs) || p.segdefs[seg] < 0 {
++		return
++	}
++	s := p.obj.Segments[p.segdefs[seg]]
++	width := 2
++	if big {
++		width = 4
++	}
++	for r.more() {
++		line, offset := r.uN(2), r.uN(width)
++		if r.err != nil {
++			return
++		}
++		if line > 0 {
++			s.Lines = append(s.Lines, object.Line{Offset: offset, Line: int(line)})
++		}
++	}
++}
++
+ func (p *parser) lname(i int) string {
+ 	if i < 1 || i >= len(p.lnames) {
+ 		return fmt.Sprintf("?lname%d", i)
+-- 
+2.43.0
+
