@@ -342,3 +342,11 @@ Patch: reddington/patches/v0.98.0/0033-permute-search-tries-every-declaration-sw
   nearer on order alone.
 - Patch 0036 offers a whole body only between functions within a quarter of each other's size. It cannot judge logic: read any
   nearer graft against the original.
+
+## 0x00415936: one function's literals do not follow its exception table as they did in the whole file
+
+- Gate line: `DIFFERENT data table referenced at 0x0041593d: byte 36 of the table (address 0x00490ded) differs; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0`
+- Measured: every code byte is equal. The one-function object puts its string literals straight after the exception table; in
+  the target, literals of other functions of the same file lie between them.
+- Cause (guess): this closes when the file's functions are compiled as one unit in their original order. No patch: splitting
+  the segment into pieces would weaken the one-base check.
