@@ -134,3 +134,4 @@
 0x00414b4e @cMenuBar@$bdtr$qv
 0x00415425 @cUndo@$bdtr$qv
 0x00415833 @cFile@$bdtr$qv
+0x004120ec @Base_004120ec@$bctr$qii

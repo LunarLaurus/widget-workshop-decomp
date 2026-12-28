@@ -578,6 +578,10 @@ name = "@%FTList$t23cOffscreenUpdateElement%@$bdtr$qv"
 address = "0x00428edf"
 
 [[symbol]]
+name = "@Base_004120ec@$bctr$qii"
+address = "0x004120ec"
+
+[[symbol]]
 name = "@CArchiveException@$bdtr$qv"
 address = "0x00461098"
 
