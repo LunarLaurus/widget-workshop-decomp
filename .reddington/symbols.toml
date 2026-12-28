@@ -310,6 +310,10 @@ name = "@$xt$18CWorksheetDragTool"
 address = "0x004399b6"
 
 [[symbol]]
+name = "@$xt$18cKnotUpdateElement"
+address = "0x00428314"
+
+[[symbol]]
 name = "@$xt$18cOneNumberCruncher"
 address = "0x0044e406"
 
@@ -2572,6 +2576,26 @@ address = "0x0043cb40"
 [[symbol]]
 name = "@cKnot@$bdtr$qv"
 address = "0x0043ceb9"
+
+[[symbol]]
+name = "@cKnotUpdateElement@$bdtr$qv"
+address = "0x004284f1"
+
+[[symbol]]
+name = "@cKnotUpdateElement@3"
+address = "0x004934f4"
+
+[[symbol]]
+name = "@cKnotUpdateElement@v2$qv"
+address = "0x0042854b"
+
+[[symbol]]
+name = "@cKnotUpdateElement@v3$qv"
+address = "0x0042868e"
+
+[[symbol]]
+name = "@cKnotUpdateElement@v4$qv"
+address = "0x004287d1"
 
 [[symbol]]
 name = "@cLightBulb@$bdtr$qv"
