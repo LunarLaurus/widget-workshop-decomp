@@ -1,0 +1,243 @@
+From 52e73eaae11dc955d3677b1ae97f0737ad19ad92 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 12:14:29 +0000
+Subject: [PATCH 35/35] similar --graft: write donors' sources under the
+ target's name, for keep to judge
+
+---
+ cmd/reddington-x86gate/similar.go          | 11 +++-
+ cmd/reddington-x86gate/similarruns.go      | 73 +++++++++++++++++++++-
+ cmd/reddington-x86gate/similarruns_test.go | 26 ++++++++
+ docs/X86.md                                |  4 ++
+ docs/settings.md                           |  1 +
+ internal/settings/catalog_x86gate.go       |  3 +
+ 6 files changed, 115 insertions(+), 3 deletions(-)
+ create mode 100644 cmd/reddington-x86gate/similarruns_test.go
+
+diff --git a/cmd/reddington-x86gate/similar.go b/cmd/reddington-x86gate/similar.go
+index ea368c4..c2422de 100644
+--- a/cmd/reddington-x86gate/similar.go
++++ b/cmd/reddington-x86gate/similar.go
+@@ -31,6 +31,7 @@ func runSimilar(args []string, stdout, stderr io.Writer) int {
+ 	keep := set.Int(settings.X86Keep)
+ 	libs := set.List(settings.X86Lib)
+ 	least := set.Int(settings.X86Runs)
++	graft := set.String(settings.X86Graft)
+ 	if err := set.Parse(args); err != nil {
+ 		return usageError(stderr, "similar: "+err.Error())
+ 	}
+@@ -49,11 +50,19 @@ func runSimilar(args []string, stdout, stderr io.Writer) int {
+ 		if *list == "" {
+ 			return usageError(stderr, "similar: --runs needs --functions")
+ 		}
+-		if err := runRuns(img, *list, *out, *least, stdout); err != nil {
++		if *graft != "" {
++			if err := os.MkdirAll(*graft, 0o750); err != nil {
++				return usageError(stderr, "similar: "+err.Error())
++			}
++		}
++		if err := runRuns(img, *list, *out, *graft, *least, stdout); err != nil {
+ 			return usageError(stderr, "similar: "+err.Error())
+ 		}
+ 		return 0
+ 	}
++	if *graft != "" && *least == 0 {
++		return usageError(stderr, "similar: --graft needs --runs")
++	}
+ 	raw, err := os.ReadFile(*table)
+ 	if err != nil {
+ 		return usageError(stderr, "similar: "+err.Error())
+diff --git a/cmd/reddington-x86gate/similarruns.go b/cmd/reddington-x86gate/similarruns.go
+index a7ad133..8e4a3d0 100644
+--- a/cmd/reddington-x86gate/similarruns.go
++++ b/cmd/reddington-x86gate/similarruns.go
+@@ -5,7 +5,9 @@ import (
+ 	"fmt"
+ 	"io"
+ 	"os"
++	"path/filepath"
+ 	"regexp"
++	"sort"
+ 	"strings"
+ 
+ 	"reddington/internal/adapters/x86/gate"
+@@ -17,7 +19,7 @@ var headerState = regexp.MustCompile(`(?m)^// (0x[0-9a-fA-F]+) (MATCH|OPEN) flag
+ 
+ // runRuns writes, for every listed function whose source says OPEN, the stretches of instructions that another listed
+ // function with the same switches has too: parts of its source may be taken from that one's.
+-func runRuns(img *pe.Image, list, out string, least int, stdout io.Writer) error {
++func runRuns(img *pe.Image, list, out, graft string, least int, stdout io.Writer) error {
+ 	fns, err := gate.LoadFunctions(list, "")
+ 	if err != nil {
+ 		return err
+@@ -55,7 +57,7 @@ func runRuns(img *pe.Image, list, out string, least int, stdout io.Writer) error
+ 	}
+ 	var b strings.Builder
+ 	b.WriteString("address,at,end,instructions,donor,donor_at,donor_state,level,source\n")
+-	targets, runs := 0, 0
++	targets, runs, grafts := 0, 0, 0
+ 	for _, a := range order {
+ 		if known[a].state != "OPEN" {
+ 			continue
+@@ -67,7 +69,9 @@ func runRuns(img *pe.Image, list, out string, least int, stdout io.Writer) error
+ 			}
+ 		}
+ 		targets++
++		shared := map[uint32]int{}
+ 		for _, r := range similar.Runs(a, code[a], donors, least) {
++			shared[r.Donor] += r.Bytes
+ 			level := "loose"
+ 			if r.Exact {
+ 				level = "exact"
+@@ -77,10 +81,75 @@ func runRuns(img *pe.Image, list, out string, least int, stdout io.Writer) error
+ 				level, csvField(d.source))
+ 			runs++
+ 		}
++		if graft == "" {
++			continue
++		}
++		for i, d := range mostShared(shared, donorsPerTarget) {
++			text, err := os.ReadFile(known[d].source)
++			if err != nil {
++				return err
++			}
++			cand, ok := graftSource(string(text), d, a, known[a].flags, known[a].size)
++			if !ok {
++				continue
++			}
++			name := fmt.Sprintf("%08x_%d_from_%08x%s", a, i+1, d, gate.SourceExt(known[d].source))
++			if err := os.WriteFile(filepath.Join(graft, name), []byte(cand), 0o644); err != nil { //nolint:gosec // G306: a source
++				return err
++			}
++			grafts++
++		}
+ 	}
+ 	if err := os.WriteFile(out, []byte(b.String()), 0o644); err != nil { //nolint:gosec // G306: a report
+ 		return err
+ 	}
+ 	_, _ = fmt.Fprintf(stdout, "%d runs found for %d open functions among %d\n", runs, targets, len(order))
++	if graft != "" {
++		_, _ = fmt.Fprintf(stdout, "%d grafted sources in %s: offer each to keep, which takes only a nearer one\n", grafts, graft)
++	}
+ 	return nil
+ }
++
++// donorsPerTarget is how many donors, by shared bytes, --graft writes a source from.
++const donorsPerTarget = 4
++
++// mostShared are the n donors with the most shared bytes, most first.
++func mostShared(shared map[uint32]int, n int) []uint32 {
++	out := make([]uint32, 0, len(shared))
++	for d := range shared {
++		out = append(out, d)
++	}
++	sort.Slice(out, func(i, j int) bool {
++		if shared[out[i]] != shared[out[j]] {
++			return shared[out[i]] > shared[out[j]]
++		}
++		return out[i] < out[j]
++	})
++	return out[:min(n, len(out))]
++}
++
++var symbolLine = regexp.MustCompile(`(?m)^// SYMBOL: *([^\s|]+)[ \t]*$`)
++
++// graftSource is a donor's source as a candidate for another function: its text below the leading comments, with the
++// donor's address in names replaced by the target's. ok is false when the source holds more than one function, or does
++// not name its function by its address.
++func graftSource(donor string, from, to uint32, flags string, size int) (string, bool) {
++	donor = strings.ReplaceAll(donor, "\r", "")
++	old, now := fmt.Sprintf("%08x", from), fmt.Sprintf("%08x", to)
++	lines := strings.Split(donor, "\n")
++	k := 0
++	for k < len(lines) && strings.HasPrefix(lines[k], "//") {
++		k++
++	}
++	body := strings.ReplaceAll(strings.Join(lines[k:], "\n"), old, now)
++	if headerState.MatchString(body) || !strings.Contains(body, "fn_"+now) {
++		return "", false
++	}
++	head := fmt.Sprintf("// 0x%s OPEN flags=%s size=%d\n", now, flags, size)
++	if m := symbolLine.FindStringSubmatch(strings.Join(lines[:k], "\n")); m != nil {
++		head += "// SYMBOL: " + strings.ReplaceAll(m[1], old, now) + "\n"
++	}
++	head += "// OPEN: does not match yet.\n// Grafted from the source of 0x" + old +
++		", which shares code with this function. Check its logic against the target.\n"
++	return head + body, true
++}
+diff --git a/cmd/reddington-x86gate/similarruns_test.go b/cmd/reddington-x86gate/similarruns_test.go
+new file mode 100644
+index 0000000..a70821b
+--- /dev/null
++++ b/cmd/reddington-x86gate/similarruns_test.go
+@@ -0,0 +1,26 @@
++package main
++
++import (
++	"strings"
++	"testing"
++)
++
++func TestADonorsSourceIsRenamedForTheTarget(t *testing.T) {
++	donor := "// 0x00401000 MATCH flags=/O2 size=10\r\n// SYMBOL: ?fn_00401000@S@@QAEXXZ\r\n// A note about the donor.\r\nstruct S { void fn_00401000(); };\r\nvoid S::fn_00401000() {}\r\n"
++	got, ok := graftSource(donor, 0x401000, 0x402000, "/O2 /GX", 24)
++	want := "// 0x00402000 OPEN flags=/O2 /GX size=24\n// SYMBOL: ?fn_00402000@S@@QAEXXZ\n// OPEN: does not match yet.\n"
++	if !ok || !strings.HasPrefix(got, want) || strings.Contains(got, "note about") || !strings.Contains(got, "void S::fn_00402000() {}") {
++		t.Errorf("ok %v:\n%s", ok, got)
++	}
++	for name, bad := range map[string]string{
++		"two functions": donor + "// 0x00401100 MATCH flags=/O2 size=3\n",
++		"another name":  "// 0x00401000 MATCH flags=/O2 size=10\nint f() { return 0; }\n",
++	} {
++		if _, ok := graftSource(bad, 0x401000, 0x402000, "/O2", 3); ok {
++			t.Errorf("%s was grafted", name)
++		}
++	}
++	if got := mostShared(map[uint32]int{1: 5, 2: 9, 3: 5}, 2); len(got) != 2 || got[0] != 2 || got[1] != 1 {
++		t.Errorf("most shared %v", got)
++	}
++}
+diff --git a/docs/X86.md b/docs/X86.md
+index a09ae0c..2cad637 100644
+--- a/docs/X86.md
++++ b/docs/X86.md
+@@ -616,6 +616,10 @@ least N instructions that another listed function with the same switches has too
+ `address,at,end,instructions,donor,donor_at,donor_state,level,source` (offsets in bytes). `exact` agrees with registers
+ and stack offsets; `loose` without them. A stretch of a matched donor is source known to give such code.
+ 
++`--graft DIR` with `--runs` also writes, for each open function, the sources of the four donors that share the most with
++it, renamed to the function and given its header. Offer each to `keep`, which takes only a nearer one. A grafted source
++can be nearer and still do something else than the target (a loop may run the other way): read it before building on it.
++
+ `--lib A.OBJ [--lib B.LIB ...]` takes the examples from compiled objects or libraries instead of the matched list,
+ for source recovered elsewhere; the `source` column is then `member:symbol`.
+ 
+diff --git a/docs/settings.md b/docs/settings.md
+index 82c6862..924f8ed 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -331,6 +331,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.functions_sha256 | --functions-sha256 | flag only: a pin: it belongs to the command that verifies | empty | string | pinned SHA-256 of the function list; a different file is refused |
+ | x86gate.furthest | --furthest | REDDINGTON_X86GATE_FURTHEST | 45 | integer | search: the largest distance from the target a draft is worth searching from |
+ | x86gate.ghidra | --ghidra | REDDINGTON_X86GATE_GHIDRA | ghidra_functions.txt for map, none for scaffold | string | the function start list exported from Ghidra |
++| x86gate.graft | --graft | flag only: a per-run output folder | empty | string | similar --runs: write into this folder, for each open function, the sources of its donors under its name |
+ | x86gate.header | --header | flag only: a per-run argument | empty | string | open: a file with the comment that opens the list (default: a line naming this command) |
+ | x86gate.import_lib | --import-lib | flag only: it selects what the gate resolves against | empty | list | an import library (such as LIBW.LIB) that names a 16-bit program's calls into other modules; repeat for several |
+ | x86gate.include_dir | --include-dir | flag only: it selects what the gate compiles against | empty | list | a project include directory, relative to the working tree and inside it; repeat for several |
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index d1c1b6b..e98fb79 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -145,6 +145,9 @@ var (
+ 	// X86Runs makes similar report shared stretches inside functions.
+ 	X86Runs = define(Spec{Key: "x86gate.runs", Command: "reddington-x86gate", Flag: "runs", FlagOnly: "a per-run mode", Kind: KindInt, Default: "0",
+ 		Help: "similar: list the stretches of at least this many instructions that open functions share with others"})
++	// X86Graft is where similar writes sources made of donors' sources.
++	X86Graft = define(Spec{Key: "x86gate.graft", Command: "reddington-x86gate", Flag: "graft", FlagOnly: "a per-run output folder",
++		Help: "similar --runs: write into this folder, for each open function, the sources of its donors under its name"})
+ 	// X86MinScore is how close, in percent, a matched function must be for basedon to write a draft from it.
+ 	X86MinScore = define(Spec{Key: "x86gate.min_score", Command: "reddington-x86gate", Flag: "min-score", Env: "REDDINGTON_X86GATE_MIN_SCORE", Kind: KindInt, Default: "60",
+ 		Help: "basedon: the least score, in percent, of the matched function a draft is written from"})
+-- 
+2.43.0
+

@@ -3269,6 +3269,14 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0042e0e4"
 
 [[function]]
+name = "ww_0042f14d"
+source = "src/ww_0042f14d.cpp"
+address = "0x0042f14d"
+size = 115
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0042f14d"
+
+[[function]]
 name = "ww_0042f3a7"
 source = "src/ww_0042f3a7.cpp"
 address = "0x0042f3a7"
@@ -9357,12 +9365,11 @@ flags = "-3 -r- -O1 -Ov"
 symbol = "fn_0045b6e0"
 
 [[function]]
-name = "ww_0045b70a"
-source = "src/ww_0045b70a.cpp"
+name = "cTextLine_0045b70a"
+source = "src/gadgets/cTextLine.cpp"
 address = "0x0045b70a"
 size = 204
-flags = "-3 -r-"
-symbol = "fn_0045b70a"
+flags = "-3 -r- -O1 -Ov"
 
 [[function]]
 name = "cTextLine_0045b7d6"
