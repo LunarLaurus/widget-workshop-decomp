@@ -353,3 +353,11 @@ Patch: reddington/patches/v0.98.0/0033-permute-search-tries-every-declaration-sw
   the target, literals of other functions of the same file lie between them.
 - Cause (guess): this closes when the file's functions are compiled as one unit in their original order. No patch: splitting
   the segment into pieces would weaken the one-base check.
+
+## 0x00435805, 0x0043511e: destructors need the declaration form of every class they are built from
+
+- Gate line: `the code it uses at 0x00472da0 (@CWnd@$bdtr$qv) differs from the target at byte 16; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0`
+- Cause (measured): each class declares its destructor inline, implicitly or out of line, and only one mix gives the target's
+  bytes in the function and in the helpers written beside it. No command searched those mixes.
+- Patch: `patches/v0.98.0/0045` adds `reddington-x86gate destructors`. It finds both of these from the class records.
+- Still open: destructors with statements of their own (`--body` takes them, nothing writes them).
