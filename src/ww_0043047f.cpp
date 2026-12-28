@@ -1,0 +1,12 @@
+// OPEN: not yet the target's code. DISTANCE order=8 size=13 slots=0 regs_local=0 regs_eval=0 bytes=16
+// 0x0043047f OPEN flags=-3 -r- -O1 -Ov size=54
+// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
+extern "C" int __stdcall SetWindowPos(void *, int, int, int, int, int, int);
+extern void fn_004725c3(void *);
+extern int g_0049f618;
+
+void fn_0043047f(int * param_1)
+{
+  SetWindowPos((void *)param_1[7],g_0049f618,0,0,0,0,3);
+  fn_004725c3(param_1);
+}
