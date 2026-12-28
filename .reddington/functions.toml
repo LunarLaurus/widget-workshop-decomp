@@ -1443,6 +1443,22 @@ flags = "-3 -r-"
 symbol = "fn_0041c0d4"
 
 [[function]]
+name = "ww_0041c12b"
+source = "src/ww_0041c12b.cpp"
+address = "0x0041c12b"
+size = 78
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0041c12b"
+
+[[function]]
+name = "ww_0041c179"
+source = "src/ww_0041c179.cpp"
+address = "0x0041c179"
+size = 96
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0041c179"
+
+[[function]]
 name = "ww_0041c1d9"
 source = "src/ww_0041c1d9.cpp"
 address = "0x0041c1d9"

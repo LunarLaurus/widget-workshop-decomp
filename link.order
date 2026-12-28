@@ -144,6 +144,8 @@ game/cTextControl.cpp                                    # 0x0041a3ec
 ww_0041a528.cpp                                          # 0x0041a528
 ww_0041a532.cpp                                          # 0x0041a532
 ww_0041c0d4.cpp                                          # 0x0041c0d4
+ww_0041c12b.cpp                                          # 0x0041c12b
+ww_0041c179.cpp                                          # 0x0041c179
 ww_0041c1d9.cpp                                          # 0x0041c1d9
 ww_0041c1f9.cpp                                          # 0x0041c1f9
 ww_0041c219.cpp                                          # 0x0041c219
