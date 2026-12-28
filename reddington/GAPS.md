@@ -154,3 +154,16 @@ function, named by its 8 digit address. The output stays outside this repository
 
 Still open: exception frames, table pointers, partial words, string literals, import calls, and constants that are
 addresses (written as numbers).
+
+## 0x0043601b: drafts from decompiled C miss on strings, imports and declaration order
+
+Gate line: `DIFFERENT ... DISTANCE order=0 size=0 slots=8 regs_local=0 regs_eval=0 bytes=8` (patched gate with 0001 to 0010).
+
+Gate: Reddington v0.95.0 with patches 0001 to 0010.
+
+Cause (measured): locals declared in the decompiler's order get other frame slots; string names and import calls were
+refused; a near-miss was thrown away, and `search` had nothing to start from.
+
+Patch: `reddington/patches/0011-rounds-drafts-strings-addresses-imports-loops-declar.patch`. Then `rounds --drafts`
+followed by `search` on `nearest/list.toml`. `search` takes that list only from a folder outside the tree, with the
+sources relative to the folder it runs in; `rounds` writes absolute paths, so they have to be rewritten first. Still open.
