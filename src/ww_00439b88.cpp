@@ -1,6 +1,6 @@
 // OPEN: not yet the target's code. DISTANCE order=19 size=23 slots=20 regs_local=0 regs_eval=6 bytes=158
 // 0x00439b88 OPEN flags=-3 -r- -O1 -Ov size=203
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 extern "C" void * __stdcall LoadCursorA(int, char *);
 #pragma pack(1)
 struct S_00439b88_param_1 {
@@ -20,7 +20,7 @@ void fn_00439b88(int * param_1)
   int *local_10;
   int local_c;
   int local_8;
-
+  
   ((S_00439b88_param_1*)param_1)->f26 = 1;
   iVar1 = fn_00410600();
   if (iVar1 == 0) {
@@ -51,4 +51,5 @@ void fn_00439b88(int * param_1)
   }
   pHVar2 = LoadCursorA(0,(char *)0x7f02);
   param_1[8] = (int)pHVar2;
+  return;
 }

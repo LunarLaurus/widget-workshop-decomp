@@ -1,20 +1,24 @@
-// OPEN: not yet the target's code. DISTANCE order=11 size=24 slots=12 regs_local=0 regs_eval=0 bytes=32
+// OPEN: not yet the target's code. DISTANCE order=5 size=17 slots=9 regs_local=0 regs_eval=0 bytes=31
 // 0x00433235 OPEN flags=-3 -r- size=69
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x0046bfd4 constructor and 0x0046c070 destructor of a 12-byte helper object, 0x0047b794 fills it from a code, 0x0045f99f uses
-// the first word of it
+typedef struct S1 S1;
+struct S1 { int f0; int unk4; int unk8; int unkc; short unk10; };
+extern int g_004948c4;
+int fn_00429c75(S1 *);
+int fn_00429c84(S1 *, int);
+int fn_00429ca5(S1 *);
+int fn_0047dacc(void);
 
-struct CString {  // name from the target's exception table (CString); layout GUESS
-    int first, second, third;  // GUESS
-    CString();                  // 0x0046bfd4
-    ~CString();                 // 0x0046c070
-};
-extern int fn_00429ca5(CString*, int);
-extern void __stdcall fn_0045f99f(int, int, int);  // GUESS: the callee removes its three arguments
-
-void fn_00433235(int unused, unsigned short code)
+int fn_00433235(void)
 {
-    CString h;
-    fn_00429ca5(&h, code + 0x1f40);
-    fn_0045f99f(h.first, 0, 0);
+    unsigned short v0;
+    int v1;
+    S1 loc18;
+
+    fn_0047dacc();
+    v0 = 8;
+    fn_00429c75(&loc18);
+    fn_00429ca5(&loc18);
+    fn_00429c84(&loc18, 2);
+    return v1;
 }

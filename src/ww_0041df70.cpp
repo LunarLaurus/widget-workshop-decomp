@@ -1,6 +1,6 @@
 // OPEN: not yet the target's code. DISTANCE order=41 size=70 slots=74 regs_local=0 regs_eval=0 bytes=343
 // 0x0041df70 OPEN flags=-3 -r- -O1 -Ov size=444
-// Written from decompiler output by reddington-x86gate rounds --drafts. Names are guesses from addresses.
+// Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
 struct S_0041df70_param_1;
 #pragma pack(1)
 struct S_0041df70_param_1 {
@@ -29,7 +29,7 @@ char fn_0041df70(S_0041df70_param_1 *param_1, short * param_2, unsigned short * 
   short sVar3;
   short sVar2;
   char bVar1;
-
+  
   local_15 = '\0';
   local_6 = 0xffff;
   sVar2 = *param_2 - param_1->f14;

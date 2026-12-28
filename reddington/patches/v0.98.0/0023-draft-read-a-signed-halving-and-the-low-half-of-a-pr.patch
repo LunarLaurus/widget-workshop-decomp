@@ -1,0 +1,127 @@
+From a1b50028cb5e5a437446d41542af865a24971279 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 07:59:16 +0000
+Subject: [PATCH 23/25] draft: read a signed halving and the low half of a
+ product
+
+---
+ internal/adapters/x86/draft/draft_test.go | 18 ++++++++++++++++
+ internal/adapters/x86/draft/program.go    | 26 +++++++++++++++++++++++
+ internal/adapters/x86/draft/step.go       | 13 +++++++++++-
+ 3 files changed, 56 insertions(+), 1 deletion(-)
+
+diff --git a/internal/adapters/x86/draft/draft_test.go b/internal/adapters/x86/draft/draft_test.go
+index 18a973e..36a957a 100644
+--- a/internal/adapters/x86/draft/draft_test.go
++++ b/internal/adapters/x86/draft/draft_test.go
+@@ -547,3 +547,21 @@ func TestAFloatingPointCopyIsAnAssignment(t *testing.T) {
+ 		t.Errorf("%s", body)
+ 	}
+ }
++
++func TestASignedHalvingIsOneDivision(t *testing.T) {
++	// mov eax,[esp+4]; sar eax,1; jns over; adc eax,0; over: ret
++	code := []byte{0x8b, 0x44, 0x24, 0x04, 0xd1, 0xf8, 0x79, 0x03, 0x83, 0xd0, 0x00, 0xc3}
++	_, body := drafted(t, program(false, map[uint32][]byte{0: code}))
++	if !strings.Contains(body, "/ 2") {
++		t.Errorf("%s", body)
++	}
++}
++
++func TestTheLowHalfOfAProductIsAPlainProduct(t *testing.T) {
++	// mov eax,[esp+4]; mov ecx,[esp+8]; imul ecx; ret
++	code := []byte{0x8b, 0x44, 0x24, 0x04, 0x8b, 0x4c, 0x24, 0x08, 0xf7, 0xe9, 0xc3}
++	_, body := drafted(t, program(false, map[uint32][]byte{0: code}))
++	if !strings.Contains(body, "*") {
++		t.Errorf("%s", body)
++	}
++}
+diff --git a/internal/adapters/x86/draft/program.go b/internal/adapters/x86/draft/program.go
+index 432f2fd..d38d865 100644
+--- a/internal/adapters/x86/draft/program.go
++++ b/internal/adapters/x86/draft/program.go
+@@ -6,6 +6,7 @@
+ package draft
+ 
+ import (
++	"bytes"
+ 	"encoding/binary"
+ 	"sort"
+ 
+@@ -49,6 +50,7 @@ type inst struct {
+ 	rep  byte   // 0xf3 for rep, 0xf2 for repne
+ 
+ 	inline *compareInLine // set when it stands for a comparison written in line
++	half   bool           // set when it stands for a signed division by two
+ }
+ 
+ // flow is a function's control flow graph.
+@@ -160,10 +162,34 @@ func (p *Program) inst(at uint32) *inst {
+ 			}
+ 		}
+ 	}
++	if x != nil {
++		p.halve(x)
++	}
+ 	p.cache[at] = x
+ 	return x
+ }
+ 
++// halve joins "sar r,1; jns over; adc r,0", which is how a signed division of r by two is written, into the shift: the
++// jump does not divide the function into blocks, and the whole is one value.
++func (p *Program) halve(x *inst) {
++	r, ok := x.Args[0].(x86asm.Reg)
++	if x.Op != x86asm.SAR || !ok || x.Args[1] != x86asm.Imm(1) {
++		return
++	}
++	number, size, high, ok := register(r)
++	if !ok || high || size == 1 {
++		return
++	}
++	// jns +3 (+4 with the operand-size prefix); adc r,0
++	want := []byte{0x79, 0x03, 0x83, 0xd0 | byte(number&7), 0x00}
++	if size == 2 {
++		want = []byte{0x79, 0x04, 0x66, 0x83, 0xd0 | byte(number&7), 0x00}
++	}
++	if raw, err := p.img.ReadAt(x.next, len(want)); err == nil && bytes.Equal(raw, want) {
++		x.half, x.next = true, x.next+uint32(len(want)) //nolint:gosec // G115: a few bytes
++	}
++}
++
+ func jumps(op x86asm.Op) bool { return conditions[op] != "" || op == x86asm.JMP }
+ 
+ func (x *inst) last() bool { return jumps(x.Op) || x.Op == x86asm.RET }
+diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
+index 12bb445..9c6065b 100644
+--- a/internal/adapters/x86/draft/step.go
++++ b/internal/adapters/x86/draft/step.go
+@@ -126,6 +126,9 @@ func (l *lifter) step(x *inst) {
+ 		if d := halved(a, by); d != nil && x.Op == x86asm.SAR {
+ 			v = d
+ 		}
++		if x.half {
++			v = bin("/", a, number(2, size))
++		}
+ 		l.write(x, v)
+ 		l.result(x, v)
+ 	case x86asm.NEG, x86asm.NOT:
+@@ -451,7 +454,15 @@ func (l *lifter) arithmetic(x *inst) {
+ 		return
+ 	}
+ 	if x.Op == x86asm.IMUL && x.Args[1] == nil {
+-		refuse("a long multiplication")
++		// The low half is the plain product. The high half is not followed: code that reads it is left with a gap.
++		size := sizeOf(x, 0)
++		if size != 4 {
++			refuse("a long multiplication")
++		}
++		l.put(eax, bin("*", l.get(eax, 4, false), l.read1(x, 0, size)), false)
++		st.regs[edx] = cell{v: l.gap(fmt.Sprintf("i%x", x.at), "a long multiplication")}
++		st.flags = nil
++		return
+ 	}
+ 	if x.Op == x86asm.IMUL && x.Args[2] != nil {
+ 		v := bin("*", l.read1(x, 1, size), l.read1(x, 2, size))
+-- 
+2.43.0
+

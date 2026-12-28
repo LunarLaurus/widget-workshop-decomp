@@ -1,15 +1,17 @@
-// OPEN: not yet the target's code. DISTANCE order=132 size=387 slots=49 regs_local=0 regs_eval=1 bytes=32
+// OPEN: not yet the target's code. DISTANCE order=1 size=5 slots=0 regs_local=0 regs_eval=0 bytes=22
 // 0x00436808 OPEN flags=-3 -r- -O1 -Ov size=57
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// Names are guesses from addresses.
+extern "C" void *__stdcall GetDC(int);
+extern "C" int __stdcall GetDeviceCaps(void *, int);
+extern "C" int __stdcall ReleaseDC(int, void *);
 
-extern void fn_00484ffd(void (*)());
-extern void fn_00484b77(int);
-extern void fn_0043fe7c();
-
-void fn_00436808()
+int fn_00436808(void)
 {
-    fn_00484ffd(0);
-    fn_00484b77(0);
-    fn_0043fe7c();
+    void *v1;
+    int v0;
+
+    v1 = GetDC(0);
+    v0 = GetDeviceCaps(v1, 0x26);
+    ReleaseDC(0, v1);
+    return (0x100 & 0) != v0;
 }

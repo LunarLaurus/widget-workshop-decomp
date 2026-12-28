@@ -1,0 +1,32 @@
+From fb629aec96b46ffeb5ee056e7f018655e43aa711 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:00:01 +0000
+Subject: [PATCH 24/25] draft: keep only the low half of a one-operand imul
+
+---
+ internal/adapters/x86/draft/step.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
+index 9c6065b..b75a7b8 100644
+--- a/internal/adapters/x86/draft/step.go
++++ b/internal/adapters/x86/draft/step.go
+@@ -454,13 +454,13 @@ func (l *lifter) arithmetic(x *inst) {
+ 		return
+ 	}
+ 	if x.Op == x86asm.IMUL && x.Args[1] == nil {
+-		// The low half is the plain product. The high half is not followed: code that reads it is left with a gap.
++		// The low half is the plain product. The high half is not followed: the register is left without a value.
+ 		size := sizeOf(x, 0)
+ 		if size != 4 {
+ 			refuse("a long multiplication")
+ 		}
+ 		l.put(eax, bin("*", l.get(eax, 4, false), l.read1(x, 0, size)), false)
+-		st.regs[edx] = cell{v: l.gap(fmt.Sprintf("i%x", x.at), "a long multiplication")}
++		st.regs[edx] = cell{}
+ 		st.flags = nil
+ 		return
+ 	}
+-- 
+2.43.0
+

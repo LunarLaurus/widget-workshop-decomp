@@ -1,0 +1,70 @@
+From 840191ab3fc4dca556da53bc45d8048869df4aaf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:07:32 +0000
+Subject: [PATCH 25/25] distance: a local's place in the frame does not make an
+ instruction wrong
+
+---
+ internal/adapters/x86/distance/distance.go   |  9 +++++-
+ internal/adapters/x86/distance/slots_test.go | 29 ++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 internal/adapters/x86/distance/slots_test.go
+
+diff --git a/internal/adapters/x86/distance/distance.go b/internal/adapters/x86/distance/distance.go
+index 83cc3ea..5a4a710 100644
+--- a/internal/adapters/x86/distance/distance.go
++++ b/internal/adapters/x86/distance/distance.go
+@@ -136,7 +136,14 @@ func spelled(in x86asm.Inst, address func(uint32) bool) (string, string) {
+ 				both("*" + strconv.Itoa(int(x.Scale)))
+ 			}
+ 			both("+")
+-			value(x.Disp)
++			// Where a local lies in the frame says nothing about the instruction: one local more or less moves every
++			// other, so the blind form leaves a local's place out. An argument's place above ebp does not move.
++			if x.Index == 0 && (x.Base == x86asm.ESP && x.Disp != 0 || x.Base == x86asm.EBP && x.Disp < 0) {
++				e.WriteString(strconv.FormatInt(x.Disp, 10))
++				b.WriteString("s")
++			} else {
++				value(x.Disp)
++			}
+ 			both("]")
+ 		case x86asm.Rel:
+ 			both("rel")
+diff --git a/internal/adapters/x86/distance/slots_test.go b/internal/adapters/x86/distance/slots_test.go
+new file mode 100644
+index 0000000..0a22126
+--- /dev/null
++++ b/internal/adapters/x86/distance/slots_test.go
+@@ -0,0 +1,29 @@
++package distance
++
++import (
++	"testing"
++
++	"golang.org/x/arch/x86/x86asm"
++)
++
++// One local more moves every other in the frame. That must weigh far less than an instruction that is wrong.
++func TestAMovedStackSlotWeighsLessThanAWrongInstruction(t *testing.T) {
++	code := func(raw ...byte) *Code {
++		c := newCode()
++		for len(raw) > 0 {
++			in, err := x86asm.Decode(raw, 32)
++			if err != nil {
++				t.Fatal(err)
++			}
++			c.instruction(in, func(uint32) bool { return false }, false)
++			raw = raw[in.Len:]
++		}
++		return c
++	}
++	target := code(0x8b, 0x45, 0xfc, 0x89, 0x45, 0xf8) // mov eax,[ebp-4]; mov [ebp-8],eax
++	moved := code(0x8b, 0x45, 0xf8, 0x89, 0x45, 0xf4)  // the same, each slot 4 lower
++	wrong := code(0x8b, 0x45, 0xfc, 0x01, 0x45, 0xf8)  // add in place of the second mov
++	if d, w := moved.Distance(target), wrong.Distance(target); d == 0 || d >= w {
++		t.Errorf("moved %v, wrong %v", d, w)
++	}
++}
+-- 
+2.43.0
+

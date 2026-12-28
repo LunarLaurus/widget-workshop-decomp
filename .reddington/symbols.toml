@@ -434,7 +434,7 @@ name = "@$xt$8cXorGate"
 address = "0x0045d2af"
 
 [[symbol]]
-name = "@$xt$9C00437631"
+name = "@$xt$9CWinGInfo"
 address = "0x004377df"
 
 [[symbol]]
@@ -580,10 +580,6 @@ address = "0x00428edf"
 [[symbol]]
 name = "@Base_004120ec@$bctr$qii"
 address = "0x004120ec"
-
-[[symbol]]
-name = "@C00437631@$bctr$qv"
-address = "0x004368a6"
 
 [[symbol]]
 name = "@CArchiveException@$bdtr$qv"
@@ -992,6 +988,14 @@ address = "0x0045deb0"
 [[symbol]]
 name = "@CWinGDib@$bdtr$qv"
 address = "0x00436fd5"
+
+[[symbol]]
+name = "@CWinGInfo@$bctr$qv"
+address = "0x004368a6"
+
+[[symbol]]
+name = "@CWinGInfo@$bdtr$qv"
+address = "0x00436bb3"
 
 [[symbol]]
 name = "@CWinThread@$bdtr$qv"

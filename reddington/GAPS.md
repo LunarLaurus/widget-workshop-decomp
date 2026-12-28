@@ -247,3 +247,16 @@ Cause (measured): the OMF reader skipped LINNUM records and the Borland dialect 
 was aimed at random. With `-y`, 1,292 sources compiled to the same code and fixups as without it.
 Effect (measured, small sample): of 11 functions both runs reached, 2 ended nearer with line numbers, 1 farther, 8 the same.
 Patch: `reddington/patches/v0.98.0/`, reads LINNUM and passes `-y` during a search.
+
+## 0x004277d9: `draft` refuses a signed division by two and a plain product written with `imul r`
+
+Gate: none (`draft` compiles nothing; the refusals read `ADC` and `a long multiplication`)
+Cause (measured): `sar r,1; jns; adc r,0` was read as an unknown `ADC`, and every one-operand `imul` as a 64-bit product,
+also where only the low half is used.
+Patch: in `reddington/patches/v0.98.0/`, both read by `draft`.
+
+## 0x004331ad: one local more makes a near draft rank far away
+
+Gate: none (this ranks drafts and does not change a verdict)
+Cause (measured): the distance that `search` steers by compared each frame offset as part of the instruction.
+Patch: in `reddington/patches/v0.98.0/`, the loose comparison leaves a local's offset out; the exact one keeps it.

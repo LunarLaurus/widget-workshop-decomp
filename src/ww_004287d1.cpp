@@ -1,26 +1,42 @@
-// OPEN: not yet the target's code. DISTANCE order=32 size=79 slots=33 regs_local=0 regs_eval=0 bytes=100
-// 0x004287d1 OPEN flags=-3 -r- size=219
+// OPEN: not yet the target's code. DISTANCE order=6 size=4 slots=26 regs_local=0 regs_eval=0 bytes=76
+// 0x004287d1 OPEN flags=-3 -r- -O1 -Ov size=219
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x0043cef1 an object's point, 0x0043cef9 its rectangle, 0x00411a0f copies a rectangle, 0x0041195a SetRect, 0x004236ed
-struct Rect { short top; short left; short bottom; short right; };  // GUESS: a Mac-style Rect
-struct Pt { short v; short h; };  // GUESS
-struct Item;  // GUESS
-extern int g_004a2848;
-extern Pt* fn_0043cef1(Item*);  // GUESS: an object's point
-extern void fn_0043cef9(Rect*);  // GUESS: fills the rectangle
-extern void fn_00411a0f(Rect*, Rect*);  // GUESS: copies a rectangle
-extern void fn_0041195a(Rect*, short, short, short, short);  // GUESS: SetRect
-extern void fn_00411a0f(int, Rect*);  // GUESS: adds a rectangle to the update region
-void fn_004287d1(Item* o)  // GUESS: invalidates an object's rectangle moved by its point
+struct S_004287d1_param_1;
+#pragma pack(1)
+struct S_004287d1_param_1 {
+    char pad0[12];
+    int fc;
+};
+#pragma pack()
+
+extern int fn_0043cef1(int);
+extern short * fn_0043cef9(void *);
+extern void fn_00411a0f(void *, void *);
+extern void fn_0041195a(void *, short, short, short, short);
+extern void fn_0043cc6c(int *, void *, short *);
+extern void fn_0043cdfd(int *, int, short *);
+extern int g_004a2944;
+
+void fn_004287d1(S_004287d1_param_1 *param_1)
 {
-    Pt* pt;
-    Rect a;
-    Rect b;
-    Rect c;
-    pt = fn_0043cef1(o);
-    fn_0043cef9(&a);
-    fn_00411a0f(&b, &a);
-    fn_0041195a(&b, b.left + pt->h, b.top + pt->v, b.right + pt->h, b.bottom + pt->v);
-    fn_00411a0f(&c, &b);
-    fn_00411a0f(g_004a2848, &c);
+  int local_28 [2];
+  short local_20;
+  short local_1e;
+  short local_1c;
+  short local_1a;
+  int local_18 [2];
+  short *local_10;
+  short local_c [4];
+  
+  local_10 = (short *)fn_0043cef1(param_1->fc);
+  fn_0043cef9((short *)local_18);
+  fn_00411a0f((int *)&local_20,local_18);
+  fn_0041195a(&local_20,local_1e + local_10[1],local_20 + *local_10,local_1a + local_10[1],
+               local_1c + *local_10);
+  fn_00411a0f(local_28,(int *)&local_20);
+  fn_00411a0f((int *)local_c,local_28);
+  *(char *)(param_1->fc + 8) = 1;
+  fn_0043cc6c((int *)(param_1->fc),(int *)(g_004a2944 + 0x135c),local_c);
+  fn_0043cdfd((int *)(param_1->fc),g_004a2944 + 0x135c,local_c);
+  *(char *)(param_1->fc + 8) = 0;
 }

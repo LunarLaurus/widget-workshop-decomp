@@ -1,49 +1,187 @@
-// OPEN: not yet the target's code. DISTANCE order=205 size=593 slots=63 regs_local=0 regs_eval=0 bytes=71
-// 0x0043480e OPEN flags=-3 -r- -O1 -Ov size=698
+// OPEN: not yet the target's code. DISTANCE order=68 size=175 slots=98 regs_local=0 regs_eval=0 bytes=541
+// 0x0043480e OPEN flags=-3 -r- size=698
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// The constructor of a static object that loads the sounds. The class name is a guess.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+typedef struct S5 S5;
+typedef struct S6 S6;
+typedef struct S7 S7;
+typedef struct S8 S8;
+typedef struct S9 S9;
+typedef struct S10 S10;
+typedef struct S11 S11;
+typedef struct S12 S12;
+typedef struct S13 S13;
+typedef struct S14 S14;
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S2 { S14 *f0; };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S4 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S6 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int unk20[43]; S13 *fcc; };
+struct S7 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S8 { int unk0; int f4; };
+struct S9 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int unk20[12]; int f50; int unk54[426]; int f6fc; };
+struct S10 { int f0; int unk4[10]; char unk2c; S2 *fn_0046c933(void); };
+struct S11 { int f0; int unk4; int unk8; int unkc; };
+struct S12 { int unk0; int unk4; S11 *f8; S8 *fc; S2 *f10; S7 *f14; S2 *f18; S6 *f1c; S2 *f20; S5 *f24; S2 *f28; S4 *f2c; S2 *f30; S3 *f34; short unk38; char unk3a; unsigned char f3b; S13 *f3c; S2 *f40; S1 *f44; int f48; int f4c; int unk50; int unk54; int unk58; unsigned short f5c; short unk5e; int unk60; int unk64; int unk68; short unk6c; char unk6e; };
+struct S13 { int unk0; int f4; };
+struct S14 { int unk0[19]; int f4c; };
+extern int g_00495040;
+extern int g_004a270c;
+extern int g_004a2848;
+extern int g_004a362c;
+int fn_004104c4(void);
+int fn_0041191c(S12 *, S11 *);
+int fn_00416348(int, int);
+int fn_004234b8(int, int);
+int fn_004236ed(int, int);
+int fn_0042b024(S10 *);
+int fn_0042b033(S10 *, int);
+char fn_0042b07c(S10 *);
+S13 *__stdcall fn_0047b50c(int);
+int fn_0047b52f(int, int);
+int fn_0047dacc(void);
+int __stdcall fn_00484ac3(int, int, int);
+int __stdcall fn_00484b05(int, int);
+int __stdcall fn_00484b7d(int, int);
+int __stdcall fn_00484bb3(int, int, int, int);
+int __stdcall fn_00484be9(int, int);
+int __stdcall fn_00484cc7(int);
+int __stdcall fn_00484d0f(int, S11 *);
 
-struct HeartSounds_00440144 {
-    HeartSounds_00440144();
-    ~HeartSounds_00440144();
-};
-
-extern char g_00498ec1[];
-extern char g_00498e08;
-extern char fn_0047dacc(char*);
-extern void fn_00416348();
-extern void fn_0042b024(int);
-
-HeartSounds_00440144::HeartSounds_00440144()
+int fn_0043480e(S9 *p1)
 {
-    if (fn_0047dacc(g_00498ec1))
-        g_00498e08 = 1;
-    if (!g_00498e08) {
-        fn_00416348();
-        fn_0042b024(0x80);
-        fn_0042b024(0x81);
-        fn_0042b024(0x82);
-        fn_0042b024(0x83);
-        fn_0042b024(0x84);
-        fn_0042b024(0x85);
-        fn_0042b024(0x86);
-        fn_0042b024(0x87);
-        fn_0042b024(0x88);
-        fn_0042b024(0x89);
-        fn_0042b024(0x8a);
-        fn_0042b024(0x8b);
-        fn_0042b024(0x8c);
-        fn_0042b024(0x8d);
-        fn_0042b024(0x8e);
-        fn_0042b024(0x8f);
-        fn_0042b024(0x90);
-        fn_0042b024(0x91);
-        fn_0042b024(0x92);
-        fn_0042b024(0x93);
-        fn_0042b024(0x94);
-        fn_0042b024(0x95);
-        fn_0042b024(0x96);
-        fn_0042b024(0xdc);
-        fn_0042b024(0xe0);
+    S10 *v0;
+    S1 *v1;
+    unsigned char v2;
+    unsigned char v3;
+    S5 *v4;
+    S4 *v5;
+    S3 *v6;
+    S6 *v7;
+    S7 *v8;
+    int v9;
+    S11 loc172;
+    S12 loc156;
+    S10 loc45;
+
+    fn_0047dacc();
+    loc156.f48 = fn_004104c4();
+    if (!loc156.f48) {
+        goto L00434845;
     }
+    fn_00416348(g_004a270c, loc156.f48);
+    goto L00434983;
+L00434845:
+    loc156.f5c = 8;
+    fn_0042b024(&loc45);
+    if (!(&loc45)->fn_0046c933()) {
+        goto L00434874;
+    }
+    loc156.f40 = v0->fn_0046c933();
+    v1 = ((S1 * (*)(S2 *))loc156.f40->f0->f4c)(loc156.f40);
+    goto L00434876;
+L00434874:
+    v1 = 0;
+L00434876:
+    loc156.f44 = v1;
+    loc156.f3c = fn_0047b50c(fn_00484cc7(loc156.f44->f1c));
+    fn_00484ac3(loc156.f3c->f4, 0x8012, 2);
+    loc156.f3b = fn_0042b07c(&loc45);
+    v2 = loc156.f3b - 1;
+    if ((unsigned char)v2 < 0) {
+        goto L004348c0;
+    }
+    v3 = v2 - 1;
+    if (!v3) {
+        goto L004348fd;
+    }
+    if (!(v3 - 1)) {
+        goto L0043493a;
+    }
+    goto L00434975;
+L004348c0:
+    if (!(&loc45)->fn_0046c933()) {
+        goto L004348df;
+    }
+    loc156.f30 = v0->fn_0046c933();
+    v6 = ((S3 * (*)(S2 *))loc156.f30->f0->f4c)(loc156.f30);
+    goto L004348e1;
+L004348df:
+    v6 = 0;
+L004348e1:
+    loc156.f34 = v6;
+    fn_00484bb3(loc156.f34->f1c, 0x111, 0x8003, 0);
+    goto L00434975;
+L004348fd:
+    if ((&loc45)->fn_0046c933()) {
+        loc156.f28 = v0->fn_0046c933();
+        v5 = ((S4 * (*)(S2 *))loc156.f28->f0->f4c)(loc156.f28);
+    } else {
+        v5 = 0;
+    }
+    loc156.f2c = v5;
+    fn_00484bb3(loc156.f2c->f1c, 0x111, 0xe101, 0);
+    goto L00434975;
+L0043493a:
+    if (!(&loc45)->fn_0046c933()) {
+        goto L00434959;
+    }
+    loc156.f20 = v0->fn_0046c933();
+    v4 = ((S5 * (*)(S2 *))loc156.f20->f0->f4c)(loc156.f20);
+    goto L0043495b;
+L00434959:
+    v4 = 0;
+L0043495b:
+    loc156.f24 = v4;
+    fn_00484bb3(loc156.f24->f1c, 0x111, 0xe141, 0);
+L00434975:
+    fn_0042b033(&loc45, 2);
+L00434983:
+    fn_00484b05(p1->f50, 9);
+    fn_00484b05(p1->f6fc, 9);
+    if (!v0->fn_0046c933()) {
+        goto L004349bf;
+    }
+    loc156.f18 = v0->fn_0046c933();
+    v7 = ((S6 * (*)(S2 *))loc156.f18->f0->f4c)(loc156.f18);
+    goto L004349c1;
+L004349bf:
+    v7 = 0;
+L004349c1:
+    loc156.f1c = v7;
+    fn_0047b52f((int)loc156.f1c + 0xc4, fn_00484be9(g_004a362c, 3));
+    if (!v0->fn_0046c933()) {
+        goto L00434a0b;
+    }
+    loc156.f10 = v0->fn_0046c933();
+    v8 = ((S7 * (*)(S2 *))loc156.f10->f0->f4c)(loc156.f10);
+    goto L00434a0d;
+L00434a0b:
+    v8 = 0;
+L00434a0d:
+    loc156.f14 = v8;
+    loc156.f1c->fcc = fn_0047b50c(fn_00484cc7(loc156.f14->f1c));
+    loc156.fc = (S8 *)((int)loc156.f1c + 0xc4);
+    if (loc156.fc != 0) {
+        goto L00434a4b;
+    }
+    v9 = 0;
+    goto L00434a54;
+L00434a4b:
+    v9 = loc156.fc->f4;
+L00434a54:
+    fn_00484b7d(loc156.f1c->f1c, v9);
+    loc156.f8 = &loc172;
+    fn_00484d0f(p1->f1c, loc156.f8);
+    if (!g_004a2848) {
+        goto L00434abb;
+    }
+    fn_004236ed(g_004a2848, fn_0041191c(&loc156, &loc172));
+    fn_004234b8(g_004a2848, 0);
+L00434abb:
+    return loc156.f4c;
 }

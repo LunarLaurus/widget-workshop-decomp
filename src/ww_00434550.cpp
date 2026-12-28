@@ -1,30 +1,45 @@
-// OPEN: not yet the target's code. DISTANCE order=68 size=60 slots=19 regs_local=0 regs_eval=2 bytes=123
+// OPEN: not yet the target's code. DISTANCE order=9 size=6 slots=10 regs_local=0 regs_eval=1 bytes=44
 // 0x00434550 OPEN flags=-3 -r- -O1 -Ov size=157
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// It stands alone while cGadget.cpp is not complete: inside it the virtual table points into this code and the gate says DIFFERENT.
-#include "cGadget.h"
-#include "cGadgetPort.h"
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+typedef struct S5 S5;
+typedef struct S6 S6;
+struct S1 { S6 *f0; };
+struct S2 { int unk0[1233]; S1 *f1344; };
+struct S3 { int f0; };
+struct S4 { unsigned short f0; unsigned short f2; int unk4; };
+struct S5 { int unk0[53]; int fd4; };
+struct S6 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
+extern int g_004a2848;
+extern int g_004a2d60;
+extern S5 *g_004a3624;
+int fn_004153ac(S4 *);
+int fn_00425909(int, S3 *);
+int fn_00425e44(S3 *, int, int);
+int fn_00439d44(int, int);
 
-class cUnknown4a2848;                               // guess: the open worksheet
-extern cUnknown4a2848* gUnknown4a2848;              // 0x004a2848
-void fn_00425909(cUnknown4a2848* p, cGadget* gadget);
-extern int g_00491df4;                              // how many gadgets use the pictures
-extern cFrameSet* g_004a273c;                       // the pictures every gadget shares
-
-cGadget::~cGadget()
+void fn_00434550(S2 *p1)
 {
-    Redraw();
-    if (fPorts)
-    {
-        for (unsigned short i = 0; i < fPortCount; i++)
-        {
-            if (fPorts[i].IsConnected())
-                fn_00425909(gUnknown4a2848, fPorts[i].Source());
-        }
-        char* table = (char*)fPorts;
-        delete[] table;
+    S3 loc12;
+    S4 loc8;
+
+    if (p1->f1344) {
+        ((int (*)(S1 *))p1->f1344->f0->f20)(p1->f1344);
+        goto L004345e9;
     }
-    g_00491df4--;
-    if (g_00491df4 == 0)
-        delete g_004a273c;
+    if (g_004a3624->fd4) {
+        if (!g_004a2848) {
+            goto L004345e9;
+        }
+        loc8.f2 = 0;
+        loc8.f0 = 0;
+        fn_004153ac(&loc8);
+        fn_00425e44(&loc12, g_004a2848, *(int *)&loc8);
+        fn_00439d44((int)&g_004a2d60, fn_00425909(g_004a2848, &loc12) & 0xff);
+    }
+L004345e9:
+    ;
 }

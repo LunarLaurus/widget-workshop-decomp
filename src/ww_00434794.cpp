@@ -1,26 +1,31 @@
-// OPEN: not yet the target's code. DISTANCE order=57 size=26 slots=16 regs_local=0 regs_eval=1 bytes=60
-// 0x00434794 OPEN flags=-3 -r- size=91
+// OPEN: not yet the target's code. DISTANCE order=2 size=0 slots=12 regs_local=0 regs_eval=0 bytes=7
+// 0x00434794 OPEN flags=-3 -r- -O1 -Ov size=91
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x0043cef1 an object's point, 0x0043cef9 its rectangle, 0x00411a0f copies a rectangle, 0x0041195a SetRect, 0x004236ed
-struct Rect { short top; short left; short bottom; short right; };  // GUESS: a Mac-style Rect
-struct Pt { short v; short h; };  // GUESS
-struct Item;  // GUESS
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S2 { int f0; int unk4; int unk8; int unkc; };
+struct S3 { int unk0; int unk4; int f8; int unkc; };
 extern int g_004a2848;
-extern Pt* fn_0043cef1(Item*);  // GUESS: an object's point
-extern void fn_0043cef9(Rect*);  // GUESS: fills the rectangle
-extern void fn_00484a33(Rect*, Rect*);  // GUESS: copies a rectangle
-extern void fn_0041195a(Rect*, short, short, short, short);  // GUESS: SetRect
-extern void fn_004236ed(int, Rect*);  // GUESS: adds a rectangle to the update region
-void fn_00434794(Item* o)  // GUESS: invalidates an object's rectangle moved by its point
+int fn_0041191c(S3 *, S2 *);
+int fn_004236ed(int, int);
+int __stdcall fn_00484a33(S2 *, int);
+int __stdcall fn_00484d0f(int, S2 *);
+
+void fn_00434794(S1 *p1, int p2)
 {
-    Pt* pt;
-    Rect a;
-    Rect b;
-    Rect c;
-    pt = fn_0043cef1(o);
-    fn_0043cef9(&a);
-    fn_00484a33(&b, &a);
-    fn_0041195a(&b, b.left + pt->h, b.top + pt->v, b.right + pt->h, b.bottom + pt->v);
-    fn_00484a33(&c, &b);
-    fn_004236ed(g_004a2848, &c);
+    S2 loc32;
+    S3 loc16;
+
+    if (p2) {
+        loc16.f8 = p2;
+        fn_00484a33(&loc32, loc16.f8);
+        goto L004347c3;
+    }
+    fn_00484d0f(p1->f1c, &loc32);
+L004347c3:
+    if (g_004a2848) {
+        fn_004236ed(g_004a2848, fn_0041191c(&loc16, &loc32));
+    }
 }

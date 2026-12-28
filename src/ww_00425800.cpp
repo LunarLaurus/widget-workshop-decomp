@@ -1,31 +1,59 @@
-// OPEN: not yet the target's code. DISTANCE order=175 size=302 slots=55 regs_local=0 regs_eval=2 bytes=191
-// 0x00425800 OPEN flags=-3 -r- size=265
+// OPEN: not yet the target's code. DISTANCE order=80 size=23 slots=4 regs_local=0 regs_eval=0 bytes=192
+// 0x00425800 OPEN flags=-3 -r- -O1 -Ov size=265
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00432683 which sub-object is current, 0x00426313, 0x0042391d, 0x004118e5, slot 5 of the item's virtual table, data 0x004a2864
-struct Key { int i; Key(const Key& o) { i = o.i; } };  // GUESS: a 4-byte value with an inline copy constructor
-struct Node;  // GUESS
-struct Item;  // GUESS
-struct Vt { void* s[5]; void (*f5)(Item*, Key, short, char); };  // GUESS
-struct Item { Vt* vt; };  // GUESS
-struct Obj;  // GUESS
-extern int g_004a2864;
-extern unsigned short fn_00425c6d(int);  // GUESS: which sub-object is current
-extern void fn_00425431(Obj*, Key, short, char);  // GUESS
-extern Node* fn_0042391d(Obj*, Key);  // GUESS: the node of a key
-extern Item* fn_004118e5(Node*);  // GUESS: a node's object
-void fn_00425800(Obj* o, Key k, unsigned short s, char c)  // GUESS: forwards to the object itself or to the item of a key
+struct S_00425800_param_1;
+#pragma pack(1)
+struct S_00425800_param_1 {
+    char pad0[53];
+    int f35;
+    short f39;
+    int * f3b;
+    int f3f;
+};
+#pragma pack()
+
+extern int fn_00425c6d(S_00425800_param_1 *, short);
+extern int * fn_0042533a(S_00425800_param_1 *, int, void *);
+extern int * fn_0042391d(S_00425800_param_1 *, int);
+extern void fn_004253c8(S_00425800_param_1 *);
+extern int fn_004118e5(int);
+extern void fn_004254ba(S_00425800_param_1 *, void *);
+extern void fn_00425431(S_00425800_param_1 *, void *, short);
+extern void fn_00425bf2(S_00425800_param_1 *, int);
+
+void fn_00425800(S_00425800_param_1 *param_1, int * param_2)
 {
-    Node* n;
-    Item* item;
-    switch (fn_00425c6d(g_004a2864)) {
-    case 2:
-        fn_00425431(o, k, s, c);
-        break;
-    default:
-        n = fn_0042391d(o, k);
-        if (n) {
-            item = fn_004118e5(n);
-            item->vt->f5(item, k, s, c);
+  int *local_8;
+  int *local_c;
+  int local_10;
+  short local_12;
+  int *piVar2;
+  int iVar1;
+  
+  local_10 = fn_00425c6d(param_1,(short)*param_2);
+  if (local_10 == 0) {
+    local_8 = fn_0042533a(param_1,*param_2,&local_12);
+    if (local_8 == 0) {
+      local_8 = fn_0042391d(param_1,*param_2);
+      if (local_8 == 0) {
+        fn_004253c8(param_1);
+      }
+      else {
+        local_c = (int *)fn_004118e5((int)local_8);
+        if (local_c != param_1->f3b) {
+          fn_004254ba(param_1,local_c);
         }
+      }
     }
+    else {
+      iVar1 = fn_004118e5((int)local_8);
+      if ((iVar1 != param_1->f35) || (local_12 != param_1->f39)) {
+        piVar2 = (int *)fn_004118e5((int)local_8);
+        fn_00425431(param_1,piVar2,local_12);
+      }
+    }
+  }
+  else if (local_10 != param_1->f3f) {
+    fn_00425bf2(param_1,local_10);
+  }
 }

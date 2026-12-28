@@ -1,22 +1,30 @@
-// OPEN: not yet the target's code. DISTANCE order=70 size=165 slots=24 regs_local=0 regs_eval=0 bytes=54
-// 0x0043573c OPEN flags=-3 -r- size=70
+// OPEN: not yet the target's code. DISTANCE order=8 size=21 slots=5 regs_local=0 regs_eval=0 bytes=32
+// 0x0043573c OPEN flags=-3 -r- -O1 -Ov size=70
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00411888 constructor of the 12-byte node, 0x004115a8 adds a node to a list
-struct cPtrListNode {  // the name is the exe's type record
-    char d[12];
-    cPtrListNode(int v);  // 0x00411888 GUESS
-    ~cPtrListNode();      // GUESS
-};
-struct List {
-    char d[10];
-};  // GUESS
-extern void fn_004115a8(List* list, cPtrListNode* node);
-struct Owner {
-    char pad[0x10];
-    List items;
-};  // GUESS: the list sits at offset 0x10
+typedef struct S1 S1;
+struct S1 { int f0; };
+extern int g_00495248;
+extern S1 *g_004a4330;
+int fn_00435796(int);
+int fn_0047dacc(void);
 
-void fn_0043573c(Owner* self, int v)
+int __stdcall fn_0043573c(int p1)
 {
-    fn_004115a8(&self->items, new cPtrListNode(v));
+    int v0;
+    unsigned short v1;
+    int v2;
+
+L0043573c:
+    fn_0047dacc();
+    v0 = p1;
+    if (!p1) {
+        goto L00435773;
+    }
+L00435756:
+    v1 = 0x14;
+    fn_00435796(v0);
+    g_004a4330->f0 -= 0xa;
+    v1 = 8;
+L00435773:
+    return v2;
 }

@@ -1,17 +1,21 @@
-// OPEN: not yet the target's code. DISTANCE order=29 size=36 slots=16 regs_local=0 regs_eval=0 bytes=25
-// 0x00410074 OPEN flags=-3 -r- size=45
+// OPEN: not yet the target's code. DISTANCE order=7 size=21 slots=4 regs_local=0 regs_eval=0 bytes=13
+// 0x00410074 OPEN flags=-3 size=45
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x0047f4a0 sprintf, 0x00484955 an import (MessageBox), data 0x00490070 0x00490080 0x004a2450
-extern char g_00490070[];
-extern char g_00490080[];
-extern char g_004a2450[];
-extern int fn_0047f4a0(char*, char*, int);  // GUESS: sprintf
-extern int __stdcall fn_00484955(char*, int, char*, char*);  // GUESS: an import (MessageBox-like)
-void fn_00410074(int a, int code, char* title)  // GUESS: shows a message built from a code
+extern int g_00490070;
+extern int g_004a2450;
+int fn_00484955(int);
+
+void fn_00410074(int p1, int p2, int p3)
 {
-    char buf[0x20];
-    char* t;
-    t = title ? title : g_00490070;
-    fn_0047f4a0(buf, g_00490080, code);
-    fn_00484955(t, a, buf, g_004a2450);
+    int v3;
+    int v2;
+    short v0;
+
+    v0 = (short)p3;
+    v2 = !0;
+    if (0) {
+        v3 = (int)&g_00490070;
+        p3 = v3;
+    }
+    fn_00484955(p1);
 }

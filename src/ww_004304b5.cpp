@@ -1,25 +1,35 @@
-// OPEN: not yet the target's code. DISTANCE order=209 size=605 slots=56 regs_local=0 regs_eval=1 bytes=91
-// 0x004304b5 OPEN flags=-3 -r- size=129
+// OPEN: not yet the target's code. DISTANCE order=7 size=10 slots=2 regs_local=0 regs_eval=0 bytes=98
+// 0x004304b5 OPEN flags=-3 -r- -O1 -Ov size=129
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x0041082a finds a resource, 0x004109a9 locks it, 0x004829b0 operator new[], 0x004119fa reads one entry
-struct Rec { int a; int b; int c; };  // GUESS: a three-word resource descriptor
-extern void fn_0041082a(Rec*, int, short, int);  // GUESS: finds a resource
-extern char* fn_004109a9(Rec*);  // GUESS: locks a resource
-extern void fn_004119fa(char*, char*);  // GUESS: reads one entry
-#pragma pack(1)
-struct TableP { unsigned short count; char* entries; };  // GUESS
-#pragma pack()
-void fn_004304b5(TableP* t, unsigned short id)  // GUESS: loads a table of 8-byte entries from a resource
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+struct S1 { S2 *f0; };
+struct S2 { int unk0; int unk4; int unk8; int unkc; S4 *f10; };
+struct S3 { int unk0[297]; int f4a4; int unk4a8; int f4ac; int f4b0; };
+struct S4 { int unk0; int f4; };
+int fn_00422f2f(int, int, int, int, int);
+
+void fn_004304b5(S3 *p1)
 {
-    Rec r;
-    char* p;
-    unsigned i;
-    int size;
-    fn_0041082a(&r, 0x3f4, id, 0);
-    p = fn_004109a9(&r);
-    t->count = *(unsigned short*)p;
-    size = t->count << 3;
-    t->entries = new char[size];
-    for (i = 0; i < t->count; i++)
-        fn_004119fa(t->entries + (i << 3), p + (i << 3) + 2);
+    int v0;
+    int v1;
+    S2 *v2;
+
+L004304b5:
+    fn_00422f2f(p1->f4a4, (int)p1 + 0x30, 0, 0, (int)p1 + 0x494);
+    v0 = 0;
+    goto L00430524;
+L004304f1:
+    v1 = v0;
+    v2 = ((S1 *)((v1 << 2) + p1->f4ac))->f0;
+    ((int (*)(S2 *, int))v2->f10->f4)(v2, (int)p1 + 0x30);
+    v0 += 1;
+L00430524:
+    if (v0 < p1->f4b0) {
+        goto L004304f1;
+    }
+L00430532:
+    return;
 }

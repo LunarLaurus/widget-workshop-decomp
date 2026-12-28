@@ -1,11 +1,15 @@
-// OPEN: not yet the target's code. DISTANCE order=174 size=623 slots=71 regs_local=0 regs_eval=2 bytes=33
-// 0x00437152 OPEN flags=-3 -r- size=61
+// OPEN: not yet the target's code. DISTANCE order=3 size=1 slots=1 regs_local=0 regs_eval=3 bytes=30
+// 0x00437152 OPEN flags=-3 -r- -O1 -Ov size=61
 // Written from decompiler output by reddington-x86gate. Names are guesses from addresses.
-// refs: 0x00438c3c, the compiler's abs
-#include <stdlib.h>
-struct Obj { char pad_00[0x14]; int f14; int f18; char pad_1c[0x420]; int f43c; };  // GUESS
-extern int fn_00438c3c(int, int, int, int, int, int, int, int);  // GUESS
-int fn_00437152(Obj* o, int x)  // GUESS: forwards to the copy with the object's size and device context
+struct S_00437152_param_1;
+#pragma pack(1)
+struct S_00437152_param_1 { char pad0[20]; int f14; int f18; char pad1c[1056]; void *f43c; };
+#pragma pack()
+extern int fn_00438c3c(void *, int, int, int, int, void *, int, int);
+
+int fn_00437152(S_00437152_param_1 *param_1, void *param_2, int param_3, int param_4)
 {
-    return fn_00438c3c(x, 0, 0, o->f14, abs(o->f18), o->f43c, 0, 0);
+    int v0;
+
+    fn_00438c3c(param_2, param_3, param_4, param_1->f14, 0 - ((v0 = param_1->f18) >> 0x1f), param_1->f43c, 0, 0);
 }
