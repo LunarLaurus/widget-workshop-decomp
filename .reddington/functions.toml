@@ -3013,6 +3013,14 @@ flags = "-3 -r-"
 symbol = "fn_0042e001"
 
 [[function]]
+name = "ww_0042e0d6"
+source = "src/ww_0042e0d6.cpp"
+address = "0x0042e0d6"
+size = 14
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0042e0d6"
+
+[[function]]
 name = "ww_0042e0e4"
 source = "src/ww_0042e0e4.cpp"
 address = "0x0042e0e4"
@@ -4043,6 +4051,14 @@ address = "0x00438fe4"
 size = 42
 flags = "-3 -r-"
 symbol = "fn_00438fe4"
+
+[[function]]
+name = "ww_0043909a"
+source = "src/ww_0043909a.cpp"
+address = "0x0043909a"
+size = 23
+flags = "-3 -r- -O1 -Ov"
+symbol = "fn_0043909a"
 
 [[function]]
 name = "ww_004390b4"

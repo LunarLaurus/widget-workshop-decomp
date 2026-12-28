@@ -3194,6 +3194,10 @@ name = "GetMenu"
 address = "0x00484cc7"
 
 [[symbol]]
+name = "GetStockObject"
+address = "0x00484fc7"
+
+[[symbol]]
 name = "GetTextExtentPoint32A"
 address = "0x00484fa3"
 
