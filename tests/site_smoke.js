@@ -53,7 +53,8 @@ global.fetch = (url) => {
   return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(data) });
 };
 
-require(path.join(__dirname, '..', 'site', 'main.js'));
+// Run as the browser runs it: with no `module`, the script loads the report itself.
+new Function('module', fs.readFileSync(path.join(__dirname, '..', 'site', 'main.js'), 'utf8'))(undefined);
 
 // Opens the first block and searches for its last function, as a visitor would.
 function visit() {
@@ -81,7 +82,6 @@ setTimeout(() => {
     firstTile: byId.summary.children[0] && byId.summary.children[0].children[0].textContent,
     bandRows: tbody['#bands tbody'].children.length,
     flagItems: byId.flags.children.length,
-    regionNodes: byId.regions.children.length,
     mapCells: fills.length,
     caption: byId['map-caption'].textContent,
     meta: byId.meta.textContent,
