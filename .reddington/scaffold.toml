@@ -1,0 +1,20 @@
+# The values the Reddington template's own files are made from, and what "reddington tools progress" reads.
+
+id = 'widget-workshop-decomp'
+title = 'Widget Workshop'
+publisher = 'Maxis'
+build = 'Win95 build'
+rights = 'Maxis or Electronic Arts'
+owner = 'LunarLaurus'
+prefix = 'ww'
+flags = '-3'
+compiler = 'borland'
+exe = 'WIDGET.EXE'
+code_end = '0x47BB50'
+library_end = '0x484793'
+main_line = 'union'
+runtime_label = 'Borland run-time library'
+sha256 = ['36eaaf6e37bbfe4a2a9400360953cbc24939e555b65ed1ecd4bae07d3c0f2f9c']
+
+[basis]
+main = 'reproduced'

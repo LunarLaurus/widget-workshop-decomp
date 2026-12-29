@@ -240,7 +240,7 @@ class Report(Case):
 
     def check_drawing(self, drew):
         self.assertEqual((drew["error"], drew["parts"], drew["help"]), ("", 5, ["cBox.cpp", "cAlert.cpp"]))
-        self.assertIn("36 bytes, linked into the program", drew["counting"])
+        self.assertIn("left out wherever the linker put them: Microsoft's MFC library (36 bytes)", drew["counting"])
         visit = drew["visit"]
         self.assertEqual((visit["files"], visit["opened"], visit["rows"], visit["url"]), (6, "cAlert.cpp", 2, "#file=cAlert.cpp"))
         self.assertEqual(visit["links"], ["https://example.invalid/repo/blob/main/src/ww_00410000.cpp"])
